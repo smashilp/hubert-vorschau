@@ -1,0 +1,257 @@
+/* Grundlayout für WordPress: nur was die gebauten Stile (build/hubert.css, build/unterseiten.css)
+   für das Markup der Block-Vorlagen noch brauchen. Farben und Schriften kommen aus deren
+   Variablen (:root in src/css/hubert.css). Die Gestaltung je Seitenfamilie folgt nach der
+   Design-Freigabe und ersetzt diese Datei nicht, sondern die schlichten Vorlagen. */
+
+.wp-site-blocks {
+  padding: 0;
+}
+
+.wp-site-blocks > * {
+  margin-block: 0;
+}
+
+/* Hauptnavigation als Liste (die Vorschau setzt die Verweise ohne Liste). */
+.kopf__liste {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kopf__verweis[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Inhalt aus dem Editor in der Lesefläche: eine Spalte in Lesebreite, mittig wie die Zusatzinhalte. */
+.abschnitt--inhalt .abschnitt__innen {
+  display: block;
+}
+
+.abschnitt--inhalt .abschnitt__inhalt {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.abschnitt--inhalt .abschnitt__inhalt :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+
+.abschnitt--inhalt .abschnitt__inhalt li + li {
+  margin-top: 0.375rem;
+}
+
+.abschnitt--inhalt .abschnitt__inhalt > * {
+  max-width: 46rem;
+  margin-block: 0 1rem;
+}
+
+.abschnitt--inhalt .abschnitt__inhalt > :is(h2, h3, h4) {
+  margin-block: 2.25rem 0.75rem;
+  text-wrap: balance;
+}
+
+.abschnitt--inhalt .abschnitt__inhalt > :first-child {
+  margin-top: 0;
+}
+
+.abschnitt--inhalt .abschnitt__inhalt > .wp-block-image {
+  max-width: 60rem;
+  margin-block: 1.5rem;
+}
+
+.abschnitt--inhalt .wp-block-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--ecke);
+}
+
+.abschnitt--inhalt .abschnitt__inhalt:empty,
+.abschnitt--inhalt:not(:has(.abschnitt__inhalt > *)) {
+  display: none;
+}
+
+.hubert-sprungmarken {
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Anker landen unter der festen Kopfleiste. */
+:target,
+.abschnitt--inhalt [id] {
+  scroll-margin-top: calc(var(--kopf-hoehe) + 1rem);
+}
+
+/* Zusatzinhalte: ein Abschnitt je Thema, bis die Vorlagen je Familie stehen. */
+.ausbau {
+  padding: clamp(2.5rem, 6vw, 5rem) var(--rand);
+  background: var(--weiss);
+  color: var(--anthrazit);
+}
+
+.ausbau__abschnitt {
+  max-width: 46rem;
+  margin: 0 auto 2.5rem;
+}
+
+.ausbau__abschnitt > * {
+  margin-block: 0 1rem;
+}
+
+.ausbau__abschnitt > h2 {
+  font-family: var(--schrift-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.ausbau__abschnitt > :is(h3, h4, h5, h6) {
+  margin-top: 1.75rem;
+  font-family: var(--schrift-text);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.ausbau a {
+  color: inherit;
+  text-decoration-color: var(--magenta);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.ausbau a:hover {
+  color: var(--magenta-dunkel);
+}
+
+.ausbau .leitsatz {
+  max-width: 46rem;
+  margin: 0 auto 2.5rem;
+  font-family: var(--schrift-akzent);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+}
+
+.ausbau .leitsatz strong {
+  display: block;
+  font-family: var(--schrift-text);
+  font-style: normal;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Breite Datenblatt-Tabellen laufen in ihrem eigenen Rahmen quer, nicht die Seite. */
+.tabellen {
+  overflow-x: auto;
+}
+
+.tabellen:focus-visible {
+  outline: 2px solid var(--magenta);
+  outline-offset: 4px;
+}
+
+.quellen {
+  padding-left: 1.25rem;
+  font-size: 0.9375rem;
+}
+
+/* Herkunft einer Quelle: Text, kein Verweis (nach außen verlinkt nur das Bewerbungsportal). */
+.quellen .quellen__ort {
+  margin-left: 0.375rem;
+  color: #5c6067;
+  font-size: 0.875rem;
+}
+
+.quellen li + li {
+  margin-top: 0.375rem;
+}
+
+/* Fußzeile: drei Standorte nebeneinander, darunter die beiden Verweislisten. */
+.fuss--unterseite {
+  display: block;
+  min-height: 0;
+}
+
+.fuss--unterseite .fuss__kopf {
+  padding: 3rem 0 2rem;
+}
+
+.fuss__orte {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 2rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--linie);
+}
+
+.fuss__ort h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--schrift-text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.fuss__ort address {
+  font-style: normal;
+}
+
+.fuss__kontaktzeile {
+  display: flex;
+  flex-direction: column;
+  margin: 0.5rem 0 0;
+}
+
+.fuss__kontaktzeile a,
+.fuss__recht a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+}
+
+.fuss__kontaktzeile a {
+  overflow-wrap: anywhere;
+}
+
+.fuss__kontaktzeile a:hover,
+.fuss__recht a:hover {
+  text-decoration-color: var(--magenta);
+  text-decoration-thickness: 2px;
+}
+
+.fuss__kontaktzeile a:focus-visible,
+.fuss__recht a:focus-visible,
+.ausbau a:focus-visible {
+  outline: 2px solid var(--magenta);
+  outline-offset: 3px;
+}
+
+.fuss__recht {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 4rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--linie);
+}
+
+.fuss__recht ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fuss__recht a[aria-current="page"] {
+  text-decoration-color: var(--magenta);
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 899px) {
+  .kopf__menue {
+    display: none;
+  }
+}

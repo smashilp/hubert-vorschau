@@ -1,0 +1,405 @@
+/*
+ * Familienstil „projekte“ (Runde 3). Geladen nach system/hubert.css, nur auf den Seiten dieser Familie
+ * (Zuordnung in scripts/seiten/vorlage.mjs, FAMILIENSTIL). Hier schreibt allein das Familien-Paket.
+ * Regeln: nur die Farbliste aus hubert.css (--grund, --text, --text-leise, --linie, --vorn, --magenta …),
+ * keine neuen festen Farben; alles Bewegte nur unter html.film.
+ * Paket R3-P: /referenzen/ (Zeiträume als Fahrplan, Galerie als Filmstreifen, Maschinentafel) und die
+ * zwölf Projektseiten (Kilometerfahrt oder Ortsschilder, Zahlenbühne, Arbeitsschritte, Großmaschinen).
+ */
+
+/* ---------- Bildhinweis: Bild oder Film aus dem Arbeitsalltag, ohne Projektzuordnung ---------- */
+.pbildhinweis { font: 600 var(--t-klein)/1.4 var(--lauf); letter-spacing: 0.04em; color: var(--text-leise); }
+.pbildhinweis--auftakt { margin-top: var(--a-4); max-width: 40ch; }
+.pzahlen .pbildhinweis { margin-top: clamp(var(--a-6), 3vw, var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); }
+.peinfahrt .pbildhinweis { color: var(--text-leise); }
+
+/* ---------- Überblick: Kurzfassung links, Angaben der Referenzliste rechts ---------- */
+.pkurz .faktenblock { margin-top: 0; }
+.pkurz .faktenblock__liste dd a, .pkurz .faktenblock__liste dd a:visited { color: inherit; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.pkurz .faktenblock__liste dd a { display: inline-block; padding-block: var(--a-1); }
+.pliste { display: grid; gap: var(--a-1); }
+.pliste li { position: relative; padding-left: var(--a-4); }
+.pliste li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 0.55rem; height: 3px; background: var(--magenta); }
+
+/* Erster Satz groß, der Rest als Lauftext (alles sichtbar) */
+.pfolge { max-width: 62rem; }
+.pfolge__lauf { display: grid; gap: var(--a-4); margin-top: clamp(var(--a-5), 2.5vw, var(--a-8)); margin-top: round(nearest, clamp(var(--a-5), 2.5vw, var(--a-8)), 4px); max-width: 62ch; color: var(--text); }
+.pfolge__lauf:empty { display: none; }
+@media (min-width: 1000px) {
+  .pfolge--spalten { max-width: none; }
+  .pfolge--spalten .lies__kern { max-width: 52rem; }
+  .pfolge--spalten .pfolge__lauf { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(var(--a-8), 4vw, var(--a-16)); column-gap: round(nearest, clamp(var(--a-8), 4vw, var(--a-16)), 4px); }
+}
+
+/* ---------- Strecke: Kilometerfahrt ---------- */
+.pstrecke__name { margin-top: var(--a-3); color: var(--magenta); }
+.pstrecke__legende { margin-top: var(--a-4); }
+/* Dicht beieinander liegende Betriebsstellen: jede zweite steht tiefer, damit die Namen frei bleiben */
+.film .km__halt--versetzt { padding-top: 4.5rem; }
+.film .km__halt--versetzt::after { content: ""; position: absolute; left: 0.35rem; top: 0.55rem; width: 2px; height: 3.6rem; background: var(--linie); }
+.film .pstrecke .km__linie { height: 10rem; }
+
+/* ---------- Ort ohne Kilometer: Bahnhofsschilder ---------- */
+.schilder { display: grid; gap: var(--a-5); justify-items: start; }
+.schild { display: grid; gap: var(--a-1); min-width: min(100%, 18rem); max-width: 100%; padding: var(--a-4) var(--a-6) var(--a-4); background: var(--grund); border: 4px solid var(--vorn); }
+.schild__name { font: 700 clamp(1.9rem, 4vw, 3.6rem)/0.95 var(--display); text-transform: uppercase; letter-spacing: 0.01em; overflow-wrap: anywhere; hyphens: auto; }
+.schild__notiz { font: 600 var(--t-klein)/1.4 var(--lauf); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-leise); }
+/* Zwei Bahnhöfe: eine Linie verbindet die Schilder */
+.schilder--linie { position: relative; gap: 2.75rem; padding-left: var(--a-6); }
+.schilder--linie::before { content: ""; position: absolute; left: 0.25rem; top: 1.5rem; bottom: 1.5rem; width: 4px; background: var(--magenta); }
+.schilder--linie .schild { position: relative; }
+.schilder--linie .schild::before { content: ""; position: absolute; left: calc(-1.25rem - 6px); top: 1.4rem; width: 1rem; height: 1rem; background: var(--grund); border: 4px solid var(--vorn); }
+.portsteil .hinweis { margin-top: var(--a-6); }
+.portsteil .lese__spalte-r { align-self: center; }
+
+/* ---------- Zahlenbühne: viele Mengen kleiner, drei je Reihe ---------- */
+@media (min-width: 900px) {
+  .mengen--viele { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3vw, 2.75rem) clamp(var(--a-6), 3vw, var(--a-12)); gap: round(nearest, clamp(1.75rem, 3vw, 2.75rem), 4px) round(nearest, clamp(var(--a-6), 3vw, var(--a-12)), 4px); }
+  .mengen--viele .menge dd { font-size: clamp(3.4rem, 6.6vw, 7.5rem); }
+}
+.mengen--viele .menge dd { font-size: clamp(3.2rem, 14vw, 7.5rem); }
+.menge dd small.menge__vorsatz { margin: 0 0.15em 0 0; font-size: 0.28em; }
+.menge dt { overflow-wrap: anywhere; hyphens: auto; }
+
+/* ---------- Arbeitsschritte ---------- */
+.pablauf__vorweg { margin-bottom: clamp(var(--a-8), 4vw, var(--a-12)); margin-bottom: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); color: var(--text-leise); }
+.tafel .medium__rahmen { min-width: 0; }
+
+/* ---------- Großmaschinen (Runde 7, Punkt 29): Karten mit kleinem Vorschaubild statt grauer Schilder ---------- */
+.pmkarten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: clamp(var(--a-3), 1.5vw, var(--a-5)); gap: round(nearest, clamp(var(--a-3), 1.5vw, var(--a-5)), 4px); }
+.pmkarte { position: relative; display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; column-gap: clamp(var(--a-4), 1.5vw, var(--a-5)); column-gap: round(nearest, clamp(var(--a-4), 1.5vw, var(--a-5)), 4px); align-items: center; padding: var(--a-4) var(--a-4) var(--a-4) var(--a-4); background: var(--grund); border: 1px solid var(--linie); border-left: 4px solid var(--magenta); }
+.pmkarte:not(:has(> .zeile__bild)) { grid-template-columns: minmax(0, 1fr) auto; }
+.pmkarte > .zeile__bild { width: 6rem; aspect-ratio: 1; }
+.pmkarte .streifen__name { margin-top: 0; padding-block: var(--a-1); font-size: clamp(1.3rem, 1.8vw, 1.75rem); color: var(--text); overflow-wrap: anywhere; }
+.pmkarte .streifen__name:focus-visible { outline: none; }
+.pmkarte__bauart { margin-top: var(--a-1); font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; hyphens: auto; }
+.pmkarte__kurz { margin-top: var(--a-1); font: 600 var(--t-klein)/1.35 var(--lauf); letter-spacing: 0.04em; color: var(--text-leise); }
+.pmkarte__pfeil { display: block; width: clamp(1.75rem, 2.4vw, 2.25rem); color: var(--magenta); transition: translate 260ms var(--weich); }
+.pmkarte__pfeil svg { display: block; width: 100%; height: auto; }
+.pmkarte:hover { border-color: var(--vorn); border-left-color: var(--magenta); }
+.pmkarte:hover .streifen__name, .pmkarte .streifen__name:focus-visible { color: var(--magenta); }
+.pmkarte:hover .pmkarte__pfeil { translate: 0.35rem 0; }
+.pmkarte:hover .zeile__bild img { scale: 1.06; }
+.pmkarte:has(.streifen__name:focus-visible) { outline: 3px solid var(--magenta); outline-offset: 3px; }
+@media (max-width: 479px) {
+  .pmkarte { grid-template-columns: 4.5rem minmax(0, 1fr) auto; }
+  .pmkarte > .zeile__bild { width: 4.5rem; }
+}
+
+/* ---------- Projektkarte (Runde 7, Punkt 32): eigene Deutschlandkarte als SVG, Liste daneben ---------- */
+.pkarte__vorweg { max-width: 62ch; margin-bottom: clamp(var(--a-8), 4vw, var(--a-12)); margin-bottom: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); }
+.pkarte { display: grid; gap: clamp(var(--a-8), 4vw, 4.5rem); gap: round(nearest, clamp(var(--a-8), 4vw, 4.5rem), 4px); align-items: start; }
+.pkarte__bild { margin: 0; min-width: 0; }
+.pkarte__svg { display: block; width: 100%; height: auto; max-height: calc(100svh - var(--kopf-schmal) - 7rem); margin-inline: auto; overflow: visible; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (min-width: 900px) {
+  .pkarte { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .pkarte__bild { position: sticky; top: calc(var(--kopf-schmal) + 1.5rem); }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .pkarte { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(var(--a-6), 3vw, var(--a-10)); gap: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); }
+  .pkarte__kopf { grid-template-columns: 4.8rem minmax(0, 1fr) 1.5rem; }
+  .pkarte__mehr { padding-left: calc(var(--a-4) + 4.75rem + var(--a-4)); }
+}
+/* Land: weiß mit feinem Punktraster und dunklem Rand; Farben nur aus der Farbliste */
+.pkarte__land { fill: var(--weiss); stroke: var(--tinte); stroke-width: 1.5; stroke-linejoin: round; }
+.pkarte__raster { stroke: none; }
+.pkarte__korn { fill: var(--hell-leise); }
+.pkarte__linie { fill: none; stroke: var(--tinte); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.pkarte__punkt { fill: var(--tinte); stroke: var(--weiss); stroke-width: 3; }
+.pkarte__ring { fill: none; stroke: var(--magenta); stroke-width: 3; opacity: 0; }
+.pkarte__treffer { fill: transparent; pointer-events: all; cursor: pointer; }
+.pkarte__name { font: 700 25px/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; fill: var(--tinte); paint-order: stroke; stroke: var(--weiss); stroke-width: 7px; stroke-linejoin: round; opacity: 0; pointer-events: none; }
+.pkarte__standort rect { fill: var(--weiss); stroke: var(--tinte); stroke-width: 3.5; }
+.pkarte__standortname { font: 600 19px/1 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; fill: var(--tinte-leise); paint-order: stroke; stroke: var(--weiss); stroke-width: 6px; stroke-linejoin: round; }
+.pkarte__linie.ist-aktiv, .pkarte__linie.ist-nah { stroke: var(--magenta); stroke-width: 6; }
+.pkarte__ort.ist-nah .pkarte__punkt { fill: var(--magenta); }
+.pkarte__ort.ist-aktiv .pkarte__punkt { fill: var(--magenta); }
+.pkarte__ort.ist-aktiv .pkarte__ring { opacity: 1; }
+.pkarte__ort:is(.ist-aktiv, .ist-nah) .pkarte__name { opacity: 1; }
+/* Bewegung nur unter html.film: der aktive Punkt pulsiert dreimal (kein Dauerblinken) */
+@media (prefers-reduced-motion: no-preference) {
+  .film .pkarte__ort.ist-aktiv .pkarte__ring { transform-box: fill-box; transform-origin: center; animation: pkarte-puls 1.6s var(--weich) 3; }
+}
+@keyframes pkarte-puls { from { transform: scale(0.6); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+
+/* Legende unter der Karte */
+.pkarte__legende { display: flex; flex-wrap: wrap; gap: var(--a-2) var(--a-6); align-items: center; margin-top: var(--a-4); }
+.pkarte__legende > span { display: inline-flex; align-items: center; gap: var(--a-2); }
+.pkarte__zeichen-projekt { display: inline-block; flex: none; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--tinte); }
+.pkarte__zeichen-standort { display: inline-block; flex: none; width: 0.8rem; height: 0.8rem; background: var(--weiss); border: 3px solid var(--tinte); }
+
+/* Liste neben der Karte: ein Eintrag offen, pink markiert */
+.pkarte__liste { border-top: 1px solid var(--linie); }
+.pkarte__eintrag { position: relative; border-bottom: 1px solid var(--linie); }
+.pkarte__eintrag[open]::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--magenta); }
+.pkarte__kopf { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr) 1.5rem; gap: var(--a-4); align-items: center; min-height: 3.25rem; padding: var(--a-3) var(--a-1) var(--a-3) var(--a-4); cursor: pointer; list-style: none; touch-action: manipulation; }
+.pkarte__kopf::-webkit-details-marker { display: none; }
+.pkarte__kopf:focus-visible { outline: 3px solid var(--magenta); outline-offset: -3px; }
+.pkarte__jahr { font: 700 1.15rem/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: var(--text-leise); }
+.pkarte__titel { font: 700 clamp(1.25rem, 1.55vw, 1.6rem)/1.05 var(--display); text-transform: uppercase; overflow-wrap: anywhere; text-wrap: balance; text-decoration: underline 2px transparent; text-underline-offset: 0.18em; transition: text-decoration-color 200ms var(--weich); }
+.pkarte__kopf:hover .pkarte__titel, .pkarte__eintrag.ist-nah .pkarte__titel { text-decoration-color: var(--magenta); }
+.pkarte__eintrag[open] .pkarte__titel { color: var(--magenta); }
+.pkarte__zeichen { justify-self: center; width: 0.7rem; height: 0.7rem; margin-top: -0.25rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; rotate: 45deg; transition: rotate 260ms var(--weich); }
+.pkarte__eintrag[open] .pkarte__zeichen { rotate: -135deg; margin-top: var(--a-1); }
+.pkarte__mehr { display: grid; gap: var(--a-4); padding: 0 var(--a-1) var(--a-6) calc(var(--a-4) + 6.5rem + var(--a-4)); }
+.pkarte__angaben { display: grid; gap: var(--a-2); }
+.pkarte__angaben > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--a-3); }
+.pkarte__angaben dt { font: 600 var(--t-klein)/1.5 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
+.pkarte__angaben dd { line-height: 1.45; }
+.pkarte__link { display: inline-flex; align-items: center; gap: var(--a-3); justify-self: start; min-height: 2.75rem; font: 700 1.05rem/1.2 var(--lauf); color: var(--text); text-decoration: underline 2px var(--magenta); text-underline-offset: 0.25em; }
+.pkarte__link svg { flex: none; width: 2.1rem; height: auto; color: var(--magenta); transition: translate 260ms var(--weich); }
+.pkarte__link:hover svg { translate: 0.3rem 0; }
+.pkarte__link:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
+@media (max-width: 599px) {
+  .pkarte__kopf { grid-template-columns: 4.8rem minmax(0, 1fr) 1.5rem; gap: var(--a-3); padding-left: var(--a-4); }
+  .pkarte__mehr { padding-left: var(--a-4); }
+  .pkarte__angaben > div { grid-template-columns: 8.25rem minmax(0, 1fr); gap: var(--a-2); }
+}
+
+/* ---------- Auf der Karte (Runde 9, Punkt 9): eigener Abschnitt, Text links, Karte rechts ----------
+   Das Projekt pink, die übrigen Projekte leise. Beim Scrollen zeichnet sich die Strecke ein, dann erscheint der Punkt:
+   hubert.js setzt --p (0 bis 1) an der Karte (data-szene="durch", data-p); nur unter html.film. Ohne Bewegung, ohne
+   Skript oder bei „weniger Bewegung“ steht das fertige Bild (Rückfall --p: 1). */
+.plage-teil { align-items: center; }
+.plage { margin: 0; min-width: 0; }
+.plage .pkarte__svg { width: 100%; max-width: 34rem; max-height: min(74svh, 46rem); margin-inline: auto; }
+.plage .pkarte__land { stroke-width: 2.5; }
+.plage .pkarte__korn { r: 2; }
+.plage .pkarte__standort rect { stroke-width: 4; }
+.plage .pkarte__linie { stroke: var(--hell-leise); stroke-width: 5; }
+.plage .pkarte__ort .pkarte__punkt { fill: var(--hell-leise); stroke: none; }
+.plage .pkarte__linie.ist-aktiv { stroke: var(--magenta); stroke-width: 10; }
+.plage .pkarte__ort.ist-aktiv .pkarte__punkt { fill: var(--magenta); stroke: var(--weiss); stroke-width: 4; }
+.plage .pkarte__ort.ist-aktiv .pkarte__ring { stroke-width: 5; }
+.plage__zeile { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--a-1) var(--a-4); align-items: center; margin-top: var(--a-3); }
+.plage__zeile > span { display: inline-flex; align-items: center; gap: var(--a-2); }
+.plage .pkarte__zeichen-projekt { background: var(--magenta); }
+.plage__strecke { color: var(--magenta); }
+.plage__weg { margin-top: var(--a-3); font: 700 clamp(2.2rem, 4.6vw, 4.6rem)/0.95 var(--display); text-transform: uppercase; letter-spacing: 0.01em; overflow-wrap: anywhere; hyphens: auto; text-wrap: balance; }
+.plage__weg > span { display: block; }
+.plage__weg > .plage__bis { margin-block: var(--a-2); font: 600 var(--t-klein)/1.4 var(--lauf); letter-spacing: 0.08em; color: var(--text-leise); }
+.plage__satz { margin-top: clamp(var(--a-5), 2.5vw, var(--a-8)); margin-top: round(nearest, clamp(var(--a-5), 2.5vw, var(--a-8)), 4px); max-width: 44ch; }
+.plage__titel { margin-top: clamp(var(--a-6), 3vw, var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); font: 600 var(--t-klein)/1.4 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
+.plage__arbeiten { margin-top: var(--a-3); }
+.plage__mehr { margin-top: clamp(var(--a-6), 3vw, var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); }
+.plage__mehr a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; color: var(--text); text-decoration: underline 2px var(--magenta); text-underline-offset: 0.25em; }
+.plage__mehr a:hover { color: var(--magenta); }
+.plage__mehr a:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
+/* Ab 700 px (iPad hoch) nebeneinander, damit die Karte nicht unter einer langen Textspalte verschwindet */
+@media (min-width: 700px) {
+  .plage-teil > .plage__text { grid-column: 1 / span 6; }
+  .plage-teil > .plage { grid-column: 7 / span 6; }
+}
+@media (min-width: 900px) {
+  .plage-teil > .plage__text { grid-column: 1 / span 5; }
+  .plage-teil > .plage { grid-column: 6 / span 7; }
+}
+/* Einzeichnen: Linie zwischen --p 0,14 und 0,44, danach wächst der Punkt (ein Ort ohne Linie: Punkt ab 0,2) */
+.film .plage .pkarte__linie.ist-aktiv { stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - clamp(0, (var(--p, 1) - 0.14) * 3.4, 1)); opacity: clamp(0, (var(--p, 1) - 0.14) * 40, 1); }
+.film .plage .pkarte__ort.ist-aktiv { --da: clamp(0, (var(--p, 1) - 0.42) * 12, 1); opacity: var(--da); }
+.film .plage--ort .pkarte__ort.ist-aktiv { --da: clamp(0, (var(--p, 1) - 0.2) * 8, 1); }
+.film .plage .pkarte__ort.ist-aktiv .pkarte__punkt { transform-box: fill-box; transform-origin: center; scale: calc(0.4 + 0.6 * var(--da)); }
+/* Der Ring pulsiert hier nicht beim Laden (der Punkt ist dann noch nicht da), er steht ruhig */
+.film .plage .pkarte__ort.ist-aktiv .pkarte__ring { animation: none; }
+
+/* ---------- Verwandte Projekte, Leistungen, Quellen ---------- */
+.pverweise__titel { margin: clamp(var(--a-12), 6vw, var(--a-20)) 0 var(--a-4); margin: round(nearest, clamp(var(--a-12), 6vw, var(--a-20)), 4px) 0 var(--a-4); font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
+.zeilen--klein .zeile { padding-block: var(--a-4); }
+.zeilen--klein .zeile__name { font-size: clamp(1.25rem, 2.2vw, 2rem); }
+.zeilen--klein .zeile__pfeil { width: 2rem; height: 2rem; }
+
+/* ---------- /referenzen/: Zeiträume als Fahrplan ---------- */
+.rzeitraum__zahl { color: var(--text-leise); }
+.rzeilen { margin-top: clamp(var(--a-6), 3vw, var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); border-top: 2px solid currentColor; }
+.rzeile { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--a-2) var(--a-6); padding: clamp(var(--a-5), 2.5vw, var(--a-8)) 0; padding: round(nearest, clamp(var(--a-5), 2.5vw, var(--a-8)), 4px) 0; border-bottom: 1px solid var(--linie); }
+.rzeile::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--magenta); transform: scaleX(0); transform-origin: 0 50%; transition: transform 420ms var(--zieh); }
+.rzeile:focus-within::before { transform: scaleX(1); }
+@media (hover: hover) { .rzeile:hover::before { transform: scaleX(1); } .rzeile:hover .rzeile__pfeil { translate: 0.4rem 0; } }
+.rzeile__zeit { grid-column: 1 / -1; font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
+.rzeile__kopf { grid-column: 1; min-width: 0; }
+.rzeile__name { font: 700 clamp(1.7rem, 3.6vw, 3.6rem)/0.95 var(--display); text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; }
+.rzeile__name a { display: inline-block; padding-block: var(--a-1); text-decoration: none; }
+.rzeile__name a::after { content: ""; position: absolute; inset: 0; }
+.rzeile__name a:hover { color: var(--magenta); }
+.rzeile__wo { margin-top: var(--a-2); font-weight: 600; }
+.rzeile__ag { margin-top: var(--a-1); font-size: 1rem; color: var(--text-leise); }
+.rzeile__zahlen { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--a-3) var(--a-10); }
+.rzeile__zahlen dt { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
+.rzeile__zahlen dd { font: 700 clamp(2.2rem, 4vw, 3.75rem)/0.9 var(--display); white-space: nowrap; }
+.rzeile__zahlen dd small { margin-left: 0.12em; font-size: 0.42em; }
+.rzeile__menge { grid-column: 1 / -1; max-width: 40ch; font-weight: 600; }
+.rzeile__pfeil { grid-column: 2; grid-row: 2; align-self: start; width: clamp(2rem, 3.4vw, 3.25rem); height: clamp(2rem, 3.4vw, 3.25rem); color: var(--magenta); transition: translate 260ms var(--weich); }
+.rzeile__pfeil svg { width: 100%; height: 100%; }
+/* Aufklappen liegt über dem großen Verweis der Zeile, damit es bedienbar bleibt */
+.rzeile__mehr { position: relative; z-index: 1; grid-column: 1 / -1; }
+.rzeile__mehr summary { display: inline-flex; align-items: center; gap: var(--a-2); min-height: 2.75rem; padding: 0 var(--a-4); border: 2px solid currentColor; border-radius: 999px; cursor: pointer; list-style: none; font: 600 0.9375rem/1 var(--lauf); }
+.rzeile__mehr summary::-webkit-details-marker { display: none; }
+.rzeile__mehr summary::after { content: ""; width: 0.75rem; height: 0.75rem; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; transition: rotate 260ms var(--weich); }
+.rzeile__mehr[open] summary::after { rotate: 135deg; }
+.rzeile__mehr summary:hover { background: var(--vorn); color: var(--vorn-gegen); }
+.rzeile__liste { display: grid; gap: var(--a-3); max-width: 62rem; margin-top: var(--a-4); padding: var(--a-5) var(--a-6); background: var(--grund-2); border-left: 4px solid var(--magenta); }
+.blatt--2 .rzeile__liste { background: var(--grund); }
+.rzeile__liste dt { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
+.rzeile__liste dd { margin-top: var(--a-1); }
+@media (min-width: 900px) {
+  .rzeitraum { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(var(--a-8), 4vw, var(--a-16)); column-gap: round(nearest, clamp(var(--a-8), 4vw, var(--a-16)), 4px); align-items: start; }
+  .rzeitraum > .kapitel__titel { grid-column: 1; grid-row: 1; margin-bottom: var(--a-4); }
+  .rzeitraum > .rzeitraum__zahl { grid-column: 1; grid-row: 2; }
+  .rzeitraum > .rzeilen { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+  .rzeile { grid-template-columns: minmax(9rem, 2fr) minmax(0, 6fr) auto; column-gap: clamp(var(--a-5), 2.5vw, var(--a-10)); column-gap: round(nearest, clamp(var(--a-5), 2.5vw, var(--a-10)), 4px); }
+  .rzeile__zeit { grid-column: 1; grid-row: 1 / span 2; padding-top: var(--a-2); }
+  .rzeile__kopf { grid-column: 2; grid-row: 1; }
+  .rzeile__zahlen, .rzeile__menge { grid-column: 2; grid-row: 2; }
+  .rzeile__pfeil { grid-column: 3; grid-row: 1; }
+  .rzeile__mehr { grid-column: 2 / -1; grid-row: 3; }
+}
+@media (min-width: 900px) and (min-height: 700px) { .film .rzeitraum > .kapitel__titel { position: sticky; top: calc(var(--kopf) + 2rem); } }
+
+/* ---------- /referenzen/: Maschinentafel ---------- */
+.rtafel__rahmen { margin-top: clamp(var(--a-10), 5vw, var(--a-16)); margin-top: round(nearest, clamp(var(--a-10), 5vw, var(--a-16)), 4px); }
+.rtafel { width: 100%; border-collapse: collapse; border-top: 2px solid currentColor; font-size: 1rem; }
+.rtafel caption { caption-side: top; padding-bottom: var(--a-4); text-align: left; font: 600 var(--t-klein)/1.4 var(--lauf); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-leise); }
+.rtafel thead th { padding: var(--a-4) var(--a-4) var(--a-4) 0; text-align: left; font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); border-bottom: 1px solid var(--linie); }
+.rtafel tbody th, .rtafel td { padding: var(--a-4) var(--a-4) var(--a-4) 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linie); }
+.rtafel tbody th { font: 700 clamp(1.3rem, 2.2vw, 2rem)/1 var(--display); text-transform: uppercase; white-space: nowrap; }
+.rtafel tbody th a { display: inline-block; padding-block: var(--a-1); text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.rtafel__bauart { color: var(--text-leise); max-width: 34ch; }
+.rtafel td:last-child { display: flex; gap: var(--a-4); align-items: start; }
+.rtafel__zahl { flex: none; min-width: 2.2rem; font: 700 2rem/1 var(--display); color: var(--magenta); }
+.rtafel__projekte { display: flex; flex-wrap: wrap; gap: 0 var(--a-4); }
+.rtafel__projekte a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+@media (max-width: 759px) {
+  .rtafel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rtafel, .rtafel tbody, .rtafel tr, .rtafel tbody th, .rtafel td { display: block; }
+  .rtafel tr { padding: var(--a-4) 0; border-bottom: 1px solid var(--linie); }
+  .rtafel tbody th, .rtafel td { padding: var(--a-1) 0; border: 0; white-space: normal; }
+}
+
+/* ---------- /referenzen/: Galerie als Filmstreifen ---------- */
+.rbilder .streifen__bild .medium { aspect-ratio: 3 / 2; }
+@media (min-width: 900px) { .rbilder .streifen { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Ein Ort allein: das Schild groß */
+.schilder:not(.schilder--linie) .schild { padding: var(--a-6) var(--a-8) var(--a-6); }
+.schilder:not(.schilder--linie) .schild__name { font-size: clamp(2.6rem, 7vw, 6.5rem); }
+
+/* Hineinscrollen ohne Bewegung: der Bildhinweis steht dicht unter dem Bild */
+html:not(.film) .peinfahrt .einfahrt__inhalt { padding-block: var(--a-4) 0; }
+.rbilder .streifen { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--a-3); }
+@media (max-width: 759px) { .rtafel caption { display: block; } }
+@media (min-width: 900px) { .rbilder .streifen { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Die Kilometerlinie behält ihre Höhe, auch wenn die Bühne auf dem Handy knapp wird */
+.film .pstrecke .km__linie { flex: none; }
+
+/* Auftakt der Projekte: passt auch in ein niedriges Fenster (1280 × 720), damit Brotkrumen im Fokus nicht unter
+   der Kopfleiste liegen (design-beweis, WCAG 2.4.11) */
+.pauftakt .auftakt__lede { max-width: 46ch; font-size: clamp(1.1rem, 1.55vw, 1.5rem); }
+.pauftakt .auftakt__fuss { margin-top: clamp(var(--a-4), 2.2vw, var(--a-8)); margin-top: round(nearest, clamp(var(--a-4), 2.2vw, var(--a-8)), 4px); }
+@media (max-height: 760px) and (min-width: 900px) { .pauftakt .auftakt__titel--zeilen { font-size: clamp(2.6rem, 6vw, 6rem); } .pauftakt .auftakt__inhalt { padding-bottom: var(--a-6); } }
+/* Fokus nie unter der festen Kopfleiste: Sprungziele und Bedienelemente halten Abstand */
+.pauftakt .krumen a, .rauftakt .krumen a, .pzahlen .pause, .peinfahrt .pause, .rzeile__mehr summary { scroll-margin-block: calc(var(--kopf) + 1rem) 1rem; }
+/* web-design-guidelines: Überschriften ohne Witwen, Sprungziele der Projektzeilen unter der Kopfleiste frei */
+.rzeile__name, .schild__name, .tafel__titel, .pverweise__titel { text-wrap: balance; }
+.rzeile { scroll-margin-top: calc(var(--kopf) + 1rem); }
+/* Zahlenbühne: die Textebene liegt über dem Video; ihre leere Fläche lässt Zeiger und Fokus-Sicht zum Pause-Knopf durch
+   (auf dem Handy reicht die Textebene bis an den Knopf, design-beweis WCAG 2.4.11) */
+.pzahlen .kino__inhalt { pointer-events: none; }
+/* E26: Vorschaubild der Projektseite vor dem Namen (Stil in hubert.css) */
+.rzeile:has(> .rzeile__bild) { grid-template-columns: auto minmax(0, 1fr) auto; }
+.rzeile:has(> .rzeile__bild) > .rzeile__kopf { grid-column: 2; }
+.rzeile:has(> .rzeile__bild) > .rzeile__pfeil { grid-column: 3; }
+.rzeile__bild { grid-column: 1; grid-row: 2; align-self: start; width: clamp(5rem, 11vw, 9.5rem); }
+@media (hover: hover) { .rzeile:hover .rzeile__bild img { scale: 1.06; } }
+
+/* ---------- Runde 8 (Punkt 28, Wim 16.12.2026): Handy und iPad ----------
+   Am Rechner (1280 px und breiter, Maus) bleibt alles, wie es war. */
+/* Gleis im Auftakt unter 700 px und Pause-Knopf der Zahlenbühne bis 899 px: zentral in hubert.css (Punkt 28, Helfer M) */
+/* Tippziele auf Touch mindestens 44 px hoch; Punkte der Projektkarte mit größerer (unsichtbarer) Trefferfläche */
+@media (pointer: coarse) {
+  .zfoto__eintrag dd a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-block: 0; }
+  .pkarte__treffer { r: 32px; }
+}
+@media (pointer: coarse) and (max-width: 599px) { .pkarte__treffer { r: 40px; } }
+
+/* Runde 8: Hinweise in Lesegröße stehen jetzt zentral in hubert.css (Punkt 28, Helfer M) */
+
+/* ---------- /referenzen/: Aufträge im Ausland (Runde 9, Punkt 20) ----------
+   Dieselbe Europakarte wie auf /unternehmen/ (europakarteSvg, Regeln gleich unternehmen.css, dort nur auf /unternehmen/
+   geladen): Länder weiß mit feiner Grenze, Deutschland mit Punktraster, die Länder der Liste werden beim Scrollen
+   nacheinander pink (--p der Szene „durch“, --ab je Land; Liste daneben im gleichen Takt). Ohne Bewegung sofort pink. */
+.ekarte { display: grid; gap: var(--a-fl); align-items: center; }
+.ekarte__text { display: grid; gap: var(--a-6); align-content: start; }
+.ekarte__liste { display: flex; flex-wrap: wrap; gap: var(--a-2) var(--a-5); }
+.ekarte__liste li { display: inline-flex; align-items: center; gap: var(--a-2); font: 700 clamp(1.15rem, 1.6vw, 1.5rem)/1.2 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+.ekarte__liste li::before { content: ""; flex: none; width: 0.7em; height: 0.7em; background: var(--magenta); opacity: var(--an, 1); transition: opacity 240ms var(--weich); }
+.ekarte__bild { margin: 0; min-width: 0; }
+.ekarte__svg { display: block; width: 100%; height: auto; max-height: calc(100svh - var(--kopf-schmal) - 6rem); margin-inline: auto; }
+.ekarte__land { fill: var(--weiss); stroke: var(--hell-leise); stroke-width: 1.2; stroke-linejoin: round; }
+.ekarte__land--heimat { stroke: var(--tinte); stroke-width: 2.2; }
+.ekarte__raster { stroke: none; pointer-events: none; }
+.ekarte__korn { fill: var(--tinte-leise); }
+.ekarte__land--ziel { fill: var(--magenta); stroke: var(--weiss); opacity: var(--an, 1); }
+.ekarte__punkt { fill: var(--tinte); stroke: var(--weiss); stroke-width: 3; }
+.ekarte__ort, .ekarte__pfeilname { font: 600 24px/1 var(--lauf); letter-spacing: 0.04em; text-transform: uppercase; fill: var(--tinte); paint-order: stroke; stroke: var(--grund); stroke-width: 7px; stroke-linejoin: round; }
+.ekarte__pfeilname { font: 700 32px/1 var(--display); }
+.ekarte__pfeil path { fill: none; stroke: var(--magenta); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: calc(0.25 + 0.75 * var(--an, 1)); }
+.ekarte__legende { display: flex; flex-wrap: wrap; gap: var(--a-2) var(--a-6); align-items: center; margin-top: var(--a-4); }
+.ekarte__legende > span { display: inline-flex; align-items: center; gap: var(--a-2); }
+.ekarte__zeichen-land { display: inline-block; width: 0.9rem; height: 0.9rem; background: var(--magenta); }
+.ekarte__zeichen-ort { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--tinte); }
+.film .ekarte :is(.ekarte__land--ziel, .ekarte__pfeil, .ekarte__liste li) { --an: clamp(0, calc((var(--p, 1) - var(--ab, 0)) * 14), 1); }
+@media (max-width: 599px) { .ekarte__ort, .ekarte__pfeilname { font-size: 40px; stroke-width: 10px; } .ekarte__pfeilname { font-size: 48px; } }
+@media (min-width: 900px) { .ekarte { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.rausland__kern { max-width: 40ch; }
+
+/* ---------- /referenzen/: Bildbühne im Hochformat (Runde 9, Punkt 18) ----------
+   Das Foto ist breit (Maschine links, drei Gleisbauer rechts). Hochkant beschnitten zeigte die Mitte nur ein gelbes
+   Maschinenteil; der Ausschnitt rückt auf die Gleisbauer. */
+@media (orientation: portrait) { .peinfahrt--rechts .medium img { object-position: 82% 50%; } }
+
+/* ---------- Runde 9: Funde von Prüfer 3 (17.12.2026) ---------- */
+/* Fund 13: der Kurzfilm blendet weich über sein Standbild, sobald er läuft (projekte.js setzt die Klassen) */
+.peinfahrt--blende .medium video { opacity: 0; transition: opacity 900ms var(--weich); }
+.peinfahrt--blende.ist-da .medium video { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .peinfahrt--blende .medium video { transition: none; } }
+
+/* Funde 4, 5: Angaben und Fragen ohne „großes Foto der Seite“ (fotoFrei in projekte.mjs): dunkle Fläche, so hoch wie
+   ihr Inhalt, nicht als leerer Fotorahmen */
+.zfoto:has(> .zfoto__bild:empty) { min-height: 0; }
+
+/* Fund 8: Bahnhofsschilder trennen nur an Wortgrenzen. Die Schrift passt sich der Spalte an: das längste Wort
+   (--zeichen Buchstaben, je etwa 0,56 em breit) passt mit Rand und Rahmen in eine Zeile. */
+.portsteil > .lese__spalte-l { container-type: inline-size; }
+.schild__name { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+.schilder--linie .schild__name { font-size: min(clamp(1.9rem, 4vw, 3.6rem), calc((100cqi - 5.5rem) / (var(--zeichen, 10) * 0.56))); }
+.schilder:not(.schilder--linie) .schild__name { font-size: min(clamp(2.6rem, 7vw, 6.5rem), calc((100cqi - 5rem) / (var(--zeichen, 10) * 0.56))); }
+.schilder:not(.schilder--linie) .schild { max-width: 100%; }
+
+/* Fund 10: Streckenband. Der Positionsstrich in der Mitte lief durch den ersten Buchstaben des Namens: Name und
+   Kilometer rücken neben die Marke. Am Handy und Tablet kleinere Namen, die umbrechen dürfen, statt am Rand zu enden. */
+.film .pstrecke .km__halt > b, .film .pstrecke .km__halt > span { padding-left: 1rem; }
+@media (max-width: 999px) {
+  .film .pstrecke .km__halt { white-space: normal; width: max-content; max-width: min(44vw, 18rem); }
+  .film .pstrecke .km__halt > b { font-size: clamp(1.05rem, 3.4vw, 1.6rem); line-height: 1.05; }
+}
+
+/* Fund 12: Arbeitsschritt-Karten (Einflug und Stapeln bleiben). Am Rechner hatte jede Karte eine feste Höhe (bei kurzem
+   Text 200 px leer) und einen schweren Schatten. Jetzt sind alle Karten so hoch wie die höchste (gleiche Zeilen, damit
+   die gestapelten Karten einander ganz verdecken), der Schatten ist leicht. */
+@media (min-width: 900px) and (min-height: 700px) {
+  .film .stapel { grid-auto-rows: 1fr; }
+  .film .stapel > .tafel { min-height: 0; align-items: stretch; box-shadow: 0 -0.75rem 1.75rem color-mix(in srgb, var(--nacht) 20%, transparent); }
+  /* Das Bild füllt die rechte Spalte der Karte ganz aus, so bleibt unter kurzem Text keine leere Fläche */
+  .film .stapel > .tafel > .medium { aspect-ratio: auto; height: 100%; min-height: 15rem; }
+}
+
+/* Fund 14: Großmaschinen-Tafel am Handy war sieben Bildschirme lang (70 Verweise untereinander). Die Projekte stehen
+   jetzt zweispaltig und kleiner, jeder Verweis bleibt mindestens 44 px hoch. */
+@media (max-width: 759px) {
+  .rtafel tr { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--a-1); }
+  .rtafel__bauart { font-size: 0.9375rem; }
+  .rtafel td:last-child { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--a-3); }
+  .rtafel__zahl { font-size: 1.6rem; min-width: 1.8rem; padding-top: var(--a-2); }
+  .rtafel__projekte { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--a-3); }
+  .rtafel__projekte a { font-size: 0.9375rem; line-height: 1.2; }
+}

@@ -1,0 +1,56 @@
+{
+  "route": "/maschinenpark/",
+  "kurz": { "satz": "Der Maschinenpark von Joseph Hubert umfasst Gleisbaumaschinen in fünf Gruppen: BR- und PLV-Technik, Stopf- und Messtechnik, Kran- und Umbautechnik, Schweißtechnik und Baustellenlogistik.", "quelle": ["jhubert"] },
+  "einleitung": { "titel": "Symbiose von Maschine und Mensch: unser Maschinenpark", "text": "Unser Unternehmen ist stets bestrebt, den modernsten Stand der Technik anzuwenden, und verfügt somit über die komplette Bandbreite an Gleisbaumaschinentechnik.", "quelle": ["jhubert"] },
+  "ueberblick": [
+    { "text": "Gleisbaumaschinen sind die Maschinen, mit denen der Oberbau der Eisenbahn gebaut und instand gehalten wird. Bis in die 1940er Jahre geschah das vor allem mit Handwerkzeug wie Stopfhacke und Schottergabel. Seit den 1950er Jahren wurden für fast alle Arbeitsgänge maschinelle Verfahren entwickelt.", "quelle": ["wiki-gleisbaumaschine"] },
+    { "text": "Joseph Hubert hat diese Entwicklung mitgemacht: 1956 führte das Unternehmen seine erste selbstfahrende Gleisstopfmaschine ein. Heute zeigt die Website 24 Maschinen- und Fahrzeugtypen in fünf Gruppen, 22 davon mit Datenblatt.", "quelle": ["jhubert-unternehmen", "jhubert-maschinenpark"] },
+    { "text": "Auf langen Baustellen arbeiten heute weitgehend kontinuierliche Maschinen. Die einzelnen Fahrzeuge sind stark spezialisiert und werden zu ganzen Gleisbauzügen zusammengestellt. Für kurze Sperrpausen und kleine Baubereiche braucht es daneben wendige Geräte wie den Zweiwegebagger. Im Maschinenpark steht beides.", "quelle": ["wiki-gleisbaumaschine", "jhubert-maschinenpark"] }
+  ],
+  "gruppen": [
+    { "route": "/br-u-plv-technik/", "absaetze": [
+      { "text": "Bettungsreinigung und Planumsverbesserung: die Technik für alles, was unter den Schwellen liegt. Bettungsreinigungsmaschinen befreien den Schotter von Verunreinigungen, die Planumsverbesserungsmaschine baut die Schutzschicht darunter ein, Silowagen und Beladestationen bewegen das Material.", "quelle": ["wiki-bettungsreinigung", "jhubert-maschinenpark"] }
+    ] },
+    { "route": "/stopf-und-messtechnik/", "absaetze": [
+      { "text": "Stopfmaschinen verdichten den Schotter unter den Schwellen und richten das Gleis. Schotterplaniermaschinen stellen den Querschnitt der Bettung her. Das Messsystem liefert die Werte für den Stopfgang.", "quelle": ["wiki-gleisstopfmaschine", "wiki-schotterplanier", "jhubert-maschinenpark"] }
+    ] },
+    { "route": "/kran-und-umbautechnik/", "absaetze": [
+      { "text": "Der Weichenbaukran hebt Weichen und Gleisjoche ein. Zweiwegebagger fahren auf Straße und Schiene und gelten als vielseitige Hilfsmittel für kurze Sperrpausen.", "quelle": ["jhubert-maschinenpark", "wiki-gleisbaumaschine"] }
+    ] },
+    { "route": "/schweisstechnik/", "absaetze": [
+      { "text": "Ein Zweiwegeschweißfahrzeug für Abbrennstumpfschweißungen. Mit diesem Verfahren werden Schienenenden ohne Zusatzwerkstoff verbunden.", "quelle": ["jhubert-maschinenpark", "jhubert-leistungen"] }
+    ] },
+    { "route": "/baustellenlogistik-2/", "absaetze": [
+      { "text": "Eigene Lokomotiven, ein Gleiskraftwagen und Muldenkippwagen stehen für die schienengebundene Ver- und Entsorgung der Baustellen bereit.", "quelle": ["jhubert-leistungen", "jhubert-maschinenpark"] }
+    ] }
+  ],
+  "ablauf": {
+    "titel": "Wie die Maschinen zusammenarbeiten",
+    "einleitung": [
+      { "text": "Keine dieser Maschinen arbeitet für sich. Am Beispiel einer Bettungsreinigung mit anschließender Durcharbeitung zeigt sich, wie die fünf Gruppen ineinandergreifen.", "quelle": ["wiki-bettungsreinigung", "wiki-gleisbaumaschine"] }
+    ],
+    "schritte": [
+      { "titel": "Anfahren", "text": "Loks der Gruppe [Baustellenlogistik](/baustellenlogistik-2/) überführen Maschinen und Wagen. Die größte Bettungsreinigungsmaschine fährt laut Datenblatt aus eigener Kraft 20 km/h, in Schleppfahrt bis zu 100 km/h.", "quelle": ["jhubert-leistungen", "jhubert-maschinenpark"] },
+      { "titel": "Reinigen", "text": "Die Bettungsreinigungsmaschine hebt das Gleis an, hebt den Schotter aus und siebt ihn. Das ist die Aufgabe der Gruppe [BR- u. PLV-Technik](/br-u-plv-technik/).", "quelle": ["wiki-bettungsreinigung", "jhubert-maschinenpark"] },
+      { "titel": "Material bewegen", "text": "Materialförder- und Siloeinheiten nehmen den Abraum auf und führen bei Bedarf neuen Schotter zu.", "quelle": ["wiki-bettungsreinigung", "wiki-mfs"] },
+      { "titel": "Umbauen", "text": "Wo Weichen oder Gleisstücke getauscht werden, hebt der Kran der Gruppe [Kran- und Umbautechnik](/kran-und-umbautechnik/) die Teile ein.", "quelle": ["jhubert-maschinenpark", "wiki-schienendrehkran"] },
+      { "titel": "Schweißen", "text": "Die Schienen werden zu einem lückenlosen Gleis verschweißt. Dazu gehört die Gruppe [Schweißtechnik](/schweisstechnik/).", "quelle": ["wiki-schienenstoss", "jhubert-maschinenpark"] },
+      { "titel": "Stopfen und planieren", "text": "Nach der Bettungsreinigung arbeiten Stopfmaschine und Schotterplaniermaschine das Gleisbett durch. Beide stehen in der Gruppe [Stopf- und Messtechnik](/stopf-und-messtechnik/).", "quelle": ["wiki-bettungsreinigung", "jhubert-maschinenpark"] }
+    ]
+  },
+  "begriffe": {
+    "titel": "Begriffe aus den Datenblättern",
+    "liste": [
+      { "begriff": "Streckenklasse", "text": "Eine in der Norm EN 15528 festgelegte Einteilung von Eisenbahnstrecken. Sie bestimmt die höchste zulässige Radsatzlast und die zulässige Last je Meter. Auch Fahrzeuge werden so eingestuft; daran lässt sich ablesen, ob eine Maschine auf einer Strecke fahren darf. Rund 86 Prozent des Netzes der DB InfraGO haben die Klasse D4.", "quelle": ["wiki-streckenklasse"] },
+      { "begriff": "Eigengeschwindigkeit und Schleppfahrt", "text": "Gleisbaumaschinen bewegen sich entweder mit eigenem Fahrantrieb oder werden von einem Triebfahrzeug gezogen. Die Datenblätter nennen deshalb oft zwei Werte: die Geschwindigkeit aus eigener Kraft und die Geschwindigkeit in Schleppfahrt oder im Zugverband.", "quelle": ["wiki-gleisbaumaschine", "jhubert-maschinenpark"] },
+      { "begriff": "Mindestradius", "text": "Der engste Gleisbogen, den eine Maschine befahren kann. Viele Datenblätter nennen zwei Werte: einen für die Überstellung oder den Transport und einen größeren für die Arbeit.", "quelle": ["jhubert-maschinenpark"] },
+      { "begriff": "Achsanordnung B'B'", "text": "Steht in den Datenblättern der Lokomotiven. Loks der V-100-Familie haben zwei Drehgestelle mit je zwei angetriebenen Radsätzen.", "quelle": ["jhubert-maschinenpark", "wiki-v100"] },
+      { "begriff": "PSS", "text": "Kurz für Planumsschutzschicht: eine Tragschicht zwischen dem Erdplanum und dem Schotterbett. Sie verteilt die Last, leitet Wasser zur Seite ab und verhindert, dass sich Schotter und Boden vermischen.", "quelle": ["wiki-pss"] },
+      { "begriff": "Verdichtgang und Stabilisierung", "text": "Die Datenblätter der Stopfmaschinen nennen die Leistung je Arbeitsgang in Metern pro Stunde: für den Verdichtgang sowie für die erste und die zweite Stabilisierung.", "quelle": ["jhubert-maschinenpark"] }
+    ]
+  },
+  "fragen": [
+    { "frage": "Welche Gleisbaumaschinen hat Joseph Hubert im eigenen Bestand?", "antwort": "Die Website zeigt 24 Maschinen- und Fahrzeugtypen in fünf Gruppen: Bettungsreinigungs- und Planumsverbesserungstechnik, Stopf- und Messtechnik, Kran- und Umbautechnik, Schweißtechnik und Baustellenlogistik.", "quelle": ["jhubert-maschinenpark"] },
+    { "frage": "Wo finde ich die technischen Daten der Maschinen?", "antwort": "Auf jeder Maschinenseite stehen alle Werte des Datenblatts als Tabelle, dazu das Datenblatt als PDF. Alle 22 Datenblätter stehen außerdem gesammelt weiter oben auf dieser Seite.", "quelle": ["jhubert-maschinenpark"] }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "seite": "/leistungen/baustellenlogistik/",
+  "leitsatz": { "text": "Eigene Lokomotiven, Gleiskraftwagen und Bahnwagen versorgen die Baustellen von Joseph Hubert über die Schiene und fahren Abraum und Aushub wieder ab.", "quelle": ["jh-leistungen"] },
+  "ueberblick": [
+    { "text": "Baustellenlogistik heißt bei Joseph Hubert: Baumaschinen, Bahnwagen und Material kommen auf der Schiene zur Baustelle. Abraum und Aushub fahren auf demselben Weg zurück. Dafür stehen im Maschinenpark eigene Lokomotiven, Gleiskraftwagen, Bahnwagen und Nebenfahrzeuge bereit, und Joseph Hubert führt und koordiniert die Logistik selbst.", "quelle": ["jh-leistungen"] },
+    { "text": "Zur Stärkung und zum Ausbau unseres Kerngeschäftes erfolgt der Aufbau von schienengebundenen Logistikkapazitäten zur Abwicklung unserer Baustellen. Mittlerweile zählt unser Maschinenpark 4 Diesellokomotiven, zwei Gleiskraftwagen sowie diverse Güterwagen wie z.B. Muldenkippwagen.", "quelle": ["jh-unternehmen"] },
+    { "text": "Bei einer Bettungsreinigung muss Abraum abtransportiert und neuer Schotter zugeführt werden. Das übernehmen in der Regel Material-Förder- und Siloeinheiten.", "quelle": ["wp-bettung"] },
+    { "text": "Wagen für Schotter oder Baumaschinen verkehren in der Regel als Arbeitszug.", "quelle": ["wp-arbeitswagen"] }
+  ],
+  "fakten": {
+    "titel": "Baustellenlogistik auf einen Blick",
+    "quelle": "jhubert.de, Seiten Leistungen, Unternehmen und Baustellenlogistik",
+    "paare": [
+      { "name": "Lokomotiven", "text": "4 Diesellokomotiven, 1.100 bis 2.800 PS laut Datenblättern", "quelle": ["jh-unternehmen", "jh-pdf-br211", "jh-pdf-br212", "jh-pdf-br213", "jh-pdf-br225"] },
+      { "name": "Gleiskraftwagen", "text": "zwei, darunter der SKL 26", "quelle": ["jh-unternehmen", "jh-leistungen"] },
+      { "name": "Wagen", "text": "Materialförder- und Silowagen MFS38, MFS100, MFS120, Muldenkippwagen, Flachwagen", "quelle": ["jh-leistungen"] },
+      { "name": "Leistung", "text": "Transport, Durchführung und Koordinierung der schienengebundenen Baustellenlogistik", "quelle": ["jh-leistungen"] }
+    ]
+  },
+  "umfang": { "titel": "Leistungsumfang", "text": "Für die schienengebundene Ver- und Entsorgung unserer Bauvorhaben stehen in unserem Maschinenpark eigene Lokomotiven, Gleiskraftwagen, Bahnwagen sowie Nebenfahrzeuge zur Verfügung.", "quelle": ["jh-leistungen"] },
+  "anmerkung": { "text": "Die Leistungsklassen in der Liste stehen so auf jhubert.de. Die Datenblätter der vier Lokomotiven nennen 1.100 bis 2.800 PS, die Werte stehen unten bei den Kennwerten.", "quelle": ["jh-leistungen", "jh-pdf-br211", "jh-pdf-br225"] },
+  "fahrzeuge": {
+    "titel": "Der eigene Fuhrpark",
+    "einleitung": { "text": "Vier Fahrzeuggruppen tragen die Logistik auf der Schiene. Jede hat ihre eigene Seite im Maschinenpark.", "quelle": ["jh-logistik", "jh-unternehmen"] },
+    "gruppen": [
+      { "name": "Diesellokomotiven", "routen": ["/maschinen/br211/", "/maschinen/br212/", "/maschinen/br213/", "/maschinen/br225/"], "text": "Vier dieselhydraulische Lokomotiven ziehen die Arbeitszüge: BR211, BR212, BR213 und BR225.", "quelle": ["jh-unternehmen", "jh-logistik"] },
+      { "name": "Materialförder- und Silowagen", "routen": ["/maschinen/mfs-100-bzw-mfs-38/", "/maschinen/mfs-120/"], "text": "Förderbänder am Boden und ein schwenkbares Übergabeband: So be- und entladen die MFS-Einheiten Schotter und Abraum kontinuierlich.", "quelle": ["wp-mfs", "jh-br-plv"] },
+      { "name": "Muldenkippwagen", "routen": ["/maschinen/muldenkippwagen/"], "text": "Drei unabhängig arbeitende hydraulische Kippmulden für Schüttguttransporte, die nach beiden Seiten quer zum Wagen abkippen.", "quelle": ["jh-logistik"] },
+      { "name": "Gleiskraftwagen SKL 26", "routen": ["/maschinen/skl-26/"], "text": "Für Aufgaben im Gleisbau und in der Streckenunterhaltung.", "quelle": ["jh-leistungen"] }
+    ]
+  },
+  "ablauf": {
+    "titel": "Ablauf: Material zur Baustelle und zurück",
+    "einleitung": { "text": "Die Schritte zeigen, wie Schüttgut mit Material-Förder- und Siloeinheiten bewegt wird, und was Joseph Hubert dazu anbietet.", "quelle": ["wp-mfs", "jh-leistungen"] },
+    "schritte": [
+      { "titel": "Material verladen", "text": "Die Beladestation [BLS 2000 R](/maschinen/bls-2000-r/) verlädt Material in MFS-Einheiten und Bahnwagen, auch unter vorhandener, abgeschalteter Oberleitung.", "quelle": ["jh-br-plv"] },
+      { "titel": "Zur Baustelle fahren", "text": "Lokomotiven wie die [BR212](/maschinen/br212/) transportieren Baumaschinen, Bahnwagen und Material.", "quelle": ["jh-leistungen", "jh-logistik"] },
+      { "titel": "An der Maschine übernehmen", "text": "Das Aushubmaterial fällt von der Arbeitsmaschine auf das Förderband am Boden einer MFS und wird von Einheit zu Einheit weitergegeben, bis die letzte im Zug erreicht ist.", "quelle": ["wp-mfs"] },
+      { "titel": "Abfahren", "text": "Eine gefüllte MFS fährt einzeln oder im Zugverband zur Entladestelle.", "quelle": ["wp-mfs"] },
+      { "titel": "Entladen", "text": "Das schwenkbare Übergabeband fördert das Material auf Bahnwagen, Lkw oder Halden. Der [Muldenkippwagen](/maschinen/muldenkippwagen/) kippt je nach Bedarf nach beiden Seiten quer zum Wagen ab.", "quelle": ["wp-mfs", "jh-logistik"] },
+      { "titel": "Koordinieren", "text": "Zur Leistung gehören die Durchführung und die Koordinierung der schienengebundenen Baustellenlogistik.", "quelle": ["jh-leistungen"] }
+    ]
+  },
+  "verfahren": {
+    "titel": "Fahrzeuge kurz erklärt",
+    "begriffe": [
+      { "name": "Material-Förder- und Siloeinheit (MFS)", "text": "Am Boden jeder MFS läuft ein Förderband über die ganze Wagenbreite, vorn sitzt ein schwenkbares Übergabeförderband. Die MFS 100 ist eine achtachsige Einheit mit 68 m³ Fassungsvermögen, die MFS 38 eine vierachsige mit 38 m³.", "quelle": ["wp-mfs", "jh-br-plv"] },
+      { "name": "Muldenkippwagen", "text": "Der Wagen trägt drei unabhängig arbeitende hydraulische Kippmulden für Schüttguttransporte. Jede Mulde lädt 15 t, der Wagen also 45 t.", "quelle": ["jh-logistik"] },
+      { "name": "Diesellokomotiven", "text": "BR211, BR212 und BR213 sind dieselhydraulische Lokomotiven aus der Familie der V 100, die die Deutsche Bundesbahn Ende der 1950er Jahre beschaffte. Die Datenblätter nennen 1.100 bis 1.350 PS, für die BR225 sind es 2.800 PS.", "quelle": ["wp-v100", "jh-pdf-br211", "jh-pdf-br212", "jh-pdf-br213", "jh-pdf-br225"] },
+      { "name": "Gleiskraftwagen SKL 26", "text": "Der Gleiskraftwagen dient Aufgaben im Gleisbau und in der Streckenunterhaltung. Das Datenblatt nennt 5,0 t Nutzlast und 40 t zulässige Anhängelast.", "quelle": ["jh-leistungen", "jh-pdf-skl26"] },
+      { "name": "Umladewagen und Beladestation", "text": "Der [ULW](/maschinen/ulw/) ist ein Umladewagen. Die BLS Gleis lässt sich im Gleis aufbauen und verlädt Aushub bei konventionellen Gleis- und Weichenumbauten vor Kopf in MFS-Wagen.", "quelle": ["jh-br-plv"] }
+    ]
+  },
+  "leistung": {
+    "titel": "Kennwerte aus den Datenblättern",
+    "einleitung": { "text": "Die Datenblätter von Joseph Hubert nennen die Kennwerte der Fahrzeuge. Die Lokomotiven sind nach ihrer Leistung maßstäblich zueinander gezeichnet.", "quelle": ["jh-pdf-br211", "jh-pdf-br212", "jh-pdf-br213", "jh-pdf-br225"] },
+    "werte": [
+      { "name": "Muldenkippwagen, Zuladung", "wert": "45", "einheit": "t", "quelle": ["jh-logistik"] },
+      { "name": "MFS 100, Fassungsvermögen", "wert": "68", "einheit": "m³", "quelle": ["jh-br-plv"] },
+      { "name": "MFS 38, Fassungsvermögen", "wert": "38", "einheit": "m³", "quelle": ["jh-br-plv"] },
+      { "name": "SKL 26, Nutzlast", "wert": "5,0", "einheit": "t", "quelle": ["jh-pdf-skl26"] }
+    ],
+    "loks": [
+      { "route": "/maschinen/br211/", "name": "BR211", "ps": 1100, "text": "1.100 PS", "quelle": ["jh-pdf-br211"] },
+      { "route": "/maschinen/br212/", "name": "BR212", "ps": 1350, "text": "1.350 PS", "quelle": ["jh-pdf-br212"] },
+      { "route": "/maschinen/br213/", "name": "BR213", "ps": 1347, "text": "1.347 PS", "quelle": ["jh-pdf-br213"] },
+      { "route": "/maschinen/br225/", "name": "BR225", "ps": 2800, "text": "2.800 PS", "quelle": ["jh-pdf-br225"] }
+    ]
+  },
+  "zug": {
+    "titel": "Von Station zu Station",
+    "einleitung": { "text": "Schienengebundene Ver- und Entsorgung in drei Stationen.", "quelle": ["jh-leistungen"] },
+    "stationen": [
+      { "name": "Verladen", "text": "Schotter und Material kommen auf den Zug.", "quelle": ["jh-br-plv"] },
+      { "name": "Baustelle", "text": "Material geht an die Maschinen, Aushub kommt zurück.", "quelle": ["wp-mfs"] },
+      { "name": "Entladen", "text": "Abraum wird auf Bahnwagen, Lkw oder Halden entladen.", "quelle": ["wp-mfs"] }
+    ]
+  },
+  "maschinen": {
+    "titel": "Alle Fahrzeuge",
+    "einleitung": { "text": "Doch jede Maschine benötigt auch Menschen, die diese komplexe Technik im Griff haben. Die Mitarbeiter von jhubert sind erfahrene Spezialisten und sichern so den optimalen Einsatz unseres Maschinenparks.", "quelle": ["jh-image"] },
+    "liste": [
+      { "route": "/maschinen/br211/", "text": "Dieselhydraulische Lokomotive, 1.100 PS laut Datenblatt.", "quelle": ["jh-logistik", "jh-pdf-br211"] },
+      { "route": "/maschinen/br212/", "text": "Dieselhydraulische Lokomotive, 1.350 PS laut Datenblatt.", "quelle": ["jh-logistik", "jh-pdf-br212"] },
+      { "route": "/maschinen/br213/", "text": "Dieselhydraulische Lokomotive, 1.347 PS laut Datenblatt.", "quelle": ["jh-logistik", "jh-pdf-br213"] },
+      { "route": "/maschinen/br225/", "text": "Dieselhydraulische Lokomotive, 2.800 PS laut Datenblatt.", "quelle": ["jh-logistik", "jh-pdf-br225"] },
+      { "route": "/maschinen/skl-26/", "text": "Gleiskraftwagen für Gleisbau und Streckenunterhaltung.", "quelle": ["jh-leistungen"] },
+      { "route": "/maschinen/muldenkippwagen/", "text": "Wagen mit drei Kippmulden für Schüttguttransporte.", "quelle": ["jh-logistik"] },
+      { "route": "/maschinen/mfs-120/", "text": "Materialförder- und Siloeinheit.", "quelle": ["jh-br-plv"] },
+      { "route": "/maschinen/mfs-100-bzw-mfs-38/", "text": "Materialförder- und Siloeinheiten mit 68 m³ und 38 m³.", "quelle": ["jh-br-plv"] },
+      { "route": "/baustellenlogistik-2/", "text": "Alle Fahrzeuge der Baustellenlogistik.", "quelle": ["jh-logistik"] }
+    ]
+  },
+  "einsatz": {
+    "titel": "Einsatzgebiete",
+    "absaetze": [
+      { "text": "Die Logistik dient der Ver- und Entsorgung der eigenen Bauvorhaben auf der Schiene:", "quelle": ["jh-leistungen"] }
+    ],
+    "punkte": [
+      { "name": "Versorgung", "text": "Im Abstellbahnhof Düsseldorf gehörten Transport und Versorgung mit Grund- und Fc-Schotter zum Auftrag.", "quelle": ["jh-referenzen"] },
+      { "name": "Entsorgung", "text": "Im selben Projekt: Transport und Entsorgung von Altbettung und Bodenaushub.", "quelle": ["jh-referenzen"] },
+      { "name": "Überführung", "text": "Transport von Baumaschinen und Bahnwagen.", "quelle": ["jh-leistungen"] },
+      { "name": "Streckenunterhaltung", "text": "Gleiskraftwagen SKL 26 für Aufgaben im Gleisbau und in der Streckenunterhaltung.", "quelle": ["jh-leistungen"] }
+    ],
+    "schluss": { "text": "Die Lokomotiven fahren [Triebfahrzeugführer](/triebfahrzeugfuehrer/): im Baustellenverkehr, auf Baugleisen und in gesperrten Gleisbereichen, mit Güterwagen und speziellen Baumaschinen.", "quelle": ["jh-stelle-tf"] }
+  },
+  "projekte": {
+    "titel": "Passende Projekte",
+    "einleitung": { "text": "Diese Projekte nennen Transporte oder MFS-Wagen ausdrücklich.", "quelle": ["jh-referenzen"] },
+    "routen": ["/projekte/we-ge-duesseldorf-abstellbahnhof/", "/projekte/sfs-1733-fulda-wuerzburg/"]
+  },
+  "qualitaet": { "titel": "Qualität und Sicherheit", "absaetze": [{ "text": "Arbeitszüge verkehren häufig nur mit geringer Geschwindigkeit. Dienstwagen zählen in Deutschland häufig zu den Nebenfahrzeugen.", "quelle": ["wp-arbeitswagen"] }, { "text": "Die Datenblätter nennen die Grenzen jedes Fahrzeugs. Für den Muldenkippwagen sind das zum Beispiel 100 km/h beladen, 20 t Radsatzlast und ein kleinster Gleisbogen von 75 m.", "quelle": ["jh-pdf-mulden"] }], "folgt": ["Nachweise zur Baustellenlogistik, falls vorhanden, folgen"] },
+  "fragen": [
+    { "frage": "Was gehört zur schienengebundenen Baustellenlogistik?", "antwort": { "text": "Dazu gehören der Transport von Baumaschinen, Bahnwagen und Material sowie die Durchführung und Koordinierung der Logistik auf der Schiene. Joseph Hubert setzt dafür eigene Lokomotiven, Gleiskraftwagen, Bahnwagen und Nebenfahrzeuge ein.", "quelle": ["jh-leistungen"] } },
+    { "frage": "Welche Wagen transportieren Schotter zur Baustelle?", "antwort": { "text": "Schüttgut fährt in Materialförder- und Silowagen (MFS38, MFS100, MFS120) und in Muldenkippwagen; dazu kommen Flachwagen. MFS-Wagen be- und entladen kontinuierlich über Förderbänder, ein Muldenkippwagen lädt 45 t in drei Kippmulden.", "quelle": ["jh-leistungen", "jh-br-plv", "jh-logistik"] } }
+  ]
+}

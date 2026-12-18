@@ -1,0 +1,88 @@
+{
+  "route": "/maschinen/br225/",
+  "kurz": { "satz": "Die BR 225 ist eine dieselhydraulische Lokomotive aus dem Maschinenpark von Joseph Hubert. Das Datenblatt nennt 2.800 PS / 2.060 kW Leistung, 80 t Dienstgewicht und 16,4 m Länge über Puffer.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Dieselhydraulische Lokomotive"], "quelle": ["jhubert"] },
+  "einsatz": [
+    {
+      "text": "Die Baureihe 225 ist aus der Baureihe 215 entstanden. Die Deutsche Bundesbahn beschaffte die 215 zwischen 1968 und 1971 für den mittelschweren Reise- und Güterzugdienst auf Haupt- und Nebenbahnen; sie gehört zur Lokfamilie V 160. Einen Teil der Loks ließ DB Cargo später modernisieren, sie tragen seitdem die Baureihennummer 225.",
+      "quelle": [
+        "wiki-br215"
+      ]
+    },
+    {
+      "text": "Mit 2.800 PS ist sie laut Datenblatt die stärkste Lok im Maschinenpark, gut doppelt so stark wie die Loks der V-100-Familie. Sie ist 16,4 m lang und wiegt 80 t.",
+      "quelle": [
+        "datenblatt",
+        "jhubert-maschinenpark"
+      ]
+    },
+    {
+      "text": "Das Datenblatt nennt als Hersteller Henschel, die Typbezeichnung BR 225 001 und den Motor MTU 12V956 TB11.",
+      "quelle": [
+        "datenblatt"
+      ]
+    },
+    {
+      "text": "Zur Technik der Baureihe 215 gehört ein Hilfsdieselmotor. Er konnte bei abgestellter Lok als Luftpresser arbeiten und die Batterien nachladen; die Loks mussten deshalb nicht in der Nähe eines Stromanschlusses stehen. Bei der Deutschen Bahn waren die Loks bis 2008 im Einsatz, ein Teil wurde danach von anderen Eisenbahnverkehrsunternehmen gekauft.",
+      "quelle": [
+        "wiki-br215"
+      ]
+    }
+  ],
+  "arbeitsweise": {
+    "titel": "So arbeitet die große Diesellok",
+    "schritte": [
+      {
+        "titel": "Ein Motor, ein Getriebe",
+        "text": "Die Lok hat einen dieselhydraulischen Antrieb. Das Getriebe sitzt in der Mitte des Fahrzeugs.",
+        "quelle": [
+          "wiki-br215"
+        ]
+      },
+      {
+        "titel": "Kardanwellen zu den Drehgestellen",
+        "text": "Vom Getriebe führen Kardanwellen zu den beiden zweiachsigen Drehgestellen. Über Radsatzgetriebe sind alle vier Achsen angetrieben; ein Wendegetriebe wechselt die Fahrtrichtung.",
+        "quelle": [
+          "wiki-br215"
+        ]
+      },
+      {
+        "titel": "Schwere Züge überführen",
+        "text": "Die Bettungsreinigungsmaschine [RM 800 Super 3S](/maschinen/rm-800-super-3s/) wiegt laut ihrem Datenblatt 394,98 t und fährt in Schleppfahrt bis zu 100 km/h. In Schleppfahrt wird eine Maschine von einem Triebfahrzeug gezogen.",
+        "quelle": [
+          "jhubert-maschinenpark",
+          "wiki-gleisbaumaschine"
+        ]
+      },
+      {
+        "titel": "Höchstgeschwindigkeit",
+        "text": "Als Höchstgeschwindigkeit nennt das Datenblatt 130/140 km/h, als kleinsten befahrbaren Gleisbogen 100 m.",
+        "quelle": [
+          "datenblatt"
+        ]
+      }
+    ]
+  },
+  "leistungen": [
+    {
+      "route": "/leistungen/baustellenlogistik/",
+      "text": "Die Leistungsseite nennt eigene Diesellokomotiven für den Transport von Baumaschinen, Bahnwagen und Material.",
+      "quelle": [
+        "jhubert-leistungen"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Welche Leistung hat die BR 225?",
+      "aus_datenblatt": true
+    },
+    {
+      "frage": "Wie schnell fährt die BR 225?",
+      "antwort": "Das Datenblatt nennt als Höchstgeschwindigkeit 130/140 km/h.",
+      "quelle": [
+        "datenblatt"
+      ]
+    }
+  ]
+}

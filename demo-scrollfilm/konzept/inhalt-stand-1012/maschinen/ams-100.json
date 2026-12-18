@@ -1,0 +1,137 @@
+{
+  "route": "/maschinen/ams-100/",
+  "kurz": { "satz": "Die AMS-100 ist ein Zweiwegeschweißfahrzeug für Abbrennstumpfschweißungen: Sie verbindet Schienen im Gleis durch Schweißen.", "quelle": ["jhubert"] },
+  "bauart": { "zeilen": ["Zweiwegeschweißfahrzeug für die Herstellung von Abbrennstumpfschweißungen"], "quelle": ["jhubert"] },
+  "einsatz": [
+    {
+      "text": "Die AMS-100 ist ein Zweiwegeschweißfahrzeug für die Herstellung von Abbrennstumpfschweißungen. Ein Zweiwegefahrzeug fährt auf der Straße und auf Gleisen; es gleist an einer Eingleisstelle ein.",
+      "quelle": [
+        "jhubert",
+        "wiki-zweiwege"
+      ]
+    },
+    {
+      "text": "Schienen kommen in Längen von 30 bis 180 m aus dem Walzwerk. Im Gleis werden sie zu einem lückenlosen Gleis verschweißt. Dafür gibt es zwei verbreitete Verfahren: das Thermitschweißen und das Abbrennstumpfschweißen.",
+      "quelle": [
+        "wiki-schienenstoss"
+      ]
+    },
+    {
+      "text": "Das lückenlose Gleis ist heute der Regelfall. Gleise mit Stoßlücken werden nach der Oberbauvorschrift der Deutschen Bahn nur noch auf rutschgefährdetem oder ungleichmäßig nachgiebigem Untergrund verwendet.",
+      "quelle": [
+        "wiki-schienenstoss"
+      ]
+    },
+    {
+      "text": "Beim Abbrennstumpfschweißen fließt Strom durch die beiden Schienenenden. In der Aufheizphase berühren sie sich nur punktuell, das Metall an diesen Kontaktstellen wird flüssig und brennt teilweise ab. Ist die Temperatur erreicht, werden die Enden schlagartig aufeinandergepresst. Die Leistungsseite hebt hervor, dass dabei kein Fremdmaterial in den Schweißstoß kommt.",
+      "quelle": [
+        "wiki-widerstandsschweissen",
+        "jhubert-leistungen"
+      ]
+    },
+    {
+      "text": "Wichtig zur Einordnung: Laut Leistungsseite ist Joseph Hubert kein Oberbauschweißbetrieb im Sinne der Richtlinie 826 der DB Netz AG. Die entsprechenden Leistungen werden an zugelassene Nachunternehmer vergeben.",
+      "quelle": [
+        "jhubert-leistungen"
+      ]
+    },
+    {
+      "text": "Gegenüber dem Thermitschweißen dauert das Abbrennstumpfschweißen wenige Minuten statt etwa 40 Minuten, es lässt sich automatisieren und erreicht etwa die doppelte Dauerhaltbarkeit. Weil es Länge verbraucht, ist es in Weichen und Kreuzungen und für Schlussschweißungen nicht anwendbar.",
+      "quelle": [
+        "wiki-schienenstoss"
+      ]
+    },
+    {
+      "text": "Bei der Deutschen Bahn werden Schienen in einem Temperaturbereich von 20 bis 26 °C verschweißt. In diesem Bereich sind die Spannungen, die Wärme und Kälte später im Gleis erzeugen, nahezu ausgeglichen.",
+      "quelle": [
+        "wiki-schienenstoss"
+      ]
+    },
+    {
+      "text": "Neben dem Abbrennstumpfschweißen nennt die Leistungsseite das aluminothermische Verbindungsschweißen, Lichtbogenverbindungsschweißungen und den Schienenwärmewagen für die Herstellung lückenloser Gleise.",
+      "quelle": [
+        "jhubert-leistungen"
+      ]
+    },
+    {
+      "text": "Für ein Zweiwegefahrzeug gelten im Gleis feste Grenzen: Während der Arbeit dürfen das Fahrzeug und seine beweglichen Teile nicht in das Lichtraumprofil des Nachbargleises ragen und die spannungsführende Oberleitung nicht berühren.",
+      "quelle": [
+        "wiki-zweiwege"
+      ]
+    },
+    {
+      "text": "Wie alle Widerstandsschweißverfahren arbeitet das Abbrennstumpfschweißen mit geringen Spannungen und hohen Strömen. Zu den Gefahren zählen unter anderem Schweißspritzer, also herausgeschleudertes schmelzflüssiges Metall.",
+      "quelle": [
+        "wiki-widerstandsschweissen"
+      ]
+    }
+  ],
+  "arbeitsweise": {
+    "titel": "So entsteht eine Abbrennstumpfschweißung",
+    "schritte": [
+      {
+        "titel": "Schiene lösen",
+        "text": "Das Verfahren verbraucht Länge. Eine der beiden Schienen wird deshalb vor dem Schweißen auf ganzer Länge gelöst und danach wieder verspannt.",
+        "quelle": [
+          "wiki-schienenstoss"
+        ]
+      },
+      {
+        "titel": "Aufheizen",
+        "text": "Strom fließt über die Schienenenden. Weil sie sich nur an einzelnen Punkten berühren, ist die Stromdichte dort hoch: Das Metall schmilzt, verdampft und spritzt weg.",
+        "quelle": [
+          "wiki-widerstandsschweissen"
+        ]
+      },
+      {
+        "titel": "Nachschieben",
+        "text": "Die Kontaktbrücken bilden sich und zerfallen laufend. Damit der Kontakt hält, werden die Schienenenden während des Aufheizens weiter aufeinander zu bewegt.",
+        "quelle": [
+          "wiki-widerstandsschweissen"
+        ]
+      },
+      {
+        "titel": "Stauchen",
+        "text": "Bei der richtigen Temperatur wird der Strom unterbrochen. Die Enden werden schlagartig zusammengepresst und an der Verbindungsstelle gestaucht.",
+        "quelle": [
+          "wiki-widerstandsschweissen"
+        ]
+      },
+      {
+        "titel": "Grat entfernen",
+        "text": "An der Stauchstelle entsteht meist ein Grat. Er wird in einem eigenen Arbeitsgang entfernt.",
+        "quelle": [
+          "wiki-widerstandsschweissen"
+        ]
+      }
+    ]
+  },
+  "leistungen": [
+    {
+      "route": "/leistungen/schweisstechnik/",
+      "text": "Die Leistungsseite Schweißtechnik nennt das Abbrennstumpfschweißen von Vignol- und Rillenschienen: Schienenverbindungen mit vollautomatisierten Schweißmaschinen.",
+      "quelle": [
+        "jhubert-leistungen"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Wie funktioniert Abbrennstumpfschweißen im Gleis?",
+      "antwort": "Strom erhitzt die beiden Schienenenden, die sich zunächst nur punktuell berühren. Das Metall an den Kontaktstellen brennt teilweise ab. Ist die Temperatur erreicht, werden die Enden schlagartig aufeinandergepresst. Zusatzwerkstoff wird nicht eingebracht.",
+      "quelle": [
+        "wiki-widerstandsschweissen",
+        "jhubert-leistungen"
+      ]
+    },
+    {
+      "frage": "Was ist ein Zweiwegeschweißfahrzeug?",
+      "antwort": "Ein Schweißfahrzeug, das auf der Straße und auf Gleisen fahren kann. Zum Ein- und Ausgleisen nutzt ein Zweiwegefahrzeug eine Eingleisstelle.",
+      "quelle": [
+        "wiki-zweiwege",
+        "jhubert"
+      ]
+    }
+  ],
+  "ohne_projekte": true
+}

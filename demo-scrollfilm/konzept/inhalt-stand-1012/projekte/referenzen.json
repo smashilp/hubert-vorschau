@@ -1,0 +1,151 @@
+{
+  "route": "/referenzen/",
+  "leitsatz": {
+    "text": "Tradition – Kompetenz – Qualität seit 1905",
+    "quelle": [
+      "ref-referenzen"
+    ]
+  },
+  "ueberblick": {
+    "titel": "Zwölf Projekte aus sechs Jahren",
+    "absaetze": [
+      {
+        "text": "Die Referenzliste von Joseph Hubert nennt zwölf Bauvorhaben aus den Jahren 2017 bis 2022, geordnet in drei Zeiträume. Zu jedem Projekt stehen der Auftraggeber, die Bauzeit, die Leistungen mit ihren Mengen und die eingesetzten Großmaschinen.",
+        "quelle": [
+          "ref-referenzen"
+        ]
+      },
+      {
+        "text": "Elf der zwölf Projekte liefen für die DB Netz AG, eines für das U-Bahnbauamt der Stadt Nürnberg. Die DB Netz AG heißt seit Ende 2023 DB InfraGO AG; die Projekte tragen hier den Namen, den der Auftraggeber zur Bauzeit hatte.",
+        "quelle": [
+          "ref-referenzen",
+          "wiki-infrago"
+        ]
+      },
+      {
+        "text": "Die Liste reicht von der Schnellfahrstrecke mit 147,7 km Gleiserneuerung bis zum Bahnhofsumbau mit 50 Weichen. Jeder Projektname führt auf eine eigene Seite mit Strecke, Leistungsumfang, Technik und Hintergrund. Was hinter den Leistungen steht, zeigen die Seiten [[/leistungen/|Leistungen]] und [[/maschinenpark/|Maschinenpark]].",
+        "quelle": [
+          "ref-referenzen"
+        ]
+      }
+    ],
+    "kontakt": {
+      "text": "Jetzt kontaktieren",
+      "route": "/kontakt/",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  },
+  "technik": {
+    "titel": "Großmaschinen in den Projekten",
+    "absaetze": [
+      {
+        "text": "Zu jedem Projekt nennt die Referenzliste die eingesetzten Großmaschinen mit ihrem Kurznamen. Die Übersicht ordnet jedem Kurznamen die Bezeichnung aus dem Maschinenpark zu und zeigt, in welchen Projekten die Maschine genannt ist. Nur bei der U-Bahn Nürnberg steht „keine“.",
+        "quelle": [
+          "ref-referenzen",
+          "ref-brplv",
+          "ref-stopf",
+          "ref-kran"
+        ]
+      }
+    ]
+  },
+  "begriffe": {
+    "titel": "Begriffe aus den Projekten",
+    "absaetze": [
+      {
+        "text": "Die Projektbeschreibungen sind knapp und voller Fachwörter. Diese Erklärungen sind allgemeines Fachwissen aus öffentlichen Quellen und beschreiben das Verfahren, nicht den Bauablauf eines einzelnen Projekts.",
+        "quelle": [
+          "ref-referenzen"
+        ]
+      }
+    ],
+    "eintraege": [
+      {
+        "id": "bettungsreinigung",
+        "begriff": "Bettungsreinigung",
+        "text": "Eine Bettungsreinigungsmaschine befreit den Schotter im Gleisbett von Verunreinigungen und feinem Abrieb. Sie hebt das Gleis an, räumt den Schotter mit einer Kette aus, trennt ihn auf Sieben vom Abraum und bringt den gereinigten Schotter wieder ein. Nötig wird das, weil ein verschmutztes Gleisbett das Oberflächenwasser nicht mehr abfließen lässt.",
+        "quelle": [
+          "wiki-bettungsreinigung"
+        ]
+      },
+      {
+        "id": "planumsverbesserung",
+        "begriff": "Planumsverbesserung",
+        "text": "Bei der Planumsverbesserung wird unter dem Schotter eine Planumsschutzschicht eingebaut. Diese Tragschicht liegt zwischen dem Erdplanum und dem Schotterbett. Sie verteilt die Last, leitet Oberflächenwasser zur Seite ab und verhindert, dass sich Schotter und Untergrund vermischen.",
+        "quelle": [
+          "wiki-pss"
+        ]
+      },
+      {
+        "id": "stopfen",
+        "begriff": "Stopfen und Planieren",
+        "text": "Eine Gleisstopfmaschine verdichtet den Schotter unter den Schwellen: Vibrierende Stopfpickel tauchen in den Schotter ein und drücken ihn unter die Schwelle. Eine Schotterplaniermaschine folgt der Stopfmaschine und stellt den Querschnitt der Bettung her.",
+        "quelle": [
+          "wiki-stopfen",
+          "wiki-planieren"
+        ]
+      },
+      {
+        "id": "schienenauszug",
+        "begriff": "Schienenauszug",
+        "text": "Ein Schienenauszug ist ein Bauteil des Oberbaus, das größere Längsbewegungen der Schiene zulässt. Er wird vor allem an größeren Brücken im Bereich der Bewegungsfuge eingebaut, damit die Längenänderungen des Bauwerks keine unzulässig großen Kräfte in die Schiene leiten.",
+        "quelle": [
+          "wiki-schienenauszug"
+        ]
+      },
+      {
+        "id": "feste-fahrbahn",
+        "begriff": "Feste Fahrbahn",
+        "text": "Bei der Festen Fahrbahn ersetzt ein fester Fahrbahnstrang aus Beton oder Asphalt den Schotter und die Schwellen. Die Bauart wird bei Eisenbahnen, Straßenbahnen und U-Bahnen verwendet. In Tunneln zählt besonders, dass kaum Unterhaltsarbeiten am Oberbau anfallen.",
+        "quelle": [
+          "wiki-ff"
+        ]
+      },
+      {
+        "id": "mip-verfahren",
+        "begriff": "MIP-Verfahren",
+        "text": "MIP steht für Mixed-in-Place. Bei diesem Bodenmischverfahren des Spezialtiefbaus werden der anstehende Boden und eine Bindemittelsuspension an Ort und Stelle vermischt und vermörtelt. So entstehen verfestigte Körper im Boden, zum Beispiel als Dichtwand in Dämmen oder zur Bodenverbesserung.",
+        "quelle": [
+          "wiki-mip"
+        ]
+      },
+      {
+        "id": "abstellbahnhof",
+        "begriff": "Abstellbahnhof",
+        "text": "Ein Abstellbahnhof ist ein Betriebsbahnhof, in dem Triebfahrzeuge, Wagen und ganze Züge auf Abstellgleisen stehen. Meist gehört er zu einem größeren Personenbahnhof und dient dem Abstellen, Reinigen und Untersuchen der Wagen sowie der Zugbildung.",
+        "quelle": [
+          "wiki-abstellbahnhof"
+        ]
+      },
+      {
+        "id": "lst",
+        "begriff": "LST-Arbeiten",
+        "text": "LST ist die Abkürzung für Leit- und Sicherungstechnik. Gemeint ist der Teil der Bahntechnik, der einen sicheren und geordneten Eisenbahnbetrieb ermöglicht.",
+        "quelle": [
+          "wiki-lst"
+        ]
+      }
+    ]
+  },
+  "fragen": [
+    {
+      "frage": "Welche DB-Projekte nennt die Referenzliste von Joseph Hubert?",
+      "antwort": "Die Referenzliste nennt elf Projekte für die DB Netz AG: SFS 1733 Fulda-Würzburg und GE/WE Hannover (2022), Ludwigsstadt-Pressig und Schwarzwaldbahn Los (2021), Immigrath-Opladen, Steinach-Oberdachstetten und Neusorg-Kirchenlaibach (2020), SFS 1733 Hannover-Göttingen und Neukirchen-Vilseck (2019), WE / GE Düsseldorf Abstellbahnhof (2018) und Grafrath-Geltendorf (2017).",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "frage": "Welche Großmaschinen kommen in den Projekten zum Einsatz?",
+      "antwort": "Am häufigsten nennt die Liste die Stopfmaschine 09-3X und die Schotterplaniermaschine SSP, dazu die Stopfmaschine 09-4×4/4S, Materialförder- und Siloeinheiten (MFS), die Bettungsreinigungsmaschine RM 800 Super 3S, die Planumsverbesserungsmaschine SVV 100 und Beladestationen (BLS). In drei Projekten kommt die Weichenstopfmaschine 08-475/4S hinzu, in zwei Projekten ein 32-Tonnen-Kran.",
+      "quelle": [
+        "ref-referenzen",
+        "ref-brplv",
+        "ref-stopf",
+        "ref-kran"
+      ]
+    }
+  ]
+}

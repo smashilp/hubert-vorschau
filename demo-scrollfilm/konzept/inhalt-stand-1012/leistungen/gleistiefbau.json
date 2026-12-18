@@ -1,0 +1,99 @@
+{
+  "seite": "/leistungen/gleistiefbau/",
+  "leitsatz": { "text": "Gleistiefbau schafft den tragfähigen und trockenen Untergrund unter dem Gleis: Schutzschichten, Geotextilien, Entwässerung, Kabelkanäle und Kabelschächte.", "quelle": ["jh-leistungen", "wp-bahnkoerper"] },
+  "ueberblick": [
+    { "text": "Gleistiefbau stellt her, was unter und neben dem Gleis liegt. Dazu gehören Schutzschichten und Geotextilien, der Aus- und Einbau von Erdstoffen, Entwässerungsanlagen sowie Kabelkanäle und Kabelschächte. Joseph Hubert stellt diese Leistungsfähigkeit täglich bundesweit unter Beweis, gesteuert durch Kompetenz in Theorie und Praxis.", "quelle": ["jh-leistungen"] },
+    { "text": "Der Unterbau trägt den Oberbau: Er nimmt alle Lasten aus Gleis und Bettung auf. Bei Erdkörpern heißt die Fläche, auf der der Oberbau liegt, Planum. Damit Oberflächenwasser sicher abfließt, ist das Planum dach- oder pultförmig geneigt.", "quelle": ["wp-unterbau"] },
+    { "text": "Wird der Bahnkörper durchfeuchtet, sinken seine Tragfähigkeit und Stabilität. Deshalb gehören eine wirksame Entwässerung und eine intakte Planumsschutzschicht zu jedem dauerhaften Gleis.", "quelle": ["wp-bahnkoerper", "wp-pss"] }
+  ],
+  "fakten": {
+    "titel": "Gleistiefbau auf einen Blick",
+    "quelle": "jhubert.de, Seiten Leistungen, BR- u. PLV-Technik und Referenzen",
+    "paare": [
+      { "name": "Leistungen", "text": "Geotextilien und Schutzschichten, Erdstoffe, Tiefenentwässerung, Bahngräben, Sickerschlitze, Kabelkanäle und Kabelschächte", "quelle": ["jh-leistungen"] },
+      { "name": "Maschine", "text": "Planumsverbesserungsmaschine SVV 100", "quelle": ["jh-br-plv"] },
+      { "name": "Planumsverbesserung in den Referenzen", "text": "10,4 km Immigrath-Opladen, 6,5 km Grafrath-Geltendorf", "quelle": ["jh-referenzen"] },
+      { "name": "Einsatzgebiet", "text": "bundesweit", "quelle": ["jh-leistungen"] }
+    ]
+  },
+  "umfang": { "titel": "Leistungsumfang", "text": "Im Bereich Gleistiefbau bietet Joseph Hubert unter anderem folgende Leistungen an:", "quelle": ["jh-leistungen"] },
+  "querschnitt": {
+    "titel": "Schicht für Schicht",
+    "einleitung": { "text": "Von unten nach oben: So baut sich ein Gleis mit Schotteroberbau auf.", "quelle": ["wp-oberbau", "wp-unterbau"] },
+    "lagen": [
+      { "name": "Erdplanum", "art": "planum", "text": "Die Oberfläche des Erdkörpers. Sie ist geneigt, damit Wasser abläuft.", "quelle": ["wp-unterbau"] },
+      { "name": "Geotextil", "art": "vlies", "text": "Trennt und filtert zwischen Boden und Schutzschicht.", "quelle": ["wp-geotextil"] },
+      { "name": "Planumsschutzschicht", "art": "pss", "text": "Verteilt Lasten, leitet Wasser seitlich ab und hält Schotter und Erdplanum getrennt.", "quelle": ["wp-pss"] },
+      { "name": "Schotterbett", "art": "schotter", "text": "Elastische Unterlage des Gleises. Sie überträgt die Lasten gleichmäßig auf den Unterbau.", "quelle": ["wp-oberbau"] },
+      { "name": "Schwellen", "art": "schwelle", "text": "Tragen die Schienen und verteilen deren Belastungen auf die Bettung.", "quelle": ["wp-schwelle"] },
+      { "name": "Schienen", "art": "schiene", "text": "Bilden die Fahrbahn, nehmen die Kräfte der Radsätze auf und führen die Räder.", "quelle": ["wp-oberbau"] }
+    ]
+  },
+  "ablauf": {
+    "titel": "Ablauf einer Planumsverbesserung",
+    "einleitung": { "text": "Die Schritte zeigen das Arbeitsprinzip mit den Funktionen, die Joseph Hubert für seine Maschinen beschreibt. Welche Schritte anfallen, hängt vom Bauvorhaben ab.", "quelle": ["jh-br-plv"] },
+    "schritte": [
+      { "titel": "Altschotter und Boden ausheben", "text": "Eine Planumsschutzschicht wird eingebaut, wenn der Untergrund den Beanspruchungen des Schienenverkehrs nicht standhält. Den Aushub übernehmen Material-Förder- und Siloeinheiten wie die [MFS 120](/maschinen/mfs-120/); sie dienen dem Transport von Schotter und Abraum bei Schotterbettreinigung und Untergrundsanierung.", "quelle": ["wp-pss", "wp-mfs", "jh-br-plv", "jh-referenzen"] },
+      { "titel": "Erdplanum glätten und verdichten", "text": "Die [SVV 100](/maschinen/svv-100/) hat eine Glättvorrichtung für das Erdplanum, die [RM 800 SUPER-3S](/maschinen/rm-800-super-3s/) eine Verdichteinrichtung für das Erdplanum.", "quelle": ["jh-br-plv"] },
+      { "titel": "Vlies verlegen", "text": "Geotextilien trennen und filtern. Die SVV 100 kann Vlies unter Planumsschutzschicht oder Grundschotter einbauen.", "quelle": ["wp-geotextil", "jh-br-plv"] },
+      { "titel": "Planumsschutzschicht einbauen", "text": "Ein schwenkbares Verteilförderband bringt das Material ein. Planiervorrichtung, Platten- und Flankenverdichter stellen die fertige Planumsschutzschicht her.", "quelle": ["jh-br-plv"] },
+      { "titel": "Entwässerung herstellen", "text": "Die Sickerleitungen einer Tiefenentwässerung liegen mindestens 0,6 m unterhalb des Planums. Das [Querverladeband](/maschinen/querverladeband/) verfüllt Schüttgut für den Randweg- und Entwässerungsbau.", "quelle": ["wp-bahnkoerper", "jh-br-plv"] },
+      { "titel": "Kabelkanäle und Kabelschächte einbauen", "text": "Kabelkanäle werden verlegt und eingebaut, dazu kommen Kabelschächte. Ein Kabelkanal schützt die Leitungen und entlastet sie mechanisch.", "quelle": ["jh-leistungen", "wp-kabelkanal"] },
+      { "titel": "Grundschotter einbauen", "text": "Am Ende steht ein verdichtetes Grundschotterplanum. Darauf folgt der [Gleisbau](/leistungen/gleisbau/).", "quelle": ["jh-br-plv"] }
+    ]
+  },
+  "verfahren": {
+    "titel": "Begriffe kurz erklärt",
+    "begriffe": [
+      { "name": "Planumsschutzschicht (PSS)", "text": "Die Planumsschutzschicht ist eine Tragschicht zwischen dem Erdplanum und dem Schotterbett. Bei der Deutschen Bahn besteht sie in der Regel aus einem Mineralstoffgemisch mit bestimmter Sieblinie: schwach wasserdurchlässig (Korngemisch KG 1) oder wasserdurchlässig (KG 2), je nachdem, ob Oberflächenwasser im Gleisbereich versickern darf.", "quelle": ["wp-pss"] },
+      { "name": "Geotextil", "text": "Geotextilien sind meist wasserdurchlässige technische Textilien, vorwiegend Gewebe und Vliesstoffe. Als Baustoff im Tief- und Verkehrswegebau trennen, dränen, filtern, bewehren und schützen sie.", "quelle": ["wp-geotextil"] },
+      { "name": "Tiefenentwässerung", "text": "Tiefenentwässerungen sind geschlossene, unterirdische Entwässerungsanlagen. Sie fassen neben dem Oberflächenwasser auch Sicker- und Schichtenwasser und leiten es über geschlitzte Sickerleitungen ab.", "quelle": ["wp-bahnkoerper"] },
+      { "name": "Bahngraben und Mulde", "text": "Offene Entwässerungsanlagen werden als Mulden und Gräben ausgeführt, die sogenannten Bahngräben. Planum und Erdplanum haben ein Gefälle, über das der überwiegende Teil des Oberflächenwassers seitlich dorthin abläuft.", "quelle": ["wp-bahnkoerper"] },
+      { "name": "Kabelkanal und Kabelschacht", "text": "Ein Kabelkanal ist ein System für die Verlegung elektrischer Leitungen. Er dient dem Schutz und der mechanischen Entlastung der Leitung.", "quelle": ["wp-kabelkanal"] }
+    ]
+  },
+  "maschinen": {
+    "titel": "Eingesetzte Maschinen",
+    "einleitung": { "text": "Planumsverbesserungsmaschine für Gleise mit Planiervorrichtung, Platten- und Flankenverdichter zum Einbau von Planumsschutzschicht und Grundschotter: So beschreibt Joseph Hubert die SVV 100.", "quelle": ["jh-br-plv"] },
+    "liste": [
+      { "route": "/maschinen/svv-100/", "text": "Planumsverbesserungsmaschine für Gleise.", "quelle": ["jh-br-plv"] },
+      { "route": "/maschinen/rm-800-super-3s/", "text": "Bettungsreinigungsmaschine mit Verdichteinrichtung für das Erdplanum.", "quelle": ["jh-br-plv"] },
+      { "route": "/maschinen/querverladeband/", "text": "Verfüllt Schüttgut für den Randweg- und Entwässerungsbau.", "quelle": ["jh-br-plv"] },
+      { "route": "/maschinen/mfs-120/", "text": "Materialförder- und Siloeinheit: fördern, speichern, entladen.", "quelle": ["jh-br-plv"] },
+      { "route": "/maschinen/bls-2000-r/", "text": "Beladestation auf Raupenfahrwerk zum Verladen von Material in MFS-Einheiten.", "quelle": ["jh-br-plv"] },
+      { "route": "/br-u-plv-technik/", "text": "Alle Maschinen für Bettungsreinigung und Planumsverbesserung.", "quelle": ["jh-br-plv"] }
+    ]
+  },
+  "einsatz": {
+    "titel": "Einsatzgebiete",
+    "absaetze": [
+      { "text": "Die Referenzen von Joseph Hubert nennen Gleistiefbau in diesen Formen:", "quelle": ["jh-referenzen"] }
+    ],
+    "punkte": [
+      { "name": "Planumsverbesserung", "text": "Planumsverbesserung auf 10,4 km zwischen Immigrath und Opladen und auf 6,5 km zwischen Grafrath und Geltendorf.", "quelle": ["jh-referenzen"] },
+      { "name": "Entwässerung", "text": "Entwässerungsarbeiten, unter anderem Tiefenentwässerung, Sickerschlitze und Halbschalen: insgesamt 4,0 km bei Ludwigsstadt-Pressig und ebenso 4,0 km bei Neukirchen-Vilseck.", "quelle": ["jh-referenzen"] },
+      { "name": "Kabeltiefbau", "text": "3,7 km Kabeltiefbauarbeiten bei Neukirchen-Vilseck; Kabeltiefbau gehörte auch zur SFS 1733 Fulda-Würzburg.", "quelle": ["jh-referenzen"] },
+      { "name": "Bodenaustausch und Dammsanierung", "text": "1,6 km Bodenaustausch mit Dammsanierung im MIP-Verfahren bei Neukirchen-Vilseck.", "quelle": ["jh-referenzen"] },
+      { "name": "Randwege", "text": "Randwegarbeiten bei Steinach-Oberdachstetten, Randarbeiten auf der Schwarzwaldbahn.", "quelle": ["jh-referenzen"] }
+    ]
+  },
+  "projekte": {
+    "titel": "Passende Projekte",
+    "einleitung": { "text": "Diese Projekte nennen Planumsverbesserung, Entwässerung oder Kabeltiefbau ausdrücklich.", "quelle": ["jh-referenzen"] },
+    "routen": [
+      "/projekte/neukirchen-vilseck/",
+      "/projekte/immigrath-opladen/",
+      "/projekte/ludwigsstadt-pressig/",
+      "/projekte/steinach-oberdachstetten/",
+      "/projekte/grafrath-geltendorf/"
+    ]
+  },
+  "qualitaet": { "titel": "Qualität und Sicherheit", "absaetze": [{ "text": "Die Qualität unserer Arbeit sowie die Anforderungen und Erwartungen unserer Kunden ist der Maßstab für unser Handeln und hat oberste Priorität.", "quelle": ["jh-image"] }, { "text": "Beim maschinellen Arbeiten überwachen Mess- und Steuereinrichtungen unter anderem Räumtiefe, Planumsneigung und Gleisabsenkung.", "quelle": ["jh-br-plv"] }, { "text": "Entwässerungsanlagen brauchen regelmäßige Inspektionen und Instandhaltung. Nur so läuft Oberflächenwasser sicher und ohne Stau ab.", "quelle": ["wp-bahnkoerper"] }], "folgt": ["Nachweise zum Gleistiefbau, falls vorhanden, folgen"] },
+  "karriere": { "titel": "Arbeiten im Gleistiefbau", "text": "Für die Stelle als [Gleisbauer oder Gleisbauhelfer](/gleisbauer-helfer/) ist eine Ausbildung als Gleisbau- oder Tiefbaufacharbeiter von Vorteil. [Bauleiter](/bauleiter-2/) planen Bauvorhaben eigenverantwortlich, führen sie durch und rechnen sie ab.", "quelle": ["jh-stelle-gleisbauer", "jh-stelle-bauleiter"] },
+  "bildzeile": { "text": "Fotos aus der Referenzgalerie von jhubert.de, ohne Zuordnung zu einem bestimmten Projekt.", "quelle": ["jh-referenzen"] },
+  "fragen": [
+    { "frage": "Was ist eine Planumsverbesserung?", "antwort": { "text": "Bei einer Planumsverbesserung wird unter dem Schotterbett eine Planumsschutzschicht eingebaut. Das geschieht, wenn unter dem Erdplanum nicht witterungsbeständiger Fels ansteht oder der Untergrund den Beanspruchungen des Schienenverkehrs nicht standhält. Die Planumsverbesserungsmaschine SVV 100 baut Planumsschutzschicht und Grundschotter ein.", "quelle": ["wp-pss", "jh-br-plv"] } },
+    { "frage": "Wozu dient eine Planumsschutzschicht (PSS)?", "antwort": { "text": "Die Planumsschutzschicht verteilt die Lasten, leitet Oberflächenwasser seitlich ab und verhindert, dass sich Schotter und Erdplanum durchmischen. Sie wirkt wie ein Schutzschild für das darunter liegende Planum.", "quelle": ["wp-pss"] } },
+    { "frage": "Wie wird ein Gleis entwässert?", "antwort": { "text": "Das Planum hat ein Gefälle, über das der überwiegende Teil des Oberflächenwassers seitlich in offene Anlagen wie Mulden und Bahngräben abläuft. Sicker- und Schichtenwasser fassen geschlossene Tiefenentwässerungen mit geschlitzten Sickerleitungen.", "quelle": ["wp-bahnkoerper"] } }
+  ]
+}

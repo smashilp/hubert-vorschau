@@ -1,0 +1,96 @@
+{
+  "seite": "/leistungen/",
+  "leitsatz": { "text": "Gleisbau, Gleistiefbau, Schweißtechnik und Baustellenlogistik: Joseph Hubert löst Aufgaben rund um die Schiene mit hoher Fertigungstiefe aus einer Hand.", "quelle": ["jh-start"] },
+  "einstieg": [
+    { "text": "Joseph Hubert bietet Komplettleistungen im Bahnbau aus vier Bereichen: Gleisbau, Gleistiefbau, Schweißtechnik und Baustellenlogistik. Mit diesen Kernkompetenzen schafft das Unternehmen die Grundlagen für eine zukunftsweisende Mobilität in der Bahninfrastruktur.", "quelle": ["jh-start", "jh-leistungen"] },
+    { "text": "Seit 1905 ist das familiengeführte Unternehmen mit dem Gleisbau verbunden. Eigene Maschinen, eigene Logistik und eine eigene Schweißabteilung erlauben eine hohe Fertigungstiefe.", "quelle": ["jh-start", "jh-unternehmen"] }
+  ],
+  "fakten": {
+    "titel": "Leistungen auf einen Blick",
+    "quelle": "jhubert.de, Startseite, Leistungen und Unternehmen",
+    "paare": [
+      { "name": "Bereiche", "text": "Gleisbau, Gleistiefbau, Schweißtechnik, Baustellenlogistik", "quelle": ["jh-leistungen"] },
+      { "name": "Gegründet", "text": "1905", "quelle": ["jh-start"] },
+      { "name": "Standorte", "text": "Nürnberg, Fürth und Bochum", "quelle": ["jh-unternehmen"] },
+      { "name": "Auftraggeber", "text": "Deutsche Bahn AG, Industrie, private und kommunale Verkehrsbetriebe, ausländische Staats- und Privatbahnen", "quelle": ["jh-start"] }
+    ]
+  },
+  "bereiche": {
+    "gleisbau": { "text": "Ein Gleis besteht aus Schienen, Schwellen und Befestigungsmitteln; mit der Bettung bildet es den Oberbau.", "quelle": ["wp-gleis"] },
+    "gleistiefbau": { "text": "Der Unterbau nimmt alle Lasten aus dem Oberbau auf. Wird der Bahnkörper durchfeuchtet, sinkt seine Tragfähigkeit.", "quelle": ["wp-unterbau", "wp-bahnkoerper"] },
+    "schweisstechnik": { "text": "Geschweißte Schienenstöße ergeben eine stabilere Gleislage und verringern das Rad-Schiene-Geräusch.", "quelle": ["wp-thermit"] },
+    "baustellenlogistik": { "text": "Bei einer Bettungsreinigung übernehmen in der Regel Material-Förder- und Siloeinheiten den Abtransport des Abraums und die Zufuhr des Schotters.", "quelle": ["wp-bettung"] }
+  },
+  "ablauf": {
+    "titel": "Alles aus einer Hand",
+    "einleitung": { "text": "Unsere Arbeitsschwerpunkte liegen in den Bereichen Gleisbau, Gleistiefbau, Schweißtechnik und Baustellenlogistik. Wir lösen komplexe Aufgabenstellungen rund um die Schiene mit einer hohen Fertigungstiefe aus einer Hand.", "quelle": ["jh-start"] },
+    "schritte": [
+      { "titel": "Logistik bringt Maschinen und Material", "text": "Eigene Lokomotiven, Gleiskraftwagen und Bahnwagen versorgen die Bauvorhaben über die Schiene und fahren ab, was entsorgt werden muss. Zur [Baustellenlogistik](/leistungen/baustellenlogistik/).", "quelle": ["jh-leistungen"] },
+      { "titel": "Tiefbau macht den Untergrund tragfähig", "text": "Schutzschichten, Geotextilien, Entwässerung und Kabelkanäle entstehen unter und neben dem Gleis. Eine Planumsschutzschicht verteilt Lasten und leitet Oberflächenwasser seitlich ab. Zum [Gleistiefbau](/leistungen/gleistiefbau/).", "quelle": ["jh-leistungen", "wp-pss"] },
+      { "titel": "Gleisbau erneuert Bettung, Gleis und Weichen", "text": "Bettung, Gleise und Weichen werden maschinell gereinigt, erneuert und durchgearbeitet, auch im Fließbandverfahren. Zum [Gleisbau](/leistungen/gleisbau/).", "quelle": ["jh-leistungen"] },
+      { "titel": "Schweißtechnik schließt die Schienenstöße", "text": "Beim lückenlosen Gleis werden die Schienenenden ohne Verlegelücke miteinander verschweißt. Zur [Schweißtechnik](/leistungen/schweisstechnik/).", "quelle": ["wp-schienenstoss"] }
+    ]
+  },
+  "grundsaetze": {
+    "titel": "Tradition – Kompetenz – Qualität seit 1905",
+    "einleitung": { "text": "Diese nachhaltigen Grundsätze prägen unsere mittlerweile über 100-jährige Firmengeschichte bis heute und machen uns zu einem innovativen, erfolgreichen Unternehmen.", "quelle": ["jh-start"] },
+    "begriffe": [
+      { "name": "Tradition", "text": "Seit über 100 Jahren haben wir unsere Kompetenz stetig weiterentwickelt. Wir legen Wert auf partnerschaftliche Geschäftsbeziehungen und sind anerkannter Lieferant der Deutschen Bahn AG, der Industrie, privater und kommunaler Verkehrsbetriebe sowie ausländischer Staats- u. Privatbahnen.", "quelle": ["jh-start"] },
+      { "name": "Kompetenz", "text": "Durch eine zukunftsorientierte Unternehmenspolitik legen wir einen starken Fokus auf die Aus- und Weiterbildung unserer Mitarbeiter sowie in die Entwicklung von innovativen Maschinentechniken und Arbeitsverfahren.", "quelle": ["jh-start"] },
+      { "name": "Qualität", "text": "Unser Anspruch ist es, unseren Kunden stets höchste Qualität zu liefern. Wir schaffen Nachhaltigkeit durch die fachliche und menschliche Kompetenz unserer Mitarbeiter sowie durch unseren modernen Maschinenpark. Wir setzen Maßstäbe in der Erneuerung und Instandhaltung der Bahninfrastruktur.", "quelle": ["jh-start"] }
+    ]
+  },
+  "auftraggeber": {
+    "titel": "Auftraggeber und Einsatzgebiete",
+    "absaetze": [
+      { "text": "Durch eine zukunftsorientierte Unternehmenspolitik sind wir seit vielen Jahrzehnten ein anerkannter Partner der Deutschen Bahn AG, der Industrie, privater und kommunaler Verkehrsbetriebe sowie ausländischer Staats- u. Privatbahnen.", "quelle": ["jh-unternehmen"] },
+      { "text": "Mit unseren Standorten in Nürnberg, Fürth und Bochum sind wir in der Lage zeit- und ortsnah personelle wie technische Kapazitäten bundesweit zur Verfügung zu stellen.", "quelle": ["jh-unternehmen"] },
+      { "text": "In nachfolgend aufgeführten Ländern waren wir bereits mit Leistungsausführung beauftragt: Ägypten, Schweden, Portugal, Griechenland, Niederlande, Belgien, Dänemark, Luxemburg, Schweiz und Tschechien.", "quelle": ["jh-unternehmen"] }
+    ],
+    "laender": {
+      "titel": "Länder mit Leistungsausführung",
+      "namen": [
+        "Ägypten",
+        "Schweden",
+        "Portugal",
+        "Griechenland",
+        "Niederlande",
+        "Belgien",
+        "Dänemark",
+        "Luxemburg",
+        "Schweiz",
+        "Tschechien"
+      ],
+      "quelle": ["jh-unternehmen"]
+    }
+  },
+  "maschinenpark": {
+    "titel": "Maschinenpark",
+    "absaetze": [
+      { "text": "Symbiose von Maschine und Mensch – unser Maschinenpark. Unser Unternehmen ist stets bestrebt den modernsten Stand der Technik anzuwenden und verfügt somit über die komplette Bandbreite an Gleisbaumaschinentechnik.", "quelle": ["jh-maschinenpark"] }
+    ],
+    "routen": [
+      "/br-u-plv-technik/",
+      "/stopf-und-messtechnik/",
+      "/kran-und-umbautechnik/",
+      "/schweisstechnik/",
+      "/baustellenlogistik-2/",
+      "/maschinenpark/"
+    ]
+  },
+  "projekte": {
+    "titel": "Projekte",
+    "einleitung": { "text": "Die Referenzliste zeigt zwölf Projekte aus den Jahren 2017 bis 2022, von der U-Bahn bis zur Schnellfahrstrecke. Drei davon:", "quelle": ["jh-referenzen"] },
+    "routen": [
+      "/projekte/sfs-1733-fulda-wuerzburg/",
+      "/projekte/sfs-1733-hannover-goettingen/",
+      "/projekte/u-bahn-nuernberg/"
+    ]
+  },
+  "fragen": [
+    { "frage": "Was gehört zu Gleisbauarbeiten?", "antwort": { "text": "Bei Joseph Hubert umfasst der Gleisbau vor allem die maschinelle Bettungsreinigung und -erneuerung, Gleisneubau und Gleisauswechslung, Weichenerneuerung und -instandsetzung, Durcharbeitungen in Gleisen und Weichen, die Sanierung von Bahnübergängen, die Montage rangiertechnischer Anlagen und die Planung von Gleisanlagen.", "quelle": ["jh-leistungen"] } },
+    { "frage": "Was ist der Unterschied zwischen Gleisbau und Gleistiefbau?", "antwort": { "text": "Gleisbau arbeitet am Oberbau: an Gleisen, Weichen und der Bettung. Gleistiefbau arbeitet darunter und daneben: an Schutzschichten, Erdstoffen, Entwässerungsanlagen und Kabelkanälen.", "quelle": ["jh-leistungen", "wp-oberbau", "wp-unterbau"] } },
+    { "frage": "Bietet Joseph Hubert Komplettleistungen aus einer Hand an?", "antwort": { "text": "Ja. Joseph Hubert bietet Komplettleistungen aus den Sparten Gleisbau, Gleistiefbau, Schweißtechnik und Baustellenlogistik an und kann damit komplexe Aufgabenstellungen rund um die Schiene aus einer Hand lösen.", "quelle": ["jh-unternehmen"] } }
+  ],
+  "anfrage": { "text": "Sie wollen mehr über unser Unternehmen und unsere Leistungen wissen? Gerne beraten wir Sie und finden mit Ihnen zusammen die beste Lösung für die optimale Instandhaltung bzw. den Neubau Ihrer Gleissysteme.", "quelle": ["jh-image"] }
+}

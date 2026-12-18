@@ -1,0 +1,178 @@
+{
+  "route": "/triebfahrzeugfuehrer/",
+  "leitsatz": {
+    "kopf": "Karriere bei Joseph Hubert",
+    "text": "Tradition – Kompetenz – Qualität seit 1905",
+    "quelle": [
+      "ref-triebfahrzeugfuehrer"
+    ]
+  },
+  "abschnitte": [
+    {
+      "id": "berufsbild",
+      "titel": "Das Berufsbild",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Triebfahrzeugführer im Bauzug bringen Material und Maschinen auf der Schiene zur Baustelle. Bei Joseph Hubert heißt das laut Anzeige: Triebfahrzeuge im bundesweiten Güterverkehr führen, Einsätze im Baustellenverkehr, auf Baugleisen und in gesperrten Gleisbereichen, Transport von Güterwagen und speziellen Baumaschinen.",
+          "quelle": [
+            "ref-triebfahrzeugfuehrer"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Wer ein Triebfahrzeug eigenständig führt, braucht eine Fahrberechtigung aus zwei Teilen: den Triebfahrzeugführerschein und eine Zusatzbescheinigung. Die Zusatzbescheinigung legt fest, mit welchen Betriebsverfahren, Zugbeeinflussungs- und Signalsystemen welche Fahrzeuge auf welcher Infrastruktur geführt werden dürfen.",
+          "quelle": [
+            "tfv"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Die Zusatzbescheinigung gibt es in zwei Klassen: Klasse A für Rangierfahrten, Klasse B für Zugfahrten im Personen- und Güterverkehr. Joseph Hubert verlangt einen gültigen Triebfahrzeugführerschein nach VDV 753 Klasse 3 oder nach TfV Klasse B.",
+          "quelle": [
+            "tfv",
+            "ref-triebfahrzeugfuehrer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arbeitstag",
+      "titel": "Eine Schicht auf der Lok in Schritten",
+      "art": "schichtfolge",
+      "ton": "dunkel",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Die Schritte stammen aus den Aufgaben der Stellenanzeige. Die Anzeige nennt sie als Liste; die Reihenfolge ist eine Lesehilfe dieser Seite. Die Uhr zeigt die Abfolge, keine Uhrzeiten. Eine Uhr gehört trotzdem dazu: Betriebsbeamte, zu denen Triebfahrzeugführer zählen, haben, soweit erforderlich, eine richtigzeigende Uhr zu tragen.",
+          "quelle": [
+            "ref-triebfahrzeugfuehrer",
+            "ebo47"
+          ]
+        }
+      ],
+      "schritte": [
+        {
+          "titel": "Vorbereitungsdienst",
+          "text": "Vorbereitungsdienste nennt die Anzeige ausdrücklich als Aufgabe.",
+          "quelle": [
+            "ref-triebfahrzeugfuehrer"
+          ]
+        },
+        {
+          "titel": "Wagen prüfen",
+          "text": "Wagenprüfungen gehören zu den Aufgaben.",
+          "quelle": [
+            "ref-triebfahrzeugfuehrer"
+          ]
+        },
+        {
+          "titel": "Rangieren",
+          "text": "Rangierfahrten gehören ebenfalls zu den Aufgaben.",
+          "quelle": [
+            "ref-triebfahrzeugfuehrer"
+          ]
+        },
+        {
+          "titel": "Zugfahrt",
+          "text": "Güterwagen und spezielle Baumaschinen werden im bundesweiten Güterverkehr zur Baustelle gefahren, in Abstimmung mit der Disposition.",
+          "quelle": [
+            "ref-triebfahrzeugfuehrer"
+          ]
+        },
+        {
+          "titel": "Im Baugleis",
+          "text": "Auf der Baustelle folgen Einsätze auf Baugleisen und in gesperrten Gleisbereichen, zusammen mit dem Team vor Ort.",
+          "quelle": [
+            "ref-triebfahrzeugfuehrer"
+          ]
+        },
+        {
+          "titel": "Abschlussdienst",
+          "text": "Auch Abschlussdienste nennt die Anzeige als Aufgabe.",
+          "quelle": [
+            "ref-triebfahrzeugfuehrer"
+          ]
+        }
+      ],
+      "nach": [
+        {
+          "art": "folgt",
+          "text": "Arbeitsbedingungen dieser Stelle (Arbeitszeit im Schicht- und Wechseldienst, Einsatzorte)"
+        }
+      ]
+    },
+    {
+      "id": "voraussetzungen",
+      "titel": "Voraussetzungen erklärt",
+      "ton": "papier",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Den Triebfahrzeugführerschein erteilt die Behörde, wenn der Bewerber mindestens 20 Jahre alt ist, eine Schulausbildung im Sekundarbereich I abgeschlossen hat, nach ärztlicher und psychologischer Untersuchung geeignet ist, seine allgemeinen Fachkenntnisse in einer Prüfung nachgewiesen hat und zuverlässig ist. Bewerber ab 18 Jahren können unter weiteren Bedingungen einen Führerschein erhalten, der nur auf Schienenwegen öffentlicher Eisenbahninfrastrukturunternehmen in Deutschland gilt.",
+          "quelle": [
+            "tfv"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Die Eignung wird regelmäßig überprüft: die ärztliche Untersuchung bis zum Alter von 55 Jahren alle drei Jahre, danach jährlich, die allgemeinen Fachkenntnisse mindestens alle drei Jahre.",
+          "quelle": [
+            "tfv"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Joseph Hubert verlangt außerdem die verkehrsmedizinische und psychologische Tauglichkeit, mindestens zwei Jahre Berufserfahrung im Eisenbahnbetrieb, idealerweise im Güter- oder Baustellenverkehr, den Führerschein der Klasse B und technisches Verständnis. Mitbringen soll man Verantwortungs- und Sicherheitsbewusstsein, Teamfähigkeit, Zuverlässigkeit, eine selbstständige und strukturierte Arbeitsweise und die Bereitschaft zum Schicht- und Wechseldienst.",
+          "quelle": [
+            "ref-triebfahrzeugfuehrer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technik",
+      "titel": "Die Lokomotiven und Wagen",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "2019 begann Joseph Hubert mit dem Aufbau schienengebundener Logistikkapazitäten für die eigenen Baustellen. Die Unternehmensseite nennt inzwischen vier Diesellokomotiven, zwei Gleiskraftwagen und diverse Güterwagen wie Muldenkippwagen.",
+          "quelle": [
+            "ref-unternehmen"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Im Maschinenpark stehen die Lokomotiven [[/maschinen/br211/|BR211]], [[/maschinen/br212/|BR212]], [[/maschinen/br213/|BR213]] und [[/maschinen/br225/|BR225]], dazu der [[/maschinen/skl-26/|SKL 26]] und die [[/maschinen/muldenkippwagen/|Muldenkippwagen]]. Die Übersicht steht unter [[/baustellenlogistik-2/|Baustellenlogistik im Maschinenpark]], die Leistung unter [[/leistungen/baustellenlogistik/|Baustellenlogistik]].",
+          "quelle": [
+            "ref-baustellenlogistik"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Führerschein und Zusatzbescheinigung sind beim Führen von Triebfahrzeugen mitzuführen. Triebfahrzeugführer müssen außerdem ausreichende Kenntnisse der deutschen Sprache haben, das entspricht dem Niveau B 1.",
+          "quelle": [
+            "tfv"
+          ]
+        }
+      ]
+    }
+  ],
+  "antworten": [
+    {
+      "frage": "Welchen Führerschein braucht ein Arbeitszugführer?",
+      "text": "Joseph Hubert verlangt einen gültigen Triebfahrzeugführerschein nach VDV 753 Klasse 3 oder nach TfV Klasse B. Klasse B der Zusatzbescheinigung steht für Zugfahrten im Personen- und Güterverkehr.",
+      "quelle": [
+        "ref-triebfahrzeugfuehrer",
+        "tfv"
+      ]
+    },
+    {
+      "frage": "Kann ich als Quereinsteiger Lokführer im Bauzug werden?",
+      "text": "Die Stellenanzeige verlangt einen gültigen Triebfahrzeugführerschein und mindestens zwei Jahre Berufserfahrung im Eisenbahnbetrieb.",
+      "quelle": [
+        "ref-triebfahrzeugfuehrer"
+      ]
+    }
+  ]
+}

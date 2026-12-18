@@ -1,0 +1,1 @@
+var e=Object.defineProperty;var i=(n,r)=>{for(var t in r)e(n,t,{get:r[t],enumerable:!0})};function u(n,r){if(typeof n!="string"||n==="")return null;let t,l;try{l=new URL(r),t=new URL(n,l)}catch{return null}return t.protocol!=="http:"&&t.protocol!=="https:"?null:t.origin===l.origin?t.href:null}export{i as a,u as b};

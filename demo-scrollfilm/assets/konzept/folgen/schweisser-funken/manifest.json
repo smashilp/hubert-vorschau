@@ -1,0 +1,30 @@
+{
+ "name": "schweisser-funken",
+ "format": "16:9",
+ "anzahl": 10,
+ "breiten": [
+  1600,
+  800
+ ],
+ "hoehen": [
+  900,
+  450
+ ],
+ "muster": "<breite>/bild-%02d.avif",
+ "quelle": [
+  "DSC01536.ARW",
+  "DSC01537.ARW",
+  "DSC01538.ARW",
+  "DSC01539.ARW",
+  "DSC01540.ARW",
+  "DSC01541.ARW",
+  "DSC01542.ARW",
+  "DSC01543.ARW",
+  "DSC01544.ARW",
+  "DSC01545.ARW"
+ ],
+ "bytes": {
+  "gross": 881414,
+  "klein": 350331
+ }
+}

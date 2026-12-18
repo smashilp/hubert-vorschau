@@ -1,0 +1,351 @@
+/*
+ * Familienstil „unternehmen“ (Runde 3). Geladen nach system/hubert.css, nur auf den Seiten dieser Familie
+ * (Zuordnung in scripts/seiten/vorlage.mjs, FAMILIENSTIL). Hier schreibt allein das Familien-Paket.
+ * Regeln: nur die Farbliste aus hubert.css (--grund, --text, --text-leise, --linie, --vorn, --magenta …),
+ * keine neuen festen Farben; alles Bewegte nur unter html.film.
+ * Paket R3-U: /unternehmen/ (Kurzfassung, Grundsätze, Zeitleiste, Geschäftsführung, Karte der Standorte,
+ * Sparten, Länder, Kodex, Team), /downloads/ (Mappen, Ablage, Lesehilfe), Rechtsseiten (Inhaltsverzeichnis,
+ * Lesetypografie, ohne Bewegung) und 404 (Gleis mit Prellbock, Wege). Kontakt (R3-F) steht in hubert.css.
+ */
+
+/* ---------- Gemeinsam ---------- */
+.firma-marke { display: flex; align-items: center; gap: var(--a-3); margin-bottom: var(--a-5); color: var(--text-leise); }
+.firma-marke::before { content: ""; width: 2rem; height: 3px; background: var(--magenta); }
+
+/* ---------- Unternehmen: in Kürze ---------- */
+.firma-kurz .einstieg { max-width: 34ch; font: 600 clamp(1.5rem, 2.5vw, 2.5rem)/1.18 var(--lauf); letter-spacing: -0.012em; text-wrap: pretty; }
+.firma-kurz__lauf { margin-top: clamp(1.25rem, 2.5vw, 2rem); }
+/* T-035: Imagefilm nach dem Einstieg, Rahmen im Format des Bildinhalts (1280 × 556) */
+.firma-film { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.firma-kurz .faktenblock { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.faktenblock__liste dd a { display: inline-block; padding-block: var(--a-1); text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.faktenblock__liste dd a:hover { color: var(--magenta); }
+@media (min-width: 900px) { .firma-kurz .duo { align-items: start; } .firma-kurz .duo__bilder { position: sticky; top: calc(var(--kopf) + 2rem); } }
+
+/* ---------- Grundsätze: Runde 9 am echten Schriftzug, Stil des Bausteins schriftzugBuehne in hubert.css (.sz) ---------- */
+
+/* ---------- Firmengeschichte: Zeitstrahl (Runde 7, Punkt 38) ----------
+   Senkrechte Linie links, an ihr je Station ein Punkt und die Jahreszahl groß, daneben Überschrift, ein kurzer Satz und
+   der Wortlaut zum Aufklappen; Fotos abwechselnd links und rechts (E24). Kein grauer Kasten. Ruhig (ohne Skript, bei
+   „Bewegung reduzieren“): fertige Linie, alle Punkte und Jahre in Magenta. Mit Bewegung (html.film) füllt sich die Linie
+   mit der Leseposition, Punkt und Jahr einer Station färben sich, sobald sie ins Bild kommt; es bewegen sich nur
+   Überschriften und Bilder (data-zeig, hubert.js). Die Szene bleibt „stufen“ (Stand, Test-Haken), haftet aber nicht. */
+.firma-chronik { --linie-x: 0.5rem; --abstand: clamp(2rem, 5vw, 5rem); }
+.firma-chronik .szene__strecke, .film .firma-chronik .szene__strecke { height: auto; }
+.firma-chronik .szene__buehne, .film .firma-chronik .szene__buehne { --oben: clamp(1.5rem, 3vw, 3rem); position: relative; height: auto; overflow: visible; display: block; max-width: 100rem; margin-inline: auto; padding: var(--oben) var(--rand) var(--luft); }
+.chronik__kopf, .chronik__marke { display: none; }
+.chronik__schiene { position: absolute; left: calc(var(--rand) + var(--linie-x)); top: calc(var(--oben) + 1.25rem); bottom: calc(var(--luft) + 1rem); width: 4px; background: var(--grund-3); }
+.chronik__fuell { position: absolute; inset: 0; background: var(--magenta); transform-origin: 50% 0; }
+.chronik:where(:not(.alt-rumpf *)) { position: relative; display: grid; gap: clamp(3.5rem, 7vw, 7rem); margin: 0; padding: 0 0 0 calc(var(--linie-x) + 2px + var(--abstand)); list-style: none; }
+.chronik__halt { position: relative; display: grid; gap: var(--a-4) 0; align-items: start; scroll-margin-top: calc(var(--kopf) + 1.5rem); }
+/* Punkt an der Linie: Rahmen (::before) und Füllung (::after); mit Bewegung blendet nur die Füllung ein (opacity) */
+.chronik__halt::before, .chronik__halt::after { content: ""; position: absolute; left: calc(-1 * var(--abstand) - 0.625rem); top: clamp(0.6rem, 1.6vw, 1.6rem); width: 1.25rem; height: 1.25rem; box-sizing: border-box; }
+.chronik__halt::before { background: var(--grund); border: 4px solid var(--magenta); }
+.chronik__halt::after { background: var(--magenta); border: 4px solid var(--grund); outline: 4px solid var(--magenta); outline-offset: -4px; }
+.chronik__zeit { font: 700 clamp(3.25rem, 9vw, 9rem)/0.82 var(--display); color: var(--magenta); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+/* Station ohne Jahreszahl („Das neue Jahrtausend“): die Marke in Worten, kleiner */
+.chronik__zeit--wort { font-size: clamp(2rem, 4.4vw, 4.25rem); line-height: 0.9; text-transform: uppercase; }
+.chronik__titel { font: 700 clamp(1.35rem, 2.1vw, 2.2rem)/1.02 var(--display); text-transform: uppercase; text-wrap: balance; }
+.chronik__kurz { margin-top: var(--a-3); max-width: 46ch; font-size: clamp(1.0625rem, 1.35vw, 1.3rem); line-height: 1.45; text-wrap: pretty; }
+.chronik__mehr { margin-top: var(--a-3); max-width: 62ch; }
+.chronik__mehr > summary { display: inline-flex; align-items: center; gap: var(--a-2); min-height: 2.75rem; cursor: pointer; list-style: none; font: 600 var(--t-klein, 0.875rem)/1.3 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
+.chronik__mehr > summary::-webkit-details-marker { display: none; }
+.chronik__mehr > summary::after { content: ""; width: 0.45rem; height: 0.45rem; border-right: 2px solid var(--magenta); border-bottom: 2px solid var(--magenta); transform: translateY(-0.15rem) rotate(45deg); transition: transform 180ms var(--weich); }
+.chronik__mehr[open] > summary::after { transform: translateY(0.1rem) rotate(-135deg); }
+.chronik__mehr > summary:hover { color: var(--text); }
+.chronik__mehr > summary:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
+.chronik__text { padding: var(--a-1) 0 var(--a-2); font-size: clamp(1rem, 1.1vw, 1.125rem); line-height: 1.55; text-wrap: pretty; }
+.chronik__text > * + * { margin-top: 0.75em; }
+.chronik__notiz { padding-left: var(--a-4); border-left: 3px solid var(--magenta); color: var(--text-leise); }
+.chronik__notiz a { color: var(--text); text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.chronik__notiz a:hover { color: var(--magenta); }
+.chronik__bild { max-width: 36rem; }
+@media (min-width: 900px) {
+  /* Mit Foto: Jahr über die ganze Breite, darunter Text und Foto; jedes zweite Foto links (E24) */
+  .chronik__halt:not(.chronik__halt--text) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-areas: "zeit zeit" "text bild"; column-gap: clamp(2rem, 4vw, 4.5rem); }
+  .chronik__halt:not(.chronik__halt--text):not(.chronik__halt--rechts) { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "zeit zeit" "bild text"; }
+  .chronik__halt > .chronik__zeit { grid-area: zeit; }
+  .chronik__halt > .chronik__inhalt { grid-area: text; }
+  .chronik__halt > .chronik__bild { grid-area: bild; width: 100%; max-width: none; }
+  /* Ohne Foto: Jahr links, Text rechts daneben, damit keine halbe Zeile leer bleibt */
+  .chronik__halt--text { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "zeit text"; column-gap: clamp(2rem, 4vw, 4.5rem); }
+}
+
+/* Die Szene haftet nicht: Regeln der Schrittbühne aus hubert.css (.film .stufe) gelten hier nicht */
+.film .firma-chronik .stufe.chronik__halt { position: relative; inset: auto; opacity: 1; clip-path: none; pointer-events: auto; transform: none; transition: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Ersatz ohne scrollgebundene Animation: die Linie folgt dem Fortschritt der Szene (--p, hubert.js) */
+  .film .chronik__fuell { transform: scaleY(var(--p, 0)); }
+  /* Wo der Browser es kann, folgt die Linie genau der Leseposition (Mitte des Fensters, etwas unterhalb) */
+  @supports (animation-timeline: view()) {
+    .film .chronik__fuell { transform: scaleY(0); animation: chronik-fuellen linear both; animation-timeline: view(block 60% 40%); }
+  }
+  @keyframes chronik-fuellen { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  /* Punkt füllt sich und Jahr wird kräftig, sobald die Station ins Bild kommt (nur opacity) */
+  .film .chronik__halt::after { opacity: 0; transition: opacity 320ms var(--weich); }
+  .film .chronik__halt:has(> .chronik__inhalt.ist-da)::after { opacity: 1; }
+  .film .chronik__zeit { opacity: 0.3; transition: opacity 420ms var(--weich); }
+  .film .chronik__halt:has(> .chronik__inhalt.ist-da) > .chronik__zeit { opacity: 1; }
+  /* Wo der Browser scrollgebundene Animationen kann, färben sich Punkt und Jahr genau dann, wenn die Linie sie erreicht,
+     auch nach einem Sprung über einen Anker und rückwärts beim Hochscrollen */
+  @supports (animation-timeline: view()) {
+    .film .chronik__halt::after { transition: none; animation: chronik-an linear both; animation-timeline: view(block 60% 40%); animation-range: entry 0% entry 100%; }
+    .film .chronik__zeit { transition: none; animation: chronik-jahr linear both; animation-timeline: view(block 60% 40%); animation-range: entry 0% entry 25%; }
+  }
+  @keyframes chronik-an { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes chronik-jahr { from { opacity: 0.3; } to { opacity: 1; } }
+  /* Die Stationsüberschrift gleitet nicht nach (sie läge sonst kurz über dem Satz darunter); Bewegung tragen Linie, Punkt, Jahr und Foto */
+  .film .chronik__inhalt[data-zeig] .chronik__titel { transform: none; transition: none; }
+}
+
+/* ---------- Geschäftsführung ---------- */
+.firma-fuehrung__raster { display: grid; gap: clamp(2rem, 5vw, 5rem); }
+.firma-fuehrung__bild { max-width: 30rem; }
+.firma-fuehrung__text .lies__kern { max-width: 30ch; }
+.firma-fuehrung__zitat { margin: clamp(2rem, 4vw, 3rem) 0 0; }
+.firma-fuehrung__zitat p { font-size: clamp(1.35rem, 2.3vw, 2.3rem); }
+.firma-fuehrung__text .lauf { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+@media (min-width: 900px) { .firma-fuehrung__raster { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } .firma-fuehrung__bild { position: sticky; top: calc(var(--kopf) + 2rem); } }
+
+/* ---------- Standorte: Karte und drei Stationen ---------- */
+.firma-standorte__satz { max-width: 48rem; margin-top: clamp(1.25rem, 2.5vw, 2rem); }
+.firma-standorte__weiter { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.stationen-r3 { display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+@media (min-width: 1000px) { .stationen-r3 { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; } }
+.station { display: grid; gap: var(--a-4); padding: var(--a-4); background: var(--grund); scroll-margin-top: calc(var(--kopf) + 1.5rem); }
+.station__text { display: grid; gap: var(--a-2); align-content: start; }
+.station__name { display: grid; gap: var(--a-1); font: 700 clamp(1.6rem, 2.6vw, 2.4rem)/0.95 var(--display); text-transform: uppercase; }
+.station__rolle { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
+.station__satz { font-size: 1rem; line-height: 1.45; }
+.station__adresse { font-style: normal; font-size: 1rem; }
+.station__wege { font-size: 1rem; line-height: 1.6; }
+.station__wege a { display: inline-block; padding-block: var(--a-1); text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.station__wege a:hover { color: var(--magenta); }
+@media (min-width: 600px) and (max-width: 999px) { .station { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; } }
+@media (min-width: 1000px) { .station { padding: 0 0 var(--a-6); } .station__text { padding-inline: var(--a-5); } }
+
+/* ---------- Sparten (Runde 9: große Kacheln mit kurzen Filmen, Stil .filmkacheln in hubert.css, über die ganze Breite) ---------- */
+.firma-sparten__einstieg { max-width: 40ch; }
+.firma-sparten > .innen { padding-bottom: 0; }
+.firma-sparten { padding-bottom: var(--a-2); }
+
+/* ---------- Maschinenpark (Bildbühne) ---------- */
+.firma-technik__kern { max-width: 46ch; margin-top: var(--a-4); font: 500 clamp(1.15rem, 1.6vw, 1.45rem)/1.4 var(--lauf); }
+.firma-technik .lauf { color: var(--text); }
+.firma-gruppen { display: flex; flex-wrap: wrap; gap: var(--a-2); }
+.firma-gruppen .knopf { min-height: 2.75rem; padding-block: var(--a-2); }
+
+/* ---------- Auftraggeber und Länder: Europakarte (Runde 9, Wim 17.12., Punkt 3) ----------
+   Karte im Stil der Projektkarte: Länder weiß mit feiner Grenze, Deutschland mit Punktraster und dunkler Kante, die
+   Länder der Liste werden beim Scrollen nacheinander pink (--p der Szene „durch“, --ab je Land; Liste daneben im
+   gleichen Takt). Ohne Bewegung (--p fehlt) sind alle Länder sofort pink. Text bleibt immer voll deckend. */
+.firma-laender__kern { max-width: 44ch; }
+.ekarte { display: grid; gap: var(--a-fl); align-items: center; }
+.ekarte__text { display: grid; gap: var(--a-6); align-content: start; }
+.ekarte__liste { display: flex; flex-wrap: wrap; gap: var(--a-2) var(--a-5); }
+.ekarte__liste li { display: inline-flex; align-items: center; gap: var(--a-2); font: 700 clamp(1.15rem, 1.6vw, 1.5rem)/1.2 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+.ekarte__liste li::before { content: ""; flex: none; width: 0.7em; height: 0.7em; background: var(--magenta); opacity: var(--an, 1); transition: opacity 240ms var(--weich); }
+.ekarte__weiter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a-3) var(--a-5); max-width: 52ch; color: var(--text-leise); }
+.ekarte__bild { margin: 0; min-width: 0; }
+.ekarte__svg { display: block; width: 100%; height: auto; max-height: calc(100svh - var(--kopf-schmal) - 6rem); margin-inline: auto; }
+.ekarte__land { fill: var(--weiss); stroke: var(--hell-leise); stroke-width: 1.2; stroke-linejoin: round; }
+.ekarte__land--heimat { stroke: var(--tinte); stroke-width: 2.2; }
+.ekarte__raster { stroke: none; pointer-events: none; }
+.ekarte__korn { fill: var(--tinte-leise); }
+.ekarte__land--ziel { fill: var(--magenta); stroke: var(--weiss); opacity: var(--an, 1); }
+.ekarte__punkt { fill: var(--tinte); stroke: var(--weiss); stroke-width: 3; }
+.ekarte__ort, .ekarte__pfeilname { font: 600 24px/1 var(--lauf); letter-spacing: 0.04em; text-transform: uppercase; fill: var(--tinte); paint-order: stroke; stroke: var(--grund); stroke-width: 7px; stroke-linejoin: round; }
+.ekarte__pfeilname { font: 700 32px/1 var(--display); }
+.ekarte__pfeil path { fill: none; stroke: var(--magenta); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: calc(0.25 + 0.75 * var(--an, 1)); }
+.ekarte__legende { display: flex; flex-wrap: wrap; gap: var(--a-2) var(--a-6); align-items: center; margin-top: var(--a-4); }
+.ekarte__legende > span { display: inline-flex; align-items: center; gap: var(--a-2); }
+.ekarte__zeichen-land { display: inline-block; width: 0.9rem; height: 0.9rem; background: var(--magenta); }
+.ekarte__zeichen-ort { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--tinte); }
+/* Mit Bewegung: je Land ein Anteil 0 … 1 aus der Scroll-Lage */
+.film .ekarte :is(.ekarte__land--ziel, .ekarte__pfeil, .ekarte__liste li) { --an: clamp(0, calc((var(--p, 1) - var(--ab, 0)) * 14), 1); }
+@media (max-width: 599px) { .ekarte__ort, .ekarte__pfeilname { font-size: 40px; stroke-width: 10px; } .ekarte__pfeilname { font-size: 48px; } }
+@media (min-width: 900px) { .ekarte { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.firma-laender__zitat { margin-top: var(--luft); max-width: 60rem; }
+.firma-laender__zitat footer { color: var(--text-leise); }
+
+/* ---------- Verantwortung in der Lieferkette (Runde 7, Wim 16.12.2026: keine Textwand) ----------
+   Oben links Kernsatz in Lesegröße, Eckdaten als kleine Marken und der Knopf zum Kodex; rechts die Kennzahl
+   „80 %“ groß und weiß über einem abgedunkelten Foto. Darunter die vier Felder als Kacheln mit Sprung ins Kapitel. */
+.kodex__kopf { display: grid; gap: clamp(2rem, 4vw, 4.5rem); }
+.kodex__text { display: grid; align-content: center; justify-items: start; }
+.kodex__text .kapitel__titel { margin-bottom: 0; text-wrap: balance; }
+.kodex__kern { max-width: 26ch; margin-top: clamp(1.25rem, 2.5vw, 2rem); font: 600 clamp(1.45rem, 2.2vw, 2.15rem)/1.18 var(--lauf); letter-spacing: -0.012em; text-wrap: balance; }
+.kodex__satz { max-width: 46ch; margin-top: var(--a-4); color: var(--text-leise); text-wrap: pretty; }
+.kodex__eckdaten { display: flex; flex-wrap: wrap; gap: var(--a-2); margin-top: clamp(1.25rem, 2.5vw, 1.75rem); }
+.kodex__eckdaten li { display: inline-flex; align-items: center; min-height: 2.25rem; padding: var(--a-1) var(--a-4); border: 2px solid var(--vorn); border-radius: 999px; font: 600 var(--t-klein)/1.2 var(--lauf); letter-spacing: 0.04em; }
+.kodex__eckdaten li:first-child { border-color: var(--magenta); background: var(--magenta); color: var(--weiss); }
+.kodex__knopf { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.kodex__pfeil { display: inline-block; flex: none; width: 1.9rem; height: 0.85rem; transition: translate 260ms var(--weich); }
+.kodex__pfeil svg { display: block; width: 100%; height: 100%; }
+.kodex__knopf .knopf:hover .kodex__pfeil { translate: 0.3rem 0; }
+
+.kodex__zahl { position: relative; display: grid; min-height: clamp(30rem, 120vw, 40rem); margin: 0; overflow: hidden; isolation: isolate; }
+.kodex__zahl .kodex__foto { z-index: -2; }
+.kodex__zahl .kodex__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.kodex__zahl::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, color-mix(in srgb, var(--nacht) 78%, transparent) 0%, color-mix(in srgb, var(--nacht) 30%, transparent) 34%, color-mix(in srgb, var(--nacht) 8%, transparent) 50%, color-mix(in srgb, var(--nacht) 45%, transparent) 64%, color-mix(in srgb, var(--nacht) 90%, transparent) 100%); }
+.kodex__zahltext { display: flex; flex-direction: column; justify-content: space-between; gap: var(--a-8); padding: clamp(1.5rem, 3.5vw, 2.75rem); color: var(--weiss); }
+.kodex__zahltext > div + div { max-width: 38ch; }
+.kodex__wert { font: 700 clamp(6rem, 13vw, 11.5rem)/0.8 var(--display); letter-spacing: -0.02em; }
+.kodex__wert small { margin-left: 0.04em; font-size: 0.55em; color: var(--magenta); }
+.kodex__einheit { margin-top: var(--a-3); font: 700 clamp(1.35rem, 2vw, 1.9rem)/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+.kodex__erklaerung { margin-top: 0; font-size: 1.0625rem; line-height: 1.5; color: var(--hell); text-wrap: pretty; }
+
+.kodex__zwischen { display: grid; gap: var(--a-2); margin-top: clamp(3.5rem, 7vw, 6rem); padding-top: var(--a-5); border-top: 2px solid var(--vorn); }
+.kodex__zwischentitel { font: 700 var(--t-gross)/1 var(--display); text-transform: uppercase; }
+.kodex__zwischen p { max-width: 52ch; color: var(--text-leise); }
+.kodex__felder { display: grid; margin-top: clamp(1.25rem, 2.5vw, 2rem); counter-reset: none; }
+.kodex__feld + .kodex__feld { border-top: 1px solid var(--linie); }
+.kodex__verweis { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--a-2); padding: var(--a-6) 0; color: inherit; text-decoration: none; }
+.kodex__verweis::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 4px; background: var(--magenta); transform: scaleX(0); transform-origin: 0 50%; transition: transform 320ms var(--weich); }
+.kodex__titel { font: 700 clamp(1.5rem, 2.1vw, 2.1rem)/1 var(--display); text-transform: uppercase; text-wrap: balance; }
+.kodex__feldtext { font-size: 1rem; line-height: 1.5; color: var(--text-leise); text-wrap: pretty; }
+.kodex__mehr { display: inline-flex; align-items: center; gap: var(--a-2); margin-top: var(--a-2); min-height: 2.75rem; font: 600 0.9375rem/1.1 var(--lauf); text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.kodex__mehr .kodex__pfeil { color: var(--magenta); }
+.kodex__verweis:hover .kodex__titel, .kodex__verweis:focus-visible .kodex__titel { color: var(--magenta); }
+.kodex__verweis:hover::before, .kodex__verweis:focus-visible::before { transform: scaleX(1); }
+.kodex__verweis:hover .kodex__pfeil { translate: 0.35rem 0; }
+@media (min-width: 700px) and (max-width: 1099px) {
+  .kodex__felder { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 2.5rem); }
+  .kodex__feld:nth-child(2) { border-top: 0; }
+}
+@media (min-width: 900px) {
+  .kodex__kopf { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: stretch; }
+  .kodex__zahl { min-height: 36rem; }
+}
+@media (min-width: 1100px) {
+  .kodex__felder { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(1.5rem, 2.5vw, 2.5rem); }
+  .kodex__feld + .kodex__feld { border-top: 0; }
+  .kodex__verweis { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; height: 100%; padding: var(--a-6) 0 var(--a-2); border-top: 1px solid var(--linie); }
+  .kodex__titel { min-height: 2em; }
+  .kodex__mehr { align-self: end; }
+}
+/* Bewegung nur unter html.film: das Foto zieht beim Erscheinen leicht zurück, die Zahl zählt hoch (hubert.js data-zaehl) */
+@media (prefers-reduced-motion: no-preference) {
+  .film .kodex__zahl .kodex__foto img { scale: 1.08; transition: scale 1400ms var(--weich); }
+  .film .kodex__zahl.ist-da .kodex__foto img { scale: 1; }
+}
+
+/* ---------- Team ---------- */
+.firma-team__knopf { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+
+/* ---------- Downloads ---------- */
+.firma-mappen__einstieg { color: var(--text-leise); }
+.mappen { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+/* Runde 7 (Wim: keine grauen Kästen): Broschüre als offene Spalte unter einem pinken Strich, ohne Fläche */
+.mappe { display: grid; gap: var(--a-4); align-content: start; padding: clamp(1.25rem, 2.5vw, 2rem) 0 clamp(1.5rem, 3vw, 2.5rem); border-top: 6px solid var(--magenta); border-bottom: 1px solid var(--linie); }
+.mappe__art { color: var(--text-leise); }
+.mappe__titel { font: 700 clamp(2.2rem, 4.6vw, 4.6rem)/0.9 var(--display); text-transform: uppercase; }
+.mappe__text { max-width: 52ch; }
+.mappe__fuss { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a-3) var(--a-5); margin-top: var(--a-2); }
+.mappe__angabe { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.06em; color: var(--text-leise); font-variant-numeric: tabular-nums; }
+.firma-mappen__mehr { max-width: 62ch; }
+@media (min-width: 900px) { .mappen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.ablage__sprung ul { display: flex; flex-wrap: wrap; gap: var(--a-2); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.ablage__sprung a { display: inline-flex; align-items: center; gap: var(--a-2); min-height: 2.75rem; padding: var(--a-2) var(--a-4); border: 2px solid var(--vorn); border-radius: 999px; font: 600 0.9375rem/1.1 var(--lauf); text-decoration: none; transition: background-color 180ms var(--weich), color 180ms var(--weich); }
+.ablage__sprung a:hover { background: var(--vorn); color: var(--vorn-gegen); }
+.ablage__sprung .ablage__zahl { color: inherit; opacity: 0.75; }
+.ablage { margin-top: clamp(2.5rem, 5vw, 4.5rem); scroll-margin-top: calc(var(--kopf) + 1rem); }
+.ablage__gruppe { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--a-2) var(--a-4); padding-bottom: var(--a-4); border-bottom: 2px solid currentColor; font: 700 clamp(1.6rem, 3vw, 2.8rem)/1 var(--display); text-transform: uppercase; }
+.ablage__gruppe a { text-decoration: none; }
+.ablage__gruppe a:hover { color: var(--magenta); }
+.ablage__zahl { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.06em; text-transform: none; color: var(--text-leise); }
+.ablage__kopf { display: none; }
+.ablage__zeile { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--a-1) var(--a-6); padding: var(--a-4) var(--a-2); border-bottom: 1px solid var(--linie); transition: background-color 180ms var(--weich); }
+.ablage__zeile:hover, .ablage__zeile:focus-within { background: var(--grund); }
+.ablage__name { justify-self: start; display: inline-flex; align-items: center; min-height: 2.5rem; font: 700 clamp(1.25rem, 1.8vw, 1.6rem)/1.05 var(--display); text-transform: uppercase; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.ablage__herkunft { font-size: 1rem; color: var(--text-leise); }
+.ablage__datei { justify-self: start; display: inline-flex; align-items: center; gap: var(--a-2); min-height: 2.75rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.ablage__datei:hover { color: var(--magenta); }
+.ablage__angabe { font-weight: 400; color: var(--text-leise); font-variant-numeric: tabular-nums; }
+@media (min-width: 760px) {
+  .ablage__kopf { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(12rem, 3fr); gap: var(--a-6); padding: var(--a-3) var(--a-2) var(--a-1); font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
+  .ablage__zeile { grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(12rem, 3fr); align-items: center; }
+}
+
+.firma-lesehilfe { display: grid; gap: clamp(1.75rem, 3.5vw, 3rem); }
+.firma-lesehilfe .lies__kern { max-width: 40ch; }
+.lesehilfe { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+.lesehilfe__schritt { display: grid; gap: var(--a-2); align-content: start; padding-top: var(--a-4); border-top: 4px solid var(--magenta); }
+.lesehilfe__titel { font: 700 clamp(1.4rem, 2vw, 2rem)/1 var(--display); text-transform: uppercase; }
+.lesehilfe__schritt p:not(.lesehilfe__titel) { font-size: 1rem; line-height: 1.5; }
+@media (min-width: 760px) { .lesehilfe { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .lesehilfe { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+
+/* ---------- 404: das Gleis endet am Prellbock ---------- */
+.fehler__auftakt .auftakt__inhalt { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+.gleisende { display: flex; align-items: center; margin: calc(var(--kopf) + clamp(2rem, 6vw, 5rem)) var(--rand) 0; max-width: 100rem; }
+.gleisende__gleis { flex: 1; min-width: 0; height: 44px; overflow: hidden; }
+.gleisende .gleis-huelle { height: 100%; }
+.gleisende .gleis-svg { display: block; width: 100%; height: 44px; }
+.gleis-svg__schiene { fill: var(--vorn); }
+.gleis-svg__schwelle { fill: var(--grund-3); }
+.gleisende__bock { flex: none; width: 28px; height: 64px; }
+.gleisende__puffer { fill: var(--vorn); }
+.gleisende__bohle { fill: var(--magenta); }
+.gleisende__warnfeld { fill: var(--grund); }
+.fehler__code { align-self: end; justify-self: end; font: 700 clamp(5rem, 18vw, 16rem)/0.8 var(--display); color: var(--magenta); letter-spacing: -0.02em; }
+@media (max-width: 899px) { .fehler__code { justify-self: start; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .film .gleisende .gleis-huelle { animation: gleis-ein 1600ms var(--weich) both; }
+  .film .gleisende__bock { animation: bock-ein 500ms var(--weich) 1300ms both; }
+}
+@keyframes gleis-ein {
+  from { transform: translate3d(-100%, 0, 0); }
+  to { transform: none; }
+}
+@keyframes bock-ein {
+  from { opacity: 0; transform: translate3d(-0.75rem, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Umrandete Knöpfe auf Unternehmen, Downloads, Recht und 404: Fläche und Schrift wechseln beim Überfahren und im
+   Fokus gemeinsam und sofort (hubert.css blendet nur die Fläche über; währenddessen stünde die neue Schriftfarbe
+   kurz auf der alten Fläche, design-beweis misst dort 1,07:1) */
+:is(.unterseite--company, .unterseite--downloads, .unterseite--legal, .unterseite--fehler) .knopf--linie { transition: transform 120ms var(--weich); }
+:is(.unterseite--company, .unterseite--downloads, .unterseite--legal, .unterseite--fehler) .knopf--linie:focus-visible { background: var(--vorn); border-color: var(--vorn); color: var(--vorn-gegen); }
+
+/* Überschriften ohne einzelnes Wort in der letzten Zeile */
+.station__name, .sparte__titel, .mappe__titel, .ablage__gruppe, .lesehilfe__titel { text-wrap: balance; }
+
+/* ---------- Kontakt: Niederlassung Bochum (Paket B, externe Prüfung 11.12.2026) ----------
+   Eigenes Kapitel zwischen den Standortkarten und den Anliegen. Links Kernsatz, Einsatz und die Wege als
+   Faktenblock, rechts zwei Listen (in Bochum stationierte Maschinen, Stellen mit Arbeitsort Bochum) mit den
+   Zeilen des Gestaltungssystems (kleiner als sonst, es sind bis zu zwölf). Ab 1000 px zwei Spalten; die linke ist
+   kürzer und bleibt stehen, während die Listen rechts vorbeilaufen (keine leere Fläche). Darunter alles untereinander. */
+.kbochum__raster { display: grid; gap: clamp(3rem, 6vw, 5rem); }
+.kbochum__text .lies__kern { max-width: 44rem; text-wrap: pretty; }
+.kbochum__text .lauf { margin-top: var(--a-6); max-width: 40rem; }
+.kbochum .faktenblock { margin-top: clamp(2rem, 4vw, 3rem); }
+.kbochum__listen { display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-content: start; }
+.kbochum__einstieg { margin-bottom: var(--a-4); font: 600 1.0625rem/1.45 var(--lauf); color: var(--text-leise); text-wrap: pretty; }
+.kbochum .zeile__name { font-size: clamp(1.375rem, 2.2vw, 2.25rem); }
+@media (min-width: 1000px) {
+  .kbochum__raster { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: start; }
+  .kbochum__text { position: sticky; top: calc(var(--kopf) + 2rem); }
+}
+
+/* ---------- Runde 7 (Wim, 16.12.2026): Textwände gliedern ----------
+   Lange Kernsätze (mehr als 16 Wörter, langeKerne() aus familien/leistungen.mjs) in Lesegröße statt in der großen
+   Kernschrift; der Unternehmenssatz unter „In Kürze“, das Zitat der Ansprechwege und die Aufzählung der Imagebroschüre
+   ebenso kleiner bzw. als Liste. */
+.lies__kern.lies__kern--lang, .duo__text .lies__kern.lies__kern--lang { max-width: 46ch; font-size: clamp(1.25rem, 1.6vw, 1.6rem); line-height: 1.32; letter-spacing: -0.005em; }
+.firma-kurz .einstieg { max-width: 40ch; font-size: clamp(1.25rem, 1.6vw, 1.6rem); line-height: 1.32; }
+#ansprechwege .zitat p, .firma-fuehrung__zitat p { max-width: 42ch; font-size: clamp(1.3rem, 1.75vw, 1.75rem); line-height: 1.28; }
+.firma-mappen__einleitung { max-width: 52ch; }
+.firma-mappen__liste { margin-top: var(--a-4); }
+@media (min-width: 760px) { .firma-mappen__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 3.5rem); } }
+
+/* Punkt 28 (17.12.): Mit Finger (Handy, iPad) sind Telefon und Mail bei den Standorten und die Gruppen-Verweise der
+   Downloads mindestens 44 px hoch; am Rechner mit Maus bleibt alles wie bisher. */
+@media (pointer: coarse) {
+  .station__wege a, .ablage__gruppe a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}

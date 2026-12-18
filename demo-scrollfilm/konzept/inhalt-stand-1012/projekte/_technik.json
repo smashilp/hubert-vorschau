@@ -1,0 +1,99 @@
+{
+  "hinweis": "Kurznamen der Großmaschinen aus der Projektliste von jhubert.de. bauart ist die Bezeichnung der Maschine im Maschinenpark von jhubert.de. Nennt das Projekt keinen Typ (MFS, BLS), führt der Verweis auf die Maschinengruppe.",
+  "maschinen": {
+    "RM 800 Super 3S": {
+      "routen": [
+        "/maschinen/rm-800-super-3s/"
+      ],
+      "bauart": "Hochleistungsbettungsreinigungsmaschine für Gleise",
+      "quelle": [
+        "ref-brplv"
+      ]
+    },
+    "SVV 100": {
+      "routen": [
+        "/maschinen/svv-100/"
+      ],
+      "bauart": "Planumsverbesserungsmaschine für Gleise",
+      "quelle": [
+        "ref-brplv"
+      ]
+    },
+    "MFS": {
+      "routen": [
+        "/maschinen/mfs-100-bzw-mfs-38/",
+        "/maschinen/mfs-120/"
+      ],
+      "gruppe": "/br-u-plv-technik/",
+      "bauart": "Materialförder- und Siloeinheiten",
+      "quelle": [
+        "ref-brplv"
+      ]
+    },
+    "BLS": {
+      "routen": [
+        "/maschinen/bls-2000-r/",
+        "/maschinen/bls-gleis/"
+      ],
+      "gruppe": "/br-u-plv-technik/",
+      "bauart": "Beladestation zum Verladen von Material in MFS-Einheiten",
+      "quelle": [
+        "ref-brplv"
+      ]
+    },
+    "09-4×4/4S": {
+      "routen": [
+        "/maschinen/unimat-09-4x4-4s/"
+      ],
+      "bauart": "Kontinuierlich arbeitende Einschwellenstopfmaschine für Gleise und Weichen",
+      "quelle": [
+        "ref-stopf"
+      ]
+    },
+    "09-3X": {
+      "routen": [
+        "/maschinen/dynamic-stopfexpress-09-3x/"
+      ],
+      "bauart": "Kontinuierlich arbeitende Dreischwellen-Stopfmaschine",
+      "quelle": [
+        "ref-stopf"
+      ]
+    },
+    "SSP": {
+      "routen": [
+        "/maschinen/ssp-110-bzw-ssp-110-h/"
+      ],
+      "bauart": "Universalschotterverteil- und Planiermaschine für Gleise und Weichen",
+      "quelle": [
+        "ref-stopf"
+      ]
+    },
+    "08-475/4S": {
+      "routen": [
+        "/maschinen/unimat-08-475-4s/"
+      ],
+      "bauart": "Weichen-/Gleisstopfmaschine",
+      "quelle": [
+        "ref-stopf"
+      ]
+    },
+    "32 T Kran": {
+      "routen": [
+        "/maschinen/krupp-32t/"
+      ],
+      "bauart": "Weichenbaukran für den Einbau von Weichen und Gleisjochen",
+      "quelle": [
+        "ref-kran"
+      ]
+    },
+    "32 T – Kran": {
+      "routen": [
+        "/maschinen/krupp-32t/"
+      ],
+      "bauart": "Weichenbaukran für den Einbau von Weichen und Gleisjochen",
+      "quelle": [
+        "ref-kran"
+      ]
+    }
+  }
+}

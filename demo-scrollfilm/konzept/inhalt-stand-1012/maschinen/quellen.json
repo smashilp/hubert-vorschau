@@ -1,0 +1,179 @@
+{
+  "hinweis": "Öffentliche Quellen der Maschinen-Seiten (Regel E16). Jeder Absatz der Inhaltsdateien nennt eine dieser Kennungen, „jhubert“ (die Bestandsseite der jeweiligen Seite) oder „datenblatt“ (das PDF-Datenblatt der Maschine). Abruf: Datum, an dem die Quelle gelesen wurde.",
+  "quellen": {
+    "jhubert-leistungen": {
+      "titel": "Leistungen (Bestandsseite)",
+      "herausgeber": "Joseph Hubert",
+      "url": "https://jhubert.de/leistungen/",
+      "abruf": "2026-10-06"
+    },
+    "jhubert-referenzen": {
+      "titel": "Projekte und Referenzen (Bestandsseite)",
+      "herausgeber": "Joseph Hubert",
+      "url": "https://jhubert.de/referenzen/",
+      "abruf": "2026-10-06"
+    },
+    "jhubert-unternehmen": {
+      "titel": "Unternehmen, Firmengeschichte (Bestandsseite)",
+      "herausgeber": "Joseph Hubert",
+      "url": "https://jhubert.de/unternehmen/",
+      "abruf": "2026-10-06"
+    },
+    "jhubert-maschinenpark": {
+      "titel": "Maschinenpark, die fünf Gruppenseiten und die dort verlinkten Datenblätter (PDF)",
+      "herausgeber": "Joseph Hubert",
+      "url": "https://jhubert.de/maschinenpark/",
+      "abruf": "2026-11-28"
+    },
+    "db-maschinentechnik": {
+      "titel": "Maschinentechnik der DB Bahnbau Gruppe, 4. Auflage, Stand 2018 (PDF)",
+      "herausgeber": "DB Bahnbau Gruppe GmbH",
+      "url": "https://www.deutschebahn.com/resource/blob/6877836/5c7e9e81249b16c0a284572a235554a7/buch_maschinentechnik_dbbahnbau-data.pdf",
+      "abruf": "2026-11-28"
+    },
+    "pt-rm800": {
+      "titel": "2-Sieb-Maschinen ohne Neuschotterzufuhr: RM 800-Serie",
+      "herausgeber": "Plasser & Theurer",
+      "url": "https://technology.plassertheurer.com/de/bettungsreinigung/2-sieb-maschinen-ohne-neuschotterzufuhr-rm-800-serie",
+      "abruf": "2026-11-28"
+    },
+    "pt-mfs": {
+      "titel": "MFS, weltweit erfolgreich",
+      "herausgeber": "Plasser & Theurer",
+      "url": "https://technology.plassertheurer.com/de/mfs/mfs-weltweit-erfolgreich",
+      "abruf": "2026-11-28"
+    },
+    "matisa-planier": {
+      "titel": "Schotterplaniermaschinen, Broschüre (PDF)",
+      "herausgeber": "Matisa Matériel Industriel S.A.",
+      "url": "https://www.matisa.ch/brochures_pdf/de/regaleuses_de.pdf",
+      "abruf": "2026-11-28"
+    },
+    "trimble-ei2023": {
+      "titel": "Fachaufsatz aus „Der Eisenbahningenieur“, Juli 2023, Seiten 64 bis 68 (PDF)",
+      "herausgeber": "Trimble GEDO",
+      "url": "https://gedo.trimble.com/sites/gedo.trimble.com/files/inline-files/64_68_Naumann_Maciulevicius.pdf",
+      "abruf": "2026-11-28"
+    },
+    "wiki-gleisstopfmaschine": {
+      "titel": "Gleisstopfmaschine",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Gleisstopfmaschine",
+      "abruf": "2026-11-28"
+    },
+    "wiki-bettungsreinigung": {
+      "titel": "Bettungsreinigungsmaschine",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Bettungsreinigungsmaschine",
+      "abruf": "2026-11-28"
+    },
+    "wiki-schotterplanier": {
+      "titel": "Schotterplaniermaschine",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Schotterplaniermaschine",
+      "abruf": "2026-11-28"
+    },
+    "wiki-pss": {
+      "titel": "Planumsschutzschicht",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Planumsschutzschicht",
+      "abruf": "2026-11-28"
+    },
+    "wiki-planum": {
+      "titel": "Planum",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Planum",
+      "abruf": "2026-11-28"
+    },
+    "wiki-gleisbaumaschine": {
+      "titel": "Gleisbaumaschine",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Gleisbaumaschine",
+      "abruf": "2026-11-28"
+    },
+    "wiki-mfs": {
+      "titel": "Material-Förder- und Siloeinheit",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Material-F%C3%B6rder-_und_Siloeinheit",
+      "abruf": "2026-11-28"
+    },
+    "wiki-gleisjoch": {
+      "titel": "Gleisjoch",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Gleisjoch",
+      "abruf": "2026-11-28"
+    },
+    "wiki-schienendrehkran": {
+      "titel": "Schienendrehkran",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Schienendrehkran",
+      "abruf": "2026-11-28"
+    },
+    "wiki-bauzug": {
+      "titel": "Bauzug",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Bauzug",
+      "abruf": "2026-11-28"
+    },
+    "wiki-kleinwagen": {
+      "titel": "Kleinwagen (Eisenbahn)",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Kleinwagen_(Eisenbahn)",
+      "abruf": "2026-11-28"
+    },
+    "wiki-zweiwege": {
+      "titel": "Zweiwegefahrzeug",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Zweiwegefahrzeug",
+      "abruf": "2026-11-28"
+    },
+    "wiki-streckenklasse": {
+      "titel": "Streckenklasse",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Streckenklasse",
+      "abruf": "2026-11-28"
+    },
+    "wiki-v100": {
+      "titel": "DB-Baureihe V 100",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/DB-Baureihe_V_100",
+      "abruf": "2026-11-28"
+    },
+    "wiki-br215": {
+      "titel": "DB-Baureihe 215",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/DB-Baureihe_215",
+      "abruf": "2026-11-28"
+    },
+    "wiki-widerstandsschweissen": {
+      "titel": "Widerstandsschweißen, Abschnitt Abbrennstumpfschweißen",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Widerstandsschwei%C3%9Fen",
+      "abruf": "2026-11-28"
+    },
+    "wiki-schienenstoss": {
+      "titel": "Schienenstoß, Abschnitt Schweißverbindungen",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Schienensto%C3%9F",
+      "abruf": "2026-11-28"
+    },
+    "wiki-oberbau": {
+      "titel": "Oberbau (Eisenbahn)",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Oberbau_(Eisenbahn)",
+      "abruf": "2026-11-28"
+    },
+    "wiki-pfeilhoehe": {
+      "titel": "Pfeilhöhe",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Pfeilh%C3%B6he",
+      "abruf": "2026-11-28"
+    },
+    "wiki-flachwagen": {
+      "titel": "Flachwagen",
+      "herausgeber": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Flachwagen",
+      "abruf": "2026-11-28"
+    }
+  }
+}

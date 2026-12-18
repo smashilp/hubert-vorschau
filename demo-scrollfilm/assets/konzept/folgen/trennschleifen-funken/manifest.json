@@ -1,0 +1,31 @@
+{
+ "name": "trennschleifen-funken",
+ "format": "16:9",
+ "anzahl": 11,
+ "breiten": [
+  1600,
+  800
+ ],
+ "hoehen": [
+  900,
+  450
+ ],
+ "muster": "<breite>/bild-%02d.avif",
+ "quelle": [
+  "DSC01435.ARW",
+  "DSC01436.ARW",
+  "DSC01437.ARW",
+  "DSC01438.ARW",
+  "DSC01439.ARW",
+  "DSC01440.ARW",
+  "DSC01441.ARW",
+  "DSC01442.ARW",
+  "DSC01443.ARW",
+  "DSC01444.ARW",
+  "DSC01445.ARW"
+ ],
+ "bytes": {
+  "gross": 740167,
+  "klein": 304019
+ }
+}

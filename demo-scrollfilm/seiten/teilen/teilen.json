@@ -1,0 +1,206 @@
+{
+  "/azubi-mechatroniker/": {
+    "datei": "azubi-mechatroniker.jpg",
+    "breite": 1200,
+    "hoehe": 630,
+    "alt": "Azubis Mechatroniker (m/w/d) in Fürth oder Bochum: Ausbildungsstelle, Start ab sofort. Foto: Gelber Zweiwegebagger mit jh-Zeichen steht in der Werkstatthalle zwischen Regalen",
+    "titel": "Azubis Mechatroniker (m/w/d)",
+    "unter": "in Fürth oder Bochum",
+    "angaben": [
+      "Ausbildungsstelle",
+      "Start ab sofort"
+    ],
+    "foto": "werkstatt-halle-schleife-standbild-1280.webp",
+    "titelPx": 72,
+    "bytes": 108092,
+    "eingabe": "ddecd1396f03ff7b93822b2c77255077787b4334cf9bf96a926168643ae94ac6",
+    "sha256": "4771c9c91ba2eec305439496e8bc0b316327b079a077da000bd91ce0893f9ef4"
+  },
+  "/bauleiter-2/": {
+    "datei": "bauleiter-2.jpg",
+    "breite": 1200,
+    "hoehe": 630,
+    "alt": "Bauleiter Gleisbau (m/w/d) in Nürnberg oder Bochum: 30 Tage Urlaub, 13. Gehalt. Foto: Förderband schüttet Aushub neben das Gleis, daneben ein Bagger und zwei Arbeiter",
+    "titel": "Bauleiter Gleisbau (m/w/d)",
+    "unter": "in Nürnberg oder Bochum",
+    "angaben": [
+      "30 Tage Urlaub",
+      "13. Gehalt"
+    ],
+    "foto": "foerderband-aushub-bagger-gleis-1280.webp",
+    "titelPx": 84,
+    "bytes": 141137,
+    "eingabe": "173832e39ccc41bc7cb383a3faca8908d50d6df4936769f5f1872953a41a2c7c",
+    "sha256": "1018a34931829549bcd8b2a756fa7042a32b7e38b514592b71b6b5552fa8597e"
+  },
+  "/berufskraftfahrer/": {
+    "datei": "berufskraftfahrer.jpg",
+    "breite": 1200,
+    "hoehe": 630,
+    "alt": "LKW-Fahrer (m/w/d) in Bochum: 30 Tage Urlaub, 13. Gehalt. Foto: Weißer DAF-Lkw von J. Hubert mit beladenem Auflieger vor einer Halle",
+    "titel": "LKW-Fahrer (m/w/d)",
+    "unter": "in Bochum",
+    "angaben": [
+      "30 Tage Urlaub",
+      "13. Gehalt"
+    ],
+    "foto": "lkw-daf-auflieger-halle-1280.webp",
+    "titelPx": 78,
+    "bytes": 131554,
+    "eingabe": "751616d23b988374d03b8a2311544063386c93cba22e86da0269be2d2e07c97d",
+    "sha256": "1001dd728553c18ee5190fbdbee9ea3bf6b17e794ab57cf9f0df06c0e0b375e9"
+  },
+  "/gleisbauer-helfer/": {
+    "datei": "gleisbauer-helfer.jpg",
+    "breite": 1200,
+    "hoehe": 630,
+    "alt": "Gleisbauer oder Gleisbauhelfer (m/w/d) in Nürnberg oder Bochum: Quereinsteiger willkommen, 30 Tage Urlaub. Foto: Zwei Gleisbauer mit Gehörschutz arbeiten mit einem Werkzeug an der Schiene neben einem Radsatz",
+    "titel": "Gleisbauer oder Gleisbauhelfer (m/w/d)",
+    "unter": "in Nürnberg oder Bochum",
+    "angaben": [
+      "Quereinsteiger willkommen",
+      "30 Tage Urlaub"
+    ],
+    "foto": "zwei-gleisbauer-werkzeug-schiene-radsatz-1280.webp",
+    "titelPx": 66,
+    "bytes": 138067,
+    "eingabe": "0080c4a8d593b94c9c5b791141d330f55a08f20996e7c6039d6951153251a3f0",
+    "sha256": "be17827de5bff774c38fc5068b1e456eac145a7ab7f909d58fde510f9e85457a"
+  },
+  "/gleisbaumaschinist/": {
+    "datei": "gleisbaumaschinist.jpg",
+    "breite": 1200,
+    "hoehe": 630,
+    "alt": "Gleisbaumaschinist (m/w/d) in Nürnberg oder Bochum: 30 Tage Urlaub, 13. Gehalt. Foto: Gleisbauer in Warnkleidung arbeitet unter dem Drehgestell einer gelben Gleisbaumaschine",
+    "titel": "Gleisbaumaschinist (m/w/d)",
+    "unter": "in Nürnberg oder Bochum",
+    "angaben": [
+      "30 Tage Urlaub",
+      "13. Gehalt"
+    ],
+    "foto": "gleisbauer-unter-drehgestell-gleisbaumaschine-1280.webp",
+    "titelPx": 82,
+    "bytes": 120311,
+    "eingabe": "63bef7f7144866c85faa44f7a49c8939afec7ff69670c1c385da46b553bf9476",
+    "sha256": "de8a28c822d5b13bba5c816a017a04da43794a47d1afa7a100d54e070ef436df"
+  },
+  "/instandhaltungs-servicetechniker/": {
+    "datei": "instandhaltungs-servicetechniker.jpg",
+    "breite": 1200,
+    "hoehe": 630,
+    "alt": "Instandhaltungs-/ Servicetechniker (m/w/d) in Nürnberg oder Bochum: 30 Tage Urlaub, 13. Gehalt. Foto: Mitarbeiter mit jh-Logo auf der Warnjacke an der Hydraulik einer Gleisbaumaschine",
+    "titel": "Instandhaltungs-/ Servicetechniker (m/w/d)",
+    "unter": "in Nürnberg oder Bochum",
+    "angaben": [
+      "30 Tage Urlaub",
+      "13. Gehalt"
+    ],
+    "foto": "mitarbeiter-hydraulik-gleisbaumaschine-1280.webp",
+    "titelPx": 62,
+    "bytes": 158010,
+    "eingabe": "1148b26b3c4bb2fb578f929cd626b013b9cc8fff26a678be3e5ee919b922b66e",
+    "sha256": "fe17f66923d09fab08406a573e18f6ceddf3a0ec9b51a9030dcf25edeb568678"
+  },
+  "/karriere/": {
+    "datei": "karriere.jpg",
+    "breite": 1200,
+    "hoehe": 630,
+    "alt": "Karriere im Gleisbau bei Joseph Hubert: 11 offene Stellen, Nürnberg, Bochum, Fürth. Foto: Blick von oben auf Gleisbauer in oranger Warnkleidung neben der Maschine im Schnee",
+    "titel": "Karriere",
+    "unter": "im Gleisbau bei Joseph Hubert",
+    "angaben": [
+      "11 offene Stellen",
+      "Nürnberg, Bochum, Fürth"
+    ],
+    "foto": "kolonne-an-der-maschine-schleife-standbild-1280.webp",
+    "titelPx": 84,
+    "bytes": 185096,
+    "eingabe": "4255fbe324c56db14b210cb9e468e5f128f91d8b773317ecdd3c558ddf1143fd",
+    "sha256": "1da5a52067df5750a194d0b2cf10c139b14ef951252e3a19ff298ed69d750bcc"
+  },
+  "/mechatroniker/": {
+    "datei": "mechatroniker.jpg",
+    "breite": 1200,
+    "hoehe": 630,
+    "alt": "Mechatroniker PKW / LKW / Baumaschinen (m/w/d) in Fürth: 30 Tage Urlaub, 13. Gehalt. Foto: Werkstatthalle mit gelbem Zweiwegebagger, ein Mitarbeiter steht auf der Maschine",
+    "titel": "Mechatroniker PKW / LKW / Baumaschinen (m/w/d)",
+    "unter": "in Fürth",
+    "angaben": [
+      "30 Tage Urlaub",
+      "13. Gehalt"
+    ],
+    "foto": "werkstatthalle-zweiwegebagger-1280.webp",
+    "titelPx": 58,
+    "bytes": 148047,
+    "eingabe": "c019a44ecdcca94ea6e16cc4c1311a0b4fecbaa4faabe4128c3e52fe278a335e",
+    "sha256": "e8ad1d7da8673351646d68d371ae0ad840212310c8e5d63e3394a58054ab7405"
+  },
+  "/oberbauschweisser-2/": {
+    "datei": "oberbauschweisser-2.jpg",
+    "breite": 1200,
+    "hoehe": 630,
+    "alt": "Oberbauschweißer (m/w/d) in Nürnberg oder Bochum: 30 Tage Urlaub, 13. Gehalt. Foto: Oberbauschweißer trennt eine Schiene, Funkenflug, Kollegen schauen zu",
+    "titel": "Oberbauschweißer (m/w/d)",
+    "unter": "in Nürnberg oder Bochum",
+    "angaben": [
+      "30 Tage Urlaub",
+      "13. Gehalt"
+    ],
+    "foto": "oberbauschweisser-trennt-schiene-funkenflug-1280.webp",
+    "titelPx": 80,
+    "bytes": 162104,
+    "eingabe": "da314107e97f35a1b26a3f0f256ddb49f731e653141e84992ffb606f13a32795",
+    "sha256": "9a05ef4bb3a55481cda5868ccd93cd73da86761e0894592d754d1f0d046fb631"
+  },
+  "/polier/": {
+    "datei": "polier.jpg",
+    "breite": 1200,
+    "hoehe": 630,
+    "alt": "Polier (m/w/d) in Nürnberg oder Bochum: 30 Tage Urlaub, 13. Gehalt. Foto: Kolonne in Warnkleidung steht am Gleis neben der Maschine, ringsum verschneiter Wald",
+    "titel": "Polier (m/w/d)",
+    "unter": "in Nürnberg oder Bochum",
+    "angaben": [
+      "30 Tage Urlaub",
+      "13. Gehalt"
+    ],
+    "foto": "kolonne-am-gleis-wald-schnee-1280.webp",
+    "titelPx": 84,
+    "bytes": 140636,
+    "eingabe": "db1d6244136a339613c0e3dda22b0c364c495ce54cd572c06c08e77b2dfb267f",
+    "sha256": "5033e5e5d9ad1020f4226606d99e98dcbd05375601728d96cac40f4c3e345c1a"
+  },
+  "/schweissaufsichtsperson/": {
+    "datei": "schweissaufsichtsperson.jpg",
+    "breite": 1200,
+    "hoehe": 630,
+    "alt": "Schweißaufsichtsperson SAP (m/w/d) in Nürnberg: 30 Tage Urlaub, 13. Gehalt. Foto: Drei Mitarbeiter mit Gehörschutz stehen neben einer arbeitenden Gleisbaumaschine",
+    "titel": "Schweißaufsichtsperson SAP (m/w/d)",
+    "unter": "in Nürnberg",
+    "angaben": [
+      "30 Tage Urlaub",
+      "13. Gehalt"
+    ],
+    "foto": "drei-mitarbeiter-gehoerschutz-gleisbaumaschine-1280.webp",
+    "titelPx": 60,
+    "bytes": 172013,
+    "eingabe": "931612cb73953f802f6cbf049e8d36f2903d9559c52d8480cb89b5a39ef29cf8",
+    "sha256": "9f727a530afcb448780cdf05e0892d297fc7ff8dc82da5f921c7756860648799"
+  },
+  "/triebfahrzeugfuehrer/": {
+    "datei": "triebfahrzeugfuehrer.jpg",
+    "breite": 1200,
+    "hoehe": 630,
+    "alt": "Triebfahrzeugführer (m/w/d) in Bochum: 30 Tage Urlaub, 13. Gehalt. Foto: Grüne Diesellok 213 339-5 mit gelben Bauzugwagen im verschneiten Gleis",
+    "titel": "Triebfahrzeugführer (m/w/d)",
+    "unter": "in Bochum",
+    "angaben": [
+      "30 Tage Urlaub",
+      "13. Gehalt"
+    ],
+    "foto": "br-213-diesellok-bauzug-schnee-1280.webp",
+    "titelPx": 74,
+    "bytes": 145606,
+    "eingabe": "285a46c9e91cc34c98d9c35c79b1e49f8b153e009810e53ad34afe442268536b",
+    "sha256": "a79ad26144a7fd18a462c8b72a1fed690a00062b5a8f3b8a4cf433889af8f2dd"
+  }
+}

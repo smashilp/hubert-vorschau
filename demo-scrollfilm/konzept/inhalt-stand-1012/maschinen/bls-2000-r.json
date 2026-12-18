@@ -1,0 +1,122 @@
+{
+  "route": "/maschinen/bls-2000-r/",
+  "kurz": { "satz": "Die BLS 2000 R ist eine Beladestation auf Raupen: Sie verlädt Material in MFS-Einheiten und Bahnwagen, auch unter abgeschalteter Oberleitung. Das Datenblatt nennt 125 KW Leistung und 25,8 t Gesamtgewicht.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Beladestation zum Verladen von Material in MFS-Einheiten"], "quelle": ["jhubert"] },
+  "besonderheiten": {
+    "beschreibung": "Die Beladestation BLS 2000 R ist mit einem Raupenfahrwerk ausgerüstet und verlädt Material in MFS-Einheiten sowie in Bahnwagen, zum Beispiel Fc-Wagen.",
+    "punkte": [
+      "Verladen von Material in MFS-Einheiten, auch unter vorhandener, abgeschalteter Oberleitung",
+      "Schottertrichter zur Aufnahme des Materials",
+      "Hydraulisch absenkbarer Rahmen",
+      "Kettenförderband und hydraulisch ausfahrbares Übergabeförderband",
+      "Ausführung als Raupenfahrzeug"
+    ],
+    "quelle": ["jhubert"]
+  },
+  "einsatz": [
+    {
+      "text": "Die BLS 2000 R ist eine Beladestation. Sie verlädt Material in Materialförder- und Siloeinheiten sowie in Bahnwagen, zum Beispiel Fc-Wagen. Das Datenblatt führt sie als Beladestation für PSS und Schotter, also für das Material der Planumsschutzschicht und für Gleisschotter.",
+      "quelle": [
+        "jhubert",
+        "datenblatt"
+      ]
+    },
+    {
+      "text": "Die Station steht nicht auf Schienen, sondern ist als Raupenfahrzeug ausgeführt. Für den Transport zur Baustelle ist sie 12 m lang, 2,5 m breit und 2,6 m hoch; im Einsatz misst sie 16 m in der Länge und 5,8 m in der Höhe.",
+      "quelle": [
+        "jhubert",
+        "datenblatt"
+      ]
+    },
+    {
+      "text": "Gearbeitet werden kann auch unter einer vorhandenen, abgeschalteten Oberleitung. Hersteller ist laut Datenblatt Plasser & Theurer.",
+      "quelle": [
+        "jhubert",
+        "datenblatt"
+      ]
+    },
+    {
+      "text": "Zum Material: Planumsschutzschichten bestehen bei der Deutschen Bahn in der Regel aus einem Mineralstoffgemisch mit festgelegter Sieblinie, dem Korngemisch KG 1 oder KG 2.",
+      "quelle": [
+        "wiki-pss"
+      ]
+    }
+  ],
+  "arbeitsweise": {
+    "titel": "So werden die Silowagen beladen",
+    "einleitung": [
+      {
+        "text": "Das Datenblatt nennt eine Ladeleistung von 550 m³/h.",
+        "quelle": [
+          "datenblatt"
+        ]
+      }
+    ],
+    "schritte": [
+      {
+        "titel": "Aufstellen",
+        "text": "Die Station fährt mit ihrem Raupenfahrwerk in Schrittgeschwindigkeit an ihren Platz. Der Rahmen lässt sich hydraulisch absenken.",
+        "quelle": [
+          "jhubert",
+          "datenblatt"
+        ]
+      },
+      {
+        "titel": "Aufgeben",
+        "text": "Der Schottertrichter nimmt das Material auf.",
+        "quelle": [
+          "jhubert"
+        ]
+      },
+      {
+        "titel": "Fördern",
+        "text": "Ein Kettenförderband fördert das Material weiter.",
+        "quelle": [
+          "jhubert"
+        ]
+      },
+      {
+        "titel": "Übergeben",
+        "text": "Das hydraulisch ausfahrbare Übergabeförderband übergibt das Material an die Silowagen, etwa in den [MFS 100](/maschinen/mfs-100-bzw-mfs-38/).",
+        "quelle": [
+          "jhubert",
+          "jhubert-maschinenpark"
+        ]
+      },
+      {
+        "titel": "Weiterreichen",
+        "text": "In der Wagenkette läuft das Material über die Bodenbänder von Wagen zu Wagen.",
+        "quelle": [
+          "wiki-mfs"
+        ]
+      }
+    ]
+  },
+  "leistungen": [
+    {
+      "route": "/leistungen/gleistiefbau/",
+      "text": "Zum Gleistiefbau gehört der Einbau von Schutzschichten sowie der Aus- und Einbau von Erdstoffen. Die BLS 2000 R ist laut Datenblatt eine Beladestation für PSS und Schotter.",
+      "quelle": [
+        "jhubert-leistungen",
+        "datenblatt"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Wie werden MFS-Wagen beladen?",
+      "antwort": "Über eine Beladestation: Das Material wird in den Trichter gegeben, ein Kettenförderband und ein ausfahrbares Übergabeförderband bringen es in den Silowagen. Dort reichen die Bodenbänder es von Wagen zu Wagen weiter.",
+      "quelle": [
+        "jhubert",
+        "wiki-mfs"
+      ]
+    },
+    {
+      "frage": "Kann die BLS 2000 R unter Oberleitung arbeiten?",
+      "antwort": "Ja, nach Angaben von Joseph Hubert auch unter vorhandener, abgeschalteter Oberleitung.",
+      "quelle": [
+        "jhubert"
+      ]
+    }
+  ]
+}

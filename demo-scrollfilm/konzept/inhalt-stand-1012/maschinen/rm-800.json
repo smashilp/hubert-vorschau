@@ -1,0 +1,46 @@
+{
+  "route": "/maschinen/rm-800/",
+  "kurz": { "satz": "Die RM 800 ist eine Hochleistungsbettungsreinigungsmaschine für Gleise mit zwei Siebanlagen. Das Datenblatt nennt 1366 KW Leistung, 281 t Gesamtgewicht und 76,41 m Länge über Puffer.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Hochleistungsbettungsreinigungsmaschine für Gleise"], "quelle": ["jhubert"] },
+  "besonderheiten": {
+    "beschreibung": "Hochleistungsbettungsreinigungsmaschine für Gleise mit einer vollhydraulischen, in der Räumbreite verstellbaren Aushubkette und zwei Siebanlagen.",
+    "punkte": [
+      "Siebwagen mit zwei getrennten Exzenterschwingsieben und einziehbarem Abraumverladeförderband vorn, Kabine mit Führerstand",
+      "Hydraulischer Überhöhungsausgleich im Bogen",
+      "Das vordere vierachsige Drehgestell ist in Längsrichtung verschiebbar, damit der angehobene Gleisrost eine sanfte Biegelinie hat",
+      "Aushubwagen mit leistungsstarker Räumkette, Räumbreite stufenlos bis 5.300 mm",
+      "Förderanlagen für den Transport des Aushubmaterials",
+      "Förderbänder, Pufferspeicher und Verteilvorrichtungen für den gereinigten Schotter",
+      "Verdichteinrichtung für den gereinigten Schotter",
+      "Kabinen bei der Räumkette und bei den Einschottervorrichtungen mit guter Sicht auf die Arbeitsbereiche",
+      "Antriebswagen mit Motoren und Hydraulikanlage für die gesamte Maschine",
+      "Messanhänger mit Ladefläche, Kraftstofftank und Kabine für Überstellfahrten",
+      "Mess- und Steuereinrichtungen für Räumtiefe, Planumsneigung, Gleisabsenkung und gegenseitige Höhenlage des gereinigten Gleises"
+    ],
+    "quelle": ["jhubert"]
+  },
+  "einsatz": [
+    { "text": "Die RM 800 reinigt das Schotterbett eines Gleises. Sie fährt dabei auf dem Gleis, das sie bearbeitet. Eine Bettungsreinigung wird fällig, wenn der Schotter so verschmutzt ist, dass Wasser nicht mehr abfließt; als Maßstab gilt häufig ein Feinkornanteil von 30 Prozent oder mehr.", "quelle": ["wiki-bettungsreinigung"] },
+    { "text": "Die Maschine hat zwei Siebanlagen und eine Räumkette, deren Breite sich stufenlos bis 5.300 mm verstellen lässt. Laut Hersteller waren die Maschinen der RM 800-Serie die ersten mit zwei Sieben.", "quelle": ["jhubert", "pt-rm800"] },
+    { "text": "Laut Datenblatt wurde sie 1989 von Plasser & Theurer gebaut, ist 76,41 m lang, wiegt 281 t und fährt aus eigener Kraft bis zu 90 km/h.", "quelle": ["datenblatt"] },
+    { "text": "In der Regel wird die Bettungsreinigung zusammen mit einem Umbau von Gleisen oder Weichen ausgeführt.", "quelle": ["wiki-bettungsreinigung"] }
+  ],
+  "arbeitsweise": {
+    "titel": "So arbeitet die RM 800",
+    "schritte": [
+      { "titel": "Gleis anheben", "text": "Das vordere vierachsige Drehgestell lässt sich in Längsrichtung verschieben. So biegt sich der angehobene Gleisrost in einer sanften Linie.", "quelle": ["jhubert"] },
+      { "titel": "Räumen", "text": "Die Räumkette hebt den Schotter unter dem Gleis aus. Kabinen an der Räumkette und an den Einschottervorrichtungen geben gute Sicht auf die Arbeitsbereiche.", "quelle": ["jhubert"] },
+      { "titel": "Sieben", "text": "Im Siebwagen arbeiten zwei getrennte Exzenterschwingsiebe. Im Bogen gleicht die Hydraulik die Überhöhung aus.", "quelle": ["jhubert"] },
+      { "titel": "Abraum verladen", "text": "Der Abraum geht über das einziehbare Abraumverladeförderband nach vorn in die Silowagen.", "quelle": ["jhubert", "wiki-bettungsreinigung"] },
+      { "titel": "Einschottern und verdichten", "text": "Förderbänder, Pufferspeicher und Verteilvorrichtungen bringen den gereinigten Schotter zurück. Eine Verdichteinrichtung verdichtet ihn.", "quelle": ["jhubert"] },
+      { "titel": "Messen", "text": "Mess- und Steuereinrichtungen erfassen Räumtiefe, Planumsneigung, Gleisabsenkung und die Höhenlage des gereinigten Gleises.", "quelle": ["jhubert"] }
+    ]
+  },
+  "leistungen": [
+    { "route": "/leistungen/gleisbau/", "text": "Maschinelle Bettungsreinigung und -erneuerung im Fließbandverfahren steht auf der Leistungsseite Gleisbau an erster Stelle.", "quelle": ["jhubert-leistungen"] }
+  ],
+  "fragen": [
+    { "frage": "Was unterscheidet RM 800 und RM 800 Super 3S?", "antwort": "Die RM 800 hat zwei Siebanlagen, die [RM 800 Super 3S](/maschinen/rm-800-super-3s/) drei. Laut den Datenblättern ist die RM 800 76,41 m lang und 281 t schwer, die Super 3S 110 m und 394,98 t. Die Räumkapazität ist in beiden Datenblättern mit höchstens 800 m³/h angegeben.", "quelle": ["jhubert", "datenblatt", "jhubert-maschinenpark"] },
+    { "frage": "Wie funktioniert die Bettungsreinigung im Fließbandverfahren?", "antwort": "Im Fließverfahren ist der Umbau in einzelne Arbeitsschritte geteilt, die nacheinander ablaufen, während sich die Arbeitsstelle stetig fortbewegt. Bei der Bettungsreinigung heißt das: Gleis anheben, Schotter ausheben, sieben, Abraum abtransportieren, gereinigten Schotter verteilen und planieren, Gleis absenken.", "quelle": ["wiki-gleisbaumaschine", "wiki-bettungsreinigung"] }
+  ]
+}

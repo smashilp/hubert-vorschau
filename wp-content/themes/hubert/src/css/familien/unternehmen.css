@@ -1,0 +1,1890 @@
+/* Familie „Unternehmen“ (T-011, Ausbau T-019): Unternehmen, Karriere, Stellen, Kontakt,
+   Downloads und 404. Wird von unterseiten.css vor dessen eigenen Regeln
+   eingebunden; wo eine Grundregel überschrieben wird, steht deshalb „.lese“ davor.
+   Bewegung nur mit transform und opacity. Jeder verdeckte Ausgangszustand gilt
+   erst, wenn das zugehörige Skript bereit ist (Klasse „…-bereit“), und nur ohne
+   „Bewegung reduzieren“. Ohne JavaScript steht alles sichtbar da. */
+
+/* ---------- Gezeichnetes Gleis (Zeitstrahl, Stationen, 404) ---------- */
+
+.gleis-huelle {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.gleis-svg {
+  display: block;
+}
+
+.gleis-svg__schiene {
+  fill: var(--tinte);
+}
+
+.gleis-svg__schwelle {
+  fill: var(--linie-hell);
+}
+
+.abschnitt--dunkel .gleis-svg__schiene {
+  fill: var(--text);
+}
+
+.abschnitt--dunkel .gleis-svg__schwelle {
+  fill: #565b63;
+}
+
+/* Zeichenspitze: nur sichtbar, solange ein Skript das Gleis zeichnet. */
+.gleis-kopf {
+  display: none;
+  position: absolute;
+  background: var(--magenta);
+}
+
+/* ---------- Unternehmen: Zeitstrahl an der Gleislinie ---------- */
+
+:where(.unterseite--company) .strecke {
+  --gleis-breite: 44px;
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+}
+
+:where(.unterseite--company) .strecke__gleis {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--gleis-breite);
+  overflow: hidden;
+}
+
+:where(.unterseite--company) .strecke .gleis-kopf {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+}
+
+.strecke__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* „.lese“ davor: Die Grundregel begrenzt Listenpunkte auf Lesebreite, der Halt trägt aber Jahr, Gleis und Text. */
+.lese .strecke__halt {
+  position: relative;
+  max-width: none;
+  padding: 0 0 2.75rem calc(var(--gleis-breite) + 1.25rem);
+}
+
+.lese .strecke__halt:last-child {
+  padding-bottom: 1rem;
+}
+
+/* Haltmarke quer über beide Schienen. */
+.strecke__halt::before {
+  content: "";
+  position: absolute;
+  top: 0.7rem;
+  left: 0;
+  width: var(--gleis-breite);
+  height: 10px;
+  background: var(--magenta);
+  transform-origin: 0 50%;
+}
+
+.lese .strecke__jahr {
+  max-width: none;
+  font-family: var(--schrift-display);
+  font-size: clamp(2.75rem, 12vw, 4rem);
+  font-weight: 700;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.lese .strecke__jahr--wort {
+  font-size: clamp(1.5rem, 6vw, 1.875rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.strecke__ereignis {
+  margin-top: 0.6rem;
+}
+
+.strecke__ereignis > * + * {
+  margin-top: 0.6rem;
+}
+
+.lese .strecke__titel {
+  margin-top: 0;
+}
+
+:where(.unterseite--company) .lese .strecke + * {
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 1000px) {
+  /* Jahreszahl links der Linie, Ereignis rechts davon. */
+  :where(.unterseite--company) .strecke {
+    --jahr-spalte: 10.5rem;
+  }
+
+  :where(.unterseite--company) .strecke__gleis,
+  .strecke__halt::before {
+    left: calc(var(--jahr-spalte) + 1.5rem);
+  }
+
+  .lese .strecke__halt {
+    display: grid;
+    grid-template-columns: var(--jahr-spalte) minmax(0, 1fr);
+    column-gap: calc(var(--gleis-breite) + 3rem);
+    align-items: start;
+    padding: 0 0 3.5rem;
+  }
+
+  .lese .strecke__jahr {
+    font-size: clamp(3rem, 4.4vw, 4.25rem);
+    text-align: right;
+  }
+
+  .lese .strecke__jahr--wort {
+    font-size: 1.5rem;
+    line-height: 1.05;
+  }
+
+  .strecke__ereignis {
+    margin-top: 0.35rem;
+  }
+}
+
+/* ---------- Unternehmen: Standorte als Stationen ---------- */
+
+.stationen {
+  --gleis-breite: 44px;
+  position: relative;
+  padding-top: calc(var(--gleis-breite) + 1.75rem);
+}
+
+.stationen__gleis {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--gleis-breite);
+  overflow: hidden;
+}
+
+.stationen .gleis-svg--senkrecht {
+  display: none;
+}
+
+.stationen .gleis-kopf {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 6px;
+}
+
+.stationen__liste {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.station {
+  position: relative;
+}
+
+/* Stationsmarke quer über dem Gleis, genau über dem Schild. */
+.station__marke {
+  position: absolute;
+  top: calc(-1 * (var(--gleis-breite) + 1.75rem));
+  left: 0;
+  width: 14px;
+  height: var(--gleis-breite);
+  background: var(--magenta);
+  transform-origin: 50% 0;
+}
+
+.lese .station .standort__name {
+  margin-top: 0;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  /* Handy: die Strecke läuft senkrecht, die Stationen stehen untereinander. */
+  .stationen {
+    padding-top: 0;
+    padding-left: calc(var(--gleis-breite) + 1.25rem);
+  }
+
+  .stationen__gleis {
+    right: auto;
+    bottom: 0;
+    width: var(--gleis-breite);
+    height: auto;
+  }
+
+  .stationen .gleis-svg--senkrecht {
+    display: block;
+  }
+
+  .stationen .gleis-svg--waagrecht {
+    display: none;
+  }
+
+  .stationen .gleis-kopf {
+    top: auto;
+    left: 0;
+    width: auto;
+    height: 6px;
+  }
+
+  .stationen__liste {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .station__marke {
+    top: 0.6rem;
+    left: calc(-1 * (var(--gleis-breite) + 1.25rem));
+    width: var(--gleis-breite);
+    height: 12px;
+    transform-origin: 0 50%;
+  }
+}
+
+/* ---------- Karriere: Team-Fächer ---------- */
+
+.faecher {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faecher__bild {
+  display: block;
+  overflow: hidden;
+  border: 6px solid var(--weiss);
+  background: var(--anthrazit-hell);
+}
+
+.faecher__bild img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+@media (max-width: 767px) {
+  /* Handy: Fotofolge, abwechselnd nach links und rechts gerückt. */
+  .faecher {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .faecher__karte:nth-child(odd) {
+    margin-right: 12%;
+  }
+
+  .faecher__karte:nth-child(even) {
+    margin-left: 12%;
+  }
+}
+
+/* Stapel und Fächer: nur mit Skript und nur neben- statt untereinander. */
+.faecher-bereit:not(.faecher--folge) {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0;
+  padding: 2.5rem 0 3.5rem;
+}
+
+.faecher-bereit:not(.faecher--folge) .faecher__karte {
+  position: relative;
+  grid-area: 1 / 1;
+  width: min(40%, 24rem);
+}
+
+.faecher-bereit:not(.faecher--folge) .faecher__karte:nth-child(2) {
+  z-index: 1;
+}
+
+.faecher-bereit:not(.faecher--folge) .faecher__karte:hover,
+.faecher-bereit:not(.faecher--folge) .faecher__karte:focus-within {
+  z-index: 2;
+}
+
+.faecher-bereit:not(.faecher--folge) .faecher__karte.ist-gewaehlt {
+  z-index: 3;
+}
+
+.faecher-bereit:not(.faecher--folge) .faecher__bild {
+  box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: transform 260ms var(--weich);
+}
+
+.faecher-bereit:not(.faecher--folge) .faecher__karte:hover .faecher__bild,
+.faecher-bereit:not(.faecher--folge) .faecher__bild:focus-visible {
+  transform: translateY(-5%);
+}
+
+.faecher-bereit:not(.faecher--folge) .faecher__karte.ist-gewaehlt .faecher__bild {
+  transform: translateY(-9%) scale(1.14);
+}
+
+/* ---------- Karriere: Vorteile ---------- */
+
+.vorteile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem 3rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vorteil {
+  position: relative;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--linie-hell);
+}
+
+/* Magenta-Linie, die sich über die graue zieht. */
+.vorteil::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--magenta);
+  transform-origin: 0 50%;
+}
+
+.vorteil > * + * {
+  margin-top: 0.6rem;
+}
+
+.lese .vorteil__titel {
+  margin-top: 0;
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+@media (min-width: 700px) {
+  .vorteile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@keyframes linie-zeichnen {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- Karriere: offene Stellen als Abfahrtstafel (T-019) ---------- */
+
+.abfahrt {
+  --tafel: #0b0d10;
+  --feld: #1b1f25;
+  --klappen-takt: 90ms;
+  padding: clamp(0.5rem, 1.6vw, 1.25rem);
+  border-radius: var(--ecke);
+  background: var(--tafel);
+  color: var(--text);
+}
+
+.abfahrt__kopf {
+  display: none;
+}
+
+.lese .abfahrt .stellenkarten {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Eine Zeile der Tafel. Die Karte der Startseite (hubert.css) wird hier zur Zeile. */
+.lese .abfahrt .stellenkarten .stelle {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  max-width: none;
+  min-height: 0;
+  padding: 0.85rem 0.6rem;
+  border-left: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.lese .abfahrt .stellenkarten .stelle + .stelle {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.abfahrt .stelle::before,
+.abfahrt .stelle::after {
+  content: none;
+}
+
+.stelle__foto {
+  display: block;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--feld);
+}
+
+.stelle__foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lese .abfahrt .stelle__titel {
+  margin-top: 0;
+  font-family: var(--schrift-display);
+  font-size: clamp(1.25rem, 1.75vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  text-transform: uppercase;
+  hyphens: auto;
+  hyphenate-limit-chars: 14 6 6;
+}
+
+.abfahrt .stelle__titel span {
+  display: inline;
+  margin: 0;
+  font-family: var(--schrift-text);
+  font-size: 0.875rem;
+  font-weight: 400;
+  text-transform: none;
+}
+
+/* Den Fokus zeigt der Rahmen um die ganze Zeile (hubert.css). */
+.lese .abfahrt .stelle__link:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.stelle__angaben {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.stelle__angabe:last-child {
+  grid-column: 1 / -1;
+}
+
+.stelle__angabe dt {
+  margin-bottom: 0.2rem;
+  color: var(--text-leise);
+  font-size: 0.8125rem;
+}
+
+.lese .stelle__angabe dd {
+  max-width: none;
+  margin: 0;
+}
+
+/* Ein Feld der Fallblattanzeige: dunkle Platte mit Naht in der Mitte. */
+.klappe {
+  display: block;
+  perspective: 32rem;
+}
+
+.klappe__text {
+  position: relative;
+  display: block;
+  padding: 0.45rem 0.6rem;
+  border-radius: 3px;
+  background: var(--feld);
+  font-family: var(--schrift-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  transform-origin: 50% 0;
+  backface-visibility: hidden;
+}
+
+/* Lichtkante oben wie an der Achse eines Fallblatts; die Schrift bleibt frei. */
+.klappe__text::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 3px 3px 0 0;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.lese .abfahrt .stelle__bewerben {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 0;
+  padding: 0.25rem 1rem;
+  border: 2px solid var(--magenta);
+  border-radius: var(--ecke);
+  color: var(--weiss);
+  text-decoration: none;
+  transition: background-color 160ms var(--weich);
+}
+
+.lese .abfahrt .stelle__bewerben:hover {
+  background-color: var(--magenta);
+}
+
+/* Überfahren: Die Zeile unter dem Zeiger hebt sich leicht ab. */
+.lese .abfahrt .stellenkarten .stelle:hover,
+.lese .abfahrt .stellenkarten .stelle:focus-within {
+  background-color: var(--feld);
+  color: inherit;
+}
+
+.lese .abschnitt--dunkel .abfahrt + .hinweis {
+  margin-top: 1.5rem;
+  color: var(--text-leise);
+}
+
+@media (min-width: 1000px) {
+  .abfahrt__kopf,
+  .lese .abfahrt .stellenkarten .stelle {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 2.1fr) minmax(0, 1.2fr) minmax(0, 1.45fr) minmax(0, 0.75fr) 6.5rem;
+    gap: 0.6rem 0.75rem;
+  }
+
+  .lese .abfahrt__kopf {
+    max-width: none;
+    margin: 0;
+    padding: 0.25rem 0.6rem 0.6rem;
+    color: var(--text-leise);
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .abfahrt__kopf span:first-child {
+    grid-column: 1 / 3;
+  }
+
+  /* Die drei Felder stehen direkt in den Spalten der Zeile. */
+  .stelle__angaben {
+    display: contents;
+  }
+
+  .stelle__angabe:last-child {
+    grid-column: auto;
+  }
+
+  /* Die Spaltenköpfe der Tafel nennen die Felder; für Vorleser bleiben die Bezeichnungen. */
+  .stelle__angabe dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .lese .abfahrt .stelle__bewerben {
+    grid-column: auto;
+    justify-self: end;
+  }
+}
+
+/* ---------- Ausbau T-019: Leitsatz, Themen, Ablauf, Länder, Quellen ---------- */
+
+.lese .leitsatz {
+  max-width: 28ch;
+  padding-bottom: 0.15em;
+  color: var(--magenta-dunkel);
+  font-family: var(--schrift-akzent);
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.leitsatz__kopf {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--tinte-leise);
+  font-family: var(--schrift-text);
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.themen,
+.ablauf,
+.anfahrt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 2.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lese .thema,
+.lese .ablauf__schritt,
+.lese .anfahrt__ort {
+  max-width: none;
+  padding-top: 1.1rem;
+  border-top: 3px solid var(--tinte);
+}
+
+.abschnitt--dunkel .thema,
+.abschnitt--dunkel .ablauf__schritt {
+  border-top-color: var(--text);
+}
+
+.thema > * + *,
+.ablauf__schritt > * + *,
+.anfahrt__ort > * + * {
+  margin-top: 0.6rem;
+}
+
+.lese .thema__titel,
+.lese .ablauf__titel,
+.lese .anfahrt__name {
+  margin-top: 0;
+  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.ablauf {
+  counter-reset: schritt;
+}
+
+.ablauf__schritt {
+  counter-increment: schritt;
+}
+
+.ablauf__titel::before {
+  content: counter(schritt, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--magenta-dunkel);
+  font-size: clamp(2.5rem, 4vw, 3.25rem);
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.anfahrt__sprung {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 760px) {
+  .themen,
+  .ablauf,
+  .anfahrt {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+}
+
+/* Länderliste: zehn Namen als ruhiges Raster, keine Punkte. */
+.lese .laender {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--linie-hell);
+}
+
+.lese .laender li {
+  max-width: none;
+  margin: 0;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--linie-hell);
+  font-family: var(--schrift-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+  .lese .laender {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.quellen summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lese .quellen ul {
+  margin-top: 0.75rem;
+  padding-left: 1.2rem;
+}
+
+.lese .quellen li {
+  font-size: 0.9375rem;
+}
+
+.quellen__ort {
+  color: var(--tinte-leise);
+}
+
+.lese .quellen p {
+  margin-top: 0.9rem;
+  font-size: 0.9375rem;
+}
+
+/* ---------- Unternehmen: Jahresanzeige am Zeitstrahl (T-019) ---------- */
+
+/* Sichtbar nur, solange das Skript den Zeitstrahl führt, und nur neben dem Text (Desktop). */
+.strecke__anzeige {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  :where(.unterseite--company) .strecke-bereit {
+    display: grid;
+  }
+
+  :where(.unterseite--company) .strecke-bereit .strecke__liste,
+  .strecke-bereit .strecke__anzeige {
+    grid-area: 1 / 1;
+  }
+
+  /* Die Anzeige steht in der Jahresspalte links vom Gleis; die Jahreszahlen der Halte laufen unter ihr durch. */
+  .lese .strecke-bereit .strecke__anzeige {
+    position: sticky;
+    top: var(--kopf-hoehe);
+    z-index: 1;
+    display: grid;
+    gap: 0.35rem;
+    align-self: start;
+    justify-self: start;
+    width: var(--jahr-spalte);
+    max-width: none;
+    padding: 0.9rem 0.75rem 0.75rem;
+    border-top: 6px solid var(--magenta);
+    background: var(--anthrazit);
+    color: var(--text);
+    text-align: right;
+  }
+
+  .strecke__anzeige-jahr {
+    display: block;
+    font-family: var(--schrift-display);
+    font-size: 3.25rem;
+    font-weight: 700;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .strecke__anzeige--wort .strecke__anzeige-jahr {
+    font-size: 1.25rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+    hyphens: auto;
+  }
+
+  .strecke__anzeige-stand {
+    color: var(--text-leise);
+    font-size: 0.8125rem;
+  }
+}
+
+/* ---------- Unternehmen und Kontakt: Linie Nürnberg–Bochum (T-019) ---------- */
+
+/* Die Hülle des Gleises fährt beim Zeichnen aus dem Feld; die Figur schneidet sie ab. */
+.lese .landlinie {
+  max-width: none;
+  margin: 2.5rem 0;
+  padding-top: 3.25rem;
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* Das Feld ist so breit und hoch wie der Abstand der beiden Städte; die Namen stehen außerhalb. */
+.landlinie__feld {
+  --dicke: 0.55;
+  position: relative;
+  width: min(100% - 10rem, 30rem);
+  aspect-ratio: var(--seiten);
+  margin: 0 auto 3.5rem;
+}
+
+.landlinie__spur {
+  position: absolute;
+  right: 0;
+  bottom: -22px;
+  width: var(--laenge);
+  height: 44px;
+  transform: rotate(var(--winkel)) scaleY(var(--dicke));
+  transform-origin: 100% 50%;
+}
+
+.landlinie__ort {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.landlinie__ort--nuernberg {
+  right: 0;
+  bottom: 0;
+}
+
+.landlinie__ort--bochum {
+  top: 0;
+  left: 0;
+}
+
+.landlinie__ort--fuerth {
+  right: var(--fuerth-x);
+  bottom: var(--fuerth-y);
+}
+
+.landlinie__punkt {
+  position: absolute;
+  top: -0.5rem;
+  left: -0.5rem;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--weiss);
+  border-radius: 50%;
+  background: var(--magenta);
+}
+
+.landlinie__ort--fuerth .landlinie__punkt {
+  top: -0.3rem;
+  left: -0.3rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-width: 2px;
+}
+
+.landlinie__name {
+  position: absolute;
+  font-family: var(--schrift-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.landlinie__ort--nuernberg .landlinie__name {
+  top: 0.9rem;
+  right: -1rem;
+}
+
+.landlinie__ort--bochum .landlinie__name {
+  bottom: 0.9rem;
+  left: -1rem;
+}
+
+.landlinie__ort--fuerth .landlinie__name {
+  bottom: 0.7rem;
+  left: 0.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Nordmarke oben rechts im Feld. */
+.landlinie__nord {
+  position: absolute;
+  top: -1.5rem;
+  right: -3.5rem;
+  padding-top: 1.6rem;
+  color: var(--tinte-leise);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.landlinie__nord::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 1.3rem;
+  margin-left: -1px;
+  background: currentColor;
+}
+
+.abschnitt--dunkel .landlinie__nord {
+  color: var(--text-leise);
+}
+
+.lese .landlinie__text {
+  max-width: 62ch;
+  color: var(--tinte-leise);
+  font-size: 0.9375rem;
+}
+
+.lese .abschnitt--dunkel .landlinie__text {
+  color: var(--text-leise);
+}
+
+@media (min-width: 760px) {
+  .landlinie__feld {
+    --dicke: 0.8;
+    margin-bottom: 4rem;
+  }
+}
+
+/* ---------- Stellenseiten: Schichtfolge als Tagesuhr (T-019) ---------- */
+
+.tagesuhr {
+  --uhr: 3.5rem;
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* Die Uhr bleibt beim Lesen der Schritte stehen (auch ohne JavaScript).
+   Handy: als Leiste über die ganze Breite unter der Kopfleiste, damit kein Text unter ihr durchscheint. */
+.tagesuhr__uhr {
+  position: sticky;
+  top: var(--kopf-hoehe);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin: 0 calc(-1 * var(--rand));
+  padding: 0.5rem var(--rand);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--anthrazit);
+}
+
+.tagesuhr__blatt {
+  position: relative;
+  flex: none;
+  width: var(--uhr);
+  aspect-ratio: 1;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+}
+
+.tagesuhr__marke {
+  position: absolute;
+  inset: 0;
+  transform: rotate(calc(var(--lage) * 360deg / var(--schritte)));
+}
+
+.tagesuhr__marke::before {
+  content: "";
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  width: 3px;
+  height: 16%;
+  margin-left: -1.5px;
+  background: var(--magenta);
+}
+
+.tagesuhr__zeiger {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: 3px;
+  height: 34%;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--text);
+  transform-origin: 50% 100%;
+}
+
+.tagesuhr__achse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--magenta);
+  transform: translate(-50%, -50%);
+}
+
+.lese .tagesuhr__stand {
+  max-width: none;
+  margin: 0;
+  font-family: var(--schrift-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tagesuhr__schritte {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lese .tagesuhr__schritt {
+  position: relative;
+  max-width: none;
+  margin: 0;
+  padding: 1.5rem 0 1.5rem 3.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Magenta-Marke am aktuellen Schritt. */
+.tagesuhr__schritt::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 2.5rem;
+  height: 4px;
+  background: var(--magenta);
+  transform-origin: 0 50%;
+}
+
+.tagesuhr__nr {
+  position: absolute;
+  top: 1.4rem;
+  left: 0;
+  color: var(--text);
+  font-family: var(--schrift-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.lese .tagesuhr__titel {
+  margin-top: 0;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.tagesuhr__schritt > p {
+  margin-top: 0.5rem;
+}
+
+/* Handy: Die Uhr-Leiste klebt unter der Kopfleiste; angesprungene und fokussierte Ziele bleiben darunter sichtbar. */
+@media (max-width: 899px) {
+  html:has(.tagesuhr) {
+    scroll-padding-top: calc(var(--kopf-hoehe) + 5.5rem);
+  }
+}
+
+@media (min-width: 900px) {
+  .tagesuhr {
+    --uhr: 11rem;
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    gap: 0 2.5rem;
+    align-items: start;
+  }
+
+  .tagesuhr__uhr {
+    top: calc(var(--kopf-hoehe) + 14vh);
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1rem;
+    justify-self: center;
+    margin: 0;
+    padding: 0;
+    border-bottom: 0;
+    background: none;
+  }
+
+  .tagesuhr__blatt {
+    border-width: 3px;
+  }
+
+  .tagesuhr__marke::before,
+  .tagesuhr__zeiger {
+    width: 5px;
+    margin-left: -2.5px;
+  }
+
+  .lese .tagesuhr__stand {
+    font-size: 1.75rem;
+  }
+
+  .tagesuhr__schritte {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /* Jeder Schritt bekommt Raum, damit die Uhr beim Scrollen Schritt für Schritt weiterspringt. */
+  .lese .tagesuhr__schritt {
+    min-height: clamp(9rem, 24vh, 14rem);
+    padding-top: 1.75rem;
+  }
+
+  .tagesuhr__nr {
+    top: 1.65rem;
+  }
+}
+
+/* ---------- Downloads: Datenblätter als Halte an einem Gleis (T-019) ---------- */
+
+.ablage {
+  --gleis-breite: 44px;
+  position: relative;
+}
+
+.ablage__gleis {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--gleis-breite);
+  overflow: hidden;
+}
+
+.ablage .gleis-kopf {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+}
+
+.ablage__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lese .ablage__halt {
+  position: relative;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 2.5rem calc(var(--gleis-breite) + 1.25rem);
+}
+
+.lese .ablage__halt:last-child {
+  padding-bottom: 0.5rem;
+}
+
+.ablage__halt::before {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: 0;
+  width: var(--gleis-breite);
+  height: 10px;
+  background: var(--magenta);
+  transform-origin: 0 50%;
+}
+
+.lese .ablage .dateien__gruppe {
+  margin-top: 0;
+}
+
+.ablage .dateien__gruppe a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+
+.ablage__zahl {
+  margin-left: 0.5rem;
+  color: var(--tinte-leise);
+  font-family: var(--schrift-text);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* ---------- Stellenseiten: Fortschrittsleiste und fest stehendes „Jetzt bewerben“ ---------- */
+
+.lesefortschritt {
+  display: none;
+  position: fixed;
+  top: var(--kopf-hoehe);
+  right: 0;
+  left: 0;
+  z-index: 19;
+  height: 4px;
+  pointer-events: none;
+}
+
+.lesefortschritt-bereit {
+  display: block;
+}
+
+.lesefortschritt__balken {
+  display: block;
+  height: 100%;
+  background: var(--magenta);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* Der fest stehende Knopf verdeckt kein fokussiertes Ziel am unteren Rand. */
+html:has(.bewerbeleiste) {
+  scroll-padding-bottom: 6rem;
+}
+
+.bewerbeleiste {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.6rem var(--rand);
+  padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+  border-top: 3px solid var(--magenta);
+  background: var(--nacht);
+  color: var(--weiss);
+}
+
+.bewerbeleiste__stelle {
+  min-width: 0;
+  font-family: var(--schrift-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.bewerbeleiste .knopf {
+  flex: none;
+}
+
+.lese .bewerbeleiste :focus-visible {
+  outline-color: var(--weiss);
+  box-shadow: 0 0 0 8px var(--nacht);
+}
+
+.bewerbeleiste.ist-weg {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (max-width: 479px) {
+  /* Schmale Handys: nur der Knopf, damit die Leiste niedrig bleibt (die Stelle steht in der Überschrift). */
+  .bewerbeleiste__stelle {
+    display: none;
+  }
+
+  .bewerbeleiste .knopf {
+    flex: 1 1 auto;
+  }
+}
+
+@media (min-width: 768px) {
+  /* Ab Tablet: kompakt am rechten Rand statt über die ganze Breite. */
+  .bewerbeleiste {
+    bottom: 1.25rem;
+    width: fit-content;
+    max-width: 30rem;
+    margin: 0 var(--rand) 1.25rem auto;
+    padding: 0.6rem 0.6rem 0.6rem 1.25rem;
+    border-top: 0;
+    border-left: 4px solid var(--magenta);
+  }
+}
+
+/* ---------- Kontakt: Standortkarten mit Signal ---------- */
+
+.lese .standorte--signale {
+  gap: 1.25rem;
+}
+
+.standort--signal {
+  position: relative;
+  padding: 0 1.25rem 1.25rem;
+  background: var(--papier);
+  box-shadow: inset 4px 0 0 var(--linie-hell);
+}
+
+/* Magenta-Kante, die mit dem Signal angeht. */
+.standort--signal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: 4px;
+  background: var(--magenta);
+  transform-origin: 50% 0;
+}
+
+.lese .standort--signal .bild {
+  margin: 0 -1.25rem;
+  aspect-ratio: 4 / 3;
+}
+
+.standort--signal .bild__maske,
+.standort--signal .bild img {
+  height: 100%;
+}
+
+.standort--signal .bild img {
+  object-fit: cover;
+}
+
+/* Signal: dunkles Gehäuse, darin das Licht. */
+.signal {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--nacht);
+}
+
+.signal::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #565b63;
+}
+
+.signal__licht {
+  grid-area: 1 / 1;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--magenta);
+}
+
+.signal__ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--magenta);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+@keyframes signal-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+/* Formular: das Feld in Arbeit ist klar zu erkennen. */
+.lese .formular__feld:focus-within label {
+  color: var(--magenta-dunkel);
+}
+
+.lese .formular input:focus-visible,
+.lese .formular textarea:focus-visible {
+  border-color: var(--magenta);
+}
+
+/* ---------- Downloads: Zeilen mit Dateityp und Größe ---------- */
+
+.lese .dateien__gruppe {
+  margin-top: 2.5rem;
+  color: var(--tinte-leise);
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.lese .dateien__gruppe:first-child {
+  margin-top: 0;
+}
+
+.lese .dateien__gruppe + .dateien {
+  margin-top: 0.5rem;
+}
+
+.lese .dateien__zeile {
+  position: relative;
+  gap: 0 1.5rem;
+  padding: 0.25rem 0.75rem 0.25rem 1rem;
+  transition: background-color 160ms var(--weich);
+}
+
+.dateien__zeile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: var(--magenta);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 180ms var(--weich);
+}
+
+.dateien__zeile:hover,
+.dateien__zeile:focus-within {
+  background: var(--papier);
+}
+
+.abschnitt--papier .dateien__zeile:hover,
+.abschnitt--papier .dateien__zeile:focus-within {
+  background: var(--weiss);
+}
+
+.dateien__zeile:hover::before,
+.dateien__zeile:focus-within::before {
+  transform: none;
+}
+
+.lese .datei--zeile {
+  flex: 1 1 16rem;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  min-height: 3rem;
+  text-decoration: none;
+}
+
+.datei__name {
+  text-decoration: underline;
+  text-decoration-color: var(--magenta);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+.datei--zeile:hover .datei__name {
+  text-decoration-thickness: 3px;
+}
+
+.datei__angabe {
+  flex: none;
+  color: var(--tinte-leise);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- 404: das Gleis endet am Prellbock ---------- */
+
+.gleisende {
+  display: flex;
+  align-items: center;
+  max-width: 34rem;
+  margin-top: 2rem;
+}
+
+.gleisende__gleis {
+  position: relative;
+  flex: 1 1 auto;
+  height: 44px;
+  overflow: hidden;
+}
+
+.gleisende__bock {
+  flex: none;
+}
+
+.gleisende__puffer {
+  fill: var(--tinte);
+}
+
+.gleisende__bohle {
+  fill: var(--weiss);
+  stroke: var(--tinte);
+  stroke-width: 2;
+}
+
+.gleisende__warnfeld {
+  fill: var(--magenta);
+}
+
+@keyframes gleis-huelle-quer {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes gleis-raster-quer {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes prellbock-anschlag {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  35% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes klappe-um {
+  0% {
+    opacity: 0;
+    transform: rotateX(-90deg);
+  }
+
+  55% {
+    opacity: 1;
+    transform: rotateX(14deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Bewegung (nur ohne „Bewegung reduzieren“) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* T-019 Abfahrtstafel: Die Felder einer Zeile klappen nacheinander um. */
+  .abfahrt-bereit [data-abfahrt-zeile]:not(.ist-da) .klappe__text {
+    opacity: 0;
+  }
+
+  .abfahrt-bereit [data-abfahrt-zeile].ist-da:not(.ist-sofort) .klappe__text {
+    animation: klappe-um 520ms var(--weich) calc(var(--k, 0) * var(--klappen-takt)) both;
+  }
+
+  /* T-019 Tagesuhr: Der aktuelle Schritt tritt hervor, gelesene bleiben heller als kommende. */
+  .tagesuhr-bereit [data-uhr-schritt] {
+    opacity: 0.58;
+    transition: opacity 260ms var(--weich);
+  }
+
+  .tagesuhr-bereit [data-uhr-schritt].ist-da {
+    opacity: 0.82;
+  }
+
+  .tagesuhr-bereit [data-uhr-schritt].ist-aktiv {
+    opacity: 1;
+  }
+
+  .tagesuhr-bereit [data-uhr-schritt]::before {
+    transform: scaleX(0.2);
+    transition: transform 320ms var(--weich);
+  }
+
+  .tagesuhr-bereit [data-uhr-schritt].ist-aktiv::before {
+    transform: none;
+  }
+
+  .tagesuhr-bereit [data-uhr-marke]::before {
+    opacity: 0.3;
+    transition: opacity 260ms var(--weich);
+  }
+
+  .tagesuhr-bereit [data-uhr-marke].ist-da::before {
+    opacity: 1;
+  }
+
+  /* T-019 Linie Nürnberg–Bochum: Punkt und Name kommen, wenn die Zeichenspitze den Ort erreicht. */
+  .landlinie-bereit .landlinie__punkt {
+    transition: transform 320ms var(--weich);
+  }
+
+  .landlinie-bereit .landlinie__name {
+    transition: opacity 320ms var(--weich);
+  }
+
+  .landlinie-bereit [data-linie-ort]:not(.ist-da) .landlinie__punkt {
+    transform: scale(0);
+  }
+
+  .landlinie-bereit [data-linie-ort]:not(.ist-da) .landlinie__name {
+    opacity: 0;
+  }
+
+  /* T-019 Jahresanzeige: erscheint, sobald die erste Jahreszahl unter ihr durchläuft. */
+  .strecke-bereit .strecke__anzeige {
+    transition: opacity 240ms var(--weich);
+  }
+
+  .strecke-bereit .strecke__anzeige:not(.ist-da) {
+    opacity: 0;
+  }
+
+  /* T-019 Downloads: Gleis und Halte wie am Zeitstrahl. */
+  .ablage.strecke-bereit .gleis-kopf {
+    display: block;
+  }
+
+  .ablage.strecke-bereit [data-halt]::before {
+    transition: transform 320ms var(--weich);
+  }
+
+  .ablage.strecke-bereit [data-ereignis] {
+    transition:
+      opacity 420ms var(--weich) 120ms,
+      transform 420ms var(--weich) 120ms;
+  }
+
+  .ablage.strecke-bereit [data-halt]:not(.ist-da)::before {
+    transform: scaleX(0);
+  }
+
+  .ablage.strecke-bereit [data-halt]:not(.ist-da) [data-ereignis] {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+
+  .ablage.strecke-bereit [data-halt].ist-sofort::before,
+  .ablage.strecke-bereit [data-halt].ist-sofort [data-ereignis] {
+    transition: none;
+  }
+
+  /* Zeitstrahl: Marke setzt sich, dann fährt das Ereignis seitlich an die Linie. */
+  :where(.unterseite--company) .strecke-bereit .gleis-kopf,
+  .stationen-bereit .gleis-kopf {
+    display: block;
+  }
+
+  :where(.unterseite--company) .strecke-bereit [data-halt]::before {
+    transition: transform 320ms var(--weich);
+  }
+
+  :where(.unterseite--company) .strecke-bereit [data-ereignis] {
+    transition:
+      opacity 480ms var(--weich) 120ms,
+      transform 620ms var(--weich) 120ms;
+  }
+
+  :where(.unterseite--company) .strecke-bereit [data-halt]:not(.ist-da)::before {
+    transform: scaleX(0);
+  }
+
+  :where(.unterseite--company) .strecke-bereit [data-halt]:not(.ist-da) [data-ereignis] {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+
+  :where(.unterseite--company) .strecke-bereit [data-halt].ist-sofort::before,
+  :where(.unterseite--company) .strecke-bereit [data-halt].ist-sofort [data-ereignis] {
+    transition: none;
+  }
+
+  /* Stationen: Marke leuchtet auf, das Schild fährt Zeile für Zeile heran. */
+  .stationen-bereit .station__marke {
+    transition: transform 300ms var(--weich);
+  }
+
+  .stationen-bereit [data-station] > :not(.station__marke) {
+    transition:
+      opacity 420ms var(--weich),
+      transform 520ms var(--weich);
+  }
+
+  .stationen-bereit [data-station] > address {
+    transition-delay: 60ms;
+  }
+
+  .stationen-bereit [data-station] > .standort__kontakt {
+    transition-delay: 120ms;
+  }
+
+  .stationen-bereit [data-station]:not(.ist-da) .station__marke {
+    transform: scaleY(0);
+  }
+
+  .stationen-bereit [data-station]:not(.ist-da) > :not(.station__marke) {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+
+  /* Team-Fächer, Handy: jedes Foto fährt einmal von seiner Seite herein. */
+  .faecher--folge .faecher__karte {
+    transition:
+      opacity 480ms var(--weich),
+      transform 620ms var(--weich);
+  }
+
+  .faecher--folge .faecher__karte:not(.ist-da) {
+    opacity: 0;
+    transform: translateX(-1.5rem);
+  }
+
+  .faecher--folge .faecher__karte:nth-child(even):not(.ist-da) {
+    transform: translateX(1.5rem);
+  }
+
+  .faecher--folge .faecher__karte.ist-sofort {
+    transition: none;
+  }
+
+  /* Vorteile: gestaffelt, etwas weiter auseinander als die Grundstaffel; die Linie zieht nach. */
+  .lese .vorteile.ist-da:not(.ist-sofort) > * {
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  .lesen-bereit .vorteile:not(.ist-da) .vorteil::before {
+    transform: scaleX(0);
+  }
+
+  .vorteile.ist-da:not(.ist-sofort) .vorteil::before {
+    animation: linie-zeichnen 700ms var(--weich) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 160ms);
+  }
+
+  /* Bewerben-Leiste tritt zurück, ohne zu springen. */
+  .bewerbeleiste {
+    transition:
+      opacity 200ms var(--weich),
+      visibility 0s linear 0s;
+  }
+
+  .bewerbeleiste.ist-weg {
+    transition:
+      opacity 200ms var(--weich),
+      visibility 0s linear 200ms;
+  }
+
+  /* Signale: Kante und Licht gehen an, ein Ring läuft einmal nach außen. */
+  .signale-bereit [data-signal]::before {
+    transition: transform 420ms var(--weich) var(--signal-wartezeit, 0ms);
+  }
+
+  .signale-bereit .signal__licht {
+    transition: opacity 160ms linear var(--signal-wartezeit, 0ms);
+  }
+
+  .signale-bereit [data-signal]:not(.ist-an)::before {
+    transform: scaleY(0);
+  }
+
+  .signale-bereit [data-signal]:not(.ist-an) .signal__licht {
+    opacity: 0;
+  }
+
+  .signale-bereit [data-signal].ist-an .signal__ring {
+    animation: signal-ring 900ms var(--weich) var(--signal-wartezeit, 0ms) both;
+  }
+
+  /* 404: Das Gleis zeichnet sich einmal bis zum Prellbock, der fängt es ab. */
+  .gleisende .gleis-huelle {
+    animation: gleis-huelle-quer 1000ms var(--weich) 350ms both;
+  }
+
+  .gleisende .gleis-svg {
+    animation: gleis-raster-quer 1000ms var(--weich) 350ms both;
+  }
+
+  .gleisende__bock {
+    animation: prellbock-anschlag 320ms var(--weich) 1250ms both;
+  }
+}
+
+/* Scheitert ein Abschnitt, bleibt sein Inhalt sichtbar. */
+[data-hubert-fehler] [data-ereignis],
+[data-hubert-fehler] [data-station] > *,
+[data-hubert-fehler] .faecher__karte,
+[data-hubert-fehler] .signal__licht,
+[data-hubert-fehler] .klappe__text,
+[data-hubert-fehler] [data-uhr-schritt],
+[data-hubert-fehler] .landlinie__punkt,
+[data-hubert-fehler] .landlinie__name {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media print {
+  .lesefortschritt,
+  .bewerbeleiste,
+  .gleisende,
+  .gleis-kopf,
+  .strecke__anzeige,
+  .tagesuhr__uhr {
+    display: none !important;
+  }
+
+  /* Papier kennt kein Scrollen: Was auf dem Bildschirm noch wartet, steht im Druck da. */
+  [data-ereignis],
+  [data-station] > *,
+  .strecke__halt::before,
+  .faecher__karte,
+  .faecher__bild,
+  .gleis-huelle,
+  .gleis-svg,
+  .signal__licht,
+  .standort--signal::before,
+  .vorteil::before,
+  .klappe__text,
+  [data-uhr-schritt],
+  [data-uhr-schritt]::before,
+  [data-uhr-marke]::before,
+  .landlinie__punkt,
+  .landlinie__name,
+  .ablage__halt::before {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Der Fächer druckt als Bildreihe statt als Stapel. */
+  .faecher-bereit:not(.faecher--folge) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 0;
+  }
+
+  .faecher-bereit:not(.faecher--folge) .faecher__karte {
+    grid-area: auto;
+    width: auto;
+  }
+}

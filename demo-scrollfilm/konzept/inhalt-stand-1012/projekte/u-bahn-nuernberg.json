@@ -1,0 +1,130 @@
+{
+  "route": "/projekte/u-bahn-nuernberg/",
+  "strecke": {
+    "name": "U-Bahn Nürnberg, Linie U3",
+    "absaetze": [
+      {
+        "text": "Die Referenzliste nennt für das Projekt „U3 SW, BA 2.1“. Die Linie U3 der Nürnberger U-Bahn hat im Südwesten ihren vorläufigen Ausgangspunkt am Bahnhof Großreuth bei Schweinau und führt von dort zum Bahnhof Gustav-Adolf-Straße.",
+        "quelle": [
+          "ref-referenzen",
+          "wiki-ubahn"
+        ]
+      },
+      {
+        "text": "Welche Bahnhöfe und Tunnel genau zum Bauabschnitt 2.1 gehören, steht nicht in der Referenzliste. Das Streckenband zeigt die beiden öffentlich belegten Bahnhöfe am südwestlichen Ende der U3; die Abgrenzung des Bauabschnitts liefert Joseph Hubert noch.",
+        "quelle": [
+          "ref-referenzen",
+          "wiki-ubahn"
+        ]
+      }
+    ],
+    "halte": [
+      {
+        "name": "Gustav-Adolf-Straße",
+        "km": "",
+        "rolle": "start",
+        "notiz": "U-Bahnhof der U3"
+      },
+      {
+        "name": "Großreuth bei Schweinau",
+        "km": "",
+        "rolle": "ziel",
+        "notiz": "2020 in Betrieb gegangen"
+      }
+    ],
+    "quelle": [
+      "wiki-ubahn"
+    ],
+    "legende": "Schematische Darstellung, nicht maßstäblich. Gezeigt sind die zwei öffentlich belegten Bahnhöfe am südwestlichen Ende der U3."
+  },
+  "auftrag": [
+    {
+      "text": "Auftraggeber war das U-Bahnbauamt der Stadt Nürnberg. Die Referenzliste von Joseph Hubert nennt als Leistung Gleisbau und Fahrleitungsanlage: Gleisbau auf fester Fahrbahn System Nürnberg mit ca. 2,1 km Gleis und 4 Weichen.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "text": "Es ist das einzige Projekt der Referenzliste ohne Großmaschinen und das einzige, das nicht für die DB Netz AG lief. Gebaut wurde von September 2018 bis März 2019.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "ablauf": [
+    {
+      "titel": "Gleis ohne Schotter",
+      "text": "Bei der Festen Fahrbahn ersetzt ein fester Fahrbahnstrang aus Beton oder Asphalt den Schotter und die Schwellen. Stopf- und Planiermaschinen, die Schotter verdichten und verteilen, nennt die Referenzliste bei diesem Projekt nicht.",
+      "quelle": [
+        "wiki-ff",
+        "ref-referenzen"
+      ]
+    },
+    {
+      "titel": "Warum im Tunnel",
+      "text": "In Tunneln gilt die Instandhaltung des Oberbaus als besonders aufwendig. Bei der Festen Fahrbahn beschränkt sie sich im Wesentlichen auf den Austausch von Verschleißteilen wie den Fahrschienen. Wegen der geringen Konstruktionshöhe kann zudem der Tunnelquerschnitt kleiner ausfallen.",
+      "quelle": [
+        "wiki-ff"
+      ]
+    },
+    {
+      "titel": "Oberbau der Nürnberger U-Bahn",
+      "text": "In Nürnberg liegt auf den offenen Abschnitten eingeschottertes Schwellengleis, in den Tunneln Feste Fahrbahn. Sie kommt dort in weiterentwickelter Form als Standardoberbau „Nürnberg 1a“ zur Anwendung.",
+      "quelle": [
+        "wiki-ubahn"
+      ]
+    },
+    {
+      "titel": "Strom aus der Schiene",
+      "text": "Die Züge der Nürnberger U-Bahn fahren auf Normalspur mit 750 Volt Gleichspannung. Ihre Stromabnehmer bestreichen die Stromschiene von unten.",
+      "quelle": [
+        "wiki-ubahn"
+      ]
+    }
+  ],
+  "hintergrund": [
+    {
+      "text": "Nürnberg betreibt seit Juni 2008 als erste Stadt in Deutschland dauerhaft eine fahrerlose U-Bahn-Linie. Von 2008 bis 2010 fuhren dort automatische und konventionelle Züge im Mischbetrieb auf derselben Strecke, damals weltweit zum ersten Mal.",
+      "quelle": [
+        "wiki-ubahn"
+      ]
+    },
+    {
+      "text": "Der Bahnhof Großreuth bei Schweinau liegt südlich der Rothenburger Straße in einem Neubaugebiet und ging 2020 in Betrieb. Westlich davon ist der Südast der U3 bis Gebersdorf noch im Bau.",
+      "quelle": [
+        "wiki-ubahn"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Was ist eine feste Fahrbahn System Nürnberg?",
+      "antwort": "Eine Feste Fahrbahn ist ein Oberbau ohne Schotter: Ein fester Fahrbahnstrang aus Beton oder Asphalt ersetzt Schotter und Schwellen. In den Tunneln der Nürnberger U-Bahn ist sie die übliche Bauart; öffentlich beschrieben ist der Standardoberbau „Nürnberg 1a“. Die genaue Ausführung im Projekt beschreibt Joseph Hubert noch.",
+      "quelle": [
+        "wiki-ff",
+        "wiki-ubahn"
+      ]
+    },
+    {
+      "frage": "Welche Gleisbauarbeiten gab es an der U3 in Nürnberg?",
+      "antwort": "Laut Referenzliste Gleisbau und Fahrleitungsanlage im Abschnitt U3 SW, BA 2.1: Gleisbau auf fester Fahrbahn System Nürnberg mit ca. 2,1 km Gleis und 4 Weichen, gebaut von September 2018 bis März 2019.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "verwandt": [
+    {
+      "route": "/projekte/we-ge-duesseldorf-abstellbahnhof/",
+      "grund": "Ebenfalls 2018, Weichenerneuerung"
+    },
+    {
+      "route": "/projekte/grafrath-geltendorf/",
+      "grund": "Ebenfalls im Zeitraum 2017 / 2018"
+    },
+    {
+      "route": "/projekte/neukirchen-vilseck/",
+      "grund": "Bauzeit ab April 2019"
+    }
+  ]
+}

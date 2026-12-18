@@ -1,0 +1,243 @@
+{
+  "hinweis": "Inhalte der Karriere- und Stellenseiten aus den Filmen von Joseph Hubert (Lieferung MENNERICH Recruiting vom 09.12.2026). Jede Angabe nennt in „belege“ den Film und den Wortlaut, wie sie in docs/Hubert-Material-Sichtung-2026-12-09.md in derselben Zeile stehen (Tabelle „Was im Paket ist“, Abgleich Karriere, Punkt 4 der Hinweise, Mitschriften). Wortlaut der Vorteile und Geltungsbereich (alle Berufe, beide Standorte, auch Auszubildende?) bestätigt Joseph Hubert noch (E19). Die Mitschriften sind maschinell erstellt; der Wortlaut der Zitate folgt dem Untertitel des Films.",
+  "quellen": {
+    "karrierefilm": {
+      "titel": "Karrierefilme Joseph Hubert 2026 (Josephhubert 2k26)",
+      "beleg": "Sichtung: Josephhubert 2k26 Allgemein, Allg Snippet, Interview Dieter, Interview Nicolas"
+    },
+    "imagefilm": {
+      "titel": "Imagefilm Joseph Hubert",
+      "beleg": "Sichtung: JosephHubert WBD Neues logo 1.mp4, Mitschrift"
+    },
+    "jhubert": {
+      "titel": "jhubert.de: Karriere und Stellenanzeigen",
+      "beleg": "demo/content/pages.json, docs/content/abruf-2026-11/unternehmen/"
+    }
+  },
+  "stand": "Dezember 2026",
+  "quelle_vorteile": "Filme von Joseph Hubert (Karrierefilme 2026 und Imagefilm)",
+  "vorteile": {
+    "titel": "Was Joseph Hubert bietet",
+    "einleitung": {
+      "text": "Fünf Vorteile nennt Joseph Hubert in seinen Filmen für die Arbeit im Unternehmen.",
+      "quelle": [
+        "karrierefilm",
+        "imagefilm"
+      ]
+    },
+    "liste": [
+      {
+        "begriff": "Urlaub",
+        "wert": "30 Tage",
+        "quelle": [
+          "karrierefilm"
+        ],
+        "belege": [
+          {
+            "film": "Josephhubert 2k26 Allg Snippet",
+            "text": "30 Tage Urlaub"
+          }
+        ]
+      },
+      {
+        "begriff": "Gehalt",
+        "wert": "13. Gehalt",
+        "quelle": [
+          "karrierefilm"
+        ],
+        "belege": [
+          {
+            "film": "Josephhubert 2k26 Allg Snippet",
+            "text": "13. Gehalt"
+          }
+        ]
+      },
+      {
+        "begriff": "Weiterbildung",
+        "wert": "bezahlt",
+        "quelle": [
+          "karrierefilm"
+        ],
+        "belege": [
+          {
+            "film": "Karrierefilm",
+            "text": "Bezahlte Weiterbildung"
+          }
+        ]
+      },
+      {
+        "begriff": "Wohnen",
+        "wert": "Wohnungen für Mitarbeiter",
+        "quelle": [
+          "karrierefilm"
+        ],
+        "belege": [
+          {
+            "film": "Josephhubert 2k26 Allg Snippet",
+            "text": "Wohnungen für Mitarbeiter"
+          }
+        ]
+      },
+      {
+        "begriff": "Einstieg",
+        "wert": "Quereinsteiger willkommen",
+        "quelle": [
+          "imagefilm",
+          "karrierefilm"
+        ],
+        "belege": [
+          {
+            "film": "Imagefilm",
+            "text": "Ob Fachkraft oder Quereinsteiger"
+          },
+          {
+            "film": "Die Filme nennen",
+            "text": "Quereinsteiger willkommen"
+          }
+        ]
+      }
+    ]
+  },
+  "arbeitgebersatz": {
+    "text": "Joseph Hubert ist ein familiengeführtes Gleisbauunternehmen mit Hauptsitz in Nürnberg, Niederlassung in Bochum sowie Bauhof und Werkstätten in Fürth. Es beschäftigt rund 200 Mitarbeiter und sucht Gleisbauer, Gleisbaumaschinisten, Triebfahrzeugführer, Oberbauschweißer, Lkw-Fahrer, Bauleiter, Servicetechniker und Auszubildende zum Mechatroniker; in seinen Filmen nennt das Unternehmen 30 Tage Urlaub, ein 13. Gehalt, bezahlte Weiterbildung und Wohnungen für Mitarbeiter.",
+    "quelle": [
+      "jhubert",
+      "karrierefilm"
+    ]
+  },
+  "interview": {
+    "titel": "Dieter erzählt",
+    "einleitung": {
+      "text": "Dieter blickt auf 38 Jahre im Betrieb zurück. Zu seinen Aufgaben gehören die Instandsetzung der Gleisbaumaschinen, die Planung der Winterreparatur und die Betreuung der Maschinisten.",
+      "quelle": [
+        "karrierefilm"
+      ]
+    },
+    "zitat": {
+      "text": "Meine Betriebszugehörigkeit sind schon 38 Jahre, die sprechen für sich.",
+      "wer": "Dieter, Interview im Karrierefilm 2026",
+      "quelle": [
+        "karrierefilm"
+      ]
+    },
+    "textfassung": {
+      "titel": "Textfassung des Interviews",
+      "hinweis": "Wortlaut der Untertitel des Films.",
+      "absaetze": [
+        "Meine Betriebszugehörigkeit sind schon 38 Jahre, die sprechen für sich. Das Unternehmen ist absolut integer und sicher und man braucht überhaupt keine Angst, um seinen Arbeitsplatz zu haben, außer man vielleicht goldene Löffel klaut, aber sonst.",
+        "Ich habe mich damals hier beworben, weil ich erst mal stark interessiert war an Eisenbahn und ich aus dem Maschinenbau komme und ich auch gesehen habe, dass ich hier was bewegen kann.",
+        "Zu meinen Aufgaben gehören die Instandsetzung der Gleisbaumaschinen, Planung der Winterreparatur und Betreuung der Maschinisten.",
+        "Ich schätze am meisten, dass ich mich hier verwirklichen konnte und auch sehr viel Freiraum genieße und hier um mich herum auch wirklich sehr gute Kollegen habe, auf die mich auch verlassen kann.",
+        "Also Leute, bewerbt euch jetzt, kommt in unser Team, wir freuen uns auf euch."
+      ],
+      "quelle": [
+        "karrierefilm"
+      ]
+    }
+  },
+  "stimmen": [
+    {
+      "text": "Am meisten an meiner Arbeit bei Joseph Hubert schätze ich den Kollegenzusammenhalt sowie das eigenständige Arbeiten.",
+      "wer": "Nicolas, Interview im Karrierefilm 2026",
+      "quelle": [
+        "karrierefilm"
+      ]
+    },
+    {
+      "text": "Ich bleibe bei der Firma Joseph Hubert, weil wir flache Hierarchien haben, tolle Kollegen und jederzeit herausfordernde Aufgaben.",
+      "wer": "Nicolas, Interview im Karrierefilm 2026",
+      "quelle": [
+        "karrierefilm"
+      ]
+    },
+    {
+      "text": "Bei der Firma Hubert kann man alles werden, wenn man sich engagiert und wenn man will.",
+      "wer": "Mitarbeiter im Imagefilm von Joseph Hubert",
+      "quelle": [
+        "imagefilm"
+      ]
+    }
+  ],
+  "aufstieg": {
+    "text": "Bezahlte Weiterbildung zeigt Joseph Hubert in einem seiner Karrierefilme 2026. Der Imagefilm beschreibt den Weg so: Verantwortung übernehmen, Maschine fahren, Kolonnen führen, Schritt für Schritt.",
+    "quelle": [
+      "karrierefilm",
+      "imagefilm"
+    ]
+  },
+  "fragen": [
+    {
+      "frage": "Kann man als Quereinsteiger im Gleisbau anfangen?",
+      "text": "Ja, Quereinsteiger sind bei Joseph Hubert willkommen: So steht es in den Filmen des Unternehmens, und im Imagefilm heißt es „Ob Fachkraft oder Quereinsteiger“, jeder finde hier seinen Platz. Für die Stelle Gleisbauer oder Gleisbauhelfer nennt Joseph Hubert eine Ausbildung als Gleisbaufacharbeiter oder Tiefbaufacharbeiter als Vorteil, nicht als Bedingung.",
+      "quelle": [
+        "karrierefilm",
+        "imagefilm",
+        "jhubert"
+      ],
+      "belege": [
+        {
+          "film": "Imagefilm",
+          "text": "Ob Fachkraft oder Quereinsteiger"
+        },
+        {
+          "film": "Die Filme nennen",
+          "text": "Quereinsteiger willkommen"
+        }
+      ]
+    },
+    {
+      "frage": "Wie viel Urlaub gibt es bei Joseph Hubert?",
+      "text": "30 Tage Urlaub nennt Joseph Hubert in seinem Karrierefilm 2026, dazu ein 13. Gehalt und Wohnungen für Mitarbeiter.",
+      "quelle": [
+        "karrierefilm"
+      ],
+      "belege": [
+        {
+          "film": "Josephhubert 2k26 Allg Snippet",
+          "text": "30 Tage Urlaub"
+        },
+        {
+          "film": "Josephhubert 2k26 Allg Snippet",
+          "text": "13. Gehalt"
+        },
+        {
+          "film": "Josephhubert 2k26 Allg Snippet",
+          "text": "Wohnungen für Mitarbeiter"
+        }
+      ]
+    },
+    {
+      "frage": "Gibt es bei Joseph Hubert Wohnungen für Mitarbeiter?",
+      "text": "Ja, der Karrierefilm 2026 von Joseph Hubert nennt Wohnungen für Mitarbeiter als einen der Vorteile.",
+      "quelle": [
+        "karrierefilm"
+      ],
+      "belege": [
+        {
+          "film": "Josephhubert 2k26 Allg Snippet",
+          "text": "Wohnungen für Mitarbeiter"
+        }
+      ]
+    },
+    {
+      "frage": "Wo arbeitet man bei Joseph Hubert?",
+      "text": "Auf Gleisbaustellen in ganz Deutschland: Joseph Hubert setzt Gleise und Weichen in der gesamten Bundesrepublik instand. Die Standorte sind Nürnberg (Hauptsitz), Bochum (Niederlassung) und Fürth (Bauhof und Werkstätten); als Ort nennen die Stellen Nürnberg, Fürth oder Bochum.",
+      "quelle": [
+        "jhubert"
+      ]
+    },
+    {
+      "frage": "Bildet Joseph Hubert aus?",
+      "text": "Ja, Joseph Hubert bildet zum Mechatroniker aus, in Fürth oder Bochum und mit Übernahmegarantie nach erfolgreich absolvierter Ausbildung.",
+      "quelle": [
+        "jhubert"
+      ]
+    }
+  ],
+  "stellen_satz": {
+    "text": "Joseph Hubert schreibt derzeit neun Stellen aus, in Nürnberg, Fürth und Bochum. Jede Zeile führt zur Beschreibung der Stelle, „Bewerben“ direkt ins Bewerbungsportal.",
+    "quelle": [
+      "jhubert"
+    ]
+  }
+}

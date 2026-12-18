@@ -1,0 +1,184 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://jhubert.de/#website",
+      "url": "https://jhubert.de/",
+      "name": "Joseph Hubert",
+      "alternateName": [
+        "Hubert Gleisbau",
+        "jhubert.de"
+      ],
+      "inLanguage": "de-DE",
+      "publisher": {
+        "@id": "https://jhubert.de/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://jhubert.de/#organization",
+      "name": "Joseph Hubert",
+      "legalName": "Joseph Hubert GmbH & Co. KG",
+      "alternateName": [
+        "Josef Hubert",
+        "Hubert Gleisbau",
+        "J. Hubert",
+        "Joseph Hubert Bauunternehmung GmbH & Co. KG"
+      ],
+      "url": "https://jhubert.de/",
+      "logo": {
+        "@id": "https://jhubert.de/#logo"
+      },
+      "image": {
+        "@id": "https://jhubert.de/#logo"
+      },
+      "description": "Joseph Hubert ist ein familiengeführtes Gleisbauunternehmen aus Nürnberg, gegründet 1905, mit Niederlassung in Bochum und Bauhof in Fürth. Das Unternehmen erneuert mit eigenem Maschinenpark Gleise und Weichen für die DB InfraGO, Privatbahnen und kommunale Verkehrsbetriebe: Gleisbau, Gleistiefbau, Schweißtechnik und Baustellenlogistik aus einer Hand.",
+      "disambiguatingDescription": "Gleisbauunternehmen mit Hauptsitz in Nürnberg (Handelsregister Nürnberg HRA 4847), nicht zu verwechseln mit Personen oder Firmen gleichen Namens aus anderen Branchen.",
+      "foundingDate": "1905",
+      "founder": {
+        "@type": "Person",
+        "name": "Joseph Hubert"
+      },
+      "vatID": "DE133494835",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Bleichstraße 15",
+        "postalCode": "90429",
+        "addressLocality": "Nürnberg",
+        "addressRegion": "Bayern",
+        "addressCountry": "DE"
+      },
+      "telephone": "+49 911 92684-0",
+      "faxNumber": "+49 911 92684-50",
+      "email": "info@jhubert.de",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "telephone": "+49 911 92684-0",
+          "email": "info@jhubert.de",
+          "areaServed": "DE",
+          "availableLanguage": [
+            "de"
+          ]
+        }
+      ],
+      "department": [
+        {
+          "@id": "https://jhubert.de/#standort-nuernberg"
+        },
+        {
+          "@id": "https://jhubert.de/#standort-bochum"
+        }
+      ],
+      "knowsAbout": [
+        "Gleisbau",
+        "Gleiserneuerung",
+        "Weichenerneuerung",
+        "Bettungsreinigung",
+        "Planumsverbesserung",
+        "Gleistiefbau",
+        "Schienenschweißen",
+        "Baustellenlogistik Bahn"
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "Deutschland"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "Handelsregister",
+        "name": "Handelsregister Amtsgericht Nürnberg",
+        "value": "HRA 4847"
+      },
+      "location": {
+        "@id": "https://jhubert.de/#standort-fuerth"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://jhubert.de/#logo",
+      "url": "https://jhubert.de/wp-content/uploads/2024/03/cropped-LOGO-JHUBERT_Outline-2403-RGB.png"
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://jhubert.de/#standort-nuernberg",
+      "name": "Joseph Hubert GmbH & Co. KG, Hauptsitz Nürnberg",
+      "parentOrganization": {
+        "@id": "https://jhubert.de/#organization"
+      },
+      "url": "https://jhubert.de/kontakt/#hauptsitz-nuernberg",
+      "image": "https://jhubert.de/wp-content/uploads/2024/03/cropped-LOGO-JHUBERT_Outline-2403-RGB.png",
+      "telephone": "+49 911 92684-0",
+      "faxNumber": "+49 911 92684-50",
+      "email": "info@jhubert.de",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Bleichstraße 15",
+        "postalCode": "90429",
+        "addressLocality": "Nürnberg",
+        "addressRegion": "Bayern",
+        "addressCountry": "DE"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Deutschland"
+      }
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://jhubert.de/#standort-bochum",
+      "name": "Joseph Hubert GmbH & Co. KG, Niederlassung Bochum",
+      "parentOrganization": {
+        "@id": "https://jhubert.de/#organization"
+      },
+      "url": "https://jhubert.de/kontakt/#niederlassung-bochum",
+      "image": "https://jhubert.de/wp-content/uploads/2024/03/cropped-LOGO-JHUBERT_Outline-2403-RGB.png",
+      "telephone": "+49 234 90182-0",
+      "email": "info-bochum@jhubert.de",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Harpener Straße 2a",
+        "postalCode": "44791",
+        "addressLocality": "Bochum",
+        "addressRegion": "Nordrhein-Westfalen",
+        "addressCountry": "DE"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Deutschland"
+      }
+    },
+    {
+      "@type": "Place",
+      "@id": "https://jhubert.de/#standort-fuerth",
+      "name": "Joseph Hubert GmbH & Co. KG, Bauhof und Werkstätten Fürth",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Karolinenstraße 100-102",
+        "postalCode": "90763",
+        "addressLocality": "Fürth",
+        "addressRegion": "Bayern",
+        "addressCountry": "DE"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://jhubert.de/#webpage",
+      "url": "https://jhubert.de/",
+      "name": "Gleisbaufirma aus Nürnberg und Bochum seit 1905 | J. Hubert",
+      "description": "Joseph Hubert ist ein familiengeführtes Gleisbauunternehmen aus Nürnberg, seit 1905: Gleisbau, Gleistiefbau, Schweißtechnik und Baustellenlogistik.",
+      "inLanguage": "de-DE",
+      "isPartOf": {
+        "@id": "https://jhubert.de/#website"
+      },
+      "publisher": {
+        "@id": "https://jhubert.de/#organization"
+      },
+      "about": {
+        "@id": "https://jhubert.de/#organization"
+      }
+    }
+  ]
+}

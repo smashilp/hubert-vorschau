@@ -1,0 +1,131 @@
+{
+  "route": "/projekte/grafrath-geltendorf/",
+  "strecke": {
+    "name": "Bahnstrecke München–Buchloe",
+    "absaetze": [
+      {
+        "text": "Grafrath und Geltendorf sind Bahnhöfe der Bahnstrecke München–Buchloe, einer zweigleisigen, elektrifizierten Hauptbahn in Bayern. Dass das Projekt an dieser Strecke lag, ergibt sich aus den Ortsnamen im Projektnamen. Die Mengen der Referenzliste entsprechen nicht dem Abstand der beiden Orte; Abschnitt und Gleise bestätigt Joseph Hubert noch.",
+        "quelle": [
+          "wiki-buchloe",
+          "ref-referenzen"
+        ]
+      },
+      {
+        "text": "Grafrath liegt bei Streckenkilometer 32,3, Geltendorf bei Kilometer 42,1. Dazwischen liegt der Haltepunkt Türkenfeld, der früher ein Bahnhof war.",
+        "quelle": [
+          "wiki-buchloe"
+        ]
+      }
+    ],
+    "halte": [
+      {
+        "name": "Grafrath",
+        "km": "32,3",
+        "rolle": "start"
+      },
+      {
+        "name": "Türkenfeld",
+        "km": "39,2",
+        "rolle": "halt"
+      },
+      {
+        "name": "Geltendorf",
+        "km": "42,1",
+        "rolle": "ziel"
+      }
+    ],
+    "quelle": [
+      "wiki-buchloe"
+    ]
+  },
+  "auftrag": [
+    {
+      "text": "Die Referenzliste von Joseph Hubert nennt für dieses Projekt 16,8 km Gleiserneuerung und Bettungsreinigung auf derselben Länge. Bettungserneuerung steht dort nur mit 700 m.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "text": "Auf 6,5 km wurde das Planum verbessert, dazu kamen Entwässerungs- und Randarbeiten. Die Bauzeit März – April 2017 macht das Projekt zum ältesten der Liste.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "ablauf": [
+    {
+      "titel": "Fließband auf dem Gleis",
+      "text": "Joseph Hubert führt Bettungsreinigung und -erneuerung maschinell im Fließbandverfahren aus.",
+      "quelle": [
+        "ref-leistungen"
+      ]
+    },
+    {
+      "titel": "Reinigungsmaschine und ihre Bauarten",
+      "text": "Bettungsreinigungsmaschinen gibt es in mehreren Bauarten. Manche fahren auf dem Arbeitsgleis, andere laufen auf einem Raupenfahrwerk; für diese muss zunächst das Gleis abgebaut werden.",
+      "quelle": [
+        "wiki-bettungsreinigung"
+      ]
+    },
+    {
+      "titel": "Planum dort, wo es nötig ist",
+      "text": "Die Planumsverbesserung deckt mit 6,5 km nur einen Teil der Länge ab. Eine Planumsschutzschicht wirkt wie ein Schutzschild für das darunter liegende Planum und wird eingebaut, wo der Untergrund den Beanspruchungen nicht standhält.",
+      "quelle": [
+        "ref-referenzen",
+        "wiki-pss"
+      ]
+    },
+    {
+      "titel": "Stopfen, planieren, fertig",
+      "text": "Die Stopfmaschine drückt den Schotter mit vibrierenden Stopfpickeln unter die Schwellen und verdichtet ihn. Die Planiermaschine folgt und stellt den Bettungsquerschnitt wieder her.",
+      "quelle": [
+        "wiki-stopfen",
+        "wiki-planieren"
+      ]
+    }
+  ],
+  "hintergrund": [
+    {
+      "text": "Die Bahnstrecke München–Buchloe ist rund 60 Kilometer lang und führt von München-Pasing über Geltendorf und Kaufering nach Buchloe. Zusammen mit der anschließenden Strecke nach Lindau wird sie als Allgäubahn bezeichnet.",
+      "quelle": [
+        "wiki-buchloe"
+      ]
+    },
+    {
+      "text": "Die Königlich Bayerischen Staatseisenbahnen nahmen die Hauptbahn zwischen 1872 und 1873 in Betrieb. Grafrath und Türkenfeld gehörten schon bei der Eröffnung zu den sechs Bahnhöfen der Strecke.",
+      "quelle": [
+        "wiki-buchloe"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Was wurde zwischen Grafrath und Geltendorf erneuert?",
+      "antwort": "Laut Referenzliste 16,8 km Gleis; auf derselben Länge wurde die Bettung gereinigt und auf 700 m erneuert. Dazu kamen 6,5 km Planumsverbesserung sowie Entwässerungs- und Randarbeiten.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "frage": "Wie lange war die Strecke Grafrath-Geltendorf gesperrt?",
+      "antwort": "Die Referenzliste nennt die Bauzeit März – April 2017. Eine Sperrdauer nennt sie nicht.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "verwandt": [
+    {
+      "route": "/projekte/steinach-oberdachstetten/",
+      "grund": "Gleiserneuerung und Bettungsreinigung in gleicher Länge, 2020"
+    },
+    {
+      "route": "/projekte/immigrath-opladen/",
+      "grund": "Planumsverbesserung auf 10,4 km, 2020"
+    },
+    {
+      "route": "/projekte/u-bahn-nuernberg/",
+      "grund": "Ebenfalls im Zeitraum 2017 / 2018"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "route": "/unternehmen/",
+  "hinweis": "Runde 3 (E19): Texte für Lesbarkeit, SEO und GEO neu gegliedert und ergänzt. Firmengeschichte und Geschäftsführung stehen im Wortlaut der Bestandsseite (scripts/seiten/familien/unternehmen.mjs liest sie aus demo/content/pages.json); hier stehen Einordnungen, Brücken und der zitierfähige Unternehmenssatz. Jede Angabe mit Quelle aus _quellen.json.",
+  "leitsatz": { "text": "Tradition – Kompetenz – Qualität seit 1905", "quelle": ["ref-unternehmen"] },
+  "abschnitte": [
+    {
+      "id": "ueberblick",
+      "titel": "Joseph Hubert in Kürze",
+      "marke": "Philosophie, Leistungsportfolio, Standorte, Firmengeschichte",
+      "bloecke": [
+        { "art": "absatz", "text": "Baumeister Joseph Hubert gründete die Firma 1905 mit Stammsitz in Nürnberg; sie ist bis heute in Familienbesitz. Neben Hochbau und Tiefbau gehörten Gleisbau und Gleisunterhaltung von Anfang an dazu; seit den 1980er Jahren hat sich das Unternehmen zunehmend auf den Gleisbau spezialisiert. Heute bietet Joseph Hubert Komplettleistungen aus vier Sparten: [[/leistungen/gleisbau/|Gleisbau]], [[/leistungen/gleistiefbau/|Gleistiefbau]], [[/leistungen/schweisstechnik/|Schweißtechnik]] und [[/leistungen/baustellenlogistik/|Baustellenlogistik]]. Dafür steht ein eigener [[/maschinenpark/|Maschinenpark]] bereit, von der Bettungsreinigung bis zur Stopf- und Messtechnik. Die Standorte sind der Hauptsitz in Nürnberg, Bauhof und Werkstätten in Fürth und die Niederlassung in Bochum. Auftraggeber sind die Deutsche Bahn AG, die Industrie, private und kommunale Verkehrsbetriebe sowie ausländische Staats- und Privatbahnen; Aufträge führten das Unternehmen bereits in zehn weitere Länder.", "quelle": ["ref-unternehmen", "imagebroschuere"] },
+        { "art": "absatz", "text": "Seit über 100 Jahren ist das familiengeführte Unternehmen Joseph Hubert GmbH & Co. KG untrennbar mit dem Gleisbau verbunden. Die Instandsetzung und Erneuerung von Gleisen und Weichen sowie die Erhaltung der Schieneninfrastruktur sind unsere Leidenschaft und Motivation.", "quelle": ["ref-unternehmen"] }
+      ]
+    },
+    {
+      "id": "grundsaetze",
+      "titel": "Tradition – Kompetenz – Qualität",
+      "marke": "Unsere Grundsätze",
+      "bloecke": [
+        { "art": "absatz", "text": "Diese nachhaltigen Grundsätze prägen unsere mittlerweile über 100-jährige Firmengeschichte bis heute und machen uns zu einem innovativen, erfolgreichen Unternehmen.", "quelle": ["ref-unternehmen"] },
+        { "art": "absatz", "text": "Als Familienunternehmen werden die drei Grundsätze von den Mitarbeitern und den Gesellschaftern gleichermaßen getragen und entwickelt. Joseph Hubert nennt diese Philosophie eine „Verpflichtung aus Tradition“; sie steht sogar in großen Buchstaben am Wagen der Bettungsreinigungsmaschine RM 800 Super-3S.", "quelle": ["imagebroschuere"] },
+        { "art": "karten", "karten": [
+          { "titel": "Tradition", "text": "Gegründet 1905, bis heute in Familienbesitz. Ein langfristiger wirtschaftlicher Erfolg, in Verantwortung für Gesellschafter und Mitarbeiter, zählt zu den wichtigsten Unternehmenszielen.", "quelle": ["imagebroschuere", "ref-unternehmen"] },
+          { "titel": "Kompetenz", "text": "Leistungsfähigkeit, Einsatzbereitschaft und Kompetenz der langjährigen Mitarbeiter bilden das Rückgrat des Unternehmens. Ziel ist, diese Eigenschaften durch fortdauernde Aus- und Weiterbildung zu fördern, fachlich wie persönlich.", "quelle": ["imagebroschuere"] },
+          { "titel": "Qualität", "text": "Die Qualität der Arbeit und die Anforderungen und Erwartungen der Kunden sind der Maßstab für das Handeln und haben oberste Priorität. An Subunternehmer und Lieferanten stellt Joseph Hubert die gleich hohen Anforderungen wie an sich selbst.", "quelle": ["imagebroschuere"] }
+        ] }
+      ]
+    },
+    {
+      "id": "firmengeschichte",
+      "titel": "Firmengeschichte",
+      "bloecke": [
+        { "art": "absatz", "text": "Die Geschichte von Joseph Hubert beginnt 1905 in Nürnberg und führt über die Mechanisierung des Gleisbaus in den 1950er Jahren zu den Fließbandverfahren und dem heutigen Maschinenpark. Der Stammsitz liegt an einem Ort mit Eisenbahngeschichte: Am 7. Dezember 1835 fuhr die erste deutsche Eisenbahn von Nürnberg nach Fürth, unweit des heutigen Firmenhauptsitzes.", "quelle": ["ref-unternehmen", "ref-karriere"] }
+      ],
+      "halte": {
+        "die-1980er-und-90er-jahre-entwicklung-der-fliessbandverfahren-im-hochleistungsbereich": { "text": "Zwei dieser Maschinen stehen heute mit Datenblatt im Maschinenpark: Das Datenblatt der Bettungsreinigungsmaschine [[/maschinen/rm-800/|RM 800]] nennt das Baujahr 1989, das der Planumsverbesserungsmaschine [[/maschinen/svv-100/|SVV 100]] das Baujahr 1993.", "quelle": ["maschinen-datenblaetter"] },
+        "das-neue-jahrtausend-stetige-investitionen-in-den-maschinenpark": { "text": "Die [[/maschinen/rm-800-super-3s/|RM 800 Super-3S]] trägt laut Datenblatt das Baujahr 2006.", "quelle": ["maschinen-datenblaetter"] },
+        "2009-gruendung-der-schweissabteilung": { "text": "Was die Schweißtechnik heute umfasst, steht unter [[/leistungen/schweisstechnik/|Schweißtechnik]].", "quelle": ["ref-unternehmen"] },
+        "die-2010er-u-20er-jahre-konsequente-modernisierung-des-maschinenparks": { "text": "Zu dieser Phase gehören die Stopfmaschinen [[/maschinen/unimat-09-4x4-4s/|Unimat 09-4X4/4S]] und [[/maschinen/matisa-r21/|Matisa R21]], beide laut Datenblatt mit Baujahr 2014.", "quelle": ["maschinen-datenblaetter"] },
+        "2019-aufbau-des-unternehmensbereichs-baustellenlogistik": { "text": "Lokomotiven, Gleiskraftwagen und Wagen stehen unter [[/baustellenlogistik-2/|Baustellenlogistik]] im Maschinenpark.", "quelle": ["ref-baustellenlogistik"] }
+      }
+    },
+    {
+      "id": "fuehrung",
+      "titel": "Geschäftsführung",
+      "bloecke": [
+        { "art": "absatz", "text": "Joseph Hubert wird von vier Geschäftsführern geleitet: Dagmar Specht-Hubert, Ingrid Hasselmann, Edmund Schönecker und Johannes Specht.", "quelle": ["ref-unternehmen", "ref-impressum"] }
+      ]
+    },
+    {
+      "id": "standorte",
+      "titel": "Standorte",
+      "marke": "Unsere Standorte",
+      "bloecke": [
+        { "art": "absatz", "text": "Mit unseren Standorten in Nürnberg, Fürth und Bochum sind wir in der Lage zeit- und ortsnah personelle wie technische Kapazitäten bundesweit zur Verfügung zu stellen.", "quelle": ["ref-unternehmen"] },
+        { "art": "absatz", "text": "Die Linie verbindet den Hauptsitz in Nürnberg mit der Niederlassung in Bochum. Bauhof und Werkstätten liegen in Fürth, direkt neben Nürnberg.", "quelle": ["ref-unternehmen", "ref-kontakt"] },
+        { "art": "karten", "karten": [
+          { "titel": "Nürnberg", "text": "Stammsitz seit der Gründung 1905 und heutiger Hauptsitz.", "quelle": ["ref-unternehmen", "ref-kontakt"] },
+          { "titel": "Fürth", "text": "Bauhof und Werkstätten, wenige Kilometer vom Hauptsitz entfernt.", "quelle": ["ref-kontakt"] },
+          { "titel": "Bochum", "text": "Niederlassung, gegründet in den 1950er Jahren, seit 2015 in einem modernen Verwaltungsgebäude.", "quelle": ["ref-unternehmen"] }
+        ] }
+      ]
+    },
+    {
+      "id": "leistungen",
+      "titel": "Vier Sparten aus einer Hand",
+      "marke": "Unser Leistungsportfolio",
+      "bloecke": [
+        { "art": "absatz", "text": "Wir bieten Komplettleistungen aus den Sparten Gleisbau, Gleistiefbau, Schweißtechnik und Baustellenlogistik an. Dadurch sind wir in der Lage, komplexe Aufgabenstellungen rund um die Schiene aus einer Hand zu lösen.", "quelle": ["ref-unternehmen"] },
+        { "art": "karten", "karten": [
+          { "titel": "Gleisbau", "text": "Bettungsreinigung und Planumsverbesserung im Fließbandverfahren, Gleisneubau und Gleisauswechslung, Weichenerneuerung, Arbeiten für U-Bahn, S-Bahn und Straßenbahn.", "quelle": ["imagebroschuere"] },
+          { "titel": "Gleistiefbau", "text": "Geotextilien und Schutzschichten, Aus- und Einbau von Erdstoffen, Entwässerungsanlagen im Gleisbereich, Kabelkanäle und Kabelschächte.", "quelle": ["imagebroschuere"] },
+          { "titel": "Schweißtechnik", "text": "Verbindungsschweißen von Vignolschienen, schleiftechnische Instandsetzung, Auftragsschweißen, Richten und Biegen. Die Schweißabteilung besteht seit Oktober 2009.", "quelle": ["imagebroschuere", "ref-unternehmen"] },
+          { "titel": "Baustellenlogistik", "text": "Schienengebundene Logistik für die eigenen Baustellen, aufgebaut seit 2019, mit Diesellokomotiven, Gleiskraftwagen und Güterwagen.", "quelle": ["ref-unternehmen"] }
+        ] }
+      ]
+    },
+    {
+      "id": "maschinenpark",
+      "titel": "Eigener Maschinenpark",
+      "bloecke": [
+        { "art": "absatz", "text": "Joseph Hubert ist bestrebt, den modernsten Stand der Technik anzuwenden, und verfügt über die komplette Bandbreite an Gleisbaumaschinentechnik. Doch jede Maschine braucht Menschen, die diese komplexe Technik im Griff haben: Die Mitarbeiter sind erfahrene Spezialisten und sichern den optimalen Einsatz des Maschinenparks.", "quelle": ["imagebroschuere"] },
+        { "art": "absatz", "text": "Die Maschinen sind in fünf Gruppen geordnet, jede mit Datenblättern und technischen Daten im [[/maschinenpark/|Maschinenpark]].", "quelle": ["ref-unternehmen", "maschinen-datenblaetter"] }
+      ]
+    },
+    {
+      "id": "auftraggeber",
+      "titel": "Auftraggeber im In- und Ausland",
+      "bloecke": [
+        { "art": "absatz", "text": "Durch eine zukunftsorientierte Unternehmenspolitik sind wir seit vielen Jahrzehnten ein anerkannter Partner der Deutschen Bahn AG, der Industrie, privater und kommunaler Verkehrsbetriebe sowie ausländischer Staats- u. Privatbahnen. In nachfolgend aufgeführten Ländern waren wir bereits mit Leistungsausführung beauftragt:", "quelle": ["ref-unternehmen"] },
+        { "art": "liste", "klasse": "laender", "punkte": ["Ägypten", "Schweden", "Portugal", "Griechenland", "Niederlande", "Belgien", "Dänemark", "Luxemburg", "Schweiz", "Tschechien"], "quelle": ["ref-unternehmen"] },
+        { "art": "absatz", "text": "Auch international wurden wir bereits mit Projekten in Ägypten, Schweden, Portugal, Griechenland, Niederlande, Belgien, Dänemark, Luxemburg, Schweiz und Tschechien beauftragt. Ausgewählte Bauvorhaben in Deutschland stehen unter [[/referenzen/|Projekte]].", "quelle": ["ref-unternehmen"] },
+        { "art": "absatz", "text": "Unsere Leistungsfähigkeit stellen wir täglich, gesteuert durch personelles Know-How, in Theorie und Praxis unter Beweis.", "quelle": ["ref-unternehmen"] }
+      ]
+    },
+    {
+      "id": "verantwortung",
+      "titel": "Verantwortung in der Lieferkette",
+      "bloecke": [
+        { "art": "absatz", "text": "Joseph Hubert hat einen Verhaltenskodex für Geschäftspartner, Stand 5. November 2024, Version 1.0. Er ist automatischer Bestandteil der Auftragsvergabe und damit verbindlich für Lieferanten und Nachunternehmer.", "quelle": ["ref-csr"] },
+        { "art": "absatz", "text": "Der Kodex nennt vier Felder, in denen Geschäftspartner ebenso verantwortlich handeln sollen wie Joseph Hubert selbst:", "quelle": ["ref-csr"] },
+        { "art": "liste", "punkte": ["Umwelt", "Arbeitsbedingungen sowie Arbeits- und Menschenrechte", "Compliance", "Nachhaltige Beschaffung"], "quelle": ["ref-csr"] },
+        { "art": "absatz", "text": "Lieferanten und Nachunternehmen, die zusammen 80 % des jährlichen Einkaufsvolumens ausmachen, beantworten dazu einen Fragebogen. Die Angaben fließen in die Bewertung ein und werden zu einem Kriterium für die Auftragsvergabe. Der vollständige Wortlaut steht unter [[/corporatesocialresponsibility/|Verhaltenskodex für Geschäftspartner]].", "quelle": ["ref-csr"] },
+        { "art": "folgt", "text": "Klären, ob es Zertifikate oder Präqualifikationen gibt, wenn ja mit Nachweis" }
+      ]
+    },
+    {
+      "id": "team",
+      "titel": "Menschen bei Joseph Hubert",
+      "marke": "Unsere Struktur",
+      "bloecke": [
+        { "art": "absatz", "text": "Unsere mittelständische Struktur und die damit verbundenen kurzen Entscheidungswege ermöglichen es uns, allen Herausforderungen schnell und schlagkräftig entgegenzutreten. Die Leistungsfähigkeit, Einsatzbereitschaft sowie Kompetenz unserer langjährigen Mitarbeiter bilden dabei das Rückgrat unseres Unternehmens.", "quelle": ["ref-unternehmen"] },
+        { "art": "absatz", "text": "Das wichtigste Gut sind nach eigenen Worten die qualifizierten und motivierten Mitarbeiter. Zusammen mit dem modernen Maschinenpark erledigen sie alle Aufgaben im Gleisbau aus einer Hand, zuverlässig und effektiv.", "quelle": ["imagebroschuere"] },
+        { "art": "absatz", "text": "Wer bei Joseph Hubert anfangen möchte, findet die offenen Stellen, die Berufe und den Weg zur Bewerbung unter [[/karriere/|Karriere]].", "quelle": ["ref-karriere"] }
+      ]
+    }
+  ],
+  "antworten": [
+    { "frage": "Seit wann gibt es die Firma Joseph Hubert?", "text": "Seit 1905. Baumeister Joseph Hubert gründete die Firma mit Stammsitz in Nürnberg.", "quelle": ["ref-unternehmen"] },
+    { "frage": "Ist Joseph Hubert ein Familienunternehmen?", "text": "Ja. Das Unternehmen befindet sich seit der Gründung bis heute in Familienbesitz.", "quelle": ["ref-unternehmen"] },
+    { "frage": "In welchen Ländern war Joseph Hubert tätig?", "text": "Neben Deutschland nennt das Unternehmen Ägypten, Schweden, Portugal, Griechenland, die Niederlande, Belgien, Dänemark, Luxemburg, die Schweiz und Tschechien.", "quelle": ["ref-unternehmen"] }
+  ]
+}

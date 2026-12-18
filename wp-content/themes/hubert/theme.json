@@ -1,0 +1,72 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "custom": false,
+      "customGradient": false,
+      "palette": [
+        { "slug": "weiss", "name": "Weiß", "color": "#ffffff" },
+        { "slug": "magenta", "name": "Magenta", "color": "#dc0062" },
+        { "slug": "magenta-dunkel", "name": "Magenta dunkel", "color": "#b00050" },
+        { "slug": "anthrazit", "name": "Anthrazit", "color": "#1d1f22" },
+        { "slug": "nacht", "name": "Nacht", "color": "#111315" },
+        { "slug": "text-hell", "name": "Text hell", "color": "#f4f5f6" }
+      ]
+    },
+    "typography": {
+      "defaultFontSizes": false,
+      "customFontSize": false,
+      "dropCap": false,
+      "fontFamilies": [
+        {
+          "slug": "display",
+          "name": "Barlow Condensed",
+          "fontFamily": "\"Barlow Condensed\", \"Barlow Condensed Rueckfall\", \"Arial Narrow\", sans-serif",
+          "fontFace": [
+            { "fontFamily": "Barlow Condensed", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/barlow-condensed-700.woff2"] }
+          ]
+        },
+        {
+          "slug": "text",
+          "name": "Barlow",
+          "fontFamily": "\"Barlow\", \"Barlow Rueckfall\", Arial, sans-serif",
+          "fontFace": [
+            { "fontFamily": "Barlow", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/barlow-400.woff2"] },
+            { "fontFamily": "Barlow", "fontWeight": "600", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/barlow-600.woff2"] },
+            { "fontFamily": "Barlow", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/barlow-700.woff2"] }
+          ]
+        },
+        {
+          "slug": "akzent",
+          "name": "Fraunces Italic",
+          "fontFamily": "\"Fraunces\", Georgia, serif",
+          "fontFace": [
+            { "fontFamily": "Fraunces", "fontWeight": "400", "fontStyle": "italic", "fontDisplay": "swap", "src": ["file:./assets/fonts/fraunces-italic-400.woff2"] }
+          ]
+        }
+      ]
+    },
+    "layout": { "contentSize": "46rem", "wideSize": "76rem" },
+    "spacing": { "units": ["rem", "%"], "customSpacingSize": false },
+    "useRootPaddingAwareAlignments": false
+  },
+  "styles": {
+    "color": { "background": "#1d1f22", "text": "#f4f5f6" },
+    "typography": { "fontFamily": "var(--wp--preset--font-family--text)", "fontSize": "1.0625rem", "lineHeight": "1.6" },
+    "spacing": { "blockGap": "1rem" },
+    "elements": {
+      "heading": { "typography": { "fontFamily": "var(--wp--preset--font-family--display)", "fontWeight": "700", "lineHeight": "1.1" } },
+      "link": { "color": { "text": "inherit" } }
+    }
+  },
+  "templateParts": [
+    { "name": "kopf", "title": "Kopf", "area": "header" },
+    { "name": "fuss", "title": "Fuß", "area": "footer" }
+  ],
+  "customTemplates": []
+}

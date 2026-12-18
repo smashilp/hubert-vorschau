@@ -1,0 +1,153 @@
+{
+  "route": "/projekte/sfs-1733-hannover-goettingen/",
+  "strecke": {
+    "name": "Schnellfahrstrecke Hannover–Würzburg",
+    "absaetze": [
+      {
+        "text": "Hannover und Göttingen begrenzen den nördlichen Abschnitt der Schnellfahrstrecke Hannover–Würzburg. Die Strecke ist 327 Kilometer lang und wird mit bis zu 280 km/h befahren.",
+        "quelle": [
+          "wiki-sfs"
+        ]
+      },
+      {
+        "text": "Hannover Hbf ist Kilometer 0,0, der Bahnhof Göttingen liegt bei Kilometer 99,4. Dazwischen liegen die Betriebsstellen Almstedt und Orxhausen und mehrere lange Tunnel, etwa der Escherbergtunnel mit 3.687 Metern und der Kriebergtunnel mit 2.994 Metern.",
+        "quelle": [
+          "wiki-sfs"
+        ]
+      }
+    ],
+    "halte": [
+      {
+        "name": "Hannover Hbf",
+        "km": "0,0",
+        "rolle": "start"
+      },
+      {
+        "name": "Escherbergtunnel",
+        "km": "29,5",
+        "rolle": "bauwerk",
+        "notiz": "3.687 m lang"
+      },
+      {
+        "name": "Almstedt",
+        "km": "43,0",
+        "rolle": "halt"
+      },
+      {
+        "name": "Orxhausen",
+        "km": "62,2",
+        "rolle": "halt"
+      },
+      {
+        "name": "Kriebergtunnel",
+        "km": "69,5",
+        "rolle": "bauwerk",
+        "notiz": "2.994 m lang"
+      },
+      {
+        "name": "Göttingen",
+        "km": "99,4",
+        "rolle": "ziel"
+      }
+    ],
+    "quelle": [
+      "wiki-sfs"
+    ]
+  },
+  "auftrag": [
+    {
+      "text": "Mit 147,7 km Gleiserneuerung ist das Projekt das größte der Referenzliste. Auf derselben Länge wurde die Bettung bearbeitet, dazu wurden 47 Weichen erneuert. Die 147,7 km sind mehr als die 99,4 Streckenkilometer zwischen beiden Bahnhöfen; die Strecke ist durchgehend zweigleisig.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "text": "Die Liste nennt außerdem Entwässerungs- und Randarbeiten. Ob die Bettung gereinigt oder erneuert wurde, lässt das Wort „Bettungsbearbeitung“ offen.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "ablauf": [
+    {
+      "titel": "Weichen einheben",
+      "text": "Die Maschinenliste des Projekts nennt einen 32 T Kran. Im Maschinenpark steht ein Kran dieser Größe: Der Krupp 32T ist dort ein Weichenbaukran für den Einbau von Weichen und Gleisjochen.",
+      "quelle": [
+        "ref-referenzen",
+        "ref-kran"
+      ]
+    },
+    {
+      "titel": "Arbeiten vom Nachbargleis",
+      "text": "Schienendrehkrane werden bei Bauarbeiten an Eisenbahnstrecken zur Montage von Gleisen, Weichen und Brücken eingesetzt. Der Bauzug steht dabei häufig auf einem Gleis parallel zur Baustelle.",
+      "quelle": [
+        "wiki-kran"
+      ]
+    },
+    {
+      "titel": "Kontinuierlich stopfen",
+      "text": "Die 09-3X hat laut Maschinenpark Stopfaggregate zum gleichzeitigen Unterstopfen von drei Schwellen und eine 40 Prozent höhere Dauerleistung als konventionelle Stopfmaschinen.",
+      "quelle": [
+        "ref-stopf"
+      ]
+    },
+    {
+      "titel": "Schotter sparen",
+      "text": "Schotterplaniermaschinen mit Silo nehmen an Stellen mit Überschuss Schotter auf und geben ihn dort wieder ab, wo er fehlt. Angekuppelte Materialförder- und Siloeinheiten vergrößern diese Menge.",
+      "quelle": [
+        "wiki-planieren"
+      ]
+    }
+  ],
+  "hintergrund": [
+    {
+      "text": "2019 begann die Generalüberholung der Schnellfahrstrecke mit der Erneuerung von Gleisen, Weichen und Technik. Der erste Abschnitt war Hannover–Göttingen: Er war vom 11. Juni bis 14. Dezember 2019 voll gesperrt.",
+      "quelle": [
+        "wiki-sfs"
+      ]
+    },
+    {
+      "text": "Im Oktober 2019 wurde der Abschnitt zwischen 17 und 7 Uhr für Belastungsfahrten wieder freigegeben. Die Fernzüge fuhren während der Sperrung über die ältere Strecke im Leinetal und brauchten 30 bis 45 Minuten länger.",
+      "quelle": [
+        "wiki-sfs"
+      ]
+    },
+    {
+      "text": "Die Bauzeit Juni – November 2019 aus der Referenzliste liegt in dieser Sperrung. Für 2022 nennt die Referenzliste den Abschnitt Fulda–Würzburg derselben Strecke.",
+      "quelle": [
+        "ref-referenzen",
+        "wiki-sfs"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Wie viel Gleis wurde zwischen Hannover und Göttingen erneuert?",
+      "antwort": "Die Referenzliste nennt 147,7 km Gleiserneuerung, 147,7 km Bettungsbearbeitung und 47 erneuerte Weichen. Bauzeit war Juni – November 2019.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "frage": "Welche Maschinen kamen auf der SFS 1733 zum Einsatz?",
+      "antwort": "Für Hannover-Göttingen nennt die Liste 09-3X, 09-4×4/4S, 08-475/4S, SSP, MFS und einen 32 T Kran. Für Fulda-Würzburg sind es RM 800 Super 3S, MFS, BLS, 09-4×4/4S, 09-3X und SSP.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "verwandt": [
+    {
+      "route": "/projekte/sfs-1733-fulda-wuerzburg/",
+      "grund": "Dieselbe Schnellfahrstrecke, Abschnitt im Süden, 2022"
+    },
+    {
+      "route": "/projekte/ge-we-hannover/",
+      "grund": "Weichen und Bahnhofsgleise in Hannover, 2022"
+    },
+    {
+      "route": "/projekte/neukirchen-vilseck/",
+      "grund": "Ebenfalls 2019"
+    }
+  ]
+}

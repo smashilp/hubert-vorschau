@@ -1,0 +1,170 @@
+{
+  "route": "/berufskraftfahrer/",
+  "leitsatz": {
+    "kopf": "Karriere bei Joseph Hubert",
+    "text": "Tradition – Kompetenz – Qualität seit 1905",
+    "quelle": [
+      "ref-berufskraftfahrer"
+    ]
+  },
+  "abschnitte": [
+    {
+      "id": "berufsbild",
+      "titel": "Das Berufsbild",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Im Baustellenverkehr bringt der Lkw, was die Baustelle braucht. Bei Joseph Hubert sind das laut Stellenanzeige Baumaschinen, Baustoffe und Baustellenausrüstung, die vom Lagerplatz zu Baustellen innerhalb Deutschlands gefahren werden.",
+          "quelle": [
+            "ref-berufskraftfahrer"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Zur Aufgabe gehören das selbstständige Auf- und Abladen, die enge Abstimmung mit der Disposition und die termingerechte Be- und Entladung mit fachgerechter Ladungssicherung.",
+          "quelle": [
+            "ref-berufskraftfahrer"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Verlangt wird die Führerscheinklasse CE. Sie gilt für Fahrzeugkombinationen aus einem Zugfahrzeug der Klasse C, also einem Kraftfahrzeug mit mehr als 3.500 kg zulässiger Gesamtmasse, und Anhängern oder einem Sattelanhänger mit mehr als 750 kg zulässiger Gesamtmasse.",
+          "quelle": [
+            "ref-berufskraftfahrer",
+            "fev6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arbeitstag",
+      "titel": "Eine Tour in Schritten",
+      "art": "schichtfolge",
+      "ton": "dunkel",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Die Schritte folgen den Aufgaben der Stellenanzeige und den Regeln für Ladung und Lenkzeit. Die Uhr zeigt die Abfolge, keine Uhrzeiten.",
+          "quelle": [
+            "ref-berufskraftfahrer"
+          ]
+        }
+      ],
+      "schritte": [
+        {
+          "titel": "Tour abstimmen",
+          "text": "Ziel, Ladung und Termin werden mit der Disposition abgestimmt.",
+          "quelle": [
+            "ref-berufskraftfahrer"
+          ]
+        },
+        {
+          "titel": "Aufladen",
+          "text": "Baumaschinen, Baustoffe und Ausrüstung werden am Lagerplatz selbstständig geladen. Unter den Anforderungen nennt die Anzeige auch die Bedienung von Mobilbaggern.",
+          "quelle": [
+            "ref-berufskraftfahrer"
+          ]
+        },
+        {
+          "titel": "Ladung sichern",
+          "text": "Die Ladung ist so zu verstauen und zu sichern, dass sie selbst bei Vollbremsung oder plötzlicher Ausweichbewegung nicht verrutscht, umfällt oder herabfällt.",
+          "quelle": [
+            "stvo22"
+          ]
+        },
+        {
+          "titel": "Fahren",
+          "text": "Die tägliche Lenkzeit darf 9 Stunden nicht überschreiten, höchstens zweimal in der Woche 10 Stunden.",
+          "quelle": [
+            "eu561"
+          ]
+        },
+        {
+          "titel": "Fahrt unterbrechen",
+          "text": "Nach einer Lenkdauer von viereinhalb Stunden ist eine ununterbrochene Fahrtunterbrechung von wenigstens 45 Minuten einzulegen, sofern keine Ruhezeit beginnt.",
+          "quelle": [
+            "eu561"
+          ]
+        },
+        {
+          "titel": "Termingerecht entladen",
+          "text": "An der Baustelle wird selbstständig und zum vereinbarten Termin entladen.",
+          "quelle": [
+            "ref-berufskraftfahrer"
+          ]
+        }
+      ],
+      "nach": [
+        {
+          "art": "folgt",
+          "text": "Arbeitsbedingungen dieser Stelle (Arbeitszeit, Einsatzorte)"
+        }
+      ]
+    },
+    {
+      "id": "voraussetzungen",
+      "titel": "Voraussetzungen erklärt",
+      "ton": "papier",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Joseph Hubert sucht Erfahrung als Berufskraftfahrer, im Transport und in der Ladungssicherung von Baustellengütern, dazu Erfahrung mit Schwertransporten, Baustellenverkehr und der Bedienung von Mobilbaggern. Reisebereitschaft gehört dazu, der Arbeitsort ist Bochum.",
+          "quelle": [
+            "ref-berufskraftfahrer"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Für Fahrzeug und Ladung nennt die Straßenverkehrs-Ordnung Grenzmaße: zusammen nicht breiter als 2,55 m und nicht höher als 4 m.",
+          "quelle": [
+            "stvo22"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Die Grundqualifikation für Berufskraftfahrer wird durch eine theoretische und eine praktische Prüfung bei einer Industrie- und Handelskammer erworben. Die zuständige Behörde stellt darüber einen Fahrerqualifizierungsnachweis aus.",
+          "quelle": [
+            "bkrfqg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weiterbildung",
+      "titel": "Weiterbildung",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Die Weiterbildung ist gesetzlich getaktet: Die erste ist in der Regel fünf Jahre nach dem Erwerb der Grundqualifikation abzuschließen, jede weitere im Abstand von jeweils fünf Jahren. Sie dauert 35 Unterrichtseinheiten in Einheiten von mindestens sieben Unterrichtseinheiten. Schwerpunkte sollen Verkehrssicherheit, Sicherheit und Gesundheitsschutz am Arbeitsplatz und ein umweltschonendes Fahren sein.",
+          "quelle": [
+            "bkrfqg",
+            "bkrfqv4"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Berufskraftfahrer ist außerdem ein Ausbildungsberuf mit drei Jahren Ausbildungsdauer.",
+          "quelle": [
+            "kraftf"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Wohin die Transporte gehören, zeigt die Leistung [[/leistungen/baustellenlogistik/|Baustellenlogistik]]. Die schienengebundene Seite der Logistik mit Lokomotiven und Güterwagen steht unter [[/baustellenlogistik-2/|Baustellenlogistik im Maschinenpark]].",
+          "quelle": [
+            "ref-unternehmen"
+          ]
+        }
+      ]
+    }
+  ],
+  "antworten": [
+    {
+      "frage": "Brauche ich Erfahrung mit Schwertransporten?",
+      "text": "Die Stellenanzeige nennt unter den Anforderungen Erfahrung mit Schwertransporten, Baustellenverkehr und der Bedienung von Mobilbaggern.",
+      "quelle": [
+        "ref-berufskraftfahrer"
+      ]
+    }
+  ]
+}

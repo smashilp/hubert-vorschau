@@ -1,0 +1,176 @@
+{
+  "route": "/schweissaufsichtsperson/",
+  "leitsatz": {
+    "kopf": "Karriere bei Joseph Hubert",
+    "text": "Tradition – Kompetenz – Qualität seit 1905",
+    "quelle": [
+      "ref-sap"
+    ]
+  },
+  "abschnitte": [
+    {
+      "id": "berufsbild",
+      "titel": "Das Berufsbild",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Die Schweißaufsichtsperson, kurz SAP, verantwortet die Aufsicht über schweißtechnische Arbeiten. Joseph Hubert sucht sie für das Schienenverbindungsschweißen mit aluminothermischen und elektrischen Verfahren, das Herstellen von Isolierstößen, Schleifen, Profilieren und Brennschneiden.",
+          "quelle": [
+            "ref-sap"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Für die Rolle gibt es eine eigene Norm: DIN EN ISO 14731 trägt den Titel „Schweißaufsicht, Aufgaben und Verantwortung“.",
+          "quelle": [
+            "din14731"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Die Aufsicht betrifft dieselben Verfahren, die auch die Stelle [[/oberbauschweisser-2/|Oberbauschweißer]] nennt: AS SKV, OEV, OEA und MT-Stoß.",
+          "quelle": [
+            "ref-sap",
+            "ref-oberbauschweisser"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Der Hersteller des Thermit-Verfahrens nennt als dessen Stärke das nahtlose Verbinden fast aller Schienenarten und Schienengüten, zum Beispiel alt auf neu oder Rillenschiene auf Vignolschiene.",
+          "quelle": [
+            "thermit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arbeitstag",
+      "titel": "Was beaufsichtigt wird, in Schritten",
+      "art": "schichtfolge",
+      "ton": "dunkel",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Am Beispiel der aluminothermischen Schweißung: Der Hersteller des Verfahrens gliedert sie in feste Prozessschritte, hier zu vier Abschnitten zusammengefasst. Die Uhr zeigt die Abfolge, keine Uhrzeiten.",
+          "quelle": [
+            "thermit"
+          ]
+        }
+      ],
+      "schritte": [
+        {
+          "titel": "Vorbereitung",
+          "text": "Schweißlücke einstellen und Schienenenden ausrichten. Das Ausrichten entscheidet, ob die geometrischen Toleranzen später eingehalten werden können.",
+          "quelle": [
+            "thermit"
+          ]
+        },
+        {
+          "titel": "Form und Vorwärmung",
+          "text": "Gießformen ansetzen und abdichten, dann mit dem Vorwärmbrenner trocknen und die Schienenenden vorwärmen.",
+          "quelle": [
+            "thermit"
+          ]
+        },
+        {
+          "titel": "Reaktion und Einguss",
+          "text": "Die Reaktion startet im Tiegel, der flüssige Stahl läuft in die Form und verschweißt beide Schienenenden.",
+          "quelle": [
+            "thermit"
+          ]
+        },
+        {
+          "titel": "Nacharbeit",
+          "text": "Überstände abarbeiten, nach dem Abkühlen fein schleifen.",
+          "quelle": [
+            "thermit"
+          ]
+        }
+      ],
+      "nach": [
+        {
+          "art": "folgt",
+          "text": "Aufgaben der Schweißaufsicht bei Joseph Hubert im Einzelnen und Arbeitsbedingungen dieser Stelle (Arbeitszeit, Einsatzorte)"
+        }
+      ]
+    },
+    {
+      "id": "voraussetzungen",
+      "titel": "Voraussetzungen erklärt",
+      "ton": "papier",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Verlangt wird eine vorhandene Qualifizierung zum Schweißmeister Oberbau, kurz SM (Os), oder zum Schweißfachmann Oberbau, kurz SFM (Os).",
+          "quelle": [
+            "ref-sap"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Die Stelle ist eine Vollzeitstelle am Standort Nürnberg, Start ab sofort.",
+          "quelle": [
+            "ref-sap"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Weil am Gleis gearbeitet wird, gelten auch für die Aufsicht die Regeln für Arbeiten im Gleisbereich: Warnkleidung tragen, den Gleisbereich erst nach durchgeführter Sicherung betreten, Warnsignale sofort befolgen.",
+          "quelle": [
+            "dguv78"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schweisstechnik",
+      "titel": "Die Schweißabteilung",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Joseph Hubert schreibt über die Abteilung: Sie komplettiert seit Oktober 2009 mit Erfahrung, Know-how und Effizienz den Service im Bereich Gleisbau.",
+          "quelle": [
+            "ref-unternehmen"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Das Verfahren selbst ist alt und bewährt: Das Patent für den aluminothermischen Prozess erhielt Hans Goldschmidt 1895.",
+          "quelle": [
+            "thermit"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Beim Verbindungsschweißen von Vignolschienen führt die Imagebroschüre drei Verfahren auf: das aluminothermische Verbindungsschweißen (AS, SkV, SkV-L), Lichtbogenverbindungsschweißungen (OEV) und Lichtbogenverbindungsschweißungen mit Fülldraht (OEV-MF).",
+          "quelle": [
+            "imagebroschuere"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Was die Abteilung anbietet, steht unter [[/leistungen/schweisstechnik/|Schweißtechnik]]: Verbindungsschweißen, Auftragsschweißen, schleiftechnische Instandsetzung sowie Richten und Biegen.",
+          "quelle": [
+            "imagebroschuere"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Zur Weiterentwicklung schreibt Joseph Hubert, das Unternehmen lege viel Wert auf die Aus- und Weiterbildung seiner Mitarbeiter.",
+          "quelle": [
+            "ref-karriere"
+          ]
+        }
+      ]
+    }
+  ],
+  "antworten": [
+    {
+      "frage": "Welche Qualifikation braucht eine Schweißaufsichtsperson im Oberbau?",
+      "text": "Joseph Hubert verlangt für die Stelle eine vorhandene Qualifizierung zum Schweißmeister Oberbau SM (Os) oder zum Schweißfachmann Oberbau SFM (Os).",
+      "quelle": [
+        "ref-sap"
+      ]
+    }
+  ]
+}

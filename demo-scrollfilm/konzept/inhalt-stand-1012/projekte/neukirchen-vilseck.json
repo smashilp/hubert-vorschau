@@ -1,0 +1,152 @@
+{
+  "route": "/projekte/neukirchen-vilseck/",
+  "strecke": {
+    "name": "Bahnstrecke Neukirchen–Weiden",
+    "absaetze": [
+      {
+        "text": "Neukirchen (bei Sulzbach-Rosenberg) und Vilseck liegen an der Bahnstrecke Neukirchen–Weiden in der Oberpfalz. Die Hauptbahn ist 51 Kilometer lang, eingleisig und nicht elektrifiziert. Dass das Projekt an dieser Strecke lag, ergibt sich aus den Ortsnamen im Projektnamen. Die Mengen der Referenzliste entsprechen nicht dem Abstand der beiden Orte; Abschnitt und Gleise bestätigt Joseph Hubert noch.",
+        "quelle": [
+          "wiki-weiden",
+          "ref-referenzen"
+        ]
+      },
+      {
+        "text": "Neukirchen ist Kilometer 0,0, Vilseck liegt bei Kilometer 20,0. Dazwischen liegen Röckenricht, Großalbershof, Schönlind und Schlicht. Nach Schönlind überquert die Strecke die Vils und verläuft parallel zu ihr nach Vilseck.",
+        "quelle": [
+          "wiki-weiden"
+        ]
+      }
+    ],
+    "halte": [
+      {
+        "name": "Neukirchen (b Sulzbach-Rosenberg)",
+        "km": "0,0",
+        "rolle": "start"
+      },
+      {
+        "name": "Röckenricht",
+        "km": "4,5",
+        "rolle": "halt"
+      },
+      {
+        "name": "Großalbershof",
+        "km": "8,2",
+        "rolle": "halt"
+      },
+      {
+        "name": "Schönlind (Oberpf)",
+        "km": "14,4",
+        "rolle": "halt"
+      },
+      {
+        "name": "Schlicht",
+        "km": "18,4",
+        "rolle": "halt"
+      },
+      {
+        "name": "Vilseck",
+        "km": "20,0",
+        "rolle": "ziel"
+      }
+    ],
+    "quelle": [
+      "wiki-weiden"
+    ]
+  },
+  "auftrag": [
+    {
+      "text": "Die Referenzliste von Joseph Hubert nennt für dieses Projekt Arbeiten bis tief in den Untergrund. Zu 11,2 km Gleiserneuerung mit vollständiger Bettungserneuerung kamen 5,2 km Planumsverbesserung und 1,6 km Bodenaustausch mit Dammsanierung im MIP-Verfahren.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "text": "Außerdem nennt die Referenzliste 4,0 km Entwässerungsarbeiten (Tiefenentwässerung, Sickerschlitze, Halbschalen) und 3,7 km Kabeltiefbauarbeiten. Bauzeit war April – August 2019.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "ablauf": [
+    {
+      "titel": "Boden an Ort und Stelle mischen",
+      "text": "MIP steht für Mixed-in-Place. Der anstehende Boden und eine Bindemittelsuspension werden an Ort und Stelle vermischt und vermörtelt. Das Ergebnis ist ein verfestigter Erdbetonkörper im Boden.",
+      "quelle": [
+        "wiki-mip"
+      ]
+    },
+    {
+      "titel": "Einsatz in Dämmen",
+      "text": "Zu den Anwendungen des Verfahrens gehören Dichtwände in Dämmen und Deichen sowie Bodenverbesserungen. Am besten eignen sich Sand- und Kiesböden; Böden mit großen Steinen und Fels sind ungeeignet.",
+      "quelle": [
+        "wiki-mip"
+      ]
+    },
+    {
+      "titel": "Planum und Frostschutz",
+      "text": "Die Planumsschutzschicht liegt zwischen dem Erdplanum und dem Schotterbett. Um Frostschäden zu vermeiden, kann darunter zusätzlich eine Frostschutzschicht eingebaut werden.",
+      "quelle": [
+        "wiki-pss"
+      ]
+    },
+    {
+      "titel": "Neue Bettung, neues Gleis",
+      "text": "Die Bettung nimmt die Kräfte aus dem Zugverkehr auf und verteilt sie. Sie besteht in der Regel aus Schotter und wurde hier auf der ganzen Länge erneuert.",
+      "quelle": [
+        "wiki-oberbau",
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "hintergrund": [
+    {
+      "text": "Auf der Strecke verkehren Regional-Express-Züge zwischen Nürnberg und Weiden, die sich planmäßig meist in Vilseck begegnen. Alle Züge halten in Vilseck, Freihung und Weiherhammer.",
+      "quelle": [
+        "wiki-weiden"
+      ]
+    },
+    {
+      "text": "Hinter Vilseck führt die Strecke am südlichen Rand des Truppenübungsplatzes Grafenwöhr vorbei. Schon 1883 gab es zwischen Neukirchen und Weiden die Stationen Großalbershof, Schönlind und Vilseck.",
+      "quelle": [
+        "wiki-weiden"
+      ]
+    },
+    {
+      "text": "Das MIP-Verfahren wurde 1992 von der BAUER Spezialtiefbau GmbH patentiert. Welchen Anteil Joseph Hubert an der Dammsanierung hatte, bestätigt das Unternehmen noch.",
+      "quelle": [
+        "wiki-mip",
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Was ist das MIP-Verfahren bei der Dammsanierung?",
+      "antwort": "MIP steht für Mixed-in-Place: Der anstehende Boden wird an Ort und Stelle mit einer Bindemittelsuspension vermischt und vermörtelt. So entstehen verfestigte Körper im Boden, zum Beispiel Dichtwände in Dämmen.",
+      "quelle": [
+        "wiki-mip"
+      ]
+    },
+    {
+      "frage": "Was wurde zwischen Neukirchen und Vilseck gebaut?",
+      "antwort": "Laut Referenzliste 11,2 km Gleiserneuerung mit vollständiger Bettungserneuerung, 5,2 km Planumsverbesserung, 1,6 km Bodenaustausch mit Dammsanierung im MIP-Verfahren, 4,0 km Entwässerungsarbeiten und 3,7 km Kabeltiefbauarbeiten.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "verwandt": [
+    {
+      "route": "/projekte/neusorg-kirchenlaibach/",
+      "grund": "Ebenfalls in der Oberpfalz, 2020"
+    },
+    {
+      "route": "/projekte/ludwigsstadt-pressig/",
+      "grund": "Planumsverbesserung und Entwässerung, 2021"
+    },
+    {
+      "route": "/projekte/sfs-1733-hannover-goettingen/",
+      "grund": "Ebenfalls 2019"
+    }
+  ]
+}

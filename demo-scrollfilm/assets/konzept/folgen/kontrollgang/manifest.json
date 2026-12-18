@@ -1,0 +1,27 @@
+{
+ "name": "kontrollgang",
+ "format": "1:1",
+ "anzahl": 7,
+ "breiten": [
+  1200,
+  600
+ ],
+ "hoehen": [
+  1200,
+  600
+ ],
+ "muster": "<breite>/bild-%02d.avif",
+ "quelle": [
+  "DSC01576.ARW",
+  "DSC01577.ARW",
+  "DSC01578.ARW",
+  "DSC01579.ARW",
+  "DSC01580.ARW",
+  "DSC01581.ARW",
+  "DSC01582.ARW"
+ ],
+ "bytes": {
+  "gross": 584779,
+  "klein": 247525
+ }
+}

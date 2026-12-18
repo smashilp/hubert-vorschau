@@ -1,0 +1,82 @@
+/* Hubert-Theme: Seitenübergang zwischen allen eigenen Seiten (Startseite und
+   Unterseiten). Steht in hubert.css, weil beide Seitenarten diese Datei laden:
+   Die View Transition des Browsers greift nur, wenn alte und neue Seite sie erlauben.
+   Bewegt werden nur transform (Verschluss) und clip-path (View Transition). */
+
+:root {
+  /* Über Kopfleiste und Vollbildmenü. */
+  --ebene-verschluss: 60;
+}
+
+.verschluss {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ebene-verschluss);
+  background: var(--magenta);
+  transform: translateX(-101%);
+  pointer-events: none;
+}
+
+@keyframes verschluss-zu {
+  from {
+    transform: translateX(-101%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes verschluss-auf {
+  from {
+    transform: none;
+  }
+
+  to {
+    transform: translateX(101%);
+  }
+}
+
+@keyframes blende-zu {
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes blende-auf {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Browser mit View Transitions zwischen Seiten: alte Seite schließt, neue öffnet. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition {
+    background: var(--magenta);
+  }
+
+  ::view-transition-old(root) {
+    animation: blende-zu 260ms linear both;
+  }
+
+  ::view-transition-new(root) {
+    animation: blende-auf 300ms linear 260ms both;
+  }
+
+  /* Alle anderen Browser: eigener Verschluss (uebergang.js und sofort.js). */
+  .uebergang-zu .verschluss {
+    animation: verschluss-zu 260ms linear both;
+  }
+
+  .uebergang-auf .verschluss {
+    animation: verschluss-auf 300ms linear 60ms both;
+  }
+}

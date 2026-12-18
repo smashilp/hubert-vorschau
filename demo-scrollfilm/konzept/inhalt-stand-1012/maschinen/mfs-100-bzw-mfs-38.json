@@ -1,0 +1,36 @@
+{
+  "route": "/maschinen/mfs-100-bzw-mfs-38/",
+  "kurz": { "satz": "MFS 100 und MFS 38 sind Materialförder- und Siloeinheiten: Sie fördern, speichern und entladen Schotter und Aushub. Die MFS 100 ist eine 8-achsige Einheit mit 68 m³ Fassungsvermögen, die MFS 38 eine 4-achsige mit 38 m³.", "quelle": ["jhubert"] },
+  "bauart": { "zeilen": ["Materialförder- und Siloeinheiten"], "quelle": ["jhubert"] },
+  "besonderheiten": {
+    "beschreibung": "Fördern, speichern, entladen: Die MFS-Wagen bestehen aus Materialförder- und Siloeinheit zum kontinuierlichen Be- und Entladen, Bodenförderband und drehbarem Übergabeförderband vorn.",
+    "punkte": [
+      "MFS 100: 8-achsige Einheit mit 68 m³ Fassungsvermögen",
+      "MFS 100: seitlich schwenkbares Entladeförderband",
+      "MFS 38: 4-achsige Einheit mit 38 m³ Fassungsvermögen"
+    ],
+    "quelle": ["jhubert"]
+  },
+  "einsatz": [
+    { "text": "Eine Materialförder- und Siloeinheit, kurz MFS, ist ein Gleisbauwagen. Er transportiert Schotter oder den Abraum, der bei der Reinigung des Schotterbetts und bei der Sanierung des Untergrunds anfällt.", "quelle": ["wiki-mfs"] },
+    { "text": "Das Besondere ist der Boden: Dort läuft ein Förderband über die ganze Wagenbreite. Vorn sitzt ein Übergabeförderband, das sich nach links oder rechts schwenken lässt. Laden, Fördern und Entladen laufen dadurch vollständig mechanisch.", "quelle": ["wiki-mfs", "db-maschinentechnik"] },
+    { "text": "Im Maschinenpark gibt es zwei Größen. Der MFS 100 ist eine achtachsige Einheit mit 68 m³ Fassungsvermögen und seitlich schwenkbarem Entladeförderband, der MFS 38 eine vierachsige Einheit mit 38 m³. Hersteller ist laut Datenblatt Plasser & Theurer.", "quelle": ["jhubert", "datenblatt"] }
+  ],
+  "arbeitsweise": {
+    "titel": "Fördern, speichern, entladen",
+    "schritte": [
+      { "titel": "Material aufnehmen", "text": "Das Aushubmaterial fällt von der Arbeitsmaschine, etwa einer Bettungsreinigungsmaschine oder einem Bagger, auf das Förderband am Boden des ersten Wagens.", "quelle": ["wiki-mfs"] },
+      { "titel": "Durchreichen", "text": "Das Bodenband trägt das Material zum Übergabeband und gibt es an den nächsten Wagen weiter. Das wiederholt sich bis zum letzten Wagen der Kette.", "quelle": ["wiki-mfs"] },
+      { "titel": "Speichern", "text": "Im letzten Wagen stehen die Bänder still, bis die Füllgrenze erreicht ist. Dann rückt das Bodenband ein Stück weiter und schafft Platz für die nächste Ladung.", "quelle": ["wiki-mfs"] },
+      { "titel": "Wegfahren", "text": "Ein gefüllter Wagen wird einzeln oder im Zugverband zur Entladestelle gefahren. In Schleppfahrt sind beide Typen laut Datenblatt für 100 km/h zugelassen.", "quelle": ["wiki-mfs", "datenblatt"] },
+      { "titel": "Entladen", "text": "Das schwenkbare Übergabeband erreicht auch Stellen neben dem Gleis: Bahnwagen, Lastwagen oder eine Halde.", "quelle": ["wiki-mfs"] }
+    ]
+  },
+  "leistungen": [
+    { "route": "/leistungen/baustellenlogistik/", "text": "Die Leistungsseite Baustellenlogistik führt die Materialförder- und Silowagen MFS 38, MFS 100 und MFS 120 namentlich auf.", "quelle": ["jhubert-leistungen"] }
+  ],
+  "fragen": [
+    { "frage": "Wie viel fasst ein MFS-Wagen?", "antwort": "Der MFS 100 fasst 68 m³, der MFS 38 fasst 38 m³.", "quelle": ["datenblatt", "jhubert"] },
+    { "frage": "Wozu dienen Materialförder- und Silowagen?", "antwort": "Sie transportieren Schotter oder Abraum bei der Reinigung des Schotterbetts und bei der Sanierung des Untergrunds. Im Verbund mit einer Bettungsreinigungsmaschine nehmen sie den Abraum auf und führen bei Bedarf neuen Schotter zu.", "quelle": ["wiki-mfs", "wiki-bettungsreinigung"] }
+  ]
+}

@@ -1,0 +1,417 @@
+/*
+ * Familienstil „karriere“ (Runde 3). Geladen nach system/hubert.css, nur auf den Seiten dieser Familie
+ * (Zuordnung in scripts/seiten/vorlage.mjs, FAMILIENSTIL). Hier schreibt allein das Familien-Paket.
+ * Regeln: nur die Farbliste aus hubert.css (--grund, --text, --text-leise, --linie, --vorn, --magenta …),
+ * keine neuen festen Farben; alles Bewegte nur unter html.film.
+ * Paket R3-K, Runde 6 (Wim, 15.12.2026): /karriere/ in Wims Reihenfolge (Kopfbild mit Kurzfakten, Film „Dein Job bei
+ * Joseph Hubert“ mittig, Stimmen, Das bieten wir, offene Stellen), danach Berufe, Einstieg, Bewerbung,
+ * Fragen, Personalpolitik, Über uns; die elf Stellenseiten (Anzeige, Vorteile, Film oder Schleife, Berufsbild,
+ * Schrittring, Bewerbung mit Schritten und Bild, Fragen in Gruppen, weitere Stellen). Eigene Klassen
+ * beginnen mit „k“.
+ */
+
+/* ---------- Auftakt der Stellen ---------- */
+.kauftakt__marke { margin-bottom: var(--a-2); color: var(--text-leise); }
+/* Lange Berufsnamen: ganze Wörter umbrechen statt trennen, etwas kleiner als der Seitentitel der Übersicht */
+.unterseite--job .auftakt__titel { font-size: clamp(2.1rem, 6vw, 6.25rem); hyphens: manual; text-wrap: balance; }
+
+/* Kopfbild /karriere/ (Runde 9, Prüfer 4): Das Video der Kolonne zeigt links die orange Jacke mit weißem Logo; Leitsatz,
+   Kurzfakten und Umriss-Knopf waren darüber kaum lesbar. Gezielt links und unten stärker abgedunkelt (oben bleibt das
+   Bild hell), der Umriss-Knopf bekommt eine dunkle Fläche. Beim Wegscrollen blendet der Text nicht halb durchsichtig
+   aus (das wirkte wie Geisterschrift), er gleitet mit dem Bild nach oben und wird vom nächsten Abschnitt verdeckt. */
+.auftakt.kauftakt--karriere:not(.auftakt--platz) .auftakt__bild::after {
+  /* das Video liegt mit z-index 1 im Bild; die Abdunklung muss darüber liegen (Pause-Knopf hat 3) */
+  z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(to right, color-mix(in srgb, var(--nacht) 78%, transparent) 0%, color-mix(in srgb, var(--nacht) 58%, transparent) 36%, color-mix(in srgb, var(--nacht) 12%, transparent) 68%, transparent 100%),
+    linear-gradient(to top, color-mix(in srgb, var(--nacht) 94%, transparent) 0%, color-mix(in srgb, var(--nacht) 78%, transparent) 34%, color-mix(in srgb, var(--nacht) 30%, transparent) 62%, color-mix(in srgb, var(--nacht) 10%, transparent) 78%, color-mix(in srgb, var(--nacht) 65%, transparent) 100%);
+}
+.kauftakt--karriere .auftakt__knoepfe .knopf--linie:not(:hover, :active) { background: color-mix(in srgb, var(--nacht) 60%, transparent); border-color: var(--weiss); color: var(--weiss); }
+.film .kauftakt--karriere .auftakt__inhalt { opacity: 1; }
+
+/* Lange Wörter in Überschriften (Instandhaltungsauftrag, Aufgabenstellungen) trennen statt seitlich überstehen */
+.unterseite--job h2.display, .unterseite--career h2.display { hyphens: auto; overflow-wrap: break-word; }
+
+/* ---------- Offene Stellen (Runde 7, Punkt 15): Kopf oben, darunter große Bildkacheln ---------- */
+.kstellen__kopf { max-width: 60rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.kstellen__kopf .kapitel__titel { margin-bottom: 0; }
+.kstellen__satz { max-width: 44ch; margin: var(--a-5) 0 0; color: var(--text-leise); }
+.kstellen__hinweis { margin-top: clamp(1.5rem, 3vw, 2.5rem); color: var(--text-leise); }
+.kstellen__hinweis > span { display: inline; }
+
+/* Stellenkacheln (stellenKacheln() in scripts/seiten/familien/karriere.mjs; die Startseite übernimmt diesen Block):
+   je Beruf ein Foto, darüber Titel und Ort auf einer dunklen Fläche; der Titel deckt als Verweis die ganze Kachel ab,
+   „Bewerben“ liegt darüber. Mit Maus erscheint „Bewerben“ beim Drüberfahren und beim Fokus, ohne Maus immer. */
+.jobkacheln { display: grid; gap: clamp(0.75rem, 1.4vw, 1.25rem); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 700px) { .jobkacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .jobkacheln { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.jobkachel { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--a-4); min-height: clamp(19rem, 72vw, 26rem); padding: clamp(1.25rem, 2.2vw, 1.75rem); overflow: hidden; background: var(--nacht); color: var(--weiss); }
+@media (min-width: 700px) { .jobkachel { min-height: 0; aspect-ratio: 4 / 5; } }
+.jobkachel__bild { z-index: -2; }
+/* Abdunkeln: unten kräftig für die Schrift, oben leicht, damit das Foto wirkt */
+.jobkachel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in srgb, var(--nacht) 92%, transparent) 0%, color-mix(in srgb, var(--nacht) 62%, transparent) 42%, color-mix(in srgb, var(--nacht) 12%, transparent) 78%); pointer-events: none; }
+.jobkachel__titel { margin: 0; font: 700 clamp(1.75rem, 2.6vw, 2.6rem)/0.95 var(--display); text-transform: uppercase; letter-spacing: 0.005em; hyphens: auto; overflow-wrap: break-word; text-wrap: balance; }
+.jobkachel__link { color: inherit; text-decoration: none; }
+.jobkachel__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+/* Fokus: der Ring liegt auf der Fläche, die der Verweis abdeckt (die ganze Kachel) */
+.jobkachel__link:focus-visible { outline: none; box-shadow: 0 4px 0 var(--magenta); }
+.jobkachel__link:focus-visible::after { outline: 3px solid var(--weiss); outline-offset: -3px; box-shadow: inset 0 0 0 6px var(--magenta); }
+.jobkachel__ort { margin: var(--a-2) 0 0; font: 600 var(--t-klein)/1.4 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--weiss); }
+.jobkachel__ort::before { content: ""; display: inline-block; width: 1.25rem; height: 3px; margin: 0 var(--a-2) 0.2em 0; vertical-align: middle; background: var(--magenta); }
+.jobkachel__datum { display: block; margin-top: var(--a-1); letter-spacing: 0.04em; text-transform: none; font-weight: 500; }
+.jobkachel__bewerben { position: relative; z-index: 2; align-self: flex-start; }
+/* Design-Beweis 17.12.: Auf dem dunklen Foto ist das tiefere Magenta beim Drücken und im Fokus zu schwach gegen die
+   Umgebung (2,7:1); ein weißer Rand hält die Kante des Knopfs in Hover, Fokus und Active sichtbar */
+.jobkachel__bewerben:is(:hover, :focus-visible, :active):not(.knopf--linie) { border-color: var(--weiss); }
+@media (hover: hover) and (pointer: fine) {
+  .jobkachel__bewerben { opacity: 0; }
+  .jobkachel:is(:hover, :focus-within) .jobkachel__bewerben { opacity: 1; }
+  /* Punkt 35 (WCAG 1.4.13): Escape blendet den beim Zeigen erschienenen Knopf wieder aus (hubert.js, bis der Zeiger die Kachel wechselt) */
+  html.kachel-still .jobkachel:hover:not(:focus-within) .jobkachel__bewerben { opacity: 0; }
+  html.film.kachel-still .jobkachel:hover:not(:focus-within) .jobkachel__bewerben { transition: none; }
+}
+.film .jobkachel__bild img { transition: transform 700ms var(--weich); }
+.film .jobkachel:is(:hover, :focus-within) .jobkachel__bild img { transform: scale(1.06); }
+.film .jobkachel__bewerben { transition: opacity 260ms var(--weich), background-color 180ms var(--weich), border-color 180ms var(--weich); }
+
+/* Hinweis unter dem Einleitungssatz: nur mit Skript sichtbar, weil der Schnellcheck ohne Skript verborgen bleibt */
+.kstellen__zumcheck { max-width: 60ch; margin: var(--a-3) 0 0; color: var(--text-leise); }
+.kstellen__zumcheck[hidden] { display: none; }
+
+/* Ergebnis des Schnellchecks (Runde 9, Punkt 15): Leiste über den Kacheln mit Zahl und Knöpfen. Vorher unsichtbar, aber
+   im DOM (Live-Region). Passende Kacheln: pinker Rahmen (outline liegt über Bild und Verlauf) und Marke „Passt zu dir“;
+   übrige: Foto grau und dunkler, Text bleibt weiß (Kontrast unverändert), beim Drüberfahren oder Fokus wieder in Farbe.
+   Die Dimmung wechselt ohne Übergang (filter wird nicht animiert, die Seite springt in dem Moment ohnehin). */
+/* Sprungziel: html hat scroll-padding-top für die Kopfleiste (hubert.css), deshalb kein eigenes scroll-margin */
+.ktreffer:not(.ist-aktiv) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ktreffer.ist-aktiv { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--a-4) var(--a-8); margin: 0 0 clamp(1rem, 2vw, 1.5rem); padding: var(--a-4) 0 var(--a-4) var(--a-5); border-left: 4px solid var(--magenta); }
+.ktreffer__satz { margin: 0; font: 700 clamp(1.5rem, 2.4vw, 2.2rem)/1.05 var(--display); text-transform: uppercase; color: var(--text); text-wrap: balance; }
+.ktreffer__knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a-3) var(--a-6); margin: 0; }
+.ktreffer__knoepfe[hidden] { display: none; }
+.ktreffer__link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--a-1); border: 0; background: none; color: var(--text); font: 600 1rem/1.2 var(--lauf); text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.25em; cursor: pointer; touch-action: manipulation; }
+.ktreffer__link:hover { color: var(--magenta); }
+.ktreffer__link:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
+.jobkachel.ist-passend { outline: 4px solid var(--magenta); outline-offset: -4px; }
+.jobkachel__treffer { position: absolute; top: clamp(1.25rem, 2.2vw, 1.75rem); left: clamp(1.25rem, 2.2vw, 1.75rem); margin: 0; padding: var(--a-1) var(--a-3); background: var(--magenta); color: var(--weiss); font: 700 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; }
+.jobkachel.ist-gedimmt .jobkachel__bild img { filter: grayscale(1) brightness(0.5); }
+.jobkachel.ist-gedimmt:is(:hover, :focus-within) .jobkachel__bild img { filter: none; }
+.film .jobkachel__treffer { animation: ein 320ms var(--weich) both; }
+
+/* Ausgeblendete Kacheln (Schnellcheck): display aus .jobkachel darf hidden nicht überstimmen */
+.jobkachel[hidden] { display: none; }
+/* Schnellcheck: warum die Kachel passt, und „Quereinsteiger willkommen“, wo die Inhaltsdatei es belegt */
+.jobkachel__passt { margin: var(--a-2) 0 0; font: 500 0.9375rem/1.4 var(--lauf); color: var(--weiss); }
+.jobkachel__marke { align-self: flex-start; margin: 0 0 var(--a-3); padding: var(--a-1) var(--a-2); background: var(--magenta); color: var(--weiss); font: 600 var(--t-klein)/1.2 var(--lauf); letter-spacing: 0.06em; text-transform: uppercase; }
+.jobkachel__marke[hidden] { display: none; }
+.jobkachel__text { display: flex; flex-direction: column; }
+
+/* ---------- Stellen-Schnellcheck (Runde 7, Punkt 31; Runde 9, Punkte 13 und 15) ----------
+   Dunkles Band im eigenen Abschnitt nach „Welcher Platz passt zu mir?“ (Farben der dunklen Fassung aus hubert.css), links Titel und Fortschritt, rechts
+   eine Frage nach der anderen mit großen Antwortknöpfen. Ohne Skript verborgen (hidden), die Kacheln zeigen alle Stellen. */
+.kcheck {
+  color-scheme: dark;
+  --text: var(--hell);
+  --text-leise: var(--hell-leise);
+  --linie: var(--strich-dunkel);
+  --vorn: var(--weiss);
+  --vorn-gegen: var(--tinte);
+  position: relative;
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  background: var(--nacht);
+  color: var(--hell);
+}
+.kcheck[hidden] { display: none; }
+/* Runde 9 (Punkt 13): eigener Abschnitt nach „Welcher Platz passt zu mir?“; ohne Skript bleibt der Schnellcheck
+   verborgen, dann fällt auch der leere Abschnitt weg */
+.kstellencheck .kcheck { margin-top: 0; }
+.kstellencheck:not(:has(.kcheck:not([hidden]))) { display: none; }
+.kcheck::before { content: ""; position: absolute; top: 0; left: 0; width: clamp(4rem, 9vw, 7.5rem); height: 4px; background: var(--magenta); }
+@media (min-width: 1000px) { .kcheck { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: start; } }
+.kcheck__marke { margin-bottom: var(--a-3); color: var(--hell-leise); }
+.kcheck__titel { margin: 0; font: 700 clamp(2rem, 3.6vw, 3.4rem)/0.95 var(--display); text-transform: uppercase; color: var(--weiss); text-wrap: balance; }
+.kcheck__satz { max-width: 36ch; margin: var(--a-4) 0 0; font-size: 1.0625rem; line-height: 1.5; color: var(--hell-leise); }
+.kcheck__stand { display: flex; gap: var(--a-2); max-width: 18rem; margin: clamp(1.25rem, 2.5vw, 2rem) 0 0; padding: 0; list-style: none; }
+.kcheck__stand li { flex: 1; height: 4px; background: var(--strich-dunkel); }
+.kcheck__stand li.ist-fertig, .kcheck__stand li.ist-dran { background: var(--magenta); }
+.kcheck.ist-fertig .kcheck__stand li { background: var(--magenta); }
+.kcheck__frage { min-width: 0; margin: 0; padding: 0; border: 0; }
+/* Beim Wechsel der Frage rollt die Seite nur so weit, dass Frage bzw. Ergebnis unter der festen Kopfleiste ganz zu sehen sind */
+.kcheck__frage, .kcheck__ergebnistitel { scroll-margin-top: calc(var(--kopf-schmal) + 1rem); scroll-margin-bottom: 1rem; }
+.kcheck__legende { padding: 0; }
+.kcheck__nr { display: block; margin-bottom: var(--a-2); font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--hell-leise); }
+.kcheck__text { display: block; font: 700 clamp(1.6rem, 2.6vw, 2.4rem)/1 var(--display); text-transform: uppercase; color: var(--weiss); text-wrap: balance; }
+.kcheck__hinweis { margin: var(--a-3) 0 0; font-size: 1rem; color: var(--hell-leise); }
+.kcheck__antworten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: var(--a-3); margin-top: clamp(1.25rem, 2.5vw, 1.75rem); }
+.kcheck__antwort { display: grid; align-content: center; gap: var(--a-1); min-height: 4.75rem; padding: var(--a-4) var(--a-5); border: 1px solid color-mix(in srgb, var(--weiss) 46%, transparent); border-radius: 0; background: transparent; color: var(--weiss); font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.kcheck__wort { font: 700 clamp(1.2rem, 1.6vw, 1.4rem)/1.05 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+.kcheck__zusatz { font-size: 0.9375rem; line-height: 1.35; color: var(--hell-leise); }
+.kcheck__antwort:hover { border-color: var(--magenta); background: var(--nacht-2); }
+.kcheck__antwort[aria-pressed="true"] { border-color: var(--magenta); background: var(--magenta); }
+.kcheck__antwort[aria-pressed="true"] .kcheck__zusatz { color: var(--weiss); }
+.kcheck__antwort:focus-visible, .kcheck__link:focus-visible { outline: 3px solid var(--weiss); outline-offset: 3px; }
+.kcheck__zurueck { margin: var(--a-4) 0 0; }
+.kcheck__link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--a-1); border: 0; background: none; color: var(--weiss); font: 600 1rem/1.2 var(--lauf); text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.25em; cursor: pointer; }
+.kcheck__link:hover { color: var(--magenta); }
+.kcheck__ergebnistitel { margin: 0; font: 700 clamp(1.6rem, 2.6vw, 2.4rem)/1 var(--display); text-transform: uppercase; color: var(--weiss); }
+.kcheck__ergebnistitel:focus { outline: none; }
+.kcheck__ergebnistitel:focus-visible { outline: 3px solid var(--weiss); outline-offset: 4px; }
+.kcheck__auswahl { margin: var(--a-3) 0 0; font-size: 1rem; color: var(--hell-leise); }
+.kcheck__knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a-3) var(--a-6); margin: var(--a-5) 0 0; }
+/* Ergebnis im Schnellcheck: Überschrift, Zahl, Antworten, Knöpfe (die Live-Region steht in der Leiste über den Kacheln) */
+.kcheck__ergebnissatz { margin: var(--a-4) 0 0; font: 600 clamp(1.125rem, 1.5vw, 1.35rem)/1.35 var(--lauf); color: var(--weiss); }
+.kcheck__auswahlkopf { color: var(--weiss); font-weight: 600; }
+/* Neue Frage: kurz einblenden (nur unter html.film, das es bei „Bewegung reduzieren“ nicht gibt; Keyframes „ein“ aus hubert.css) */
+.film .kcheck__frage:not([hidden]), .film .kcheck__ergebnis:not([hidden]) > * { animation: ein 240ms var(--weich) both; }
+.film .kcheck__antwort { transition: background-color 160ms var(--weich), border-color 160ms var(--weich); }
+
+/* Vorteile aus dem Karrierefilm als Bildkacheln (Runde 7, Punkt 14): gleichlautend auf Karriere und jeder Stelle.
+   Foto abgedunkelt, darüber der Wert groß in Weiß; Handy eine Spalte, Tablet zwei, Rechner zwei große und drei kleine. */
+.kvorteile__satz { margin-top: 0; font-size: 1.0625rem; color: var(--text-leise); max-width: 44ch; }
+.kvk-liste { display: grid; gap: clamp(0.75rem, 1.4vw, 1.25rem); margin: clamp(1.25rem, 2.5vw, 2rem) 0 0; padding: 0; list-style: none; }
+@media (min-width: 600px) { .kvk-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kvk:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 1000px) {
+  .kvk-liste { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .kvk { grid-column: span 2; }
+  .kvk:nth-child(-n+2) { grid-column: span 3; }
+  .kvk:last-child:nth-child(odd) { grid-column: span 2; }
+  /* vier Vorteile (ohne Quereinstieg): zwei Reihen mit je zwei */
+  .kvk-liste:has(> .kvk:nth-child(4):last-child) > .kvk { grid-column: span 3; }
+}
+.kvk { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(13rem, 46vw, 16rem); padding: clamp(1.25rem, 2.2vw, 2rem); overflow: hidden; background: var(--nacht); color: var(--weiss); }
+@media (min-width: 1000px) { .kvk { min-height: clamp(17rem, 24vw, 22rem); } }
+.kvk__bild { z-index: -2; }
+.kvk::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in srgb, var(--nacht) 88%, transparent) 0%, color-mix(in srgb, var(--nacht) 58%, transparent) 55%, color-mix(in srgb, var(--nacht) 36%, transparent) 100%); pointer-events: none; }
+.kvk__begriff { margin: 0 0 var(--a-2); font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.1em; text-transform: uppercase; }
+.kvk__begriff::before { content: ""; display: inline-block; width: 1.25rem; height: 3px; margin: 0 var(--a-2) 0.2em 0; vertical-align: middle; background: var(--magenta); }
+.kvk__wert { margin: 0; font: 700 clamp(2.6rem, 5.4vw, 5.25rem)/0.9 var(--display); text-transform: uppercase; letter-spacing: 0.005em; text-wrap: balance; hyphens: manual; }
+.kvk--lang .kvk__wert { font-size: clamp(2rem, 3.6vw, 3.4rem); }
+.film .kvk__bild img { transition: transform 900ms var(--weich); }
+.film .kvk:hover .kvk__bild img { transform: scale(1.04); }
+/* E21: für wen die Vorteile gelten (/karriere/) und, wo die Anzeige es verlangt, Schein oder Ausbildung unter „Quereinsteiger willkommen“ */
+.kvorteile__zusatz { margin-top: var(--a-4); max-width: 60ch; font-size: 1rem; color: var(--text-leise); }
+.kstellen__arbeitgeber { margin-top: var(--a-6); padding-left: var(--a-4); border-left: 3px solid var(--magenta); font-size: 1rem; line-height: 1.55; color: var(--text); max-width: 52ch; }
+.kbietet__mehr { max-width: 60ch; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+
+/* ---------- Interview: Film mit Ton, Textfassung zum Aufklappen, Stimmen ---------- */
+.kinterview__kopf { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); } /* Punkt 35 (1.4.10): Spalte nie breiter als das Fenster (der Film brachte sonst 300 px Mindestbreite mit) */
+@media (min-width: 900px) { .kinterview__kopf { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: start; } }
+.kinterview .lies__kern { font-size: clamp(1.25rem, 2vw, 1.9rem); hyphens: auto; overflow-wrap: break-word; }
+.kinterview__zitat p { font-size: clamp(1.4rem, 2.4vw, 2.4rem); }
+.kinterview__film video { object-fit: contain; background: var(--grund); }
+.kinterview__film video::cue { font: 500 1.125rem/1.4 var(--lauf); background: color-mix(in srgb, var(--nacht) 82%, transparent); }
+.kinterview > .innen:last-child { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+/* E22: Interview Dieter und Interview Nicolas nebeneinander, gleich gebaut (Film, Bildzeile, Textfassung); am Handy untereinander */
+.kinterview__filme { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+@media (min-width: 1000px) { .kinterview__filme { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 3vw, 3.5rem); align-items: start; } }
+.kstimmen { display: grid; gap: clamp(2rem, 4vw, 3rem); margin-top: clamp(3rem, 6vw, 5rem); }
+.kstimme p { font-size: clamp(1.2rem, 1.9vw, 1.75rem); }
+@media (min-width: 900px) { .kstimmen { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* T-035: Stellenfilm auf der Stellenseite */
+.kstellenfilm { max-width: 72rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+
+/* ---------- Personalpolitik, Ausbildung, Bewerbung ---------- */
+.kpersonal__satz { max-width: 62ch; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.kpersonal .kachel__titel { margin-top: var(--a-4); }
+.kpersonal .kachel__text { margin-top: var(--a-2); }
+.kausbildung { max-width: 62rem; }
+.kablauf { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+
+/* Schritte der Bewerbung (/karriere/ „So läuft die Bewerbung“, Stellen „So bewirbst du dich“), Runde 9: ohne große
+   Nummern. Der Ablauf bleibt erkennbar: eine Linie verbindet die Schritte, ein pinker Strich markiert den Anfang jedes
+   Schritts, ein Pfeil zeigt zum nächsten. Nebeneinander (ab 760 px) läuft die Linie oben quer, untereinander links. */
+.kschritte .punkt { position: relative; }
+.kschritte .punkt h3::before { position: absolute; margin: 0; }
+.kschritte .punkt:not(:last-child)::after { content: ""; position: absolute; width: 0; height: 0; border: 0.4rem solid transparent; }
+@media (max-width: 759px) {
+  .kschritte.punkte { gap: 0; }
+  .kschritte .punkt { padding: 0 0 clamp(1.75rem, 6vw, 2.25rem) var(--a-6); border-left: 2px solid var(--linie); }
+  .kschritte .punkt:last-child { padding-bottom: 0; }
+  .kschritte .punkt h3::before { top: 0.15em; left: -3px; width: 4px; height: 1.6rem; }
+  .kschritte .punkt:not(:last-child)::after { bottom: 0; left: calc(-0.4rem - 1px); border-top-color: var(--text-leise); border-bottom-width: 0; }
+}
+@media (min-width: 760px) {
+  .kschritte .punkt { padding-top: var(--a-6); border-top: 2px solid var(--linie); }
+  .kschritte .punkt h3::before { top: -3px; left: 0; width: 2.5rem; height: 4px; }
+  .kschritte .punkt:not(:last-child)::after { top: calc(-0.4rem - 1px); right: 0; border-left-color: var(--text-leise); border-right-width: 0; }
+}
+.kablauf__knopf { margin-top: clamp(2rem, 4vw, 3rem); }
+
+/* ---------- Stelle: Anzeige im Wortlaut, Text und Bild im Wechsel (Runde 7, Punkt 18) ---------- */
+/* Aufgaben: Text links, großes Foto rechts; Anforderungen: Foto links, Text rechts. Am Handy erst Text, dann Foto. */
+.kanz__raster { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+@media (min-width: 900px) {
+  .kanz__raster { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(3rem, 6vw, 7rem); }
+  .kanz--links .kanz__raster { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .kanz--links .kanz__bild { grid-column: 1; grid-row: 1; }
+  .kanz--links .kanz__text { grid-column: 2; }
+  .kanz__bild { position: sticky; top: calc(var(--kopf) + 2rem); }
+}
+.kanz__bild .medium { box-shadow: none; }
+@media (max-width: 899px) { .kanz__bild { max-width: 36rem; } .kanz__bild .medium { aspect-ratio: 4 / 3; } }
+.kanz__marke { margin-bottom: var(--a-3); color: var(--magenta); }
+.kanz .kapitel__titel { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.kanz__absatz { max-width: 60ch; font-size: clamp(1.125rem, 1.5vw, 1.45rem); line-height: 1.5; text-wrap: pretty; }
+.kanz__absatz + .kanz__absatz, .kanz__absatz + .kanz__liste { margin-top: var(--a-5); }
+.kanz__liste { margin: 0; padding: 0; list-style: none; }
+.kanz__liste li { position: relative; padding: var(--a-4) 0 var(--a-4) 3.25rem; border-top: 1px solid var(--linie); font-size: clamp(1.0625rem, 1.3vw, 1.3rem); line-height: 1.45; text-wrap: pretty; }
+.kanz__liste li:last-child { border-bottom: 1px solid var(--linie); }
+/* Aufgaben und Anforderungen mit Strich (Runde 9: keine großen Nummern 01, 02 … mehr) */
+.kanz__liste--striche li::before { content: ""; position: absolute; left: 0.25rem; top: 1.65rem; width: 1.5rem; height: 3px; background: var(--magenta); }
+.kanz__block { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.kanz__untertitel { margin-bottom: var(--a-4); font: 700 var(--t-gross)/1 var(--display); text-transform: uppercase; text-wrap: balance; }
+
+/* Berufsbild und drittes Kapitel: Text und ein Foto */
+.kduo .duo__bilder .medium { box-shadow: none; }
+.kduo .klese__liste { margin-top: var(--a-6); }
+@media (min-width: 900px) {
+  .kduo { align-items: start; }
+  .kduo .duo__bilder { position: sticky; top: calc(var(--kopf) + 2rem); }
+  .kduo--links { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+
+/* Schrittring ohne Foto: die Nummer des Schritts öffnet sich im Ring */
+.kring__zahl { display: none; }
+.film .kring .kring__zahl { display: grid; place-items: center; background: var(--grund-2); color: var(--magenta); }
+.film .kring .kring__zahl span { font: 700 calc(var(--ring) * 0.28)/1 var(--display); letter-spacing: 0.02em; }
+
+/* Bewerben-Leiste: lange Berufsnamen trennen statt mitten im Wort umbrechen */
+.unterseite--job .bewerbeleiste > span { hyphens: auto; overflow-wrap: break-word; }
+@media (max-width: 499px) { .unterseite--job .bewerbeleiste { font-size: 0.9375rem; } }
+/* Runde 9 (Prüfer 4): am Handy brach der Titel langer Stellen (Instandhaltungs-/Servicetechniker) über vier Zeilen.
+   Knopf schmaler (Höhe bleibt 2,75rem), Titel etwas kleiner mit engerem Zeilenabstand: höchstens drei Zeilen. */
+@media (max-width: 499px) {
+  .unterseite--job .bewerbeleiste { gap: var(--a-3); }
+  .unterseite--job .bewerbeleiste > span { font: 700 0.875rem/1.1 var(--display); }
+  .unterseite--job .bewerbeleiste .knopf { padding-inline: var(--a-4); font-size: 0.875rem; }
+}
+
+/* Bewerbung und weitere Stellen */
+.kbewerbung__knopf { margin-top: 1.75rem; }
+.kueber__mehr { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.kweitere__alle { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+
+/* Quellen als Text */
+.quellen summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; font-weight: 600; }
+.quellen ul { display: grid; gap: var(--a-2); margin: var(--a-4) 0; padding-left: var(--a-5); list-style: square; }
+.quellen li::marker { color: var(--magenta); }
+.quellen__ort { color: var(--text-leise); font-size: var(--t-klein); }
+.quellen p { max-width: 62ch; color: var(--text-leise); }
+
+/* Knöpfe mit Linie auf heller Fläche: Hintergrund und Schrift wechseln zugleich (kein Zwischenzustand Weiß auf Weiß) */
+main .knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(--weich); }
+
+/* ---------- Runde 6: Karriereseite größer (Recherche 15.12.2026, Abschnitt 6.2) ---------- */
+
+/* Kurzfakten im Auftakt: schlanke Zeile wie die Eckdaten der Stellen (kein Kasten, keine Titelzeile), Stand klein darunter */
+.kkurz__liste { gap: var(--a-4) 2.25rem; }
+.kkurz__liste dd { font: 700 clamp(1.15rem, 1.6vw, 1.45rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+.kkurz__stand { margin-top: var(--a-4); font-size: var(--t-klein); color: var(--text-leise); }
+
+/* Film „Dein Job bei Joseph Hubert“ mittig */
+.kfilm { text-align: center; }
+.kfilm .kapitel__titel { margin-inline: auto; text-wrap: balance; }
+.kfilm .kfilm__film { margin: 0 auto; text-align: left; }
+.kfilm .klickfilm__unter { justify-content: center; text-align: center; }
+
+/* Das bieten wir: Kacheln über die ganze Breite, darunter Arbeitgeber-Satz und Aufstieg nebeneinander */
+.kbieten .kapitel__titel { margin-bottom: var(--a-4); }
+.kbieten__unten { display: grid; gap: var(--a-6); margin-top: clamp(2rem, 4vw, 3rem); }
+.kbieten__unten .kstellen__arbeitgeber { margin-top: 0; }
+.kbieten__aufstieg { max-width: 56ch; }
+@media (min-width: 900px) { .kbieten__unten { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 4rem); align-items: start; } }
+
+/* Dein Einstieg */
+.keinstieg__satz { max-width: 30ch; }
+#einstieg .kacheln { margin-top: clamp(2rem, 4vw, 3.5rem); }
+#einstieg .kachel__text { margin-top: var(--a-2); font-size: 1.0625rem; line-height: 1.5; }
+.kausbildung { max-width: 62rem; margin-top: clamp(4rem, 8vw, 8rem); padding-top: clamp(1.5rem, 3vw, 2.5rem); border-top: 2px solid var(--text); }
+.kausbildung__titel { margin-bottom: var(--a-5); font-size: var(--t-gross); line-height: 1; }
+/* Runde 9 (Punkt 14): drei feste Bilder statt Bildstreifen. Handy und iPad hochkant: das große über die ganze Breite,
+   darunter zwei quadratische nebeneinander. Ab 900 px: groß links über zwei Zeilen, rechts zwei im Format 4:3. */
+.kausbildung__bilder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--a-fs); margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; list-style: none; }
+.kausbildung__bild { position: relative; overflow: hidden; aspect-ratio: 1; background: var(--grund-3); }
+.kausbildung__bild--gross { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+@media (min-width: 900px) {
+  .kausbildung__bilder { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .kausbildung__bild--gross { grid-column: 1; grid-row: span 2; aspect-ratio: auto; }
+  .kausbildung__bild--klein { aspect-ratio: 4 / 3; }
+}
+.film .kausbildung__bild img { transition: scale 700ms var(--weich); }
+@media (hover: hover) { .film .kausbildung__bild:hover img { scale: 1.04; } }
+
+/* Bewerbung in drei Schritten */
+.kablauf__daten { margin-top: var(--a-5); color: var(--text-leise); max-width: 62ch; }
+
+/* ---------- Häufige Fragen in Gruppen (Karriere und Stellen) ----------
+   Runde 7 (Punkt 7): Kopf wie .fragen__kopf in hubert.css (große Überschrift über abgedunkeltem Foto), darunter Einleitung
+   und Bewerben-Knopf in Weiß; rechts die Gruppen, die Fragen als weiße Karten (.klapp--fragen in hubert.css). */
+.kfragen__kopftext { display: grid; gap: var(--a-4); }
+.kfragen__satz { max-width: 36ch; font-size: 1.0625rem; line-height: 1.5; color: var(--hell); }
+.kfragen__knopf { margin-top: var(--a-2); }
+.kfragen__gruppe + .kfragen__gruppe { margin-top: clamp(2rem, 4vw, 3rem); }
+.kfragen__titel { display: flex; align-items: center; gap: var(--a-3); margin-bottom: var(--a-4); font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
+.kfragen__titel::before { content: ""; width: 1.5rem; height: 3px; background: var(--magenta); }
+
+/* ---------- Stelle: Bewerbung mit Schritten und Bild ---------- */
+/* Dunkles Band (Farben der dunklen Fassung aus hubert.css), damit Bewerben zwischen Bild und Fragen klar heraussticht;
+   gilt auch für „So läuft die Bewerbung“ auf /karriere/ */
+.kbewerben, .unterseite--career #bewerben {
+  color-scheme: dark;
+  --grund: var(--nacht);
+  --grund-2: var(--nacht-2);
+  --grund-3: var(--nacht-3);
+  --text: var(--hell);
+  --text-leise: var(--hell-leise);
+  --linie: var(--strich-dunkel);
+  --vorn: var(--weiss);
+  --vorn-gegen: var(--tinte);
+  background: var(--grund);
+  color: var(--text);
+}
+.kbewerben__raster { display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: center; }
+@media (min-width: 1000px) { .kbewerben__raster { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(3rem, 5vw, 6rem); } }
+.kbewerben .lies__kern { font-size: var(--t-satz); max-width: 24ch; }
+.kbewerben__schritte { margin-top: clamp(2rem, 4vw, 3rem); }
+.kbewerben__schritte .punkt p { font-size: 1.0625rem; line-height: 1.5; overflow-wrap: anywhere; }
+.kbewerben .kbewerbung__knopf { margin-top: clamp(2rem, 4vw, 3rem); }
+.kbewerben__daten { margin-top: var(--a-5); color: var(--text-leise); max-width: 62ch; }
+.kbewerben__bild .medium { box-shadow: none; }
+@media (max-width: 999px) { .kbewerben__bild { max-width: 34rem; } .kbewerben__bild .medium { aspect-ratio: 3 / 2; } }
+
+/* Telefonnummern nie mitten in der Nummer umbrechen (Bewerbung, Fragen) */
+.kablauf a[href^="tel:"], .kbewerben a[href^="tel:"], .kfragen a[href^="tel:"] { white-space: nowrap; }
+
+/* Design-Beweis 16.12.: auf dem dunklen Band ist das tiefere Magenta beim Drücken zu dunkel (2,96:1); ein weißer Rand
+   hält die Kante des Knopfs in Hover und Active sichtbar */
+.kbewerben .knopf:is(:hover, :active):not(.knopf--linie), .unterseite--career #bewerben .knopf:is(:hover, :active):not(.knopf--linie),
+.kcheck .knopf:is(:hover, :active), .kfragen__knopf .knopf:is(:hover, :active) { border-color: var(--weiss); }
+
+/* ---------- Stelle: Band „Jetzt bewerben“ zwischen den Abschnitten (Runde 9, Punkt 16) ----------
+   Dunkles Band wie „So bewirbst du dich“, oben ein kurzer pinker Strich; links Frage und Stelle, rechts der Knopf ins
+   Bewerbungsportal und der Satz dazu. Am Handy untereinander, Knopf über die volle Breite. */
+.kjetzt {
+  color-scheme: dark;
+  --grund: var(--nacht);
+  --text: var(--hell);
+  --text-leise: var(--hell-leise);
+  --vorn: var(--weiss);
+  --vorn-gegen: var(--tinte);
+  position: relative;
+  background: var(--grund);
+  color: var(--text);
+}
+.kjetzt::before { content: ""; position: absolute; top: 0; left: var(--rand); width: clamp(4rem, 9vw, 7.5rem); height: 4px; background: var(--magenta); }
+/* .innen bringt sonst die große Kapitel-Luft mit; das Band bleibt schlank */
+.kjetzt__raster.innen { display: grid; gap: var(--a-6) clamp(3rem, 6vw, 6rem); align-items: center; padding-block: clamp(2.5rem, 5vw, 4rem); }
+@media (min-width: 900px) { .kjetzt__raster.innen { grid-template-columns: auto auto; justify-content: start; } }
+.kjetzt__frage { margin: 0; font: 700 clamp(2rem, 4.4vw, 3.6rem)/0.95 var(--display); text-transform: uppercase; color: var(--weiss); text-wrap: balance; }
+.kjetzt__stelle { margin: var(--a-3) 0 0; font: 600 var(--t-klein)/1.4 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--hell-leise); }
+.kjetzt__stelle::before { content: ""; display: inline-block; width: 1.25rem; height: 3px; margin: 0 var(--a-2) 0.2em 0; vertical-align: middle; background: var(--magenta); }
+.kjetzt__knopf { margin: 0; }
+.kjetzt__satz { margin: var(--a-3) 0 0; font-size: 1rem; line-height: 1.45; color: var(--hell-leise); max-width: 34ch; }
+@media (max-width: 599px) { .kjetzt__knopf .knopf { display: flex; justify-content: center; width: 100%; } }
+/* wie bei .kbewerben: auf Dunkel hält ein weißer Rand die Kante des gedrückten Knopfs sichtbar */
+.kjetzt .knopf:is(:hover, :active):not(.knopf--linie) { border-color: var(--weiss); }

@@ -1,0 +1,121 @@
+{
+  "route": "/maschinen/hydraulikbagger/",
+  "kopfbild_aus_bestand": false,
+  "kopfbild_begruendung": "Das Foto der Bestandsseite zeigt ein Förderband, keinen Hydraulikbagger; die Seite zeigt Zweiwegebagger aus der Lieferung vom 09.12.2026.",
+  "kurz": { "satz": "Zum Maschinenpark von Joseph Hubert gehören drei Hydraulikbagger von Liebherr: die Zweiwegebagger 922 und 900 und der Raupenbagger 914 Compact.", "quelle": ["jhubert"] },
+  "bauart": { "zeilen": ["Zweiwegebagger Liebherr 922", "Zweiwegebagger Liebherr 900", "Raupenbagger Liebherr 914 Compact"], "quelle": ["jhubert"] },
+  "einsatz": [
+    {
+      "text": "Joseph Hubert setzt drei Hydraulikbagger von Liebherr ein: zwei Zweiwegebagger der Typen 922 und 900 und einen Raupenbagger 914 Compact. Datenblätter gibt es für diese Geräte bisher nicht.",
+      "quelle": [
+        "jhubert"
+      ]
+    },
+    {
+      "text": "Ein Zweiwegefahrzeug kann auf der Straße und auf Gleisen fahren. Zum Ein- und Ausgleisen nutzt es eine Eingleisstelle. Meist sind es Baumaschinen wie der Zweiwegebagger.",
+      "quelle": [
+        "wiki-zweiwege"
+      ]
+    },
+    {
+      "text": "Im Gleisbau gilt der Zweiwegebagger als vielseitiges Hilfsmittel, das sich auch in kurzen Sperrpausen einsetzen lässt. Die großen, kontinuierlich arbeitenden Maschinen brauchen dagegen durchgehende Gleissperrungen und lange Arbeitsabschnitte.",
+      "quelle": [
+        "wiki-gleisbaumaschine"
+      ]
+    },
+    {
+      "text": "Die Norm EN 15746-1 teilt Zweiwegefahrzeuge nach der Anordnung von Straßen- und Schienenrädern in Kategorien ein. Bei einer Bauart treiben die Schienenräder an und tragen das ganze Fahrzeug. Bei einer anderen treiben auch auf dem Gleis die Straßenräder an, und zusätzliche Führungsräder halten die Spur.",
+      "quelle": [
+        "wiki-zweiwege"
+      ]
+    },
+    {
+      "text": "In Deutschland werden Zweiwegefahrzeuge betrieblich als schwere Nebenfahrzeuge oder als Kleinwagen eingestuft. Fahren sie schneller als 20 km/h, brauchen sie nach der Eisenbahn-Bau- und Betriebsordnung eine Sicherheitsfahrschaltung.",
+      "quelle": [
+        "wiki-zweiwege"
+      ]
+    },
+    {
+      "text": "Sollen Zweiwegefahrzeuge Regelfahrzeuge wie Güterwagen befördern, brauchen sie eine durchgängige Druckluftbremse. In Fahrtstellung müssen sie Signallichter haben und akustische Warnsignale geben können.",
+      "quelle": [
+        "wiki-zweiwege"
+      ]
+    },
+    {
+      "text": "Eine eigene Kategorie der Norm bilden Zweiwegefahrzeuge, die in Züge eingestellt werden dürfen. Sie brauchen dafür eine Zug- und Stoßeinrichtung und müssen für die wirkenden Kräfte ausgelegt sein.",
+      "quelle": [
+        "wiki-zweiwege"
+      ]
+    }
+  ],
+  "arbeitsweise": {
+    "titel": "So arbeitet ein Zweiwegebagger im Gleis",
+    "schritte": [
+      {
+        "titel": "Auf der Straße anfahren",
+        "text": "Der Bagger kommt auf seinen Straßenrädern zur Baustelle.",
+        "quelle": [
+          "wiki-zweiwege"
+        ]
+      },
+      {
+        "titel": "Eingleisen",
+        "text": "An einer Eingleisstelle setzt er sich auf die Schienen. Je nach Bauart tragen ihn dann Schienenräder, oder zusätzliche Führungsräder halten ihn in der Spur, während die Straßenräder weiter antreiben.",
+        "quelle": [
+          "wiki-zweiwege"
+        ]
+      },
+      {
+        "titel": "Arbeitsraum begrenzen",
+        "text": "Während der Arbeit dürfen der Bagger und seine beweglichen Teile nicht in das Lichtraumprofil des Nachbargleises ragen und die spannungsführende Oberleitung nicht berühren. Eine Schwenk- und Hubbegrenzung kann das verhindern.",
+        "quelle": [
+          "wiki-zweiwege"
+        ]
+      },
+      {
+        "titel": "Arbeiten",
+        "text": "Bagger laden zum Beispiel Aushub in Silowagen, und beim Rückbau von Gleisen nehmen Zweiwegebagger sehr kurze Gleisjoche auf. Im Gleisbau arbeiten sie in der Regel mit Anhängern.",
+        "quelle": [
+          "wiki-mfs",
+          "wiki-gleisjoch",
+          "wiki-kleinwagen"
+        ]
+      },
+      {
+        "titel": "Ausgleisen",
+        "text": "Nach der Sperrpause verlässt der Bagger das Gleis wieder an einer Eingleisstelle.",
+        "quelle": [
+          "wiki-zweiwege"
+        ]
+      }
+    ]
+  },
+  "leistungen": [
+    {
+      "route": "/leistungen/gleistiefbau/",
+      "text": "Zum Gleistiefbau gehören laut Leistungsseite der Aus- und Einbau von Erdstoffen, Entwässerungsanlagen im Gleisbereich und der Einbau von Kabelkanälen und Kabelschächten.",
+      "quelle": [
+        "jhubert-leistungen"
+      ]
+    },
+    {
+      "route": "/leistungen/gleisbau/",
+      "text": "Die Leistungsseite Gleisbau nennt die konventionelle Gleiserneuerung und -instandsetzung, die Weichenerneuerung und die Sanierung von Bahnübergängen.",
+      "quelle": [
+        "jhubert-leistungen"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Was kann ein Zweiwegebagger im Gleis?",
+      "antwort": "Er fährt auf der Straße zur Baustelle und arbeitet dann auf den Schienen. Im Gleisbau gilt er als vielseitiges Hilfsmittel für kurze Sperrpausen: Bagger laden zum Beispiel Aushub in Silowagen, und beim Rückbau nehmen Zweiwegebagger sehr kurze Gleisjoche auf.",
+      "quelle": [
+        "wiki-zweiwege",
+        "wiki-gleisbaumaschine",
+        "wiki-mfs",
+        "wiki-gleisjoch"
+      ]
+    }
+  ]
+}

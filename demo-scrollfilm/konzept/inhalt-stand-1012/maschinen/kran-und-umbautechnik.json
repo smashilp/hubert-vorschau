@@ -1,0 +1,103 @@
+{
+  "route": "/kran-und-umbautechnik/",
+  "kurz": { "satz": "Zur Kran- und Umbautechnik von Joseph Hubert gehören der Weichenbaukran Krupp 32 t und Hydraulikbagger von Liebherr. Sie arbeiten dort, wo eine Großmaschine im Fließband unwirtschaftlich wäre, etwa bei kleinen Baubereichen.", "quelle": ["jhubert"] },
+  "fachgebiet": {
+    "titel": "Heben und Umbauen im Gleis",
+    "absaetze": [
+      {
+        "text": "Nicht jeder Umbau läuft mit einer Großmaschine im Fließband. Bei kleinen Baubereichen und in kurzen Sperrpausen sind die kontinuierlich arbeitenden Maschinen unwirtschaftlich. Dann wird konventionell gearbeitet, also abschnittsweise. Für den Einbau von Weichen und Gleisjochen steht dafür der Weichenbaukran bereit.",
+        "quelle": [
+          "wiki-gleisbaumaschine",
+          "jhubert"
+        ]
+      },
+      {
+        "text": "Die Gruppe Kran- und Umbautechnik umfasst dafür zwei Einträge: den Weichenbaukran Krupp 32 t und die Hydraulikbagger. Bei den Baggern nennt Joseph Hubert drei Geräte von Liebherr: die Zweiwegebagger 922 und 900 und den Raupenbagger 914 Compact.",
+        "quelle": [
+          "jhubert"
+        ]
+      },
+      {
+        "text": "Ein Schienendrehkran sitzt drehbar auf einem Schienenfahrzeug. Er wird bei Bauarbeiten an Eisenbahnstrecken eingesetzt, zum Beispiel zur Montage von Gleisen, Weichen und Brücken. Weichen und Gleisstücke kommen dabei als vormontierte Gleisjoche auf die Baustelle und werden eingehoben.",
+        "quelle": [
+          "wiki-schienendrehkran",
+          "wiki-gleisjoch"
+        ]
+      },
+      {
+        "text": "Ein Zweiwegebagger fährt auf der Straße zur Baustelle und setzt sich dort auf die Schienen. Im Gleisbau gilt er als vielseitiges Hilfsmittel, das auch in kurzen Sperrpausen einsetzbar ist.",
+        "quelle": [
+          "wiki-zweiwege",
+          "wiki-gleisbaumaschine"
+        ]
+      },
+      {
+        "text": "In den Projektlisten taucht der Kran mehrfach auf: Bei der Erneuerung von 50 Weichen im [Abstellbahnhof Düsseldorf](/projekte/we-ge-duesseldorf-abstellbahnhof/) und auf der [Schnellfahrstrecke Hannover-Göttingen](/projekte/sfs-1733-hannover-goettingen/) mit 47 erneuerten Weichen ist der 32-t-Kran unter den eingesetzten Großmaschinen genannt.",
+        "quelle": [
+          "jhubert-referenzen"
+        ]
+      }
+    ]
+  },
+  "ablauf": {
+    "titel": "Ablauf eines Weichenumbaus",
+    "schritte": [
+      {
+        "titel": "Alte Weiche ausbauen",
+        "text": "Die alte Weiche wird in Teile getrennt und herausgehoben. Beim Ausbau werden die Schienen so abgelängt, dass die Teile zu Kran und Wagen passen.",
+        "quelle": [
+          "wiki-gleisjoch"
+        ]
+      },
+      {
+        "titel": "Aushub verladen",
+        "text": "Altschotter und Boden gehen über die Beladestation [BLS Gleis](/maschinen/bls-gleis/) in die Silowagen. Der Trichter der Station ist für Greifer oder Schaufel eingerichtet.",
+        "quelle": [
+          "jhubert-maschinenpark"
+        ]
+      },
+      {
+        "titel": "Neue Weiche einheben",
+        "text": "Der [Krupp 32 t](/maschinen/krupp-32t/) hebt die Weichenteile ein. Seine Grenze liegt nach Angaben von Joseph Hubert bei Betonweichen bis EW 300 und Holzweichen bis EW 500.",
+        "quelle": [
+          "jhubert"
+        ]
+      },
+      {
+        "titel": "Verbinden",
+        "text": "Die Schienen werden nach dem Einbau zu einem durchgehenden Strang verbunden, heute meist verschweißt.",
+        "quelle": [
+          "wiki-gleisjoch"
+        ]
+      },
+      {
+        "titel": "Stopfen",
+        "text": "Zum Schluss bringt eine Weichenstopfmaschine die Weiche in ihre Lage, zum Beispiel die [Unimat 08-475 4S](/maschinen/unimat-08-475-4s/).",
+        "quelle": [
+          "wiki-gleisstopfmaschine",
+          "jhubert-maschinenpark"
+        ]
+      }
+    ]
+  },
+  "leistungen": [
+    {
+      "route": "/leistungen/gleisbau/",
+      "text": "Die Leistungsseite Gleisbau nennt die Weichenerneuerung und -instandsetzung, die konventionelle Gleiserneuerung sowie Ein- und Ausbauten von Überwegskonstruktionen an Bahnübergängen.",
+      "quelle": [
+        "jhubert-leistungen"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Wie werden Weichen mit dem Kran eingebaut?",
+      "antwort": "Die Weiche kommt in mehreren vormontierten Teilen. Ein Schienendrehkran hebt die Teile an ihren Platz. Danach werden die Schienen verbunden und die Weiche wird gestopft.",
+      "quelle": [
+        "wiki-gleisjoch",
+        "wiki-schienendrehkran",
+        "wiki-gleisstopfmaschine"
+      ]
+    }
+  ]
+}

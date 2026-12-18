@@ -1,0 +1,38 @@
+{
+  "route": "/maschinen/krupp-32t/",
+  "kurz": { "satz": "Der Krupp 32 t ist ein Weichenbaukran für den Einbau von Weichen und Gleisjochen. Er hebt bis zu 32 t; das Datenblatt nennt 99 t Eigengewicht und 10,6 m Länge über Puffer.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Weichenbaukran für den Einbau von Weichen und Gleisjochen"], "quelle": ["jhubert"] },
+  "besonderheiten": {
+    "beschreibung": "",
+    "punkte": [
+      "Geeignet für den Einbau von Weichen und Gleisjochen: Betonweichen bis EW 300, Holzweichen bis EW 500",
+      "Mit seiner Tragfähigkeit von max. 32 t auch für weitere Arbeiten einsetzbar, zum Beispiel beim Ein- und Ausbau von Hilfsbrücken",
+      "Hohe Lasten lassen sich seitlich aufnehmen, ohne Abstützung, dank verschiebbarem Gegengewicht im Unterwagen",
+      "Gehoben wird nach dem Tragfähigkeitsdiagramm",
+      "Elektronik sorgt beim Einsatz für Sicherheit, zum Beispiel ein Lastmomentbegrenzer mit automatischer Abschaltung"
+    ],
+    "quelle": ["jhubert"]
+  },
+  "einsatz": [
+    { "text": "Der Krupp 32 t ist ein Schienendrehkran: ein Kran, der drehbar auf einem Schienenfahrzeug sitzt. Solche Krane werden bei Bauarbeiten an Eisenbahnstrecken eingesetzt, zum Beispiel zur Montage von Gleisen, Weichen und Brücken.", "quelle": ["wiki-schienendrehkran"] },
+    { "text": "Dieser Kran ist ein Weichenbaukran. Er baut Weichen und Gleisjoche ein. Ein Gleisjoch ist ein fertig montiertes Stück Gleis aus zwei Schienen und den daran befestigten Schwellen; der Zweck ist der schnelle Ein- und Ausbau von Gleisstücken oder ganzen Weichen in mehreren Teilen.", "quelle": ["jhubert", "wiki-gleisjoch"] },
+    { "text": "Mit seiner größten Tragfähigkeit von 32 t eignet er sich auch für andere Aufgaben, etwa für den Ein- und Ausbau von Hilfsbrücken. Gebaut wurde er laut Datenblatt 1981 von Krupp. Krupp hat die Fertigung von Schienendrehkranen 1987 aufgegeben.", "quelle": ["jhubert", "datenblatt", "wiki-schienendrehkran"] }
+  ],
+  "arbeitsweise": {
+    "titel": "So wird eine Weiche mit dem Kran eingebaut",
+    "schritte": [
+      { "titel": "Anfahrt im Bauzug", "text": "Ein Schienendrehkran fährt nur mit einem Schutzwagen und kommt deshalb immer als Bauzug zur Baustelle. Mit Schutzwagen und Traverse ist der Krupp 32 t laut Datenblatt 24,5 m lang und im Zugverband für 90 km/h zugelassen.", "quelle": ["wiki-bauzug", "datenblatt"] },
+      { "titel": "Aufstellen", "text": "Der Bauzug steht häufig auf einem Gleis parallel zur Baustelle. Hohe Lasten nimmt der Kran seitlich auf, ohne sich abzustützen: Dafür verschiebt sich das Gegengewicht im Unterwagen.", "quelle": ["wiki-schienendrehkran", "jhubert"] },
+      { "titel": "Last anschlagen", "text": "Für Weichenteile nennt das Datenblatt eine Lastaufnahme von 16 t. Gehoben wird nach dem Tragfähigkeitsdiagramm. Die größte Last von 32 t gilt bei 8,5 m Ausladung ohne Überhöhung.", "quelle": ["datenblatt", "jhubert"] },
+      { "titel": "Heben und schwenken", "text": "Die Ausladung reicht von 8,5 bis 17,0 m. Für Sicherheit sorgt die Elektronik, unter anderem ein Lastmomentenbegrenzer mit automatischer Abschaltvorrichtung.", "quelle": ["datenblatt", "jhubert"] },
+      { "titel": "Ablegen", "text": "Das Weichenteil oder Gleisjoch wird an seinem Platz abgelegt. Danach werden die Schienenstöße verbunden, das Gleis wird gerichtet und gestopft.", "quelle": ["wiki-gleisjoch", "wiki-gleisbaumaschine"] }
+    ]
+  },
+  "leistungen": [
+    { "route": "/leistungen/gleisbau/", "text": "Die Leistungsseite Gleisbau nennt die Weichenerneuerung und -instandsetzung und die konventionelle Gleiserneuerung.", "quelle": ["jhubert-leistungen"] }
+  ],
+  "fragen": [
+    { "frage": "Wie schwer darf eine Weiche für den Krupp 32 t sein?", "antwort": "Das Datenblatt nennt für Weichenteile eine Lastaufnahme von 16 t und als größte Last 32 t bei 8,5 m Ausladung ohne Überhöhung. Joseph Hubert nennt als Grenze Betonweichen bis EW 300 und Holzweichen bis EW 500.", "quelle": ["datenblatt", "jhubert"] },
+    { "frage": "Wofür braucht man einen Weichenbaukran?", "antwort": "Für den Einbau von Weichen und Gleisjochen. Weichen werden in mehreren vormontierten Teilen eingehoben; ein Schienendrehkran setzt diese Teile an ihren Platz.", "quelle": ["jhubert", "wiki-gleisjoch", "wiki-schienendrehkran"] }
+  ]
+}

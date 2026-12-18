@@ -1,0 +1,1111 @@
+/* Familie Leistungen (T-012): Strecke mit Kilometertafeln, Bild im
+   Schwellenraster, Leistungsumfang, Pflichthinweis, Schichten im Gleistiefbau
+   und die Maschinen als Wagen. Dazu die Abschnitts-Bühne, die auch die Familie
+   Projekte nutzt. Ohne JavaScript ist alles sichtbar; Bewegung nur mit
+   transform und opacity und nur ohne „Bewegung reduzieren“. */
+
+/* ---------- Abschnitt mit Bühne ---------- */
+
+.abschnitt__kopf,
+.abschnitt__buehne {
+  min-width: 0;
+}
+
+.abschnitt__spalte {
+  display: grid;
+  align-content: start;
+  gap: 2rem;
+  min-width: 0;
+}
+
+@media (min-width: 1000px) {
+  .abschnitt__kopf {
+    position: sticky;
+    top: calc(var(--kopf-hoehe) + 2rem);
+    align-self: start;
+  }
+
+  .abschnitt__kopf .abschnitt__titel {
+    position: static;
+  }
+
+  .abschnitt.abschnitt--breit .abschnitt__innen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .abschnitt--breit .abschnitt__kopf {
+    position: static;
+  }
+}
+
+/* ---------- Strecke: Kilometertafel und Gleis ---------- */
+
+:where(.unterseite--service-index) .strecke {
+  position: relative;
+}
+
+:where(.unterseite--service-index) .tafel {
+  display: inline-grid;
+  flex: none;
+  justify-items: center;
+  width: 3.5rem;
+  padding: 0.35rem 0 0.4rem;
+  border: 3px solid var(--tinte);
+  background: var(--weiss);
+  box-shadow: 5px 5px 0 var(--magenta);
+  color: var(--tinte);
+  font-family: var(--schrift-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.tafel__km {
+  font-size: 2.125rem;
+}
+
+.tafel__hm {
+  width: 62%;
+  margin-top: 0.25rem;
+  padding-top: 0.25rem;
+  border-top: 2px solid var(--tinte);
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+.strecke__abschnitt .abschnitt__kopf {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+:where(.unterseite--service-index) .strecke .raster img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+:where(.unterseite--service-index) .strecke__gleis {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .strecke__abschnitt .abschnitt__kopf {
+    display: grid;
+    justify-items: start;
+    gap: 1.5rem;
+  }
+}
+
+/* ---------- Bild im Schwellenraster ---------- */
+
+.raster {
+  --raster-grund: var(--weiss);
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--hellgrau);
+}
+
+.abschnitt--papier .raster {
+  --raster-grund: var(--papier);
+}
+
+.abschnitt--dunkel .raster {
+  --raster-grund: var(--anthrazit);
+  background: var(--anthrazit-hell);
+}
+
+.raster__bild {
+  display: block;
+  overflow: hidden;
+}
+
+.raster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.raster__schwellen {
+  display: none;
+}
+
+/* ---------- Leistungsumfang ---------- */
+
+.abschnitt__inhalt .umfang {
+  display: grid;
+  gap: 0 2.5rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.abschnitt__inhalt .umfang li {
+  position: relative;
+  max-width: none;
+  padding: 0.8rem 0 0.8rem 1.5rem;
+  border-top: 1px solid var(--linie-hell);
+  font-weight: 600;
+}
+
+.abschnitt__inhalt .umfang li::before {
+  content: "";
+  position: absolute;
+  top: 1.3rem;
+  left: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--magenta);
+}
+
+@media (min-width: 700px) {
+  .abschnitt__inhalt .umfang--zwei {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Pflichthinweis (Schweißtechnik, Richtlinie 826): immer sichtbar, nie bewegt. */
+.pflichthinweis {
+  max-width: 68ch;
+  padding: 1.25rem 1.5rem;
+  border-left: 6px solid var(--magenta);
+  background: var(--papier);
+}
+
+.pflichthinweis p + p {
+  margin-top: 0.6rem;
+}
+
+/* ---------- Schichten im Gleistiefbau ---------- */
+
+.schichten {
+  margin: 0;
+}
+
+.schichten__stapel {
+  display: grid;
+  row-gap: clamp(1.75rem, 4vw, 3.25rem);
+  max-width: 56rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.schicht {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 17rem);
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.schicht__bild svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.schicht__flaeche {
+  fill: var(--anthrazit-hell);
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.schichten pattern path,
+.schichten pattern circle {
+  fill: #8f959c;
+}
+
+.schicht__teil {
+  fill: var(--text);
+}
+
+.schicht__akzent {
+  fill: var(--magenta);
+}
+
+.schicht__akzent--ring {
+  fill: var(--anthrazit);
+  stroke: var(--magenta);
+  stroke-width: 5;
+}
+
+.schicht__strich {
+  fill: none;
+  stroke: var(--text-leise);
+  stroke-width: 2;
+}
+
+.schicht__name {
+  position: relative;
+  padding-left: 3.25rem;
+  font-family: var(--schrift-display);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.schicht__name::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 2.5rem;
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--magenta);
+}
+
+.schichten__hinweis {
+  margin-top: 1.75rem;
+  color: var(--text-leise);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 599px) {
+  .schicht {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .schicht__name {
+    padding-left: 1.75rem;
+  }
+
+  .schicht__name::before {
+    width: 1.25rem;
+  }
+}
+
+/* ---------- Maschinen als Wagen ---------- */
+
+:where(.unterseite--service-detail) .wagen {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: 2rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wagen__link {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.wagen__bild img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Ohne eigenes Foto: ein Stück Gleis aus Schwellen (Muster, kein Verlauf). */
+.wagen__bild--leer {
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: repeating-linear-gradient(90deg, var(--linie-hell) 0 6px, transparent 6px 24px);
+  opacity: 0.5;
+}
+
+:where(.unterseite--service-detail) .wagen__name {
+  font-family: var(--schrift-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-decoration: underline transparent 3px;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  transition: text-decoration-color 160ms var(--weich);
+}
+
+.wagen__art {
+  margin-top: -0.35rem;
+  color: var(--tinte-leise);
+  font-size: 0.9375rem;
+}
+
+.abschnitt--dunkel .wagen__art {
+  color: var(--text-leise);
+}
+
+:where(.unterseite--service-detail) .wagen__link:hover .wagen__name {
+  text-decoration-color: var(--magenta);
+}
+
+/* ---------- Bewegung ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .raster-bereit .raster__schwellen {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    pointer-events: none;
+  }
+
+  /* Jede Schwelle zieht sich nach rechts zusammen; ein Pixel Überstand schließt die Fugen. */
+  .raster-bereit .raster__schwellen i {
+    margin-right: -1px;
+    background: var(--raster-grund);
+    transform-origin: right center;
+    transition: transform 620ms cubic-bezier(0.65, 0, 0.35, 1);
+    transition-delay: calc(var(--n, 0) * 80ms + var(--i, 0) * 45ms);
+  }
+
+  .raster-bereit .raster__bild img {
+    transform: scale(1.1);
+    transition: transform 1100ms var(--weich);
+    transition-delay: calc(var(--n, 0) * 80ms);
+  }
+
+  .raster-bereit.ist-da .raster__schwellen i {
+    transform: scaleX(0);
+  }
+
+  .raster-bereit.ist-da .raster__bild img {
+    transform: none;
+  }
+
+  .raster-bereit.ist-sofort .raster__schwellen i,
+  .raster-bereit.ist-sofort .raster__bild img {
+    transition: none;
+  }
+
+  .wagen__link:hover .raster.ist-da .raster__bild img {
+    transform: scale(1.04);
+    transition-delay: 0s;
+    transition-duration: 500ms;
+  }
+}
+
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  /* Gleis im Seitenrand: Schwellen als Muster, darüber zeichnet sich die Magenta-Schiene. */
+  :where(.unterseite--service-index) .strecke-bereit .strecke__gleis {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--rand) * 0.5 - 6px);
+    z-index: 3;
+    display: block;
+    width: 12px;
+    background: repeating-linear-gradient(to bottom, rgba(140, 136, 142, 0.6) 0 2px, transparent 2px 16px);
+    pointer-events: none;
+  }
+
+  .strecke__fortschritt {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 4px;
+    width: 4px;
+    background: var(--magenta);
+    transform: scaleY(0);
+    transform-origin: center top;
+  }
+}
+
+/* ================= T-016: ausführliche Leistungsseiten ================= */
+
+/* ---------- Sprungziele der Übersicht ---------- */
+
+.sprungziele ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sprungziele li {
+  max-width: none;
+}
+
+.sprungziele a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 2px solid var(--tinte);
+  color: var(--tinte);
+  font-family: var(--schrift-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.sprungziele a:hover {
+  border-color: var(--magenta-dunkel);
+  background: var(--magenta-dunkel);
+  color: var(--weiss);
+}
+
+/* ---------- Ablauf entlang eines Gleises ---------- */
+
+.gleisfolge {
+  position: relative;
+  max-width: 56rem;
+}
+
+/* Schwellen als Muster; die Schienen darüber zeichnen sich beim Scrollen. */
+.gleisfolge__gleis {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2.25rem;
+  background: repeating-linear-gradient(to bottom, var(--linie-hell) 0 3px, transparent 3px 18px);
+}
+
+.abschnitt--dunkel .gleisfolge__gleis {
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.3) 0 3px, transparent 3px 18px);
+}
+
+.gleisfolge__schienen {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--magenta), var(--magenta)) 5px 0 / 4px 100% no-repeat,
+    linear-gradient(var(--magenta), var(--magenta)) calc(100% - 5px) 0 / 4px 100% no-repeat;
+}
+
+.gleisfolge__schritte {
+  display: grid;
+  gap: 2.5rem;
+  margin: 0;
+  padding: 0 0 0 3.75rem;
+  list-style: none;
+}
+
+.gleisfolge__schritt {
+  position: relative;
+}
+
+.gleisfolge__nr {
+  position: absolute;
+  top: -0.1rem;
+  left: -3.75rem;
+  width: 2.25rem;
+  padding: 0.25rem 0;
+  border: 2px solid var(--tinte);
+  background: var(--weiss);
+  color: var(--tinte);
+  font-family: var(--schrift-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: center;
+}
+
+.gleisfolge__titel {
+  margin: 0 0 0.4rem;
+  font-family: var(--schrift-display);
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.gleisfolge__schritt p {
+  max-width: 60ch;
+  margin: 0;
+}
+
+@media (min-width: 1000px) {
+  .gleisfolge {
+    max-width: 68rem;
+  }
+
+  .gleisfolge__gleis {
+    left: calc(50% - 1.125rem);
+  }
+
+  .gleisfolge__schritte {
+    gap: 0;
+    padding: 0;
+  }
+
+  .gleisfolge__schritt {
+    width: calc(50% - 3.5rem);
+    padding-bottom: 1.5rem;
+  }
+
+  .gleisfolge__schritt:nth-child(even) {
+    margin-left: auto;
+  }
+
+  /* Links vom Gleis läuft der Text zum Gleis hin. */
+  .gleisfolge__schritt:nth-child(odd) {
+    text-align: right;
+  }
+
+  .gleisfolge__schritt:nth-child(odd) p {
+    margin-left: auto;
+  }
+
+  .gleisfolge__schritt:nth-child(odd) .gleisfolge__nr {
+    right: -4.625rem;
+    left: auto;
+  }
+
+  .gleisfolge__schritt:nth-child(even) .gleisfolge__nr {
+    left: -4.625rem;
+  }
+}
+
+/* ---------- Fachbegriffe, Einsatzfelder, Text am Wagen ---------- */
+
+.fachbegriffe {
+  margin: 0;
+}
+
+.fachbegriffe__eintrag + .fachbegriffe__eintrag {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linie-hell);
+}
+
+.fachbegriffe dt {
+  font-family: var(--schrift-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.fachbegriffe dd {
+  max-width: 62ch;
+  margin: 0.5rem 0 0;
+}
+
+.abschnitt__inhalt .einsatzfelder {
+  display: grid;
+  gap: 1.25rem 2.5rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.abschnitt__inhalt .einsatzfelder li {
+  position: relative;
+  max-width: none;
+  padding-left: 1.5rem;
+}
+
+.abschnitt__inhalt .einsatzfelder li::before {
+  content: "";
+  position: absolute;
+  top: 0.45rem;
+  left: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--magenta);
+}
+
+.einsatzfelder__name {
+  display: block;
+  font-family: var(--schrift-display);
+  font-size: 1.375rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+@media (min-width: 700px) {
+  .abschnitt__inhalt .einsatzfelder {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.wagen__glied {
+  min-width: 0;
+}
+
+.wagen__text {
+  color: var(--tinte-leise);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+/* ---------- Stufenbühne: Zeichnung und Stufenliste ---------- */
+
+.stufen {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 68rem;
+}
+
+.stufen__bild {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--linie);
+  background: var(--nacht);
+}
+
+.stufen__bild svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.stufen__hinweis {
+  margin-top: 0.75rem;
+  color: var(--text-leise);
+  font-size: 0.875rem;
+}
+
+.stufen__liste {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stufen__stufe {
+  position: relative;
+  padding-left: 3.25rem;
+}
+
+.stufen__nr {
+  position: absolute;
+  top: 0.05rem;
+  left: 0;
+  color: var(--text-leise);
+  font-family: var(--schrift-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.stufen__name {
+  margin: 0 0 0.3rem;
+  font-family: var(--schrift-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.stufen__stufe p {
+  max-width: 46ch;
+  margin: 0;
+}
+
+@media (min-width: 1000px) {
+  .stufen {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    align-items: start;
+    gap: 3.5rem;
+    max-width: none;
+  }
+
+  .stufen__bild {
+    padding: 2.5rem 2rem 1.25rem;
+  }
+
+  /* Der Zug braucht die ganze Breite; seine Stufen stehen unter ihrer Station. */
+  .stufen.pendelzug {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .pendelzug .stufen__stufe {
+    width: 24rem;
+  }
+
+  .pendelzug .stufen__stufe:nth-child(2) {
+    margin-inline: auto;
+  }
+
+  .pendelzug .stufen__stufe:nth-child(3) {
+    margin-left: auto;
+  }
+}
+
+/* Gleis im Querschnitt */
+
+.lage__flaeche {
+  fill: var(--anthrazit-hell);
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.gleisschnitt pattern path,
+.gleisschnitt pattern circle {
+  fill: #8f959c;
+}
+
+.lage__teil {
+  fill: var(--text);
+}
+
+.lage__akzent {
+  fill: var(--magenta);
+}
+
+.lage__vlies {
+  fill: none;
+  stroke: var(--magenta);
+  stroke-width: 3;
+  stroke-dasharray: 10 6;
+}
+
+/* Schweißnaht: ohne Skript der fertige Zustand, also ohne Form, Glut und Funken. */
+
+.naht__stahl {
+  fill: #8f959c;
+}
+
+.naht__stahl--steg {
+  fill: #6c7279;
+}
+
+.naht__fertig {
+  fill: #b9bfc6;
+}
+
+.naht__warm,
+.naht__glut {
+  fill: var(--magenta);
+}
+
+.naht__weiss {
+  fill: var(--weiss);
+}
+
+.naht__form {
+  fill: var(--text-leise);
+}
+
+.naht__funken {
+  fill: none;
+  stroke: var(--weiss);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.naht__warm,
+.naht__glut,
+.naht__weiss,
+.naht__form,
+.naht__funken {
+  display: none;
+}
+
+/* Arbeitszug zwischen drei Stationen */
+
+.pendelzug__strecke {
+  position: relative;
+  padding-top: 3.5rem;
+  container-type: inline-size;
+}
+
+.pendelzug__gleis {
+  display: block;
+  height: 10px;
+  border-top: 3px solid var(--text);
+  background: repeating-linear-gradient(90deg, var(--text-leise) 0 3px, transparent 3px 14px);
+}
+
+.pendelzug .pendelzug__zug {
+  width: 30%;
+  margin-bottom: -4px;
+}
+
+.pendelzug__teil {
+  fill: var(--text);
+}
+
+.pendelzug__rad {
+  fill: var(--text-leise);
+}
+
+.pendelzug__fenster {
+  fill: var(--nacht);
+}
+
+.pendelzug__schotter {
+  fill: #8f959c;
+}
+
+.pendelzug__abraum {
+  display: none;
+  fill: var(--magenta);
+}
+
+.pendelzug__halt {
+  position: absolute;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  width: 6rem;
+}
+
+/* Die Schilder stehen dort, wo die Zugmitte hält (15 %, 50 %, 85 % der Strecke). */
+.pendelzug__halt--0 {
+  left: calc(15% - 3rem);
+}
+
+.pendelzug__halt--1 {
+  left: calc(50% - 3rem);
+}
+
+.pendelzug__halt--2 {
+  left: calc(85% - 3rem);
+}
+
+.pendelzug__schild {
+  order: 1;
+  padding: 0.15rem 0.5rem;
+  border: 2px solid var(--text);
+  font-family: var(--schrift-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.pendelzug__mast {
+  order: 2;
+  width: 2px;
+  height: 0.9rem;
+  background: var(--text-leise);
+}
+
+/* ---------- Bewegung (T-016) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Ablauf: Was das Gleis noch nicht erreicht hat, steht zurückgenommen da. */
+  .gleisfolge-bereit .gleisfolge__titel,
+  .gleisfolge-bereit .gleisfolge__schritt p {
+    opacity: 0.66;
+    transform: translateX(1.25rem);
+    transition: opacity 420ms var(--weich), transform 520ms var(--weich);
+  }
+
+  .gleisfolge-bereit .ist-da .gleisfolge__titel,
+  .gleisfolge-bereit .ist-da p {
+    opacity: 1;
+    transform: none;
+  }
+
+  .gleisfolge-bereit .ist-da p {
+    transition-delay: 70ms;
+  }
+
+  .gleisfolge-bereit .gleisfolge__nr {
+    transform: scale(0.78);
+    transition: transform 420ms var(--weich);
+  }
+
+  .gleisfolge-bereit .ist-da .gleisfolge__nr {
+    border-color: var(--magenta-dunkel);
+    background: var(--magenta-dunkel);
+    color: var(--weiss);
+    transform: none;
+  }
+
+  /* Stufenbühne: Die Zeichnung bleibt stehen, die Stufen laufen durch. */
+  .stufen-bereit .stufen__bild {
+    position: sticky;
+    top: calc(var(--kopf-hoehe) + 0.75rem);
+    z-index: 2;
+  }
+
+  .stufen-bereit .stufen__stufe {
+    min-height: 42vh;
+    opacity: 0.66;
+    transition: opacity 320ms var(--weich);
+  }
+
+  .stufen-bereit .stufen__stufe:last-child {
+    min-height: 24vh;
+  }
+
+  .stufen-bereit .stufen__stufe.ist-da {
+    opacity: 1;
+  }
+
+  .stufen-bereit .ist-aktiv .stufen__nr {
+    color: var(--weiss);
+  }
+
+  .stufen-bereit [data-ab] {
+    opacity: 0;
+    transition: opacity 420ms var(--weich), transform 640ms var(--weich);
+  }
+
+  .stufen-bereit [data-ab].ist-da {
+    opacity: 1;
+  }
+
+  /* Querschnitt: Jede Lage senkt sich von oben auf die vorige. */
+  .stufen-bereit .lage {
+    transform: translateY(-2.25rem);
+  }
+
+  .stufen-bereit .lage.ist-da {
+    transform: none;
+  }
+
+  /* Schweißnaht: Schienenenden rücken zusammen, die Glut füllt die Form von oben, das Weiß kühlt langsam ab. */
+  .stufen-bereit .naht__warm,
+  .stufen-bereit .naht__glut,
+  .stufen-bereit .naht__weiss,
+  .stufen-bereit .naht__form,
+  .stufen-bereit .naht__funken {
+    display: block;
+  }
+
+  .stufen-bereit .naht__schiene--links {
+    transform: translateX(-1.5rem);
+  }
+
+  .stufen-bereit .naht__schiene--rechts {
+    transform: translateX(1.5rem);
+  }
+
+  .stufen-bereit .naht__schiene.ist-da {
+    transform: none;
+  }
+
+  .stufen-bereit .naht__warm.ist-da {
+    opacity: 0.35;
+  }
+
+  .stufen-bereit .naht__glut {
+    transform: scaleY(0);
+    transform-origin: 300px 56px;
+  }
+
+  .stufen-bereit .naht__glut.ist-da {
+    transform: none;
+  }
+
+  .stufen-bereit .naht__weiss {
+    transition-duration: 1100ms;
+  }
+
+  .stufen-bereit .naht__funken {
+    transform: translateY(0.75rem);
+  }
+
+  .stufen-bereit .naht__funken.ist-da {
+    transform: none;
+  }
+
+  /* Zug: fährt von Station zu Station; erreichte Stationen bleiben hell. */
+  .stufen-bereit .pendelzug__abraum {
+    display: block;
+  }
+
+  .stufen-bereit .pendelzug__zug {
+    transition: transform 1200ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .stufen-bereit[data-stand="1"] .pendelzug__zug {
+    transform: translateX(35cqw);
+  }
+
+  .stufen-bereit[data-stand="2"] .pendelzug__zug {
+    transform: translateX(70cqw);
+  }
+
+  .stufen-bereit .pendelzug__halt {
+    opacity: 0.45;
+  }
+}
+
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .stufen-bereit .stufen__stufe {
+    min-height: 56vh;
+  }
+
+  /* Die Zeichnung steht auf Augenhöhe der Stufe, die gerade gilt. */
+  .stufen-bereit:not(.pendelzug) .stufen__bild {
+    top: max(calc(var(--kopf-hoehe) + 1rem), calc(50vh - 13rem));
+  }
+
+  .stufen-bereit.pendelzug .stufen__stufe {
+    min-height: 36vh;
+  }
+
+  /* Am Rechner rückt nur der Text der wechselnden Seite ein. */
+  .gleisfolge-bereit .gleisfolge__schritt:nth-child(odd) .gleisfolge__titel,
+  .gleisfolge-bereit .gleisfolge__schritt:nth-child(odd) p {
+    transform: translateX(-1.25rem);
+  }
+
+  .gleisfolge-bereit .gleisfolge__schritt.ist-da:nth-child(odd) .gleisfolge__titel,
+  .gleisfolge-bereit .gleisfolge__schritt.ist-da:nth-child(odd) p {
+    transform: none;
+  }
+}
+
+/* Scheitert ein Baustein, bleibt sein Inhalt sichtbar. */
+.raster[data-hubert-fehler] .raster__schwellen {
+  display: none;
+}
+
+.raster[data-hubert-fehler] .raster__bild img,
+.schichten[data-hubert-fehler] [data-schicht] {
+  transform: none !important;
+}
+
+.schichten[data-hubert-fehler] [data-schicht-name] {
+  opacity: 1 !important;
+}
+
+@media print {
+  /* Im Druck gilt der Zustand ohne Skript: ganzer Ablauf, fertige Zeichnung. */
+  .gleisfolge-bereit .gleisfolge__titel,
+  .gleisfolge-bereit .gleisfolge__schritt p {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .gleisfolge__schienen {
+    clip-path: none !important;
+  }
+
+  .stufen-bereit [data-ab] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .stufen-bereit [data-bis] {
+    display: none !important;
+  }
+
+  .stufen-bereit .stufen__stufe {
+    opacity: 1 !important;
+  }
+
+  .stufen-bereit .stufen__bild {
+    position: static !important;
+  }
+
+  .stufen-bereit .stufen__stufe {
+    min-height: 0 !important;
+  }
+
+  :where(.unterseite--service-index) .strecke__gleis,
+  .raster__schwellen {
+    display: none !important;
+  }
+}

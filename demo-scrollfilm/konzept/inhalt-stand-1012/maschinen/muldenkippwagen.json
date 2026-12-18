@@ -1,0 +1,109 @@
+{
+  "route": "/maschinen/muldenkippwagen/",
+  "kurz": { "satz": "Der Muldenkippwagen ist ein RS-Wagen mit drei hydraulischen Kippmulden für Schüttguttransporte. Jede Mulde trägt 15 t, ein Wagen also 45 t; das Datenblatt nennt 19,9 m Länge über Puffer.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["RS-Wagen mit jeweils drei Kippmulden für Schüttguttransporte"], "quelle": ["jhubert"] },
+  "besonderheiten": {
+    "beschreibung": "Der hydraulische Schüttguttransporter besteht aus einem RS-Wagen und Aufbauten aus jeweils drei unabhängig arbeitenden hydraulischen Mulden.",
+    "punkte": [
+      "Mulden werden mit zentraler Steuerung bedient",
+      "Versorgung der Mulden durch eine eigenständige, dieselbetriebene Hydraulikeinheit",
+      "Transport: 15 t Ladung je Mulde, somit 45 t Gesamtzuladung je Wagen",
+      "Je nach Bedarf beidseitiges Abkippen in Querrichtung des Wagens"
+    ],
+    "quelle": ["jhubert"]
+  },
+  "einsatz": [
+    {
+      "text": "Der Muldenkippwagen transportiert Schüttgut auf der Schiene. Er besteht aus einem Flachwagen der Bauart Rs und drei hydraulischen Kippmulden, die unabhängig voneinander arbeiten. Flachwagen haben einen durchgehenden, flachen Boden und keine oder nur niedrige Aufbauten; hier tragen sie die Mulden.",
+      "quelle": [
+        "jhubert",
+        "wiki-flachwagen"
+      ]
+    },
+    {
+      "text": "Jede Mulde fasst 15 t oder 25 m³, ein Wagen also 45 t. Gekippt wird quer zum Wagen, je nach Bedarf nach links oder rechts.",
+      "quelle": [
+        "jhubert",
+        "datenblatt"
+      ]
+    },
+    {
+      "text": "Das Datenblatt nennt zehn Wagen, Baujahr 2016.",
+      "quelle": [
+        "datenblatt"
+      ]
+    },
+    {
+      "text": "Flachwagen bilden eine große Gruppe unter den Güterwagen: Bei der Deutschen Bahn machten sie 1998 über 40 Prozent aller Güterwagen aus, überwiegend mit Drehgestellen.",
+      "quelle": [
+        "wiki-flachwagen"
+      ]
+    },
+    {
+      "text": "Zwischen den Mulden sitzen Abweiser. Mit ihnen ist der Wagen laut Datenblatt höchstens 2695 mm hoch, die Breite beträgt 2810 mm, die Radsatzlast 20 t.",
+      "quelle": [
+        "datenblatt"
+      ]
+    }
+  ],
+  "arbeitsweise": {
+    "titel": "So wird mit den Mulden gearbeitet",
+    "schritte": [
+      {
+        "titel": "Laden",
+        "text": "Die Bordwand der Mulden ist 2.050 mm hoch. Jede der drei Mulden nimmt 15 t auf.",
+        "quelle": [
+          "datenblatt"
+        ]
+      },
+      {
+        "titel": "Fahren",
+        "text": "Der Wagen läuft im Zug mit: leer bis 120 km/h, beladen bis 100 km/h. Er kommt durch Gleisbögen ab 75 m Halbmesser.",
+        "quelle": [
+          "datenblatt"
+        ]
+      },
+      {
+        "titel": "Hydraulik starten",
+        "text": "Eine eigene dieselbetriebene Hydraulikeinheit versorgt die Mulden. Das Datenblatt nennt einen Dieselmotor mit 18,5 kW und einen Tank von 120 l.",
+        "quelle": [
+          "jhubert",
+          "datenblatt"
+        ]
+      },
+      {
+        "titel": "Kippen",
+        "text": "Die Mulden werden über eine zentrale Steuerung bedient und kippen einzeln, nach der einen oder der anderen Seite.",
+        "quelle": [
+          "jhubert"
+        ]
+      }
+    ]
+  },
+  "leistungen": [
+    {
+      "route": "/leistungen/baustellenlogistik/",
+      "text": "Die Leistungsseite zählt Muldenkippwagen zu den Bahnwagen, mit denen die Bauvorhaben auf der Schiene ver- und entsorgt werden.",
+      "quelle": [
+        "jhubert-leistungen"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Wie viel lädt ein Muldenkippwagen?",
+      "antwort": "15 t oder 25 m³ je Mulde. Bei drei Mulden sind das 45 t je Wagen.",
+      "quelle": [
+        "datenblatt",
+        "jhubert"
+      ]
+    },
+    {
+      "frage": "Kann ein Muldenkippwagen zu beiden Seiten kippen?",
+      "antwort": "Ja. Die Mulden kippen je nach Bedarf beidseitig, quer zur Längsrichtung des Wagens.",
+      "quelle": [
+        "jhubert"
+      ]
+    }
+  ]
+}

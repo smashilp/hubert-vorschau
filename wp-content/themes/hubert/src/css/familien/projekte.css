@@ -1,0 +1,1197 @@
+/* Familie Projekte (T-012): Streckenverlauf von Ort A nach Ort B, Projektliste
+   mit Bildvorschau am Zeiger, Kopf der Projektseiten, Mengen-Tabelle und die
+   Maschinen als gekuppelte Kette. Ohne JavaScript ist alles sichtbar; Bewegung
+   nur mit transform und opacity und nur ohne „Bewegung reduzieren“. */
+
+/* ---------- Streckenverlauf ---------- */
+
+.verlauf {
+  display: grid;
+  grid-template-columns: auto minmax(3rem, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 34rem;
+  margin-top: 0.85rem;
+  color: var(--tinte-leise);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.verlauf--ein-ort {
+  grid-template-columns: minmax(3rem, 7rem) auto;
+  justify-content: start;
+}
+
+.verlauf__ort {
+  white-space: nowrap;
+}
+
+/* Grundlinie der Strecke mit dem Startpunkt. */
+.verlauf__gleis {
+  position: relative;
+  display: block;
+  height: 14px;
+  overflow: hidden;
+  background: linear-gradient(var(--linie-hell), var(--linie-hell)) center / 100% 2px no-repeat;
+}
+
+.verlauf__gleis::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 0;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  background: var(--magenta);
+}
+
+/* Rahmen und Inhalt fahren gegenläufig: So zeichnet sich das Gleis, ohne zu verzerren. */
+.verlauf__zug,
+.verlauf__linie {
+  position: absolute;
+  inset: 0;
+}
+
+.verlauf__zug {
+  overflow: hidden;
+}
+
+/* Magenta-Schiene, darunter Schwellen als Muster, am Ende der Zielpunkt. */
+.verlauf__linie {
+  background:
+    linear-gradient(var(--magenta), var(--magenta)) center / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 12px);
+}
+
+.verlauf__linie::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--magenta);
+}
+
+.verlauf--gross {
+  gap: 0.6rem 1.25rem;
+  max-width: none;
+  margin-top: 0;
+  color: var(--text);
+  font-family: var(--schrift-display);
+  font-size: clamp(1.5rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.verlauf--gross.verlauf--ein-ort {
+  grid-template-columns: minmax(3rem, 1fr) minmax(0, auto);
+}
+
+/* Lange Ortsnamen („Düsseldorf Abstellbahnhof“) brechen um, statt die Seite breiter zu machen. */
+.verlauf--gross {
+  grid-template-columns: minmax(0, auto) minmax(3rem, 1fr) minmax(0, auto);
+}
+
+.verlauf--gross .verlauf__ort {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.verlauf--gross .verlauf__gleis {
+  height: 26px;
+  background-image: linear-gradient(var(--linie), var(--linie));
+}
+
+.verlauf--gross .verlauf__gleis::before,
+.verlauf--gross .verlauf__linie::after {
+  top: 5px;
+  width: 16px;
+  height: 16px;
+}
+
+.verlauf--gross .verlauf__linie {
+  background:
+    linear-gradient(var(--magenta), var(--magenta)) center / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, var(--text-leise) 0 3px, transparent 3px 18px);
+}
+
+.verlauf__marke {
+  grid-column: 1 / -1;
+  justify-self: center;
+  color: var(--text-leise);
+  font-family: var(--schrift-text);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- Kopf der Projektseiten ---------- */
+
+.abschnitt.streckenkopf {
+  padding-top: clamp(2rem, 4vw, 3.25rem);
+  background: var(--nacht);
+}
+
+.streckenkopf__innen {
+  display: grid;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+  max-width: var(--lese-breite);
+  margin: 0 auto;
+}
+
+.streckenkopf .fakten {
+  margin-top: 0;
+}
+
+.streckenkopf .fakten dt {
+  color: var(--text-leise);
+}
+
+/* ---------- Projektliste ---------- */
+
+.pliste {
+  position: relative;
+}
+
+.pliste__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pliste__eintrag {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--linie-hell);
+}
+
+.pliste__text {
+  min-width: 0;
+}
+
+.pliste__name {
+  display: inline-block;
+  max-width: 100%;
+  color: inherit;
+  font-family: var(--schrift-display);
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  transition: transform 220ms var(--weich);
+}
+
+.pliste__angaben {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.5rem;
+  margin-top: 0.6rem;
+  color: var(--tinte-leise);
+}
+
+.pliste__zahlen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.75rem;
+  margin: 1.1rem 0 0;
+}
+
+.pliste__zahl dt {
+  color: var(--tinte-leise);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.pliste__zahl dd {
+  margin: 0;
+  font-family: var(--schrift-display);
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.pliste__wert {
+  display: inline-block;
+  text-align: right;
+}
+
+.pliste__menge {
+  margin-top: 1.1rem;
+  font-weight: 600;
+}
+
+.pliste__bild {
+  position: relative;
+  max-width: 26rem;
+  margin: 0;
+  overflow: hidden;
+  background: var(--hellgrau);
+}
+
+.pliste__bild img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.pliste__bild .platzhalter-marke {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  width: fit-content;
+}
+
+/* ---------- Mengen-Tabelle ---------- */
+
+.daten.daten--mengen tbody th {
+  width: 62%;
+}
+
+.daten.daten--mengen td {
+  font-family: var(--schrift-display);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  text-align: right;
+}
+
+/* ---------- Maschinen als gekuppelte Kette ---------- */
+
+.kette {
+  margin: 0 calc(var(--rand) * -1);
+  padding: 0.75rem var(--rand) 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-left: var(--rand);
+  scrollbar-color: var(--magenta) transparent;
+  scrollbar-width: thin;
+}
+
+.kette__zug {
+  position: relative;
+  display: flex;
+  gap: 2.25rem;
+  width: max-content;
+  margin: 0;
+  padding: 0 0 1.5rem;
+  list-style: none;
+}
+
+/* Gleis unter dem Zug: Schiene und Schwellen als Muster. */
+.kette__zug::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 12px;
+  background:
+    linear-gradient(var(--text-leise), var(--text-leise)) top / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, var(--linie) 0 4px, transparent 4px 20px);
+}
+
+.kette__glied {
+  position: relative;
+  flex: none;
+  width: clamp(11rem, 16vw, 14rem);
+  scroll-snap-align: start;
+}
+
+/* Kupplung zum Wagen davor. */
+.kette__glied + .kette__glied::before {
+  content: "";
+  position: absolute;
+  top: 5.5rem;
+  left: -2.25rem;
+  width: 2.25rem;
+  height: 6px;
+  background: var(--magenta);
+}
+
+.kette__link {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.kette__bild {
+  display: block;
+  overflow: hidden;
+  background: var(--anthrazit-hell);
+}
+
+.kette__bild img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 500ms var(--weich);
+}
+
+.kette__bild--leer {
+  aspect-ratio: 4 / 3;
+  background: repeating-linear-gradient(90deg, var(--linie) 0 6px, transparent 6px 24px);
+}
+
+.kette__name {
+  font-family: var(--schrift-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-decoration: underline transparent 3px;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  transition: text-decoration-color 160ms var(--weich);
+}
+
+.kette__link:hover .kette__name {
+  text-decoration-color: var(--magenta);
+}
+
+/* ---------- Bewegung ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .kette__link:hover .kette__bild img {
+    transform: scale(1.05);
+  }
+
+  .verlauf__zug,
+  .verlauf__linie {
+    transition: transform 620ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  /* Der Kopf der Projektseite wird von linie.js beim Scrollen gezeichnet. */
+  .linie-bereit .verlauf__zug,
+  .linie-bereit .verlauf__linie {
+    transition: none;
+    will-change: transform;
+  }
+}
+
+/* Rechner mit Zeiger: Die Strecke zeichnet sich, wenn die Zeile berührt wird oder den Fokus hat. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pliste__eintrag .verlauf__zug {
+    transform: translateX(-101%);
+  }
+
+  .pliste__eintrag .verlauf__linie {
+    transform: translateX(101%);
+  }
+
+  .pliste__eintrag:hover .verlauf__zug,
+  .pliste__eintrag:hover .verlauf__linie,
+  .pliste__eintrag:focus-within .verlauf__zug,
+  .pliste__eintrag:focus-within .verlauf__linie {
+    transform: none;
+  }
+
+  .pliste__eintrag:hover .pliste__name {
+    transform: translateX(0.5rem);
+  }
+}
+
+/* Ohne Zeiger (Handy): Die Strecke zeichnet sich einmal, wenn die Liste ins Bild kommt. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .lesen-bereit .pliste__liste:not(.ist-da) .verlauf__zug {
+    transform: translateX(-101%);
+    transition: none;
+  }
+
+  .lesen-bereit .pliste__liste:not(.ist-da) .verlauf__linie {
+    transform: translateX(101%);
+    transition: none;
+  }
+
+  .pliste__liste.ist-da:not(.ist-sofort) .verlauf__zug,
+  .pliste__liste.ist-da:not(.ist-sofort) .verlauf__linie {
+    transition-delay: calc(var(--i, 0) * 55ms + 260ms);
+  }
+}
+
+/* Bildvorschau in eigener Bahn rechts neben der Liste (liste.js setzt die Klasse). */
+@media (min-width: 1000px) {
+  .pliste--bahn {
+    --bahn: clamp(18rem, 28vw, 26rem);
+    isolation: isolate;
+    min-height: calc(var(--bahn) * 2 / 3);
+  }
+
+  .pliste--bahn .pliste__liste {
+    padding-right: calc(var(--bahn) + 3rem);
+  }
+
+  /* Die Bahn ist ein Stück Gleis: Darauf fährt das Foto am Zeiger entlang.
+     In Ruhe bleibt das Gleis sichtbar (Schwellen als Muster, zwei Schienen). */
+  .pliste--bahn::before,
+  .pliste--bahn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .pliste--bahn::before {
+    right: calc(var(--bahn) / 2 - 2.25rem);
+    width: 4.5rem;
+    background: repeating-linear-gradient(to bottom, var(--linie-hell) 0 3px, transparent 3px 22px);
+  }
+
+  .pliste--bahn::after {
+    right: calc(var(--bahn) / 2 - 1.5rem);
+    width: 3rem;
+    border-right: 3px solid var(--linie-hell);
+    border-left: 3px solid var(--linie-hell);
+  }
+
+  /* Das Foto hängt an seiner Zeile und steht rechts daneben in der Bahn. */
+  .pliste--bahn .pliste__eintrag {
+    position: relative;
+  }
+
+  .pliste--bahn .pliste__bild {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 3rem);
+    width: var(--bahn);
+    max-width: none;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms linear;
+  }
+
+  .pliste--bahn .pliste__bild img {
+    transform: scale(1.08);
+    transition: transform 700ms var(--weich);
+  }
+
+  .pliste--bahn .ist-aktiv .pliste__bild {
+    opacity: 1;
+  }
+
+  .pliste--bahn .ist-aktiv .pliste__bild img {
+    transform: none;
+  }
+}
+
+/* Scheitert der Kopf der Projektseite, steht die fertige Strecke da. */
+.streckenkopf[data-hubert-fehler] .verlauf__zug,
+.streckenkopf[data-hubert-fehler] .verlauf__linie {
+  transform: none !important;
+}
+
+.streckenkopf[data-hubert-fehler] .verlauf__ort,
+.streckenkopf[data-hubert-fehler] .verlauf__marke {
+  opacity: 1 !important;
+}
+
+/* ==========================================================================
+   T-018: Ausbau der Familie Projekte. Streckenband mit Stationen, Ablauf in
+   Schritten, Mengenbalken, Fahrplan-Tafel je Zeitraum, vollständige Angaben in
+   der Projektliste, Maschinenübersicht und Begriffe. Alle Klassen beginnen mit
+   „p“ und kommen nur auf Seiten dieser Familie vor.
+   ========================================================================== */
+
+/* ---------- Quellenzeile, Leitsatz, Verweise in Listen und Tabellen ---------- */
+
+.pquelle {
+  max-width: 46em;
+  margin-top: 1.25rem;
+  color: var(--tinte-leise);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.abschnitt--dunkel .pquelle {
+  color: var(--text-leise);
+}
+
+dd > .pquelle {
+  margin-top: 0.6rem;
+}
+
+.pleitsatz {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--schrift-display);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.pleitsatz::before {
+  content: "";
+  flex: none;
+  width: 2.5rem;
+  height: 6px;
+  background: var(--magenta);
+}
+
+.pgeraete a,
+.pmatrix a,
+.ptafel a {
+  color: inherit;
+  text-decoration: underline var(--magenta) 2px;
+  text-underline-offset: 0.2em;
+}
+
+.pgeraete a:hover,
+.pmatrix a:hover,
+.ptafel a:hover {
+  text-decoration-thickness: 4px;
+}
+
+/* ---------- Streckenband ---------- */
+
+.pband {
+  --band-rand: 3.5rem;
+  max-width: 46rem;
+}
+
+.pband__kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 3px solid currentColor;
+  font-family: var(--schrift-display);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.pband__name {
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+}
+
+.pband__zaehler {
+  color: var(--magenta-dunkel);
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pband__feld {
+  position: relative;
+  padding-left: var(--band-rand);
+}
+
+/* Spur links: Grundlinie, darüber das Gleis, das sich zeichnet, und die fahrende Marke. */
+.pband__spur {
+  position: absolute;
+  top: 1.75rem;
+  bottom: 1.75rem;
+  left: 0.75rem;
+  width: 18px;
+}
+
+.pband__gleis {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(var(--linie-hell), var(--linie-hell)) center / 2px 100% no-repeat;
+}
+
+.pband__zug,
+.pband__linie {
+  position: absolute;
+  inset: 0;
+}
+
+.pband__zug {
+  overflow: hidden;
+}
+
+.pband__linie {
+  background:
+    linear-gradient(var(--magenta), var(--magenta)) center / 6px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--tinte-leise) 0 3px, transparent 3px 16px);
+}
+
+.pband__lok {
+  position: absolute;
+  top: 0;
+  left: -3px;
+  width: 24px;
+  height: 24px;
+  border: 4px solid var(--weiss);
+  background: var(--magenta);
+  box-shadow: 0 0 0 2px var(--tinte);
+}
+
+.pband__halte {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pband__halt {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.15rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--linie-hell);
+}
+
+/* Marke der Station auf der Spur. */
+.pband__halt::before {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  left: calc(0.75rem + 2px - var(--band-rand));
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--tinte);
+  background: var(--weiss);
+}
+
+.pband__halt--start::before,
+.pband__halt--ziel::before {
+  left: calc(0.75rem - 2px - var(--band-rand));
+  width: 22px;
+  height: 22px;
+  border-color: var(--magenta);
+  background: var(--magenta);
+}
+
+.pband__km {
+  color: var(--tinte-leise);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pband__ort {
+  font-family: var(--schrift-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.pband__notiz {
+  color: var(--tinte-leise);
+}
+
+.pband__legende {
+  margin-top: 1rem;
+  color: var(--tinte-leise);
+  font-size: 0.875rem;
+}
+
+/* Ein einzelner Ort: keine Linie, nur die Station. */
+.pband--ort .pband__feld {
+  padding-left: 2.5rem;
+}
+
+.pband--ort .pband__halt::before {
+  left: -2.5rem;
+}
+
+@media (min-width: 700px) {
+  .pband__halt {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.15rem 1.25rem;
+  }
+
+  .pband__notiz {
+    grid-column: 2;
+  }
+
+  .pband__halt:not(:has(.pband__km)) .pband__ort,
+  .pband__halt:not(:has(.pband__km)) .pband__notiz {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Ablauf in Schritten ---------- */
+
+.pablauf {
+  position: relative;
+  max-width: 46rem;
+  padding-left: 4.5rem;
+}
+
+.pablauf__schiene {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 1.375rem;
+  width: 4px;
+  background: var(--linie-hell);
+}
+
+.pablauf__fortschritt {
+  position: absolute;
+  inset: 0;
+  background: var(--magenta);
+  transform-origin: top;
+}
+
+.pablauf__schritte {
+  display: grid;
+  gap: 2.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pablauf__schritt {
+  position: relative;
+}
+
+.pablauf__nr {
+  position: absolute;
+  top: -0.2rem;
+  left: -4.5rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  background: var(--magenta);
+  color: var(--weiss);
+  font-family: var(--schrift-display);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pablauf__titel {
+  font-family: var(--schrift-display);
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.pablauf__text p {
+  margin-top: 0.5rem;
+}
+
+/* ---------- Mengen mit Längenbalken ---------- */
+
+.pmengen__balken {
+  display: block;
+  height: 6px;
+  margin-top: 0.5rem;
+  background: var(--magenta);
+  transform: scaleX(var(--anteil, 1));
+  transform-origin: left;
+}
+
+.pmengen td {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Großmaschinen des Projekts ---------- */
+
+.pgeraete {
+  display: grid;
+  gap: 0;
+  max-width: 52rem;
+  margin: 1.5rem 0 0;
+}
+
+.pgeraete__eintrag {
+  display: grid;
+  gap: 0.15rem 1.5rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--linie);
+}
+
+.pgeraete dt {
+  font-family: var(--schrift-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.pgeraete dd {
+  margin: 0;
+  color: var(--text-leise);
+}
+
+@media (min-width: 700px) {
+  .pgeraete__eintrag {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+/* Bildfahrt: Während der Zug mit dem Scrollen fährt, verschiebt sich der Rahmen nicht selbst. */
+.pfahrt-bereit .kette {
+  overflow-x: hidden;
+}
+
+/* ---------- Fahrplan-Tafel je Zeitraum ---------- */
+
+.ptafel {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: var(--nacht);
+  color: var(--text);
+  color-scheme: dark;
+}
+
+.ptafel :focus-visible {
+  outline-color: var(--weiss);
+  box-shadow: 0 0 0 8px var(--nacht);
+}
+
+.ptafel__jahr {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 1.25rem;
+  perspective: 700px;
+}
+
+/* Ein Fallblatt: dunkles Feld mit Falz in der Mitte. */
+.ptafel__klappe {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0.78em;
+  padding: 0.08em 0.1em 0.12em;
+  background: var(--anthrazit-hell);
+  font-family: var(--schrift-display);
+  font-size: clamp(1.25rem, 6vw, 5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.ptafel__klappe::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--nacht);
+}
+
+.ptafel__luecke {
+  width: 0.5rem;
+}
+
+.ptafel__plan {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ptafel__plan thead th {
+  padding: 0 1rem 0.6rem 0;
+  border-bottom: 3px solid var(--magenta);
+  color: var(--text-leise);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ptafel__plan tbody th,
+.ptafel__plan tbody td {
+  padding: 0.85rem 1rem 0.85rem 0;
+  border-bottom: 1px solid var(--linie);
+  vertical-align: baseline;
+}
+
+.ptafel__zeit,
+.ptafel__gleis {
+  color: var(--text-leise);
+  font-variant-numeric: tabular-nums;
+}
+
+.ptafel__ziel {
+  font-family: var(--schrift-display);
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.ptafel__ziel a {
+  display: inline-block;
+  min-height: 1.5rem;
+}
+
+/* Schmal: jede Zeile der Tafel steht als Block, die Spaltenköpfe bleiben für Vorleser. */
+@media (max-width: 699px) {
+  .ptafel__plan thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ptafel__plan tbody tr {
+    display: grid;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--linie);
+  }
+
+  .ptafel__plan tbody th,
+  .ptafel__plan tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .ptafel__plan tbody th {
+    padding: 0.15rem 0;
+  }
+}
+
+/* ---------- Projektliste: alle Angaben der Referenz ---------- */
+
+.pliste__angaben {
+  scroll-margin-top: calc(var(--kopf-hoehe) + 5rem);
+}
+
+.pliste__mehr {
+  display: grid;
+  gap: 1.25rem 3rem;
+  margin: 1.5rem 0 0;
+}
+
+.pliste__mehr dt {
+  margin-bottom: 0.35rem;
+  color: var(--tinte-leise);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.pliste__mehr dd {
+  margin: 0;
+}
+
+.pliste__mehr .punkte {
+  margin: 0;
+}
+
+/* Kurznamen wie „09-3X“ brechen nicht mitten im Namen um. */
+.pliste__mehr dd a {
+  white-space: nowrap;
+}
+
+@media (min-width: 700px) {
+  .pliste__mehr {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  }
+}
+
+/* Breit: Name über die ganze Zeile, darunter Kennzahlen, Beschreibung und Maschinen nebeneinander. */
+@media (min-width: 1000px) {
+  .pliste__text {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+    column-gap: 2.5rem;
+  }
+
+  .pliste__text > * {
+    grid-column: 1;
+  }
+
+  .pliste__text > .pliste__name {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .pliste__text > .pliste__mehr {
+    grid-row: 2 / span 3;
+    grid-column: 2;
+    margin-top: 0.6rem;
+  }
+}
+
+/* ---------- Maschinenübersicht ---------- */
+
+.daten.pmatrix tbody th {
+  width: 42%;
+}
+
+.pmatrix__bauart {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--text-leise);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.pmatrix td {
+  line-height: 1.6;
+}
+
+/* ---------- Begriffe ---------- */
+
+.pbegriffe {
+  margin: 2rem 0 0;
+}
+
+.pbegriffe__eintrag {
+  display: grid;
+  gap: 0.4rem 2rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--linie-hell);
+  scroll-margin-top: calc(var(--kopf-hoehe) + 1rem);
+}
+
+.pbegriffe dt {
+  font-family: var(--schrift-display);
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.pbegriffe dd {
+  max-width: 44em;
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .pbegriffe__eintrag {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
+
+/* ---------- Bewegung der neuen Bausteine ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Streckenband: Stationen erscheinen, wenn die Linie sie erreicht. */
+  .pband-bereit .pband__halt > *,
+  .pband-bereit .pband__halt::before {
+    transition:
+      opacity 420ms var(--weich),
+      transform 520ms var(--weich);
+  }
+
+  /* Die Marke bleibt auf der Spur; nur die Beschriftung rückt ein. */
+  .pband-bereit .pband__halt:not(.ist-erreicht) > * {
+    opacity: 0.22;
+    transform: translateX(1.25rem);
+  }
+
+  .pband-bereit .pband__halt:not(.ist-erreicht)::before {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+
+  .pband-bereit .pband__zug,
+  .pband-bereit .pband__linie,
+  .pband-bereit .pband__lok {
+    will-change: transform;
+  }
+
+  /* Ablauf: Schritte bauen sich auf. */
+  .pablauf-bereit .pablauf__text,
+  .pablauf-bereit .pablauf__nr {
+    transition:
+      opacity 380ms var(--weich),
+      transform 520ms var(--weich);
+  }
+
+  .pablauf-bereit .pablauf__schritt:not(.ist-aktiv) .pablauf__text {
+    opacity: 0.55;
+    transform: translateY(0.9rem);
+  }
+
+  .pablauf-bereit .pablauf__schritt:not(.ist-aktiv) .pablauf__nr {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+
+  /* Mengen: Balken wachsen, wenn die Tabelle ins Bild kommt. */
+  .pmengen-bereit .pmengen__balken {
+    transition: transform 1100ms var(--weich);
+  }
+
+  .pmengen-bereit:not(.ist-gezaehlt) .pmengen__balken {
+    transform: scaleX(0);
+  }
+
+  .pfahrplan-bereit .ptafel__klappe,
+  .pfahrplan-bereit .ptafel__plan tbody th,
+  .pfahrplan-bereit .ptafel__plan tbody td {
+    backface-visibility: hidden;
+  }
+}
+
+/* Druck und Fehlerfall: alles steht fertig da. */
+@media print {
+  .pband__halt > *,
+  .pband__halt::before,
+  .pablauf__text,
+  .pablauf__nr,
+  .ptafel__klappe,
+  .ptafel__plan th,
+  .ptafel__plan td {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .pmengen__balken {
+    transform: scaleX(var(--anteil, 1)) !important;
+  }
+
+  .pband__zug,
+  .pband__linie {
+    transform: none !important;
+  }
+
+  .pband__lok {
+    display: none;
+  }
+}
+
+[data-hubert-fehler] .pband__halt > *,
+[data-hubert-fehler] .pband__halt::before,
+[data-hubert-fehler] .pablauf__text,
+[data-hubert-fehler] .pablauf__nr,
+[data-hubert-fehler].ptafel .ptafel__klappe,
+[data-hubert-fehler].ptafel th,
+[data-hubert-fehler].ptafel td {
+  opacity: 1 !important;
+  transform: none !important;
+}

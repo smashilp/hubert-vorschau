@@ -1,0 +1,84 @@
+{
+  "seite": "/leistungen/schweisstechnik/",
+  "leitsatz": { "text": "Joseph Hubert verbindet Schienen aluminothermisch, im Lichtbogenverfahren und durch Abbrennstumpfschweißen, arbeitet Herzstücke und Weichen auf und richtet Schienen.", "quelle": ["jh-leistungen"] },
+  "ueberblick": [
+    { "text": "Die Schweißtechnik von Joseph Hubert verbindet, repariert und richtet Schienen. Dazu gehören das Verbindungsschweißen von Vignolschienen, das Abbrennstumpfschweißen von Vignol- und Rillenschienen, Auftragsschweißen, Schleifen und mechanisches Richten.", "quelle": ["jh-leistungen"] },
+    { "text": "Neue Schienen werden in Regellängen gewalzt. Beim Einbau werden sie entweder mit Laschen zu einem Stoßlückengleis verschraubt oder zu einem lückenlosen Gleis verschweißt. Beim lückenlosen Gleis werden die Enden zweier Schienen ohne Verlegelücke miteinander verbunden.", "quelle": ["wp-schienenstoss"] },
+    { "text": "Das Schweißen von Schienenstößen bewirkt eine stabilere Gleislage und senkt den Aufwand für Überwachung und Unterhaltung. Lückenlos geschweißte Schienen verringern außerdem das Rad-Schiene-Geräusch.", "quelle": ["wp-thermit"] }
+  ],
+  "abteilung": { "titel": "Die Schweißabteilung", "text": "Die eigene Schweißabteilung ergänzt seit Oktober 2009 den Gleisbau mit Erfahrung, Know-how und Effizienz.", "quelle": ["jh-unternehmen"] },
+  "fakten": {
+    "titel": "Schweißtechnik auf einen Blick",
+    "quelle": "jhubert.de, Seiten Leistungen, Unternehmen und Schweißtechnik",
+    "paare": [
+      { "name": "Schweißabteilung", "text": "seit Oktober 2009", "quelle": ["jh-unternehmen"] },
+      { "name": "Verfahren", "text": "AS, SkV, SkV – L, OEV, OEV – MF, RA, OEA", "quelle": ["jh-leistungen"] },
+      { "name": "Fahrzeug", "text": "Zweiwegeschweißfahrzeug AMS-100", "quelle": ["jh-schweiss"] },
+      { "name": "Abbrennstumpfschweißen", "text": "Gesellschaft Optimierte Schweißtechnik OS, 2020 mitgegründet", "quelle": ["jh-unternehmen"] }
+    ]
+  },
+  "umfang": { "titel": "Leistungsumfang", "text": "Auf dem Gebiet der Schweißtechnik bietet Joseph Hubert herausragende Leistungen an. Dabei kommen verschiedene Verfahren zum Einsatz, um jeweils das bestmögliche Ergebnis zu erzielen:", "quelle": ["jh-leistungen"] },
+  "ablauf": {
+    "titel": "Ablauf einer aluminothermischen Schweißung",
+    "einleitung": { "text": "So entsteht eine Verbindungsschweißung im aluminothermischen Gießschmelzverfahren. Die Schritte folgen der allgemeinen Verfahrensbeschreibung.", "quelle": ["wp-thermit"] },
+    "schritte": [
+      { "titel": "Schienen ausrichten", "text": "Die Schienenenden werden mit etwa 2 cm Lücke fest ausgerichtet.", "quelle": ["wp-thermit"] },
+      { "titel": "Form ansetzen", "text": "Seitlich kommen Gusshalbformen an die Schienen. Sie werden mit Halteblechen angepresst und mit Formsandmasse abgedichtet.", "quelle": ["wp-thermit"] },
+      { "titel": "Vorwärmen", "text": "Eine Gasflamme trocknet die Schienenenden samt Form und wärmt sie vor.", "quelle": ["wp-thermit"] },
+      { "titel": "Tiegel setzen und zünden", "text": "Der Schmelztiegel wird genau über dem Einguss positioniert. Erst dann kommt der Zünder dazu, und die Pulvermischung setzt sich um.", "quelle": ["wp-thermit"] },
+      { "titel": "Gießen", "text": "Der flüssige Stahl rinnt in die Form und füllt sie. Das Verfahren bringt flüssiges Eisen in den Fügespalt ein und verbraucht deshalb nichts von der Länge schon liegender Schienen.", "quelle": ["wp-thermit"] },
+      { "titel": "Abscheren", "text": "Nach drei Minuten ist die Schweißstelle so weit erstarrt, dass die Form entfernt wird und die Bearbeitung durch Abscheren beginnen kann.", "quelle": ["wp-thermit"] },
+      { "titel": "Schleifen", "text": "Beim Erkalten wird die Schweißstelle grob geschliffen. Der Feinschliff der Fahrfläche folgt nach dem Abkühlen.", "quelle": ["wp-thermit"] }
+    ]
+  },
+  "verfahren": {
+    "titel": "Verfahren kurz erklärt",
+    "begriffe": [
+      { "name": "Aluminothermisches Schweißen (AS, SkV)", "text": "Beim aluminothermischen Gießschmelzschweißen entsteht flüssiges Eisen aus der stark exothermen Reaktion von Aluminiumgrieß und Eisenoxid. SkV bezeichnet die Variante mit Kurzvorwärmung. Das Gerät ist relativ handlich, und an Weichen ist das Verfahren sehr zweckmäßig.", "quelle": ["wp-thermit"] },
+      { "name": "Abbrennstumpfschweißen (RA)", "text": "Abbrennstumpfschweißen ist ein Pressschweißverfahren. Die Schweißwärme entsteht durch elektrischen Strom in der Schweißzone. Angewendet wird es regelmäßig im Schienenschweißwerk, neuerdings auch im Gleis. Der Maschinenpark von Joseph Hubert nennt dafür das Zweiwegeschweißfahrzeug [AMS-100](/maschinen/ams-100/).", "quelle": ["wp-abbrenn", "jh-schweiss"] },
+      { "name": "Auftragschweißen (OEA)", "text": "Beim Auftragschweißen baut ausschließlich der Schweißzusatzwerkstoff Volumen auf, meist als Deckschicht. Auf diese Weise werden auch Gleise repariert.", "quelle": ["wp-auftrag"] },
+      { "name": "Schleifen", "text": "Hohe Zugbelastungen, hohe Geschwindigkeiten und große Achslasten führen zu Fahrflächenfehlern an den Schienen. Sie sind Gründe für Materialermüdung, höheren Verschleiß und Geräuschentwicklung. Deshalb werden Schienenköpfe geschliffen.", "quelle": ["wp-schleifwagen"] },
+      { "name": "Lückenloses Gleis", "text": "Stahl dehnt sich mit der Temperatur aus. Damit die mechanischen Spannungen beherrschbar bleiben, werden Schienen im Bereich der Deutschen Bahn AG in einem Temperaturbereich von 20 bis 26 °C verschweißt.", "quelle": ["wp-schienenstoss"] }
+    ]
+  },
+  "naht": {
+    "titel": "Die Naht im Zeitraffer",
+    "einleitung": { "text": "Vom Spalt zur geschliffenen Fahrfläche: fünf Zustände einer aluminothermischen Schweißung.", "quelle": ["wp-thermit"] },
+    "phasen": [
+      { "name": "Ausrichten", "text": "Etwa 2 cm Lücke zwischen den Schienenenden.", "quelle": ["wp-thermit"] },
+      { "name": "Vorwärmen", "text": "Eine Gasflamme trocknet und wärmt Schienenenden und Form.", "quelle": ["wp-thermit"] },
+      { "name": "Gießen", "text": "Flüssiger Stahl füllt die Form.", "quelle": ["wp-thermit"] },
+      { "name": "Abkühlen", "text": "Nach drei Minuten ist die Schweißstelle so weit erstarrt, dass die Form entfernt wird.", "quelle": ["wp-thermit"] },
+      { "name": "Schleifen", "text": "Grobschliff beim Erkalten, Feinschliff der Fahrfläche nach dem Abkühlen.", "quelle": ["wp-thermit"] }
+    ]
+  },
+  "maschinen": {
+    "titel": "Fahrzeuge und Partner",
+    "einleitung": { "text": "Zum gemeinsamen Betrieb von Abbrennstumpfschweißmaschinen wird die Gesellschaft Optimierte Schweißtechnik OS gegründet. So beschreibt Joseph Hubert das Joint Venture, das 2020 mitgegründet wurde.", "quelle": ["jh-unternehmen"] },
+    "liste": [
+      { "route": "/maschinen/ams-100/", "text": "Zweiwegeschweißfahrzeug für die Herstellung von Abbrennstumpfschweißungen.", "quelle": ["jh-schweiss"] },
+      { "route": "/schweisstechnik/", "text": "Die Schweißtechnik im Maschinenpark.", "quelle": ["jh-schweiss"] }
+    ]
+  },
+  "einsatz": {
+    "titel": "Einsatzgebiete",
+    "absaetze": [
+      { "text": "Geschweißt, geschliffen und gerichtet wird überall dort, wo Schienen verbunden oder aufgearbeitet werden:", "quelle": ["jh-leistungen"] }
+    ],
+    "punkte": [
+      { "name": "Vignolschienen", "text": "Verbindungsschweißen im aluminothermischen Verfahren und im Lichtbogenverfahren, auch mit Fülldraht.", "quelle": ["jh-leistungen"] },
+      { "name": "Vignol- und Rillenschienen", "text": "Abbrennstumpfschweißen mit vollautomatisierten Schweißmaschinen. Rillenschienen liegen in Straßenbahnnetzen.", "quelle": ["jh-leistungen", "wp-schiene"] },
+      { "name": "Weichen", "text": "Schleiftechnische Instandsetzung und Auftragsschweißen an Herzstücken, Radlenkern und Zungenvorrichtungen.", "quelle": ["jh-leistungen"] },
+      { "name": "Isolierstöße", "text": "Isolierstöße trennen Gleisabschnitte elektrisch voneinander. Hubert setzt Isolierstoßverbindungen schleiftechnisch instand.", "quelle": ["wp-schienenstoss", "jh-leistungen"] },
+      { "name": "Schienen und Weichenzungen", "text": "Mechanisches Richten.", "quelle": ["jh-leistungen"] }
+    ],
+    "schluss": { "text": "Für die Schweißtechnik schreibt Joseph Hubert zwei Stellen aus: [Oberbauschweißer](/oberbauschweisser-2/) verbinden Schienen aluminothermisch und elektrisch, stellen Isolierstöße her und schleifen; die [Schweißaufsichtsperson](/schweissaufsichtsperson/) beaufsichtigt diese Arbeiten.", "quelle": ["jh-stelle-schweisser"] }
+  },
+  "projekte": { "routen": [] },
+  "qualitaet": { "titel": "Qualität und Sicherheit", "absaetze": [{ "text": "An unsere Subunternehmer und Lieferanten stellen wir, im Interesse unserer Qualitätsmaßstäbe, die gleich hohen Anforderungen wie an uns selbst. Gleichzeitig pflegen wir mit ihnen einen partnerschaftlich, fairen Umgang.", "quelle": ["jh-image"] }, { "text": "Für das Abbrennstumpfschweißen von Eisenbahnschienen gilt die Normenreihe EN 14587. Teil 2 beschreibt das Schweißen mit mobilen Anlagen im Gleis.", "quelle": ["wp-abbrenn"] }, { "text": "Der Hinweis zur Richtlinie 826 der DB Netz AG steht im Wortlaut beim Leistungsumfang.", "quelle": ["jh-leistungen"] }], "folgt": [] },
+  "fragen": [
+    { "frage": "Was ist Thermitschweißen bei Schienen?", "antwort": { "text": "Thermit ist der Markenname eines Gemischs aus Aluminiumgrieß und Eisenoxidpulver. Es reagiert unter starker Wärmeentwicklung zu flüssigem Eisen, das in eine Form um die Schienenenden fließt und sie verbindet. Die Deutsche Reichsbahn führte das Thermitschweißen 1928 als Regelschweißverfahren ein.", "quelle": ["wp-thermit"] } },
+    { "frage": "Wie funktioniert Abbrennstumpfschweißen?", "antwort": { "text": "Abbrennstumpfschweißen ist ein Pressschweißverfahren. Elektrischer Strom erzeugt die Schweißwärme in der Schweißzone; bei Eisenbahnschienen sind 40 bis 100 kA bei 6 bis 15 V typisch. Fremdmaterial wird nicht in den Schweißstoß eingebracht, die Schiene verkürzt sich durch den Materialverbrauch etwas.", "quelle": ["wp-abbrenn", "jh-leistungen"] } },
+    { "frage": "Wer darf nach Richtlinie 826 schweißen?", "antwort": { "text": "Leistungen, die einen Oberbauschweißbetrieb oder einen Betrieb für den Spannungsausgleich im Sinne der Richtlinie 826 der DB Netz AG erfordern, vergibt Joseph Hubert an entsprechend zugelassene Nachunternehmer. Der Hinweis im Wortlaut steht beim Leistungsumfang.", "quelle": ["jh-leistungen"] } }
+  ]
+}

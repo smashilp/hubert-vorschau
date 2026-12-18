@@ -1,0 +1,43 @@
+{
+  "route": "/maschinen/bls-gleis/",
+  "kurz": { "satz": "Die BLS Gleis ist eine kompakte Beladestation für Gleis- und Weichenumbauten: Sie verlädt Aushub vor Kopf in MFS-Wagen. Laut Datenblatt wiegt sie 3,5 t und schafft 125 m³/h Ladeleistung.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Beladestation Gleis"], "quelle": ["jhubert"] },
+  "besonderheiten": {
+    "beschreibung": "Beladestation für konventionelle Gleis- oder Weichenumbauten, die die Aushubmassen vor Kopf in MFS-Wagen verlädt.",
+    "punkte": [
+      "Im Gleis aufbaubar",
+      "Kompakte Bauweise",
+      "Per Lkw transportierbar",
+      "Ausgerüstet mit Elektromotor",
+      "Variable Einfülltrichter, je nachdem, ob mit Greifer oder Schaufel gearbeitet wird",
+      "Einsatz im innerstädtischen Bereich und in Umweltzonen möglich"
+    ],
+    "quelle": ["jhubert"]
+  },
+  "einsatz": [
+    { "text": "Die BLS Gleis ist eine Beladestation für konventionelle Gleis- und Weichenumbauten. Sie verlädt die Aushubmassen vor Kopf in Materialförder- und Silowagen, also an der Stirnseite der Wagenkette.", "quelle": ["jhubert"] },
+    { "text": "Konventionell heißt: Der Umbau läuft abschnittsweise im Taktverfahren und nicht mit einer durchlaufenden Großmaschine. Dieses Verfahren wird gewählt, wo Baubereiche klein und Sperrpausen kurz sind, denn dort sind die kontinuierlich arbeitenden Maschinen unwirtschaftlich.", "quelle": ["wiki-gleisbaumaschine"] },
+    { "text": "Dazu passt die Bauweise: Die Station ist kompakt, wird im Gleis aufgebaut und kommt mit dem Lastwagen zur Baustelle. Das Datenblatt nennt 6,835 m Länge, 2,20 m Breite und 3,5 t Gesamtgewicht.", "quelle": ["jhubert", "datenblatt"] },
+    { "text": "Angetrieben wird sie elektrisch. Nach Angaben von Joseph Hubert ist der Einsatz im innerstädtischen Bereich und in Umweltzonen möglich.", "quelle": ["jhubert", "datenblatt"] }
+  ],
+  "arbeitsweise": {
+    "titel": "So wird Aushub im Gleis verladen",
+    "einleitung": [
+      { "text": "Das Datenblatt nennt eine Ladeleistung von 125 m³/h.", "quelle": ["datenblatt"] }
+    ],
+    "schritte": [
+      { "titel": "Anliefern und aufbauen", "text": "Die Station kommt per Lastwagen und wird im Gleis vor den Silowagen aufgebaut.", "quelle": ["jhubert"] },
+      { "titel": "Trichter wählen", "text": "Der Einfülltrichter ist variabel. Er richtet sich danach, ob mit Greifer oder mit Schaufel gearbeitet wird.", "quelle": ["jhubert", "datenblatt"] },
+      { "titel": "Aushub aufgeben", "text": "Altschotter und Boden kommen mit Greifer oder Schaufel in den Trichter. Das Datenblatt führt die Station als Beladestation für Altschotter und Boden.", "quelle": ["datenblatt", "jhubert"] },
+      { "titel": "Höhe einstellen", "text": "Die Höhe der Station lässt sich stufenlos zwischen 2,44 und 4,80 m verstellen.", "quelle": ["datenblatt"] },
+      { "titel": "In die Wagen fördern", "text": "Die Station verlädt den Aushub vor Kopf in den ersten Silowagen. Von dort reichen ihn die Bodenbänder durch die Kette.", "quelle": ["jhubert", "wiki-mfs"] }
+    ]
+  },
+  "leistungen": [
+    { "route": "/leistungen/gleisbau/", "text": "Die Leistungsseite Gleisbau nennt die konventionelle Gleiserneuerung und -instandsetzung sowie die Weichenerneuerung. Für genau diese Umbauten ist die Beladestation gedacht.", "quelle": ["jhubert-leistungen", "jhubert"] }
+  ],
+  "fragen": [
+    { "frage": "Wie wird Aushub beim Weichenumbau verladen?", "antwort": "Mit einer Beladestation, die im Gleis aufgebaut wird. Der Aushub kommt mit Greifer oder Schaufel in den Trichter und wird vor Kopf in die Materialförder- und Silowagen verladen.", "quelle": ["jhubert"] },
+    { "frage": "Kann eine Beladestation in Umweltzonen arbeiten?", "antwort": "Die BLS Gleis ist mit einem Elektromotor ausgerüstet. Nach Angaben von Joseph Hubert ist der Einsatz im innerstädtischen Bereich und in Umweltzonen möglich.", "quelle": ["jhubert"] }
+  ]
+}

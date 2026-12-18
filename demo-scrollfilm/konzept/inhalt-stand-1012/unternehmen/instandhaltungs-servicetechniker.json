@@ -1,0 +1,179 @@
+{
+  "route": "/instandhaltungs-servicetechniker/",
+  "leitsatz": {
+    "kopf": "Karriere bei Joseph Hubert",
+    "text": "Tradition – Kompetenz – Qualität seit 1905",
+    "quelle": [
+      "ref-servicetechniker"
+    ]
+  },
+  "abschnitte": [
+    {
+      "id": "berufsbild",
+      "titel": "Das Berufsbild",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Instandhaltungs- und Servicetechniker halten die Fahrzeuge und Maschinen einsatzbereit. Bei Joseph Hubert sind das laut Anzeige Bahnbaumaschinen, Lokomotiven, Bahnwagen, Bagger und Kleingeräte.",
+          "quelle": [
+            "ref-servicetechniker"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Die Anzeige nennt zwei Arten der Instandhaltung: korrektiv, also nach einem Schaden, und präventiv, also vorbeugend. Dazu kommt die Baustellenbegleitung: Die Maschinen werden auch im Einsatz betreut.",
+          "quelle": [
+            "ref-servicetechniker"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Für Eisenbahnfahrzeuge gilt eine gesetzliche Pflicht: Sie sind planmäßig wiederkehrend zu untersuchen. Art, Umfang und Häufigkeit richten sich nach Zustand und Umfang der Nutzung, und über die Untersuchungen sind Nachweise zu führen.",
+          "quelle": [
+            "ebo32"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arbeitstag",
+      "titel": "Ein Instandhaltungsauftrag in Schritten",
+      "art": "schichtfolge",
+      "ton": "dunkel",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Die Schritte folgen den Aufgaben der Stellenanzeige und den Regeln für die Untersuchung von Eisenbahnfahrzeugen. Die Uhr zeigt die Abfolge, keine Uhrzeiten.",
+          "quelle": [
+            "ref-servicetechniker",
+            "ebo32"
+          ]
+        }
+      ],
+      "schritte": [
+        {
+          "titel": "Fälligkeit prüfen",
+          "text": "Fahrzeuge sind planmäßig wiederkehrend zu untersuchen. Wo keine anderen Vorgaben gelten, soll eine Untersuchung mindestens alle sechs Jahre stattfinden.",
+          "quelle": [
+            "ebo32"
+          ]
+        },
+        {
+          "titel": "Messen und prüfen",
+          "text": "Elektrische Größen messen, Funktionen prüfen: Das gehört zum Berufsbild des Mechatronikers, einer der Ausbildungen, die Joseph Hubert für die Stelle nennt.",
+          "quelle": [
+            "mechatroniker",
+            "ref-servicetechniker"
+          ]
+        },
+        {
+          "titel": "Vorbeugend instand halten",
+          "text": "Präventive Instandhaltung beugt Ausfällen vor.",
+          "quelle": [
+            "ref-servicetechniker"
+          ]
+        },
+        {
+          "titel": "Schäden beheben",
+          "text": "Korrektive Instandhaltung setzt die Maschine nach einem Schaden wieder instand.",
+          "quelle": [
+            "ref-servicetechniker"
+          ]
+        },
+        {
+          "titel": "Nachweis führen",
+          "text": "Über die Untersuchungen der Fahrzeuge sind Nachweise zu führen.",
+          "quelle": [
+            "ebo32"
+          ]
+        },
+        {
+          "titel": "Baustelle begleiten",
+          "text": "Bei Baustelleneinsätzen werden die Maschinen vor Ort betreut.",
+          "quelle": [
+            "ref-servicetechniker"
+          ]
+        }
+      ],
+      "nach": [
+        {
+          "art": "folgt",
+          "text": "Arbeitsbedingungen dieser Stelle (Arbeitszeit, Einsatzorte)"
+        }
+      ]
+    },
+    {
+      "id": "voraussetzungen",
+      "titel": "Voraussetzungen erklärt",
+      "ton": "papier",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Gesucht wird Erfahrung in der Schienenfahrzeuginstandhaltung und im Umgang mit den gültigen Regelwerken, dazu eine abgeschlossene Ausbildung als Elektriker, Mechatroniker, Baugeräteführer oder Industriemechaniker.",
+          "quelle": [
+            "ref-servicetechniker"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Vorkenntnisse in Gleisbau, Hydraulik, Pneumatik, Elektrotechnik, Elektrik und Mechanik sind erwünscht, EDV-Kenntnisse von Vorteil.",
+          "quelle": [
+            "ref-servicetechniker"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Zu den Fristen sagt die Eisenbahn-Bau- und Betriebsordnung: Die Frist zwischen zwei Untersuchungen darf in den Fällen der Sechs-Jahres-Regel mehrmals um bis zu ein Jahr verlängert werden, höchstens auf acht Jahre.",
+          "quelle": [
+            "ebo32"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technik",
+      "titel": "Was instand gehalten wird",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Seit 2019 baut Joseph Hubert schienengebundene Logistik auf. Die Unternehmensseite nennt vier Diesellokomotiven, zwei Gleiskraftwagen und diverse Güterwagen wie Muldenkippwagen. Die Fahrzeuge stehen unter [[/baustellenlogistik-2/|Baustellenlogistik im Maschinenpark]].",
+          "quelle": [
+            "ref-unternehmen"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Dazu kommen die Großmaschinen aus [[/stopf-und-messtechnik/|Stopf- und Messtechnik]], [[/br-u-plv-technik/|Reinigungs- und Planumsverbesserungstechnik]] und [[/kran-und-umbautechnik/|Kran- und Umbautechnik]]. Der ganze Bestand steht im [[/maschinenpark/|Maschinenpark]].",
+          "quelle": [
+            "maschinenbroschuere"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Bauhof und Werkstätten des Unternehmens liegen in Fürth. Die Anzeige nennt als Arbeitsort Nürnberg oder Bochum.",
+          "quelle": [
+            "ref-kontakt",
+            "ref-servicetechniker"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Die Ausbildung als Mechatroniker nennt Joseph Hubert als eine der passenden Grundlagen für diese Stelle. In diesem Beruf bildet das Unternehmen selbst aus: [[/azubi-mechatroniker/|Ausbildung zum Mechatroniker]].",
+          "quelle": [
+            "ref-servicetechniker",
+            "ref-azubi-mechatroniker"
+          ]
+        }
+      ]
+    }
+  ],
+  "antworten": [
+    {
+      "frage": "Welche Ausbildung braucht ein Instandhaltungstechniker für Schienenfahrzeuge?",
+      "text": "Joseph Hubert nennt eine abgeschlossene Ausbildung als Elektriker, Mechatroniker, Baugeräteführer oder Industriemechaniker und Erfahrung in der Schienenfahrzeuginstandhaltung.",
+      "quelle": [
+        "ref-servicetechniker"
+      ]
+    }
+  ]
+}

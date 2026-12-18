@@ -1,0 +1,2512 @@
+{
+  "base_source": "https://jhubert.de/",
+  "assets": [
+    {
+      "local_path": "/assets/source/02003a0f09c362970c7e.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/SVV.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/SVV.pdf",
+      "sha256": "02003a0f09c362970c7e8259e648063fcaaef5348932f3cc556130ee873ceeec",
+      "bytes": 72768,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:43.332291+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/020a0f627410c9adf234.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/RM800Super3S-1gr-1.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/RM800Super3S-1gr-1.jpg",
+      "sha256": "020a0f627410c9adf2347f1723d9fdf1eeec488486c164f8c554726a5704eede",
+      "bytes": 65693,
+      "mime": "image/jpeg",
+      "width": 550,
+      "height": 368,
+      "fetched_at": "2026-10-05T19:52:43.131283+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "content"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/04c07443bacf8393ce2a.png",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/helfer.png"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/helfer.png",
+      "sha256": "04c07443bacf8393ce2a29d00b86f0aa951167aaef01feab5d9be62baf3bd5a7",
+      "bytes": 3183227,
+      "mime": "image/png",
+      "width": 1500,
+      "height": 1500,
+      "fetched_at": "2026-10-05T19:52:47.040981+00:00",
+      "used_by": [
+        {
+          "slug": "karriere",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/0ac79531087083c14923.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/SSP110-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/SSP110-scaled.jpg",
+      "sha256": "0ac79531087083c14923464592fc032046f6e4cef805811516b41d7d22f69170",
+      "bytes": 1004967,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1920,
+      "fetched_at": "2026-10-05T19:52:44.441752+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/0c17b8cc80e44a273f81.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/dynamicstopfexpress093x_01.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/dynamicstopfexpress093x_01.jpg",
+      "sha256": "0c17b8cc80e44a273f816b026466f98a72db6d757e52cb874b8c65712ceda94a",
+      "bytes": 32228,
+      "mime": "image/jpeg",
+      "width": 550,
+      "height": 413,
+      "fetched_at": "2026-10-05T19:52:43.898321+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/0c653583f023fced5903.png",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/JH1.png"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/JH1.png",
+      "sha256": "0c653583f023fced5903b92a49c67d1d685268adfa62bbd5145c8cff6e798696",
+      "bytes": 727816,
+      "mime": "image/png",
+      "width": 600,
+      "height": 600,
+      "fetched_at": "2026-10-05T19:52:47.040259+00:00",
+      "used_by": [
+        {
+          "slug": "kontakt",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/0dcdc267d1e34f7a3922.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/DSC_8451_RM800Super3S-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/DSC_8451_RM800Super3S-scaled.jpg",
+      "sha256": "0dcdc267d1e34f7a3922e8737801e4d6b08bf9bf6df21d37e74f7e875b45e157",
+      "bytes": 900975,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:52:43.054274+00:00",
+      "used_by": [
+        {
+          "slug": "maschinenpark",
+          "kind": "background"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/0df7a625d491d37aa3fd.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/19_19D_1567461_175710908_6.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/19_19D_1567461_175710908_6.jpg",
+      "sha256": "0df7a625d491d37aa3fdbfd8705781fa7383e24b8cfdb36224e9fb9909285824",
+      "bytes": 989784,
+      "mime": "image/jpeg",
+      "width": 1443,
+      "height": 960,
+      "fetched_at": "2026-10-05T19:55:07.683177+00:00",
+      "used_by": [
+        {
+          "slug": "oberbauschweisser-2",
+          "kind": "hero"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/0fbc9f11650cadc0ada7.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/08-475-4S_2.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/08-475-4S_2.jpg",
+      "sha256": "0fbc9f11650cadc0ada7a263afb8410900eb99d78f4c8b47c6ba8e80072da49e",
+      "bytes": 865347,
+      "mime": "image/jpeg",
+      "width": 2016,
+      "height": 1512,
+      "fetched_at": "2026-10-05T19:52:44.282751+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/0fbf77ad9ef019928034.png",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/aufsicht.png"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/aufsicht.png",
+      "sha256": "0fbf77ad9ef019928034c38aa0f4f9fb85a9d6428a70dfa0de5b348bcb929291",
+      "bytes": 2824312,
+      "mime": "image/png",
+      "width": 1500,
+      "height": 1500,
+      "fetched_at": "2026-10-05T19:52:46.729420+00:00",
+      "used_by": [
+        {
+          "slug": "karriere",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/1050daabaa67f15073b4.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/R21.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/R21.jpg",
+      "sha256": "1050daabaa67f15073b47d016c8e54cc20648b2a439be8987bbe8c67f2c057d5",
+      "bytes": 1243442,
+      "mime": "image/jpeg",
+      "width": 2264,
+      "height": 1698,
+      "fetched_at": "2026-10-05T19:52:44.735467+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/14522471ffae8ee87693.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/SSP110.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/SSP110.pdf",
+      "sha256": "14522471ffae8ee87693a8c2f6d5ded837d0c7422fc86d06614530d86f36a114",
+      "bytes": 47572,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:44.278048+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/17182f548a13fe421b6e.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/Kran_01_web.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/Kran_01_web.jpg",
+      "sha256": "17182f548a13fe421b6eb78fae4ed02187377cd589210f3437786c130e08f57f",
+      "bytes": 1198852,
+      "mime": "image/jpeg",
+      "width": 2072,
+      "height": 1554,
+      "fetched_at": "2026-10-05T19:52:45.046116+00:00",
+      "used_by": [
+        {
+          "slug": "kran-und-umbautechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "kran-und-umbautechnik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/175f48abfb6a95a63927.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6869-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6869-scaled.jpg",
+      "sha256": "175f48abfb6a95a63927aae0973da6f30f619e3ed610f3942a0b06c7ea74bb57",
+      "bytes": 552280,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:55:07.522876+00:00",
+      "used_by": [
+        {
+          "slug": "gleisbaumaschinist",
+          "kind": "hero"
+        },
+        {
+          "slug": "instandhaltungs-servicetechniker",
+          "kind": "hero"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/178b883454182d75674f.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/4x4.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/4x4.jpg",
+      "sha256": "178b883454182d75674fdddb330805e7392bb78b5ef32a15263455114c284c7c",
+      "bytes": 1035308,
+      "mime": "image/jpeg",
+      "width": 1264,
+      "height": 948,
+      "fetched_at": "2026-10-05T19:52:44.246335+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/18f29b8735bd860cc57c.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/14B_1FF_1567461_234315963_6.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/14B_1FF_1567461_234315963_6.jpg",
+      "sha256": "18f29b8735bd860cc57c00006b62229a5c40228d6dc9db8260a1ddf7bf9edebd",
+      "bytes": 1708795,
+      "mime": "image/jpeg",
+      "width": 1443,
+      "height": 960,
+      "fetched_at": "2026-10-05T19:52:42.261827+00:00",
+      "used_by": [
+        {
+          "slug": "unternehmen",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/193453649ed719e45ee6.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/09-4x4-1.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/09-4x4-1.pdf",
+      "sha256": "193453649ed719e45ee6c341137e9535c7e3c3a6e78789676c48a78574e6f016",
+      "bytes": 69210,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:44.061016+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/1d19f9d430a15bfc2520.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/BR213_12.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/BR213_12.jpg",
+      "sha256": "1d19f9d430a15bfc252019110a373369b06fee4a771957a7e3eb65f7ecb7ad09",
+      "bytes": 1025990,
+      "mime": "image/jpeg",
+      "width": 2016,
+      "height": 1512,
+      "fetched_at": "2026-10-05T19:52:43.232375+00:00",
+      "used_by": [
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "hero"
+        },
+        {
+          "slug": "maschinenpark",
+          "kind": "background"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/1d8859d23e1a4fed5d5e.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6474-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6474-scaled.jpg",
+      "sha256": "1d8859d23e1a4fed5d5e3fb2dd8c2d528b6d72832c747a3a653431019b9ecb7f",
+      "bytes": 855464,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:52:42.504462+00:00",
+      "used_by": [
+        {
+          "slug": "referenzen",
+          "kind": "content"
+        },
+        {
+          "slug": "referenzen",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/1e44c2798f71f5ea5224.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/Querverladeband2.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/Querverladeband2.jpg",
+      "sha256": "1e44c2798f71f5ea52249acd8ba12845584db551270fe8b51870f14e8368ad8b",
+      "bytes": 754994,
+      "mime": "image/jpeg",
+      "width": 2016,
+      "height": 1512,
+      "fetched_at": "2026-10-05T19:52:43.789498+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "content"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/214cf9e0bafe89b947d4.png",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/JH2.png"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/JH2.png",
+      "sha256": "214cf9e0bafe89b947d422766996bfae59bad1c7c214b7aa4ac332f25237b0e7",
+      "bytes": 324423,
+      "mime": "image/png",
+      "width": 600,
+      "height": 600,
+      "fetched_at": "2026-10-05T19:52:42.067114+00:00",
+      "used_by": [
+        {
+          "slug": "kontakt",
+          "kind": "content"
+        },
+        {
+          "slug": "unternehmen",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/23016cce86b7218dbc2c.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/09-3X.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/09-3X.pdf",
+      "sha256": "23016cce86b7218dbc2c35c1596bfd147e56c09738ff348a19ceaf01feb684a8",
+      "bytes": 85140,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:44.037581+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/27d416cb76d667694832.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/721e6787-ab1f-439e-be6a-3419f8bf5038.jpg",
+        "https://jhubert.de/wp-content/uploads/2022/07/BR212.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/721e6787-ab1f-439e-be6a-3419f8bf5038.jpg",
+      "sha256": "27d416cb76d66769483271dff16353bc286b8a3205535729807d1124a912ad4c",
+      "bytes": 318510,
+      "mime": "image/jpeg",
+      "width": 1600,
+      "height": 1200,
+      "fetched_at": "2026-10-05T19:52:42.295657+00:00",
+      "used_by": [
+        {
+          "slug": "leistungen",
+          "kind": "background"
+        },
+        {
+          "slug": "leistungen",
+          "kind": "content"
+        },
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "content"
+        },
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/2ae8bdd122407e53be28.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/475.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/475.jpg",
+      "sha256": "2ae8bdd122407e53be280d152545f032cfd5e131c3e3f32b251e8d79e99a8d8d",
+      "bytes": 524285,
+      "mime": "image/jpeg",
+      "width": 1264,
+      "height": 948,
+      "fetched_at": "2026-10-05T19:52:44.302522+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/2e7ad4a3442e287fddb5.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/IMG_0972_GEDO_01-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/IMG_0972_GEDO_01-scaled.jpg",
+      "sha256": "2e7ad4a3442e287fddb5ca2637aad2353c71e7b55f6d2e451d1a016573e82f98",
+      "bytes": 1327107,
+      "mime": "image/jpeg",
+      "width": 1920,
+      "height": 2560,
+      "fetched_at": "2026-10-05T19:52:44.815841+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/2fede1754c50ef89b85d.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/BR225.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/BR225.jpg",
+      "sha256": "2fede1754c50ef89b85da4f995a47d39edd92147386aae4503e7266c3c5d830a",
+      "bytes": 661049,
+      "mime": "image/jpeg",
+      "width": 2048,
+      "height": 1536,
+      "fetched_at": "2026-10-05T19:52:45.339549+00:00",
+      "used_by": [
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "content"
+        },
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/303c5c546e75fe1d7821.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/BR225_1.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/BR225_1.jpg",
+      "sha256": "303c5c546e75fe1d78215dca5a9f77d46aeee242724fbf0451a2d2034f24b3f0",
+      "bytes": 1172433,
+      "mime": "image/jpeg",
+      "width": 2016,
+      "height": 1512,
+      "fetched_at": "2026-10-05T19:52:45.397882+00:00",
+      "used_by": [
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "content"
+        },
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/30fbc86196a359acb852.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6538-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6538-scaled.jpg",
+      "sha256": "30fbc86196a359acb8524bb461c5c777b38ddab86907926112b570703b859bba",
+      "bytes": 609159,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:52:42.842921+00:00",
+      "used_by": [
+        {
+          "slug": "referenzen",
+          "kind": "content"
+        },
+        {
+          "slug": "referenzen",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/338363f5e86e9d797ec4.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/SKL26.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/SKL26.pdf",
+      "sha256": "338363f5e86e9d797ec4b5fd351215a7547759f5e854300c80030ddb9bb4a475",
+      "bytes": 148411,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:45.346641+00:00",
+      "used_by": [
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/33b8ee122c0a9cb81756.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/R21.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/R21.pdf",
+      "sha256": "33b8ee122c0a9cb817569b11c5f4ff3760e4e169623b184d004ebc340a354cc8",
+      "bytes": 58817,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:44.448431+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/35569f2f34c969b4c81f.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/DSC_7028_web.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/DSC_7028_web.jpg",
+      "sha256": "35569f2f34c969b4c81fe7afb75aafbccace976fe2309b48629d0c7d23ba3256",
+      "bytes": 997936,
+      "mime": "image/jpeg",
+      "width": 2256,
+      "height": 1501,
+      "fetched_at": "2026-10-05T19:52:44.042200+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "content"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/366f0fb69c5ec8331e76.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6560-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6560-scaled.jpg",
+      "sha256": "366f0fb69c5ec8331e76ecfd38d96fd17a04fd56f3ca970df77d1da3bdea5c33",
+      "bytes": 636877,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:52:42.824496+00:00",
+      "used_by": [
+        {
+          "slug": "referenzen",
+          "kind": "content"
+        },
+        {
+          "slug": "referenzen",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/392148b8ba1977bb9b22.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_0612-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_0612-scaled.jpg",
+      "sha256": "392148b8ba1977bb9b22d2f34cb086ce03202bf7de2e123dd1831ab4e53bba2d",
+      "bytes": 1151355,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:52:42.852053+00:00",
+      "used_by": [
+        {
+          "slug": "referenzen",
+          "kind": "content"
+        },
+        {
+          "slug": "referenzen",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/3a92a40b3f5df696fdff.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6857-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6857-scaled.jpg",
+      "sha256": "3a92a40b3f5df696fdffd297aefa0e85daeac1bb4607681bdf4c3f5a56c034db",
+      "bytes": 481275,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:52:42.974079+00:00",
+      "used_by": [
+        {
+          "slug": "referenzen",
+          "kind": "content"
+        },
+        {
+          "slug": "referenzen",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/3c833ea8ca64b4c20918.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/DSC_6858.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/DSC_6858.jpg",
+      "sha256": "3c833ea8ca64b4c20918f1251b94145f032e3170d56262ed022867cb86f393ed",
+      "bytes": 216525,
+      "mime": "image/jpeg",
+      "width": 1052,
+      "height": 700,
+      "fetched_at": "2026-10-05T19:52:43.360546+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "content"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/3f620d3e6dd7cf7f13e6.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/DSC_7126_web_v01.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/DSC_7126_web_v01.jpg",
+      "sha256": "3f620d3e6dd7cf7f13e6a8621be3159888711c72638e1d8f9b8dfa2aa49a3028",
+      "bytes": 236245,
+      "mime": "image/jpeg",
+      "width": 1277,
+      "height": 850,
+      "fetched_at": "2026-10-05T19:52:43.490453+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "content"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/40029ca909046171fe74.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2026/06/J126-2.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2026/06/J126-2.jpg",
+      "sha256": "40029ca909046171fe7479658272f7b63b919a1d080fa712ca1c860c2a7f23cb",
+      "bytes": 429948,
+      "mime": "image/jpeg",
+      "width": 1101,
+      "height": 1101,
+      "fetched_at": "2026-10-05T19:52:46.976702+00:00",
+      "used_by": [
+        {
+          "slug": "karriere",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/41ad94d4ba20e2812c8d.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20140817-DSC_9992-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20140817-DSC_9992-scaled.jpg",
+      "sha256": "41ad94d4ba20e2812c8da902b7a4604c81c889d350205a6b9f74cf46c148edb0",
+      "bytes": 397824,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1704,
+      "fetched_at": "2026-10-05T19:52:42.070471+00:00",
+      "used_by": [
+        {
+          "slug": "unternehmen",
+          "kind": "background"
+        },
+        {
+          "slug": "unternehmen",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/43f046ce76c965b45dfa.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/MATISA_R21_03_web.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/MATISA_R21_03_web.jpg",
+      "sha256": "43f046ce76c965b45dfa70b78c35f64711d70e02c6a3578734680d1c472a7eb2",
+      "bytes": 2135855,
+      "mime": "image/jpeg",
+      "width": 2414,
+      "height": 1810,
+      "fetched_at": "2026-10-05T19:52:44.850484+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/4c346ab87045cb6d1514.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6830-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6830-scaled.jpg",
+      "sha256": "4c346ab87045cb6d15148e6b99e8987db722b323987411b32e3b002affe4a12b",
+      "bytes": 752109,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:52:42.684133+00:00",
+      "used_by": [
+        {
+          "slug": "karriere",
+          "kind": "content"
+        },
+        {
+          "slug": "referenzen",
+          "kind": "content"
+        },
+        {
+          "slug": "referenzen",
+          "kind": "lightbox"
+        },
+        {
+          "slug": "schweissaufsichtsperson",
+          "kind": "hero"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/4dd4ba8ac17b9f1d7a64.png",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/JH3.png"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/JH3.png",
+      "sha256": "4dd4ba8ac17b9f1d7a64317db710613fa5c1a962f6627aa95ae0c25ebc09976a",
+      "bytes": 518028,
+      "mime": "image/png",
+      "width": 600,
+      "height": 600,
+      "fetched_at": "2026-10-05T19:52:47.162877+00:00",
+      "used_by": [
+        {
+          "slug": "kontakt",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/4e7c3c7d11de6138c5e9.png",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/BR211.png"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/BR211.png",
+      "sha256": "4e7c3c7d11de6138c5e93bd5af59604a985424663d9b0015bbca4e1466a97cfe",
+      "bytes": 875284,
+      "mime": "image/png",
+      "width": 1075,
+      "height": 715,
+      "fetched_at": "2026-10-05T19:52:45.109900+00:00",
+      "used_by": [
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "content"
+        },
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/4f0e4220505a28a5c59e.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20140817-DSC_9954-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20140817-DSC_9954-scaled.jpg",
+      "sha256": "4f0e4220505a28a5c59eef0768f702cbd411d9e90c00f9e0812811939e040202",
+      "bytes": 864742,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1703,
+      "fetched_at": "2026-10-05T19:52:47.255764+00:00",
+      "used_by": [
+        {
+          "slug": "kontakt",
+          "kind": "background"
+        },
+        {
+          "slug": "unternehmen",
+          "kind": "hero"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/5134f85e34496f7df553.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/08-475_4S.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/08-475_4S.pdf",
+      "sha256": "5134f85e34496f7df553b06c970b51436cb4fbf8c7c9ce643e22afa817bbe6a6",
+      "bytes": 88040,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:44.214492+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/5299fc4ff7aedc4fbdc7.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/BR213.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/BR213.pdf",
+      "sha256": "5299fc4ff7aedc4fbdc7282c82d51ed205e7693a76b0d3c2ef343fc0a7db72ea",
+      "bytes": 156015,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:45.189525+00:00",
+      "used_by": [
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/52d7e64e8239362fff04.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6803-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6803-scaled.jpg",
+      "sha256": "52d7e64e8239362fff04d64f900ce4875b9827706e4ed4cec099253750a71ed3",
+      "bytes": 565225,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:52:42.611159+00:00",
+      "used_by": [
+        {
+          "slug": "referenzen",
+          "kind": "content"
+        },
+        {
+          "slug": "referenzen",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/53a667da7e952b3212b5.png",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/schweisser.png"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/schweisser.png",
+      "sha256": "53a667da7e952b3212b57b7a1d87b8b82b9d518b60f22b2b52049618206d4571",
+      "bytes": 4152036,
+      "mime": "image/png",
+      "width": 1500,
+      "height": 1500,
+      "fetched_at": "2026-10-05T19:52:46.913384+00:00",
+      "used_by": [
+        {
+          "slug": "karriere",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/54bc054229dbdfa86106.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_0070-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_0070-scaled.jpg",
+      "sha256": "54bc054229dbdfa86106320310f0cf40698646401ff0134a9b3507d52c32078f",
+      "bytes": 680629,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:55:07.500370+00:00",
+      "used_by": [
+        {
+          "slug": "referenzen",
+          "kind": "hero"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/59162d3d738a4c6ee038.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/ULW2-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/ULW2-scaled.jpg",
+      "sha256": "59162d3d738a4c6ee038daa58eb2a239323717a76420563e99d18544d6fa6747",
+      "bytes": 492695,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1705,
+      "fetched_at": "2026-10-05T19:52:43.734968+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "content"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/5a83df34b518ce3dedf5.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/IMG_0967_GEDO_02-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/IMG_0967_GEDO_02-scaled.jpg",
+      "sha256": "5a83df34b518ce3dedf52f64e7813719fd42149ec60c110de5999e52bb4b620d",
+      "bytes": 918266,
+      "mime": "image/jpeg",
+      "width": 1920,
+      "height": 2560,
+      "fetched_at": "2026-10-05T19:52:44.824096+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/5c5e97fac2b085b2abda.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/Querverladeband.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/Querverladeband.pdf",
+      "sha256": "5c5e97fac2b085b2abda38112535d78de6f63bc07004add86afdd8357189e8e6",
+      "bytes": 118465,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:43.802734+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/5ee7c6f8c12cf112f5c7.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/Krupp-32T-Kran.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/Krupp-32T-Kran.pdf",
+      "sha256": "5ee7c6f8c12cf112f5c7de73992f6fdfd5e0b6610e27af5f4e9814acb162faf4",
+      "bytes": 121547,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:44.861122+00:00",
+      "used_by": [
+        {
+          "slug": "kran-und-umbautechnik",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/60b6392b6e65200844f7.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/joseph_hubert.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/joseph_hubert.jpg",
+      "sha256": "60b6392b6e65200844f73668eae884bdb8b19eef157cf75020173ef0d9e8dc79",
+      "bytes": 43227,
+      "mime": "image/jpeg",
+      "width": 354,
+      "height": 310,
+      "fetched_at": "2026-10-05T19:52:41.962632+00:00",
+      "used_by": [
+        {
+          "slug": "unternehmen",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/60bcc832f4d8e81496b6.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/BR213_18.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/BR213_18.jpg",
+      "sha256": "60bcc832f4d8e81496b6af55bf09b26d8c08e407681ad3de912b0c567329bf77",
+      "bytes": 926257,
+      "mime": "image/jpeg",
+      "width": 2016,
+      "height": 1512,
+      "fetched_at": "2026-10-05T19:52:45.283476+00:00",
+      "used_by": [
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "content"
+        },
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/645b9eccccb6ee409d19.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_0455-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_0455-scaled.jpg",
+      "sha256": "645b9eccccb6ee409d197d346d58e2cce8d58faeae0868d757143765e06ee6ce",
+      "bytes": 834697,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:52:42.546808+00:00",
+      "used_by": [
+        {
+          "slug": "referenzen",
+          "kind": "content"
+        },
+        {
+          "slug": "referenzen",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/64b713cf1c78c8b984d2.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/p522872655-6.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/p522872655-6.jpg",
+      "sha256": "64b713cf1c78c8b984d2d990764fe926cafb1d548e47442d19b6a7553d9a22c6",
+      "bytes": 857758,
+      "mime": "image/jpeg",
+      "width": 1443,
+      "height": 960,
+      "fetched_at": "2026-10-05T19:52:42.498178+00:00",
+      "used_by": [
+        {
+          "slug": "leistungen",
+          "kind": "background"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/65322487b0928abd9681.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_0452-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_0452-scaled.jpg",
+      "sha256": "65322487b0928abd9681b4956bba36e0c537b3798cd256d701e17081b9d1aa85",
+      "bytes": 1043197,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:52:42.712864+00:00",
+      "used_by": [
+        {
+          "slug": "referenzen",
+          "kind": "content"
+        },
+        {
+          "slug": "referenzen",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/696c0d7d23ae9acb539f.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/DSC_0624_web_v01.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/DSC_0624_web_v01.jpg",
+      "sha256": "696c0d7d23ae9acb539f45f98234f198aae87f05390b1317acc0c7e1afe3d67b",
+      "bytes": 1012700,
+      "mime": "image/jpeg",
+      "width": 1549,
+      "height": 1037,
+      "fetched_at": "2026-10-05T19:52:44.098634+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "content"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/6a198926c29135b955b2.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/05-01-15_Dynamic-Stopf09-3x_02.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/05-01-15_Dynamic-Stopf09-3x_02.jpg",
+      "sha256": "6a198926c29135b955b2ff321151216ce259090019b62f24454a78ae9056d37d",
+      "bytes": 761001,
+      "mime": "image/jpeg",
+      "width": 1600,
+      "height": 1200,
+      "fetched_at": "2026-10-05T19:52:44.089133+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/6d0e771213b471731387.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/34A_3CE_1567461_316348749_6.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/34A_3CE_1567461_316348749_6.jpg",
+      "sha256": "6d0e771213b4717313877ba7a9a204c61c25ed880344324f58b1bf39734e907d",
+      "bytes": 1014219,
+      "mime": "image/jpeg",
+      "width": 1442,
+      "height": 960,
+      "fetched_at": "2026-10-05T19:55:08.486316+00:00",
+      "used_by": [
+        {
+          "slug": "kontakt",
+          "kind": "hero"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/6d4b4b866fc9e7a2fcce.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/08/20220726-JHUBERT-TH2_9862-Bearbeitet-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/08/20220726-JHUBERT-TH2_9862-Bearbeitet-scaled.jpg",
+      "sha256": "6d4b4b866fc9e7a2fcce16aad783da077d5035a15ac153db0cd355a5ae3c9677",
+      "bytes": 720865,
+      "mime": "image/jpeg",
+      "width": 1709,
+      "height": 2560,
+      "fetched_at": "2026-10-05T19:52:42.129212+00:00",
+      "used_by": [
+        {
+          "slug": "unternehmen",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/6f43f3b9633c899e8ee9.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2023/06/297563844_187512573657847_1776420683864368309_n.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2023/06/297563844_187512573657847_1776420683864368309_n.jpg",
+      "sha256": "6f43f3b9633c899e8ee9bb1b9f6277ec0567189205b71653a65df241738a43c6",
+      "bytes": 485923,
+      "mime": "image/jpeg",
+      "width": 1367,
+      "height": 1367,
+      "fetched_at": "2026-10-05T19:52:46.641933+00:00",
+      "used_by": [
+        {
+          "slug": "karriere",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/70289b3e10c5fe585e52.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/p749246557-4.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/p749246557-4.jpg",
+      "sha256": "70289b3e10c5fe585e527681616bf96cd9753655b4605a505e85c55627b7dc11",
+      "bytes": 194608,
+      "mime": "image/jpeg",
+      "width": 800,
+      "height": 532,
+      "fetched_at": "2026-10-05T19:52:42.268879+00:00",
+      "used_by": [
+        {
+          "slug": "leistungen",
+          "kind": "background"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/70a1d23a8a48846c1eab.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/BR225.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/BR225.pdf",
+      "sha256": "70a1d23a8a48846c1eab8a596a5bda6a9c4065abc2a7d1c388269afa8953c2df",
+      "bytes": 250998,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:45.328998+00:00",
+      "used_by": [
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/7196678a270ebe5dced2.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/Gedo.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/Gedo.pdf",
+      "sha256": "7196678a270ebe5dced2fd6c150880d9daba90d1c78f19254a5dc2fed0046377",
+      "bytes": 32480,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:44.611764+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/723ed4648ce3b0ec7ec7.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_7064-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_7064-scaled.jpg",
+      "sha256": "723ed4648ce3b0ec7ec70e93f3c4d85b16b806e9f8796f13b34ba73ebf148ff7",
+      "bytes": 606282,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:52:43.073174+00:00",
+      "used_by": [
+        {
+          "slug": "kran-und-umbautechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "kran-und-umbautechnik",
+          "kind": "hero"
+        },
+        {
+          "slug": "kran-und-umbautechnik",
+          "kind": "lightbox"
+        },
+        {
+          "slug": "maschinenpark",
+          "kind": "background"
+        },
+        {
+          "slug": "maschinenpark",
+          "kind": "hero"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/72d432a6808a93c0d681.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/DSC_6990_2011-04-24_1484_JHHailerMeerholz-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/DSC_6990_2011-04-24_1484_JHHailerMeerholz-scaled.jpg",
+      "sha256": "72d432a6808a93c0d681b3d223ab75a9a85a16a57d4671228e3f1d3044d29af9",
+      "bytes": 697173,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1703,
+      "fetched_at": "2026-10-05T19:52:43.179602+00:00",
+      "used_by": [
+        {
+          "slug": "maschinenpark",
+          "kind": "background"
+        },
+        {
+          "slug": "schweisstechnik",
+          "kind": "hero"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/7b2d4f28d1c15dc2f3c5.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/1-4-4_-SVV-100_03-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/1-4-4_-SVV-100_03-scaled.jpg",
+      "sha256": "7b2d4f28d1c15dc2f3c50d595fcc46ed98c182937922dbe9c6170f09de10235a",
+      "bytes": 718629,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1700,
+      "fetched_at": "2026-10-05T19:52:43.368408+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "content"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/7b8102902fb62b4bf0b6.png",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/gleisbauer.png"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/gleisbauer.png",
+      "sha256": "7b8102902fb62b4bf0b6cf25e6c3d8c57198ebca8e9927e38de761180c21f809",
+      "bytes": 3202175,
+      "mime": "image/png",
+      "width": 1500,
+      "height": 1500,
+      "fetched_at": "2026-10-05T19:52:46.900212+00:00",
+      "used_by": [
+        {
+          "slug": "karriere",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/7e96573524d338b540ba.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/ULW.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/ULW.pdf",
+      "sha256": "7e96573524d338b540babebb9f5a5e012197324abaa242d136b6d1d4e0b00989",
+      "bytes": 130282,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:43.656336+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/7e9700b7a9e0486a08c5.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2025/10/hd.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2025/10/hd.jpg",
+      "sha256": "7e9700b7a9e0486a08c51a264f9408a615699a788b16ed7060a3739fd826bd71",
+      "bytes": 133902,
+      "mime": "image/jpeg",
+      "width": 1101,
+      "height": 1101,
+      "fetched_at": "2026-10-05T19:52:46.510030+00:00",
+      "used_by": [
+        {
+          "slug": "karriere",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/80fb9f26b5577163b552.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2025/10/female-engineer-working-in-electric-train-repair-s-2025-01-10-05-15-02-utc.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2025/10/female-engineer-working-in-electric-train-repair-s-2025-01-10-05-15-02-utc.jpg",
+      "sha256": "80fb9f26b5577163b552e1a0554f7c81c33ef341b8bc9ace1f389b88e29fc158",
+      "bytes": 218184,
+      "mime": "image/jpeg",
+      "width": 1608,
+      "height": 1072,
+      "fetched_at": "2026-10-05T19:55:07.828129+00:00",
+      "used_by": [
+        {
+          "slug": "triebfahrzeugfuehrer",
+          "kind": "hero"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/87c78c7f15a1c559e720.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/MATISA_R21-_02_web-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/MATISA_R21-_02_web-scaled.jpg",
+      "sha256": "87c78c7f15a1c559e72014a18985f9bf02b3559bbc65254bb67b9f624441b524",
+      "bytes": 953034,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1920,
+      "fetched_at": "2026-10-05T19:52:44.690636+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/91967ef83bff01890277.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/BR212.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/BR212.pdf",
+      "sha256": "91967ef83bff01890277453e46e0c99ae56b9cb366bf85f5733db08c7761f1ea",
+      "bytes": 155993,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:45.101634+00:00",
+      "used_by": [
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/9392492ecf677b2609af.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/BLS2000.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/BLS2000.pdf",
+      "sha256": "9392492ecf677b2609afb2908d8bcbe7a8a59f919802691fe7309a2ac5f4c1af",
+      "bytes": 37301,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:43.810329+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/970decfcccf4c875e944.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_7042-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_7042-scaled.jpg",
+      "sha256": "970decfcccf4c875e944502b887cd4d44948072fd6e945209a3baccaf1552530",
+      "bytes": 839450,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:55:07.661913+00:00",
+      "used_by": [
+        {
+          "slug": "bauleiter-2",
+          "kind": "hero"
+        },
+        {
+          "slug": "berufskraftfahrer",
+          "kind": "hero"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/992c769d6396a4634696.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/16-04-06_SSP-110_01_02_web-1.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/16-04-06_SSP-110_01_02_web-1.jpg",
+      "sha256": "992c769d6396a4634696a6d58ad8b8bdc7744d4a6edca25cdffd42fd5b5ce7e4",
+      "bytes": 719807,
+      "mime": "image/jpeg",
+      "width": 2264,
+      "height": 1698,
+      "fetched_at": "2026-10-05T19:52:44.372196+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/9c82ddb9c6a25c6fa21a.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6845-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6845-scaled.jpg",
+      "sha256": "9c82ddb9c6a25c6fa21a0f5709d277070a40e96de8f27aec7b2342fe537340dc",
+      "bytes": 545965,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:52:42.813112+00:00",
+      "used_by": [
+        {
+          "slug": "gleisbauer-helfer",
+          "kind": "hero"
+        },
+        {
+          "slug": "karriere",
+          "kind": "content"
+        },
+        {
+          "slug": "referenzen",
+          "kind": "content"
+        },
+        {
+          "slug": "referenzen",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/9d9383f1d984b7a6aac7.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_0092-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_0092-scaled.jpg",
+      "sha256": "9d9383f1d984b7a6aac7aca3def6cb7666e6fa23d80d18e4af8f3004fc5f2fb5",
+      "bytes": 555418,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:52:42.477831+00:00",
+      "used_by": [
+        {
+          "slug": "referenzen",
+          "kind": "content"
+        },
+        {
+          "slug": "referenzen",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/9ec8d211eaa5f8d68b24.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20160322-DSC_7546-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20160322-DSC_7546-scaled.jpg",
+      "sha256": "9ec8d211eaa5f8d68b24c06021f3cb90c26d3e6124dddc43d403ac0be18e850b",
+      "bytes": 762026,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:55:07.525865+00:00",
+      "used_by": [
+        {
+          "slug": "leistungen",
+          "kind": "hero"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/a361c6534d7110111431.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/Beladeband.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/Beladeband.pdf",
+      "sha256": "a361c6534d7110111431a3e639ec6d1b322e4ffd42ce9ac36f4b090cc687df2f",
+      "bytes": 55422,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:43.861355+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/a69c5f1a9268e8e98e4f.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/ULW1-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/ULW1-scaled.jpg",
+      "sha256": "a69c5f1a9268e8e98e4f4086b9782fc4c4f8606428ca28885af6da14fe5fdeea",
+      "bytes": 525346,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1705,
+      "fetched_at": "2026-10-05T19:52:43.704752+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "content"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/a7df944b035aeddccb79.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/Maschinenpark_jhubert_ANSICHT2.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/Maschinenpark_jhubert_ANSICHT2.pdf",
+      "sha256": "a7df944b035aeddccb79a13c8ba936e8698bee13ef9d903bf7f33c1bd8a727ab",
+      "bytes": 3091627,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:47.510459+00:00",
+      "used_by": [
+        {
+          "slug": "downloads",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/ada307e09d69be88b8f3.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/8B_165_1567461_605458501_6.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/8B_165_1567461_605458501_6.jpg",
+      "sha256": "ada307e09d69be88b8f36818405cdde2e0ff71b4d6beb4b4243e2474c8feed62",
+      "bytes": 787439,
+      "mime": "image/jpeg",
+      "width": 1443,
+      "height": 960,
+      "fetched_at": "2026-10-05T19:52:42.290512+00:00",
+      "used_by": [
+        {
+          "slug": "leistungen",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/b3363858c7a9a7c44dc9.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/p519168487-6.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/p519168487-6.jpg",
+      "sha256": "b3363858c7a9a7c44dc9afe444f19af31c954b7ce183c641e330d9b85fe011b6",
+      "bytes": 880913,
+      "mime": "image/jpeg",
+      "width": 1443,
+      "height": 960,
+      "fetched_at": "2026-10-05T19:52:42.159947+00:00",
+      "used_by": [
+        {
+          "slug": "leistungen",
+          "kind": "background"
+        },
+        {
+          "slug": "leistungen",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/b68247bda7c376c0905b.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6956-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6956-scaled.jpg",
+      "sha256": "b68247bda7c376c0905b2d8a7dbb18fcc2a42c69dabf027edbaf46dfbbe4bc19",
+      "bytes": 580423,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:55:07.488609+00:00",
+      "used_by": [
+        {
+          "slug": "karriere",
+          "kind": "hero"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/b84ac14713705f716613.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/AMS-100.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/AMS-100.jpg",
+      "sha256": "b84ac14713705f716613d06263bd758f48ecb814ad854b2a8481238ad464f839",
+      "bytes": 162176,
+      "mime": "image/jpeg",
+      "width": 1000,
+      "height": 750,
+      "fetched_at": "2026-10-05T19:52:44.916549+00:00",
+      "used_by": [
+        {
+          "slug": "schweisstechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "schweisstechnik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/ba121baaad216984b722.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/219_3F_1567461_416412357_6.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/219_3F_1567461_416412357_6.jpg",
+      "sha256": "ba121baaad216984b722e7a232ab17cea365fe7486b4e736ddb2d73a2305423c",
+      "bytes": 594638,
+      "mime": "image/jpeg",
+      "width": 1442,
+      "height": 960,
+      "fetched_at": "2026-10-05T19:52:42.097692+00:00",
+      "used_by": [
+        {
+          "slug": "unternehmen",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/ba8fb57a1344aca9229f.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/RM-800-Super-3S_002_web.jpg",
+        "https://jhubert.de/wp-content/uploads/2022/07/RM-800-Super-3S_002_web-1.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/RM-800-Super-3S_002_web-1.jpg",
+      "sha256": "ba8fb57a1344aca9229f164a1709dca690bf891323a5471cc9b8de5711ed1208",
+      "bytes": 708798,
+      "mime": "image/jpeg",
+      "width": 2016,
+      "height": 1346,
+      "fetched_at": "2026-10-05T19:52:43.187279+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "hero"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "content"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/baef2d89478c9c354d67.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/08-475-4S_11.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/08-475-4S_11.jpg",
+      "sha256": "baef2d89478c9c354d675eb0713710dd75330b1bb35c1eb2f419dfaf2fa13ebb",
+      "bytes": 1140385,
+      "mime": "image/jpeg",
+      "width": 1984,
+      "height": 1488,
+      "fetched_at": "2026-10-05T19:52:44.360503+00:00",
+      "used_by": [
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/bbf7fcaa109959b4c412.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2026/06/FDS-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2026/06/FDS-scaled.jpg",
+      "sha256": "bbf7fcaa109959b4c41247eba3e1e11bd6658bbbbe1f8e27a308db2f95119a20",
+      "bytes": 458223,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 940,
+      "fetched_at": "2026-10-05T19:55:08.404712+00:00",
+      "used_by": [
+        {
+          "slug": "berufskraftfahrer",
+          "kind": "hero"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/bc927c74b665fce134e5.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/BR211.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/BR211.pdf",
+      "sha256": "bc927c74b665fce134e57ff3c08e802fcaef6228636e79811122a1fe826d71f6",
+      "bytes": 155118,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:44.992274+00:00",
+      "used_by": [
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/bcc1f437e74b75ea79be.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/DSC_6565.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/DSC_6565.jpg",
+      "sha256": "bcc1f437e74b75ea79be3f03b5e8bad01a5d58ebeabedc2deda9ade9a5c7fe25",
+      "bytes": 210088,
+      "mime": "image/jpeg",
+      "width": 1054,
+      "height": 700,
+      "fetched_at": "2026-10-05T19:52:43.384425+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "content"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/c65c27125669f0950a19.png",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/Azubi.png"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/Azubi.png",
+      "sha256": "c65c27125669f0950a1976f421811a388a5df3b4084585f35515071a8f8f6a25",
+      "bytes": 3287910,
+      "mime": "image/png",
+      "width": 1500,
+      "height": 1500,
+      "fetched_at": "2026-10-05T19:52:46.805442+00:00",
+      "used_by": [
+        {
+          "slug": "karriere",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/ce7061564544ad68be6a.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/DSC_6826.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/DSC_6826.jpg",
+      "sha256": "ce7061564544ad68be6a8f56d06804cb0f88bc8f93ce6a66f7ad24594342ac06",
+      "bytes": 191350,
+      "mime": "image/jpeg",
+      "width": 1054,
+      "height": 700,
+      "fetched_at": "2026-10-05T19:52:43.304065+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "content"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/cfbdb6afe6cfe598d694.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/RM800Super3S-2gr-1.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/RM800Super3S-2gr-1.jpg",
+      "sha256": "cfbdb6afe6cfe598d694babf82dcfc7e9ed365cc7f43be05f76c305055536cb3",
+      "bytes": 65316,
+      "mime": "image/jpeg",
+      "width": 550,
+      "height": 368,
+      "fetched_at": "2026-10-05T19:52:43.099635+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "content"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/cfbe531a9b3205288dd6.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/17C_2A8_1567461_1919623118_6.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/17C_2A8_1567461_1919623118_6.jpg",
+      "sha256": "cfbe531a9b3205288dd6c812964f202b1a2d572972cf53b95567f7d995f9e1a1",
+      "bytes": 547558,
+      "mime": "image/jpeg",
+      "width": 1438,
+      "height": 960,
+      "fetched_at": "2026-10-05T19:52:42.111090+00:00",
+      "used_by": [
+        {
+          "slug": "leistungen",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/d76fed14138e60b3b2f6.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/09-4x4_2_web_2v01.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/09-4x4_2_web_2v01.jpg",
+      "sha256": "d76fed14138e60b3b2f648bb6e7b67be3675d3d8201fa411cbadd4146595ae08",
+      "bytes": 328601,
+      "mime": "image/jpeg",
+      "width": 1264,
+      "height": 948,
+      "fetched_at": "2026-10-05T19:52:43.021659+00:00",
+      "used_by": [
+        {
+          "slug": "maschinenpark",
+          "kind": "background"
+        },
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "hero"
+        },
+        {
+          "slug": "stopf-und-messtechnik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/d925174c9e32554ba060.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/RM800.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/RM800.pdf",
+      "sha256": "d925174c9e32554ba060b2c448ab0bfd6c43a09fa3194994aaa6883d4c9bc663",
+      "bytes": 97756,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:43.241305+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/db82408b59471c3e6f94.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/1D8_1B2_1567461_721029922_6.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/1D8_1B2_1567461_721029922_6.jpg",
+      "sha256": "db82408b59471c3e6f947a9ba002a1ce6cb43c09cc75cc999fcd526198ebd4b2",
+      "bytes": 806709,
+      "mime": "image/jpeg",
+      "width": 1443,
+      "height": 960,
+      "fetched_at": "2026-10-05T19:55:07.662017+00:00",
+      "used_by": [
+        {
+          "slug": "azubi-mechatroniker",
+          "kind": "hero"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/de320c32e5fc26f4b6f9.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/MFS120.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/MFS120.pdf",
+      "sha256": "de320c32e5fc26f4b6f96b9a95b9f8e4927cedf0c8c5026e9d1297dd1af420ec",
+      "bytes": 115489,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:43.599226+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/df852891b592f9f070da.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/Querverladeband1.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/Querverladeband1.jpg",
+      "sha256": "df852891b592f9f070da51d3902af08e9fffe31e71ca4a78c63659637dce4c05",
+      "bytes": 683119,
+      "mime": "image/jpeg",
+      "width": 2016,
+      "height": 1512,
+      "fetched_at": "2026-10-05T19:52:43.760136+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "content"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/e6fde696f4482c63be8e.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/RM800-3S.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/RM800-3S.pdf",
+      "sha256": "e6fde696f4482c63be8ee935e2ec85287322ab81ab8ff2553b3f4d353971205c",
+      "bytes": 143210,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:43.205953+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/e9e3ab445e1a1dbe0f38.png",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/bauleiter.png"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/bauleiter.png",
+      "sha256": "e9e3ab445e1a1dbe0f38d9f9956b2a7ebaac19096051f1438c9a88734df43de9",
+      "bytes": 3444537,
+      "mime": "image/png",
+      "width": 1500,
+      "height": 1500,
+      "fetched_at": "2026-10-05T19:52:47.002606+00:00",
+      "used_by": [
+        {
+          "slug": "karriere",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/eb4a496296b2992f30dc.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/Gleiskraftwagen-SKL26-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/Gleiskraftwagen-SKL26-scaled.jpg",
+      "sha256": "eb4a496296b2992f30dc2b6910df4e8637f653260bcfc6cfc9d7ad54be8bcf0c",
+      "bytes": 1307787,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1920,
+      "fetched_at": "2026-10-05T19:52:45.494626+00:00",
+      "used_by": [
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "content"
+        },
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/ed2e862007b204e46d36.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/BR213_8.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/BR213_8.jpg",
+      "sha256": "ed2e862007b204e46d3697e8c2b3eb58d8fb34ef49d49e4487e961f07ff08c5d",
+      "bytes": 1191506,
+      "mime": "image/jpeg",
+      "width": 2016,
+      "height": 1512,
+      "fetched_at": "2026-10-05T19:52:45.307611+00:00",
+      "used_by": [
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "content"
+        },
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/ed8af46097d62badb7f5.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/MFS38-u.-MFS100.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/MFS38-u.-MFS100.pdf",
+      "sha256": "ed8af46097d62badb7f5eafd43291448bee6570cc0e24d9e7b37b0cddca6aaf8",
+      "bytes": 55158,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:43.399130+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/ee0b5b6b30988604a694.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/krupp32t_gr.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/krupp32t_gr.jpg",
+      "sha256": "ee0b5b6b30988604a6940cb8225192f28a335706e5a42c7b33cd7af80ab18ff3",
+      "bytes": 37818,
+      "mime": "image/jpeg",
+      "width": 550,
+      "height": 413,
+      "fetched_at": "2026-10-05T19:52:44.708934+00:00",
+      "used_by": [
+        {
+          "slug": "kran-und-umbautechnik",
+          "kind": "content"
+        },
+        {
+          "slug": "kran-und-umbautechnik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/eef59b2d164dfe9d59ae.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_0444-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_0444-scaled.jpg",
+      "sha256": "eef59b2d164dfe9d59ae4193c8914c8250aeb661444d920f4eae226efecc1516",
+      "bytes": 591021,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:52:46.216693+00:00",
+      "used_by": [
+        {
+          "slug": "karriere",
+          "kind": "content"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/ef0d7bd18e0c4e3fda3c.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_7214-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_7214-scaled.jpg",
+      "sha256": "ef0d7bd18e0c4e3fda3ceb78ba0234524c24dbca318200a7b9b0ef5510f87fde",
+      "bytes": 910795,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1709,
+      "fetched_at": "2026-10-05T19:52:42.719899+00:00",
+      "used_by": [
+        {
+          "slug": "referenzen",
+          "kind": "content"
+        },
+        {
+          "slug": "referenzen",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/ef12b958a492cc97db3a.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/MFS120_2-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/MFS120_2-scaled.jpg",
+      "sha256": "ef12b958a492cc97db3ada031d883409dd223bd7d04b83537583120f9069f782",
+      "bytes": 900803,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1920,
+      "fetched_at": "2026-10-05T19:52:43.698254+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "content"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/f0807e00858f587e843a.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/Muldenkippwagen.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/Muldenkippwagen.pdf",
+      "sha256": "f0807e00858f587e843aa4204183d20013bcf2e58366297c73b404f9a1453763",
+      "bytes": 115447,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:45.474953+00:00",
+      "used_by": [
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "pdf"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/f1694372e20b6781b6ea.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/MFS120_1-scaled.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/MFS120_1-scaled.jpg",
+      "sha256": "f1694372e20b6781b6ea09eebabbb20b208003865144fe1c11a1cd0365f2c7c5",
+      "bytes": 998485,
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1920,
+      "fetched_at": "2026-10-05T19:52:43.632290+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "content"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/f924ad7294b1eca235eb.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/DSC_6224-1.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/DSC_6224-1.jpg",
+      "sha256": "f924ad7294b1eca235eb9398375440dabba1a3f113c48f5aab06a759444bf8ac",
+      "bytes": 267658,
+      "mime": "image/jpeg",
+      "width": 1053,
+      "height": 700,
+      "fetched_at": "2026-10-05T19:52:43.250935+00:00",
+      "used_by": [
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "content"
+        },
+        {
+          "slug": "br-u-plv-technik",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/f9a19dcf81f6cb00fc8b.jpg",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/Muldenkippwagen_v01_web.jpg"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/Muldenkippwagen_v01_web.jpg",
+      "sha256": "f9a19dcf81f6cb00fc8b9fa8cd5e9acc6544f911aee40f38817f6fa3f695d3c2",
+      "bytes": 1385414,
+      "mime": "image/jpeg",
+      "width": 2032,
+      "height": 1524,
+      "fetched_at": "2026-10-05T19:52:46.144362+00:00",
+      "used_by": [
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "content"
+        },
+        {
+          "slug": "baustellenlogistik-2",
+          "kind": "lightbox"
+        }
+      ]
+    },
+    {
+      "local_path": "/assets/source/fab8640786c6ed5442d6.pdf",
+      "source_urls": [
+        "https://jhubert.de/wp-content/uploads/2022/07/Ansicht_JHubert_Image_231014.pdf"
+      ],
+      "final_url": "https://jhubert.de/wp-content/uploads/2022/07/Ansicht_JHubert_Image_231014.pdf",
+      "sha256": "fab8640786c6ed5442d6254ff248f571819ea82ab41e741a932b0a448af1629a",
+      "bytes": 1472713,
+      "mime": "application/pdf",
+      "width": 0,
+      "height": 0,
+      "fetched_at": "2026-10-05T19:52:47.384033+00:00",
+      "used_by": [
+        {
+          "slug": "downloads",
+          "kind": "pdf"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,120 @@
+{
+  "route": "/projekte/ge-we-hannover/",
+  "strecke": {
+    "name": null,
+    "absaetze": [
+      {
+        "text": "Der Projektname nennt Hannover als Ort. In welchem Bahnhof oder Abschnitt gebaut wurde, steht nicht in der Referenzliste; diese Angabe liefert Joseph Hubert noch.",
+        "quelle": [
+          "ref-referenzen"
+        ]
+      },
+      {
+        "text": "Zur Einordnung des Knotens, ohne Aussage über den Bauort: Der Hauptbahnhof Hannover hat sechs Bahnsteige mit zwölf Gleisen und zwei Durchfahrtsgleise und ist der wichtigste Knoten im örtlichen Nahverkehr und der S-Bahn Hannover. Dort beginnt auch die Schnellfahrstrecke nach Würzburg bei Kilometer 0,0.",
+        "quelle": [
+          "wiki-hannover-hbf",
+          "wiki-sfs"
+        ]
+      }
+    ],
+    "halte": [
+      {
+        "name": "Hannover",
+        "km": "",
+        "rolle": "ziel",
+        "notiz": "Bahnhof oder Abschnitt nennt die Quelle nicht"
+      }
+    ],
+    "quelle": [
+      "ref-referenzen"
+    ]
+  },
+  "auftrag": [
+    {
+      "text": "Die Referenzliste von Joseph Hubert nennt für dieses Projekt 34 erneuerte Weichen und 16 erneuerte Bahnhofsgleise. Dazu steht dort „Vollständige Bettungserneuerung“, also nicht nur eine Reinigung.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "text": "Die Bettung ist der Teil des Oberbaus, der die Kräfte aus dem Zugverkehr aufnimmt und verteilt. Sie besteht heute in der Regel aus Schotter.",
+      "quelle": [
+        "wiki-oberbau"
+      ]
+    }
+  ],
+  "ablauf": [
+    {
+      "titel": "Weichen stopfen",
+      "text": "Für Weichen gibt es eigene Stopfmaschinen mit einzeln beweglichen Stopfaggregaten und ausschwenkbaren Stopfpickeln. Ihre Hebe- und Richteinrichtungen greifen mit Haken unter den Schienenfuß. Im Projekt ist dafür die 08-475/4S genannt, im Maschinenpark als Weichen-/Gleisstopfmaschine geführt.",
+      "quelle": [
+        "wiki-stopfen",
+        "ref-stopf"
+      ]
+    },
+    {
+      "titel": "Gleise durcharbeiten",
+      "text": "Die 09-3X stopft laut Maschinenpark drei Schwellen gleichzeitig und arbeitet kontinuierlich. Die 09-4×4/4S ist eine Einschwellenstopfmaschine für Gleise und Weichen.",
+      "quelle": [
+        "ref-stopf"
+      ]
+    },
+    {
+      "titel": "Schotter verteilen und Profil herstellen",
+      "text": "Eine Schotterplaniermaschine wird in der Regel zusammen mit einer Stopfmaschine eingesetzt: Die Stopfmaschine verdichtet, die Planiermaschine folgt und stellt den Bettungsquerschnitt her.",
+      "quelle": [
+        "wiki-planieren"
+      ]
+    },
+    {
+      "titel": "Material bewegen",
+      "text": "Materialförder- und Siloeinheiten übernehmen den Transport von Abraum und Schotter. Sie lassen sich an Planiermaschinen kuppeln, die so überschüssigen Schotter aufnehmen und an anderer Stelle wieder abgeben.",
+      "quelle": [
+        "wiki-bettungsreinigung",
+        "wiki-planieren"
+      ]
+    }
+  ],
+  "hintergrund": [
+    {
+      "text": "Ob im Hauptbahnhof gebaut wurde, sagt die Referenzliste nicht. Allgemein zum Knoten: Im Hauptbahnhof Hannover werden Signale und Weichen seit 1957 von Gleisbildstellwerken aus gestellt. 1963 wurde der fünfte Bahnsteig um das Gleis 12 erweitert.",
+      "quelle": [
+        "wiki-hannover-hbf"
+      ]
+    },
+    {
+      "text": "Auftraggeber war die DB Netz AG. Das Unternehmen heißt seit dem 27. Dezember 2023 DB InfraGO AG und entstand durch Umbenennung der DB Netz und die Verschmelzung mit der DB Station&Service.",
+      "quelle": [
+        "ref-referenzen",
+        "wiki-infrago"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Wie viele Weichen wurden in Hannover erneuert?",
+      "antwort": "Die Referenzliste nennt 34 erneuerte Weichen und 16 erneuerte Bahnhofsgleise, dazu die vollständige Bettungserneuerung. Bauzeit war Februar – Mai 2022.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "frage": "Was bedeutet GE/WE?",
+      "folgt": "Antwort folgt"
+    }
+  ],
+  "verwandt": [
+    {
+      "route": "/projekte/we-ge-duesseldorf-abstellbahnhof/",
+      "grund": "Ebenfalls Weichen und Bahnhofsgleise, 2018"
+    },
+    {
+      "route": "/projekte/sfs-1733-hannover-goettingen/",
+      "grund": "Schnellfahrstrecke ab Hannover, 2019"
+    },
+    {
+      "route": "/projekte/sfs-1733-fulda-wuerzburg/",
+      "grund": "Ebenfalls 2022"
+    }
+  ]
+}

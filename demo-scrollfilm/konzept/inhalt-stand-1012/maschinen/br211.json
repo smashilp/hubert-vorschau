@@ -1,0 +1,90 @@
+{
+  "route": "/maschinen/br211/",
+  "kurz": { "satz": "Die BR 211 ist eine dieselhydraulische Lokomotive aus dem Maschinenpark von Joseph Hubert. Das Datenblatt nennt 1.100 PS / 808 kW Leistung, 62 t Dienstgewicht und 12,1 m Länge über Puffer.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Dieselhydraulische Lokomotive"], "quelle": ["jhubert"] },
+  "einsatz": [
+    {
+      "text": "Die Baureihe 211 gehört zur Lokfamilie V 100. Die Deutsche Bundesbahn beschaffte diese dieselhydraulischen Lokomotiven ab Ende der 1950er Jahre, um auf nicht elektrifizierten Nebenbahnen die Dampfloks zu ersetzen. Die Variante V 100.10, später Baureihe 211, war für den leichten Reise- und Güterzugdienst auf Nebenstrecken gedacht.",
+      "quelle": [
+        "wiki-v100"
+      ]
+    },
+    {
+      "text": "Im Gleisbau übernimmt eine solche Lok die Arbeit vor dem Bauzug. Ein Bauzug bringt Material zur Baustelle und holt es wieder ab. Auf der Leistungsseite Baustellenlogistik nennt Joseph Hubert dafür eigene Lokomotiven, die Baumaschinen, Bahnwagen und Material transportieren.",
+      "quelle": [
+        "wiki-bauzug",
+        "jhubert-leistungen"
+      ]
+    },
+    {
+      "text": "Das Datenblatt nennt als Hersteller MaK, den Motor MTU 820Bb und die Achsanordnung B'B'. Loks der V-100-Familie haben zwei Drehgestelle mit je zwei angetriebenen Radsätzen.",
+      "quelle": [
+        "datenblatt",
+        "wiki-v100"
+      ]
+    },
+    {
+      "text": "Die ersten sechs Erprobungsloks wurden im Spätherbst 1958 ausgeliefert, die Serienlieferung lief von 1961 bis 1963. Gebaut wurden die Loks neben MaK auch von Deutz, der Maschinenfabrik Esslingen, Henschel, Jung, Krauss-Maffei und Krupp.",
+      "quelle": [
+        "wiki-v100"
+      ]
+    }
+  ],
+  "arbeitsweise": {
+    "titel": "So kommt die Kraft auf die Schiene",
+    "schritte": [
+      {
+        "titel": "Dieselmotor",
+        "text": "Ein Dieselmotor liefert die Leistung. Das Datenblatt nennt für die BR 211 1.100 PS, also 808 kW.",
+        "quelle": [
+          "datenblatt"
+        ]
+      },
+      {
+        "titel": "Strömungsgetriebe",
+        "text": "Die Kraft läuft vom Motor über ein hydrodynamisches Getriebe mit zwei Drehmomentwandlern und einer Strömungskupplung. Daher der Name dieselhydraulisch.",
+        "quelle": [
+          "wiki-v100"
+        ]
+      },
+      {
+        "titel": "Gelenkwellen",
+        "text": "Vom Getriebe führen Gelenkwellen zu den Radsätzen in beiden Drehgestellen. Alle vier Radsätze sind angetrieben.",
+        "quelle": [
+          "wiki-v100"
+        ]
+      },
+      {
+        "titel": "Fahrt vor dem Bauzug",
+        "text": "Die Lok fährt bis zu 100 km/h schnell und kommt durch Gleisbögen ab 100 m Halbmesser. Als kleinste Dauerfahrgeschwindigkeit nennt das Datenblatt 17 km/h.",
+        "quelle": [
+          "datenblatt"
+        ]
+      }
+    ]
+  },
+  "leistungen": [
+    {
+      "route": "/leistungen/baustellenlogistik/",
+      "text": "Für die schienengebundene Ver- und Entsorgung der Bauvorhaben stehen laut Leistungsseite eigene Lokomotiven bereit. Genannt sind Diesellokomotiven der Leistungsklassen von 1.000 bis 2.700 PS; die BR 211 liegt mit 1.100 PS am unteren Ende.",
+      "quelle": [
+        "jhubert-leistungen",
+        "datenblatt"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Welche Leistung hat die BR 211?",
+      "aus_datenblatt": true
+    },
+    {
+      "frage": "Wofür wird eine V100 im Gleisbau eingesetzt?",
+      "antwort": "Sie zieht Bauzüge. Ein Bauzug bringt Material zur Baustelle und holt es wieder ab; auch Baumaschinen und Bahnwagen werden so überführt.",
+      "quelle": [
+        "wiki-bauzug",
+        "jhubert-leistungen"
+      ]
+    }
+  ]
+}

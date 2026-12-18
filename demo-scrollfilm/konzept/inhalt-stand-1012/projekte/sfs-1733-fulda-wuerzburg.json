@@ -1,0 +1,150 @@
+{
+  "route": "/projekte/sfs-1733-fulda-wuerzburg/",
+  "strecke": {
+    "name": "Schnellfahrstrecke Hannover–Würzburg",
+    "absaetze": [
+      {
+        "text": "Fulda und Würzburg begrenzen den südlichen Abschnitt der Schnellfahrstrecke Hannover–Würzburg. Die Strecke ist 327 Kilometer lang, zweigleisig und elektrifiziert. Gebaut wurde sie zwischen 1973 und 1991.",
+        "quelle": [
+          "wiki-sfs"
+        ]
+      },
+      {
+        "text": "Der Bahnhof Fulda liegt bei Streckenkilometer 234,1, Würzburg Hbf bei Kilometer 327,4. Dazwischen liegen die Betriebsstelle Mottgers, die Betriebsbahnhöfe Burgsinn und Rohrbach und eine Reihe von Tunneln, darunter der Schwarzenfelstunnel und der Sinnbergtunnel mit je über zwei Kilometern Länge.",
+        "quelle": [
+          "wiki-sfs"
+        ]
+      }
+    ],
+    "halte": [
+      {
+        "name": "Fulda",
+        "km": "234,1",
+        "rolle": "start"
+      },
+      {
+        "name": "Mottgers",
+        "km": "266,2",
+        "rolle": "halt"
+      },
+      {
+        "name": "Burgsinn Bbf",
+        "km": "283,9",
+        "rolle": "halt",
+        "notiz": "Betriebsbahnhof"
+      },
+      {
+        "name": "Rohrbach",
+        "km": "302,5",
+        "rolle": "halt",
+        "notiz": "Betriebsbahnhof"
+      },
+      {
+        "name": "Würzburg Hbf",
+        "km": "327,4",
+        "rolle": "ziel"
+      }
+    ],
+    "quelle": [
+      "wiki-sfs"
+    ]
+  },
+  "auftrag": [
+    {
+      "text": "Die Referenzliste von Joseph Hubert nennt für dieses Projekt 95,0 km Gleiserneuerung, 72 erneuerte Weichen und 98,0 km Bettungsreinigung. Dazu nennt die Liste Tunnelbewetterung, Entstaubung, Oberleitungsarbeiten, LST-Arbeiten und Kabeltiefbau.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "text": "LST steht für Leit- und Sicherungstechnik, den Teil der Bahntechnik, der einen sicheren und geordneten Eisenbahnbetrieb ermöglicht.",
+      "quelle": [
+        "wiki-lst"
+      ]
+    }
+  ],
+  "ablauf": [
+    {
+      "titel": "Bettung ausheben und sieben",
+      "text": "Eine Bettungsreinigungsmaschine hebt das Gleis an, räumt den Schotter mit einer Kette aus und trennt ihn auf Sieben vom Abraum. Die RM 800 Super 3S aus dem Maschinenpark arbeitet mit einer in der Räumbreite verstellbaren Aushubkette und drei Siebanlagen.",
+      "quelle": [
+        "wiki-bettungsreinigung",
+        "ref-brplv"
+      ]
+    },
+    {
+      "titel": "Abraum abfahren, Schotter zuführen",
+      "text": "Den Abraum fahren in der Regel Materialförder- und Siloeinheiten ab. Über sie kommt auch neuer Schotter an die Einbaustelle.",
+      "quelle": [
+        "wiki-bettungsreinigung"
+      ]
+    },
+    {
+      "titel": "Gleis und Weichen auswechseln",
+      "text": "Gleisneubau und Gleisauswechslung führt Joseph Hubert nach eigenen Angaben im Fließbandverfahren aus, Weichen werden erneuert oder instand gesetzt.",
+      "quelle": [
+        "ref-leistungen"
+      ]
+    },
+    {
+      "titel": "Stopfen und Schwellen abkehren",
+      "text": "Nach der Bettungsreinigung arbeiten eine Stopfmaschine und eine Schotterplaniermaschine das Gleisbett durch. Auf Strecken, die mit 140 km/h oder mehr befahren werden, kehrt die Planiermaschine zusätzlich die Schwellenoberseiten ab, damit kein Schotter aufgewirbelt wird.",
+      "quelle": [
+        "wiki-bettungsreinigung",
+        "wiki-planieren"
+      ]
+    }
+  ],
+  "hintergrund": [
+    {
+      "text": "Über die Schnellfahrstrecke fahren tagsüber planmäßig rund 110 Fernzüge mit bis zu 280 km/h, nachts Güterzüge. 121 der 327 Kilometer verlaufen in 61 Tunneln.",
+      "quelle": [
+        "wiki-sfs"
+      ]
+    },
+    {
+      "text": "Im Betrieb erwies sich der Unterbau der Strecke als zu hart, der Schotter verschliss schneller als erwartet. 2019 begann eine Generalüberholung mit der Erneuerung von Gleisen, Weichen und Technik, Abschnitt für Abschnitt.",
+      "quelle": [
+        "wiki-sfs"
+      ]
+    },
+    {
+      "text": "Der Abschnitt zwischen Fulda und Würzburg wurde vom 11. Juni bis 10. Dezember 2022 saniert. Der Teil zwischen dem Betriebsbahnhof Rohrbach und Würzburg ging am 17. Oktober 2022 vorab wieder in Betrieb. Die Bauzeit Juni – September 2022 aus der Referenzliste liegt in dieser Sperrung.",
+      "quelle": [
+        "wiki-sfs",
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Was wurde auf der SFS 1733 zwischen Fulda und Würzburg erneuert?",
+      "antwort": "Laut Referenzliste 95,0 km Gleis und 72 Weichen; auf 98,0 km wurde die Bettung gereinigt. Dazu kamen Tunnelbewetterung, Entstaubung, Oberleitungsarbeiten, LST-Arbeiten und Kabeltiefbau.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "frage": "Wie lange dauerte die Sanierung Fulda-Würzburg?",
+      "antwort": "Joseph Hubert nennt als Bauzeit Juni – September 2022. Gesperrt und saniert wurde der Abschnitt nach öffentlichen Angaben vom 11. Juni bis 10. Dezember 2022.",
+      "quelle": [
+        "ref-referenzen",
+        "wiki-sfs"
+      ]
+    }
+  ],
+  "verwandt": [
+    {
+      "route": "/projekte/sfs-1733-hannover-goettingen/",
+      "grund": "Dieselbe Schnellfahrstrecke, Abschnitt im Norden, 2019"
+    },
+    {
+      "route": "/projekte/ge-we-hannover/",
+      "grund": "Ebenfalls 2022, Weichen und Bahnhofsgleise"
+    },
+    {
+      "route": "/projekte/neusorg-kirchenlaibach/",
+      "grund": "Bettungsreinigung mit der RM 800 Super 3S, 2020"
+    }
+  ]
+}

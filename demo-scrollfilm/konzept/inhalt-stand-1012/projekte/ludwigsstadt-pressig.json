@@ -1,0 +1,144 @@
+{
+  "route": "/projekte/ludwigsstadt-pressig/",
+  "strecke": {
+    "name": "Frankenwaldbahn (Hochstadt-Marktzeuln–Probstzella)",
+    "absaetze": [
+      {
+        "text": "Ludwigsstadt und Pressig-Rothenkirchen sind Bahnhöfe der Frankenwaldbahn, der zweigleisigen, elektrifizierten Hauptbahn von Hochstadt-Marktzeuln bei Lichtenfels zur thüringischen Landesgrenze. Dass das Projekt an dieser Strecke lag, ergibt sich aus den Ortsnamen im Projektnamen. Die Mengen der Referenzliste entsprechen nicht dem Abstand der beiden Orte; Abschnitt und Gleise bestätigt Joseph Hubert noch.",
+        "quelle": [
+          "wiki-frankenwaldbahn",
+          "ref-referenzen"
+        ]
+      },
+      {
+        "text": "Pressig-Rothenkirchen liegt bei Streckenkilometer 29,2, Ludwigsstadt bei Kilometer 47,6. Dazwischen liegen der Haltepunkt Förtschendorf und der Bahnhof Steinbach am Wald. Dort erreicht die Strecke auf 594,54 Metern ihren Scheitelpunkt und unterquert den Rennsteig in einem Einschnitt.",
+        "quelle": [
+          "wiki-frankenwaldbahn"
+        ]
+      }
+    ],
+    "halte": [
+      {
+        "name": "Pressig-Rothenkirchen",
+        "km": "29,2",
+        "rolle": "start"
+      },
+      {
+        "name": "Förtschendorf",
+        "km": "35,0",
+        "rolle": "halt"
+      },
+      {
+        "name": "Steinbach am Wald",
+        "km": "41,4",
+        "rolle": "halt",
+        "notiz": "Scheitelpunkt der Strecke"
+      },
+      {
+        "name": "Ludwigsstadt",
+        "km": "47,6",
+        "rolle": "ziel"
+      }
+    ],
+    "quelle": [
+      "wiki-frankenwaldbahn"
+    ]
+  },
+  "auftrag": [
+    {
+      "text": "Die Referenzliste von Joseph Hubert nennt für dieses Projekt 34,5 km Gleiserneuerung und 4 erneuerte Weichen. Dazu stehen dort 24,7 km Bettungsreinigung, 7,8 km Bettungserneuerung und 5,9 km Planumsverbesserung.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "text": "Dazu kamen 4,0 km Entwässerungsarbeiten: Tiefenentwässerung, Sickerschlitze und Halbschalen. Ein verschmutztes Gleisbett lässt das Oberflächenwasser nicht mehr abfließen; der Schotter bleibt dann nicht trocken.",
+      "quelle": [
+        "ref-referenzen",
+        "wiki-bettungsreinigung"
+      ]
+    }
+  ],
+  "ablauf": [
+    {
+      "titel": "Zustand der Bettung",
+      "text": "Als Maß für eine fällige Bettungsreinigung gilt häufig ein Feinkornanteil von 30 Prozent oder mehr im Schotter.",
+      "quelle": [
+        "wiki-bettungsreinigung"
+      ]
+    },
+    {
+      "titel": "Reinigen oder erneuern",
+      "text": "Die Referenzliste trennt 24,7 km Bettungsreinigung von 7,8 km Bettungserneuerung. Bei der Reinigung kommt der gesiebte Schotter zurück ins Gleis, wenn nötig gemischt mit Neuschotter.",
+      "quelle": [
+        "ref-referenzen",
+        "wiki-bettungsreinigung"
+      ]
+    },
+    {
+      "titel": "Planum schützen",
+      "text": "Auf 5,9 km wurde das Planum verbessert. Eine Planumsschutzschicht wird eingebaut, wenn unter dem Erdplanum nicht witterungsbeständiger Fels ansteht oder der Untergrund den Beanspruchungen des Schienenverkehrs nicht standhält.",
+      "quelle": [
+        "ref-referenzen",
+        "wiki-pss"
+      ]
+    },
+    {
+      "titel": "Gleislage herstellen",
+      "text": "Beim Stopfen wird das Gleis geringfügig angehoben; je Auflagepunkt von Schiene und Schwelle tauchen vier oder acht vibrierende Stopfpickel in den Schotter. Seit den 1970er Jahren richten Stopfmaschinen dabei zugleich den Gleisrost.",
+      "quelle": [
+        "wiki-stopfen"
+      ]
+    }
+  ],
+  "hintergrund": [
+    {
+      "text": "Die Frankenwaldbahn ist rund 53 Kilometer lang und hat Neigungen bis 29 Promille. Sie ist Teil der Hauptverbindung von Berlin über Leipzig oder Halle und Nürnberg nach München.",
+      "quelle": [
+        "wiki-frankenwaldbahn"
+      ]
+    },
+    {
+      "text": "Ab Pressig folgt die Strecke dem immer enger und steiler werdenden Tal der Haßlach bis zur Wasserscheide zwischen Rhein und Elbe in Steinbach am Wald. Güterzüge bekommen zwischen Pressig-Rothenkirchen und Probstzella Schiebelokomotiven.",
+      "quelle": [
+        "wiki-frankenwaldbahn"
+      ]
+    },
+    {
+      "text": "Eröffnet wurde der Abschnitt von Stockheim nach Ludwigsstadt am 8. August 1885. Nach der Wiedervereinigung wurde die Strecke wieder durchgehend zweigleisig ausgebaut und für Neigetechnik ertüchtigt.",
+      "quelle": [
+        "wiki-frankenwaldbahn"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Was wurde zwischen Ludwigsstadt und Pressig erneuert?",
+      "antwort": "Laut Referenzliste 34,5 km Gleis und 4 Weichen. Auf 24,7 km wurde die Bettung gereinigt, auf 7,8 km erneuert; dazu kamen 4,0 km Entwässerungsarbeiten. Bauzeit war September – November 2021.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "frage": "Wie viel Planumsverbesserung gab es auf dem Abschnitt?",
+      "antwort": "Die Referenzliste nennt 5,9 km Planumsverbesserung.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "verwandt": [
+    {
+      "route": "/projekte/schwarzwaldbahn-los/",
+      "grund": "Ebenfalls 2021, zweigleisige Gebirgsbahn"
+    },
+    {
+      "route": "/projekte/steinach-oberdachstetten/",
+      "grund": "Gleiche Entwässerungsarbeiten, 2020"
+    },
+    {
+      "route": "/projekte/neukirchen-vilseck/",
+      "grund": "Planumsverbesserung und Entwässerung, 2019"
+    }
+  ]
+}

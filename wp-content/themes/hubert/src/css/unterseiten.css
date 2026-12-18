@@ -1,0 +1,1326 @@
+/* Hubert-Theme: Unterseiten (T-010). Wird zusätzlich zu hubert.css geladen und
+   nutzt dessen Grundwerte, Schriften, Kopfleiste, Knopf und Fußzeile.
+   Aufbau: Film-Kopf in dunkler Dämmerung, darunter die helle Lesefläche.
+   Grundsatz wie auf der Startseite: Ohne JavaScript ist alles sichtbar.
+   Bewegung nur mit transform und opacity, bei „Bewegung reduzieren“ keine.
+   Der Seitenübergang steht in uebergang.css (über hubert.css, gilt auch für die Startseite). */
+
+/* Familien (je Ticket eine Datei): T-011 Unternehmen, Karriere, Stellen, Kontakt, Downloads, 404. */
+@import "./familien/unternehmen.css";
+/* T-012: Familien Leistungen und Projekte (eigene Dateien). */
+@import "./familien/leistungen.css";
+@import "./familien/projekte.css";
+/* Familien-Stile stehen in eigenen Dateien. @import muss vor allen Regeln stehen;
+   die Familien schreiben ihre Auswahl deshalb mit .lese davor. */
+/* T-013: Familie Maschinen (Arbeitszug, Kennwerte, Anzeigetafel) */
+@import "./familien/maschinen.css";
+
+:root {
+  --papier: #faf9f6;
+  --hellgrau: #ededed;
+  --tinte: #242125;
+  --tinte-leise: #625e65;
+  --linie-hell: #b9b3bb;
+  --daemmerung: rgba(12, 16, 26, 0.62);
+  --lese-breite: 84rem;
+  /* Ebenen: Kopfleiste 20 (hubert.css), Verschluss des Seitenübergangs 60. */
+}
+
+.unterseite {
+  background: var(--nacht);
+}
+
+/* ---------- Kopfleiste: Menü-Schalter auf allen Breiten ---------- */
+
+.unterseite .kopf__schalter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 5.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--ecke);
+  color: var(--weiss);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--weich),
+    color 160ms var(--weich);
+}
+
+.unterseite .kopf__schalter:hover {
+  background: var(--weiss);
+  color: var(--nacht);
+}
+
+.kopf__verweis[aria-current]::after {
+  transform: scaleX(1);
+}
+
+html.menue-offen {
+  overflow: hidden;
+}
+
+/* ---------- Vollbild-Bildmenü ---------- */
+
+.bildmenue {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--magenta);
+  color: var(--weiss);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.bildmenue::backdrop {
+  background: var(--magenta);
+}
+
+.bildmenue__innen {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 100%;
+  padding: 0 var(--rand) 1.25rem;
+}
+
+.bildmenue__kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--kopf-hoehe);
+}
+
+.bildmenue__titel {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.bildmenue__zu {
+  min-width: 5.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 2px solid var(--weiss);
+  border-radius: var(--ecke);
+  background: transparent;
+  color: var(--weiss);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--weich),
+    color 160ms var(--weich);
+}
+
+.bildmenue__zu:hover {
+  background: var(--weiss);
+  color: var(--magenta-dunkel);
+}
+
+.bildmenue__nav {
+  align-self: center;
+  padding: 1rem 0;
+}
+
+.bildmenue__eintrag {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.25rem 0;
+}
+
+.bildmenue__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0.12em 0;
+  color: var(--weiss);
+  font-family: var(--schrift-display);
+  font-size: clamp(2.25rem, 9.5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.bildmenue__name {
+  display: inline-block;
+  transition: transform 220ms var(--weich);
+}
+
+.bildmenue__link:hover .bildmenue__name {
+  transform: translateX(0.6rem);
+}
+
+.bildmenue__link[aria-current] .bildmenue__name {
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
+}
+
+.bildmenue__bild {
+  order: -1;
+  flex: none;
+  width: 4.5rem;
+  height: 3.25rem;
+  overflow: hidden;
+  background: var(--magenta-dunkel);
+}
+
+.bildmenue__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bildmenue__klein {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.bildmenue__klein a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--weiss);
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}
+
+.bildmenue__klein a:hover {
+  text-decoration-thickness: 3px;
+}
+
+@media (min-width: 900px) {
+  .bildmenue__nav {
+    width: 50%;
+  }
+
+  .bildmenue__link {
+    font-size: clamp(3rem, 9.5vh, 6rem);
+  }
+
+  /* Je Bereich ein großes Bild rechts; sichtbar ist das des berührten oder fokussierten Namens. */
+  .bildmenue__bild {
+    position: absolute;
+    top: calc(var(--kopf-hoehe) + 1rem);
+    right: var(--rand);
+    bottom: 5rem;
+    width: 42%;
+    height: auto;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms var(--weich);
+  }
+
+  .bildmenue__eintrag:hover .bildmenue__bild,
+  .bildmenue__eintrag:focus-within .bildmenue__bild,
+  .bildmenue__liste:not(:has(.bildmenue__eintrag:hover, .bildmenue__eintrag:focus-within)) .ist-standard .bildmenue__bild {
+    opacity: 1;
+  }
+}
+
+/* ---------- Film-Kopf ---------- */
+
+.filmkopf {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(20rem, 58vh, 36rem);
+  min-height: clamp(20rem, 58svh, 36rem);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--nacht);
+  color: var(--weiss);
+}
+
+.filmkopf__bild {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.filmkopf__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dunkle Dämmerung: eine flache bläuliche Schicht über dem Foto, kein Verlauf. */
+.filmkopf::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--daemmerung);
+}
+
+.filmkopf--ohne-bild {
+  min-height: clamp(13rem, 32vh, 20rem);
+  min-height: clamp(13rem, 32svh, 20rem);
+}
+
+/* Ohne Foto trägt ein Schwellenraster den unteren Rand. */
+.filmkopf--ohne-bild::after {
+  inset: auto 0 0;
+  height: 0.875rem;
+  background: repeating-linear-gradient(90deg, var(--magenta) 0 0.5rem, transparent 0.5rem 2rem);
+}
+
+.filmkopf__marke {
+  position: absolute;
+  top: 1rem;
+  right: var(--rand);
+}
+
+.filmkopf__innen {
+  width: 100%;
+  max-width: calc(var(--lese-breite) + 2 * var(--rand));
+  margin: 0 auto;
+  padding: 4.5rem var(--rand) clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.krumen ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-leise);
+  font-size: 0.9375rem;
+}
+
+.krumen li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+}
+
+.krumen li + li::before {
+  content: "/";
+  margin-right: 0.5rem;
+  color: var(--text-leise);
+}
+
+.krumen a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  color: var(--weiss);
+  text-underline-offset: 0.25em;
+}
+
+.krumen a:hover {
+  text-decoration-color: var(--magenta);
+  text-decoration-thickness: 3px;
+}
+
+.filmkopf__titel {
+  max-width: 18ch;
+  margin-top: 0.75rem;
+  font-family: var(--schrift-display);
+  font-size: clamp(2.25rem, 6.4vw, 5.75rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  /* anywhere statt break-word: nur so darf die Wischfläche (inline-block) schmaler als das längste Wort werden. */
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.filmkopf__titel--lang {
+  max-width: 26ch;
+  font-size: clamp(2rem, 4.4vw, 4rem);
+}
+
+/* ---------- Magenta-Wischfläche ---------- */
+
+.wisch {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  vertical-align: top;
+}
+
+.wisch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--magenta);
+  transform: translateX(-101%);
+  pointer-events: none;
+}
+
+@keyframes wisch-flaeche {
+  0% {
+    transform: translateX(-101%);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0);
+  }
+
+  50% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  100% {
+    transform: translateX(101%);
+  }
+}
+
+@keyframes wisch-text {
+  0% {
+    opacity: 0;
+  }
+
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes einblenden {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes maske-auf {
+  from {
+    transform: translateY(101%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes maske-bild {
+  from {
+    transform: translateY(-101%) scale(1.12);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- Lesefläche ---------- */
+
+.lese {
+  background: var(--weiss);
+  color: var(--tinte);
+  color-scheme: light;
+}
+
+/* Fokus auf Hell: Magenta-Ring. Auf Dunkel und Magenta gilt der weiße Ring aus hubert.css. */
+.lese :focus-visible {
+  outline-color: var(--magenta);
+  box-shadow: 0 0 0 6px var(--weiss);
+}
+
+.abschnitt--dunkel :focus-visible,
+.abschluss :focus-visible {
+  outline-color: var(--weiss);
+  box-shadow: 0 0 0 8px var(--nacht);
+}
+
+.abschnitt {
+  position: relative;
+  padding: clamp(3rem, 7vw, 6rem) var(--rand);
+}
+
+.abschnitt--papier {
+  background: var(--papier);
+}
+
+.abschnitt--dunkel {
+  overflow: clip;
+  background: var(--anthrazit);
+  color: var(--text);
+  color-scheme: dark;
+}
+
+.abschnitt__innen {
+  display: grid;
+  gap: 1.5rem 3rem;
+  max-width: var(--lese-breite);
+  margin: 0 auto;
+}
+
+.abschnitt__titel {
+  font-family: var(--schrift-display);
+  font-size: clamp(1.875rem, 3.2vw, 2.875rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance;
+  /* anywhere statt break-word: nur so darf die Wischfläche (inline-block) schmaler als das längste Wort werden. */
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+/* Fachwörter wie „Hochleistungsbettungsreinigungsmaschine“ trennen statt überlaufen. */
+.abschnitt__inhalt,
+.rechtstext,
+.einstieg,
+.offen {
+  min-width: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+@media (min-width: 1000px) {
+  .abschnitt__innen {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+
+  .abschnitt__titel {
+    position: sticky;
+    top: calc(var(--kopf-hoehe) + 2rem);
+    align-self: start;
+  }
+
+  .abschnitt--einstieg .abschnitt__innen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.abschnitt--einstieg {
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.einstieg {
+  max-width: 38em;
+  font-family: var(--schrift-akzent);
+  font-size: clamp(1.375rem, 2.3vw, 1.9375rem);
+  font-style: italic;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+.fakten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.25rem 2.5rem;
+  margin: 2rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 3px solid var(--magenta);
+}
+
+.fakten dt {
+  color: var(--tinte-leise);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.fakten dd {
+  margin: 0.15rem 0 0;
+  font-family: var(--schrift-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.fakten dd .datei {
+  font-family: var(--schrift-text);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+/* Fließtext aus dem Bestand */
+
+.abschnitt__inhalt > * + *,
+.rechtstext > * + * {
+  margin-top: 1.1rem;
+}
+
+.abschnitt__inhalt p,
+.abschnitt__inhalt li,
+.rechtstext p,
+.rechtstext li {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+.abschnitt__inhalt h3,
+.rechtstext h3 {
+  margin-top: 2rem;
+  font-family: var(--schrift-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* Listen im Fließtext (ohne eigene Klasse). T-020: Die Lesefläche gibt einem Block beim Einblenden
+   eine Zustandsklasse (ist-da, ist-sofort) und nimmt sie beim Abbau wieder weg (class=""). Auch dann
+   bleibt es eine Liste im Fließtext; :not([class]) allein nahm ihr sonst das Aufzählungszeichen.
+   :is(…) wiegt so viel wie :not([class]), das Gewicht der Regeln bleibt gleich. */
+.abschnitt__inhalt ul:is(:not([class]), [class=""], [class^="ist-"]),
+.rechtstext ul {
+  padding-left: 1.25rem;
+  list-style: square;
+}
+
+/* Nummerierte Listen: Außenabstand wie bei ul auf null (Gewicht eines Elements, damit der Abstand
+   zwischen den Blöcken des Fließtexts weiter gilt). */
+:where(.abschnitt__inhalt) ol:where(:not([class]), [class=""], [class^="ist-"]) {
+  margin: 0;
+}
+
+.abschnitt__inhalt ol:is(:not([class]), [class=""], [class^="ist-"]) {
+  padding-left: 1.5rem;
+  list-style: decimal;
+}
+
+.abschnitt__inhalt :is(ul, ol):is(:not([class]), [class=""], [class^="ist-"]) li + li,
+.rechtstext li + li {
+  margin-top: 0.4rem;
+}
+
+.abschnitt__inhalt :is(ul, ol):is(:not([class]), [class=""], [class^="ist-"]) li::marker,
+.rechtstext li::marker {
+  color: var(--magenta);
+}
+
+.lese p a:not([class]),
+.lese li:not([class]) a:not([class]),
+.lese dd a:not([class]),
+.lese address a:not([class]),
+.weiter,
+.datei,
+.dateien__seite {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--magenta);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+  overflow-wrap: anywhere;
+}
+
+.lese p a:not([class]):hover,
+.lese li:not([class]) a:not([class]):hover,
+.lese dd a:not([class]):hover,
+.lese address a:not([class]):hover,
+.weiter:hover,
+.datei:hover,
+.dateien__seite:hover {
+  color: var(--magenta-dunkel);
+  text-decoration-thickness: 3px;
+}
+
+.abschnitt--dunkel p a:not([class]):hover,
+.abschnitt--dunkel li:not([class]) a:not([class]):hover,
+.abschnitt--dunkel address a:not([class]):hover,
+.abschnitt--dunkel .datei:hover,
+.abschnitt--dunkel .weiter:hover,
+.abschnitt--dunkel .dateien__seite:hover,
+.lese .abschluss .abschluss__zeilen li a:not(.knopf):hover {
+  color: var(--weiss);
+  text-decoration-thickness: 4px;
+}
+
+.weiter,
+.datei,
+.dateien__seite {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.weiter::after {
+  content: "\2192";
+  margin-left: 0.5rem;
+  transition: transform 180ms var(--weich);
+}
+
+.weiter:hover::after {
+  transform: translateX(0.3rem);
+}
+
+.aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.75rem;
+}
+
+.hinweis {
+  color: var(--tinte-leise);
+  font-size: 0.9375rem;
+}
+
+/* Sichtbare Marke für alles, was Hubert noch liefern muss. */
+.folgt {
+  display: inline-block;
+  padding: 0.35rem 0.65rem;
+  border: 1px dashed currentColor;
+  border-radius: var(--ecke);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.platzhalter {
+  display: grid;
+  place-items: center;
+  min-height: 14rem;
+  padding: 1.5rem;
+  border: 1px dashed var(--tinte-leise);
+  background: var(--papier);
+  text-align: center;
+}
+
+.platzhalter strong {
+  display: block;
+  font-family: var(--schrift-display);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+/* Bilder: scharf und rechteckig */
+
+.bild {
+  margin-right: 0;
+  margin-bottom: 0;
+  margin-left: 0;
+  overflow: hidden;
+  background: var(--hellgrau);
+}
+
+.bild__maske {
+  display: block;
+  overflow: hidden;
+}
+
+.bild img {
+  width: 100%;
+  height: auto;
+}
+
+.bilder > .bild {
+  margin-top: 0;
+}
+
+.bilder {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 1rem;
+}
+
+/* Tabellen (technische Daten, Mengen) */
+
+.daten {
+  width: 100%;
+  /* Feste Spalten: lange Bezeichnungen brechen um, statt die Seite breiter zu machen. */
+  table-layout: fixed;
+  border-collapse: collapse;
+  hyphens: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.daten + .daten {
+  margin-top: 2.5rem;
+}
+
+.daten caption {
+  padding-bottom: 0.6rem;
+  font-family: var(--schrift-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.daten th,
+.daten td {
+  padding: 0.65rem 0.875rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.daten tbody th {
+  width: 46%;
+  font-weight: 400;
+}
+
+.daten td {
+  font-weight: 600;
+}
+
+.daten tbody th[scope="colgroup"] {
+  width: auto;
+  padding-top: 1.1rem;
+  font-weight: 600;
+}
+
+.daten thead th {
+  border-bottom: 2px solid var(--magenta);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.daten tbody tr:nth-child(odd) {
+  background: var(--papier);
+}
+
+.abschnitt--papier .daten tbody tr:nth-child(odd) {
+  background: var(--weiss);
+}
+
+.abschnitt--dunkel .daten tbody tr:nth-child(odd) {
+  background: var(--anthrazit-hell);
+}
+
+.abschnitt--dunkel .daten tbody th {
+  color: var(--text-leise);
+}
+
+.daten--hell tbody th {
+  width: auto;
+  font-weight: 600;
+}
+
+.daten--hell td {
+  font-weight: 400;
+}
+
+@media (max-width: 699px) {
+  .daten--hell th:nth-child(3),
+  .daten--hell td:nth-child(3) {
+    display: none;
+  }
+}
+
+.punkte {
+  margin-top: 1.5rem;
+  padding-left: 1.25rem;
+  list-style: square;
+}
+
+.punkte li::marker {
+  color: var(--magenta);
+}
+
+/* Verweislisten */
+
+.verweise {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 0 2rem;
+}
+
+.verweise__link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.25rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--linie-hell);
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 160ms var(--weich);
+}
+
+.abschnitt--dunkel .verweise__link {
+  border-bottom-color: var(--linie);
+}
+
+.verweise__name {
+  transition: transform 180ms var(--weich);
+}
+
+.verweise__art {
+  flex: none;
+  color: var(--tinte-leise);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.abschnitt--dunkel .verweise__art {
+  color: var(--text-leise);
+}
+
+.verweise__link:hover {
+  border-bottom-color: var(--magenta);
+}
+
+.verweise__link:hover .verweise__name {
+  transform: translateX(0.375rem);
+}
+
+/* Standorte */
+
+.standorte {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 2rem;
+}
+
+.standort > * + * {
+  margin-top: 0.6rem;
+}
+
+.abschnitt__inhalt .standort__name {
+  margin-top: 1rem;
+}
+
+.standort .bild + .standort__name {
+  margin-top: 1rem;
+}
+
+.standort__kontakt a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  width: fit-content;
+}
+
+/* Häufige Fragen */
+
+.fragen {
+  margin: 0;
+}
+
+.fragen__eintrag + .fragen__eintrag {
+  margin-top: 1.5rem;
+}
+
+.fragen dt {
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.fragen dd {
+  margin: 0.5rem 0 0;
+}
+
+/* Downloads */
+
+.dateien {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dateien li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+  max-width: none;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--linie-hell);
+}
+
+.dateien__seite {
+  font-weight: 400;
+}
+
+/* Kontaktformular */
+
+.formular {
+  max-width: 44rem;
+}
+
+.formular__felder {
+  display: grid;
+  gap: 1.25rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .formular__felder {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .formular__feld--breit {
+    grid-column: 1 / -1;
+  }
+}
+
+.formular label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.formular__optional {
+  color: var(--tinte-leise);
+  font-weight: 400;
+}
+
+.formular input,
+.formular textarea {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.85rem;
+  border: 2px solid var(--tinte);
+  border-radius: var(--ecke);
+  background: var(--weiss);
+  color: var(--tinte);
+  font: inherit;
+}
+
+.formular textarea {
+  resize: vertical;
+}
+
+.formular input:hover,
+.formular textarea:hover {
+  border-color: var(--magenta-dunkel);
+}
+
+.formular__hinweis,
+.formular__status {
+  margin-top: 1.25rem;
+  color: var(--tinte-leise);
+  font-size: 0.9375rem;
+}
+
+.formular .knopf {
+  margin-top: 1.25rem;
+  cursor: pointer;
+}
+
+.knopf:disabled {
+  border-color: var(--linie-hell);
+  background: var(--hellgrau);
+  color: var(--tinte-leise);
+  cursor: not-allowed;
+}
+
+.formular__status--neu {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--magenta);
+  background: var(--weiss);
+  color: var(--tinte);
+  font-weight: 600;
+}
+
+/* Abschluss: Magenta trägt die ganze Fläche */
+
+.abschluss {
+  padding: clamp(3rem, 7vw, 6rem) var(--rand);
+  background: var(--magenta);
+  color: var(--weiss);
+}
+
+.abschluss__innen {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  max-width: var(--lese-breite);
+  margin: 0 auto;
+}
+
+.abschluss__titel {
+  font-family: var(--schrift-display);
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-weight: 700;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.abschluss__zeilen {
+  display: grid;
+  gap: 0 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.1875rem;
+}
+
+.abschluss__zeilen li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+}
+
+.abschluss__zeilen a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--weiss);
+  font-weight: 600;
+  text-underline-offset: 0.22em;
+}
+
+@media (min-width: 800px) {
+  .abschluss__zeilen {
+    grid-template-columns: repeat(2, auto);
+  }
+}
+
+.knopf--hell {
+  border-color: var(--weiss);
+  background: var(--weiss);
+  color: var(--nacht);
+}
+
+.knopf--hell:hover {
+  border-color: var(--nacht);
+  background: var(--nacht);
+  color: var(--weiss);
+}
+
+/* Vorschau-Hinweis „Noch offen“ */
+
+.offen {
+  padding: 2rem var(--rand);
+  border-top: 3px dashed var(--tinte-leise);
+  background: var(--hellgrau);
+  font-size: 0.9375rem;
+}
+
+.offen__innen {
+  max-width: var(--lese-breite);
+  margin: 0 auto;
+}
+
+.offen__innen > * + * {
+  margin-top: 0.6rem;
+}
+
+.offen__titel {
+  font-family: var(--schrift-display);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+.offen ul {
+  padding-left: 1.25rem;
+  list-style: square;
+}
+
+/* Rechtsseiten: nur gute Lesbarkeit */
+
+.abschnitt--recht {
+  padding-top: clamp(2rem, 5vw, 4rem);
+}
+
+.rechtstext {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.rechtstext h2 {
+  margin-top: 2.25rem;
+  font-family: var(--schrift-display);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.rechtstext a {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Fußzeile der Unterseiten ---------- */
+
+.fuss--unterseite {
+  grid-template-rows: auto auto;
+  min-height: 0;
+  padding-top: 1rem;
+}
+
+.fuss--unterseite .fuss__kopf {
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 2.5rem 0 2rem;
+  text-align: left;
+}
+
+.fuss--unterseite .fuss__kopf .logo-platte {
+  padding: 0.4rem;
+}
+
+.fuss--unterseite .fuss__kopf .logo-platte img {
+  width: 4.5rem;
+}
+
+.fuss__kurz {
+  max-width: 62ch;
+  color: var(--text-leise);
+  font-size: 0.9375rem;
+}
+
+.vorschau-hinweis {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--linie);
+}
+
+@keyframes menue-auf {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- Bewegung (nur ohne „Bewegung reduzieren“) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .bildmenue[open] {
+    animation: menue-auf 300ms var(--weich) both;
+  }
+
+  /* Überschrift im Film-Kopf: läuft einmal beim Laden, ohne JavaScript. */
+  body:not(.bewegung--keine) .wisch--kopf::after {
+    animation: wisch-flaeche 760ms 80ms both;
+  }
+
+  body:not(.bewegung--keine) .wisch--kopf .wisch__text {
+    display: inline-block;
+    animation: wisch-text 760ms step-end 80ms both;
+  }
+
+  /* Ausgangszustand der Scroll-Bausteine: gilt erst, wenn lesen.js bereit ist. */
+  .lesen-bereit [data-wisch]:not(.ist-da) .wisch__text {
+    opacity: 0;
+  }
+
+  .lesen-bereit [data-einblendung]:not(.ist-da),
+  .lesen-bereit [data-staffel]:not(.ist-da) > * {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+
+  .lesen-bereit [data-maske]:not(.ist-da) .bild__maske {
+    transform: translateY(101%);
+  }
+
+  .lesen-bereit [data-maske]:not(.ist-da) .bild__maske img {
+    transform: translateY(-101%);
+  }
+
+  /* In gestaffelten Listen kommt das Bild mit seinem Eintrag. */
+  .lesen-bereit [data-staffel] [data-maske] .bild__maske,
+  .lesen-bereit [data-staffel] [data-maske] .bild__maske img,
+  .bewegung--ruhig .lesen-bereit [data-maske] .bild__maske,
+  .bewegung--ruhig .lesen-bereit [data-maske] .bild__maske img,
+  .bewegung--ruhig .lesen-bereit [data-staffel] > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Eintritt */
+  [data-wisch].ist-da:not(.ist-sofort)::after {
+    animation: wisch-flaeche 640ms both;
+  }
+
+  [data-wisch].ist-da:not(.ist-sofort) .wisch__text {
+    display: inline-block;
+    animation: wisch-text 640ms step-end both;
+  }
+
+  [data-einblendung].ist-da:not(.ist-sofort) {
+    animation: einblenden 520ms var(--weich) 120ms both;
+  }
+
+  [data-staffel].ist-da:not(.ist-sofort) > * {
+    animation: einblenden 480ms var(--weich) both;
+    animation-delay: calc(var(--i, 0) * 55ms);
+  }
+
+  [data-maske].ist-da:not(.ist-sofort) .bild__maske {
+    animation: maske-auf 800ms var(--weich) both;
+  }
+
+  [data-maske].ist-da:not(.ist-sofort) .bild__maske img {
+    animation: maske-bild 800ms var(--weich) both;
+  }
+
+  /* Hell/Dunkel-Wechsel: Der helle Vorhang fährt nach unten weg, der dunkle
+     Abschnitt zieht von oben auf (Antrieb in lesen.js, nur transform). */
+  .abschnitt.lesen-bereit .abschnitt__vorhang {
+    display: block;
+  }
+}
+
+.abschnitt__vorhang {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-top: 6px solid var(--magenta);
+  background: var(--weiss);
+  pointer-events: none;
+}
+
+.abschnitt__vorhang--papier {
+  background: var(--papier);
+}
+
+.abschnitt__vorhang--dunkel {
+  background: var(--anthrazit);
+}
+
+/* Scheitert ein Abschnitt, bleibt sein Inhalt sichtbar. */
+[data-hubert-fehler] .wisch__text,
+[data-hubert-fehler] [data-einblendung],
+[data-hubert-fehler] [data-staffel] > *,
+[data-hubert-fehler] .bild__maske,
+[data-hubert-fehler] .bild__maske img {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media print {
+  .kopf,
+  .bildmenue,
+  .verschluss,
+  .abschnitt__vorhang,
+  .wisch::after,
+  .offen,
+  .vorschau-hinweis {
+    display: none !important;
+  }
+
+  body {
+    padding-top: 0;
+  }
+
+  /* Papier kennt kein Scrollen: Was auf dem Bildschirm noch auf seinen Auftritt
+     wartet (Einblenden, Staffel, Bildmaske, Wischfläche), steht im Druck einfach da. */
+  .wisch__text,
+  [data-einblendung],
+  [data-staffel] > *,
+  .bild__maske,
+  .bild__maske img {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "hinweis": "Quellenverzeichnis der Familie Unternehmen (T-019). Jeder Absatz der Inhaltsdateien nennt mindestens einen dieser Schlüssel oder ist als „Text folgt“ markiert. art: referenz = jhubert.de oder ein Dokument von Joseph Hubert, gesetz = amtlicher Normtext, regelwerk = Unfallverhütungsvorschrift oder Vertragsordnung, verband = öffentliche Fachstelle, hersteller = Herstellerunterlage, norm = Titel einer Norm.",
+  "abruf": "2026-11-28",
+  "quellen": {
+    "ref-unternehmen": {
+      "art": "referenz",
+      "titel": "jhubert.de: Unternehmen",
+      "url": "https://jhubert.de/unternehmen/"
+    },
+    "ref-karriere": {
+      "art": "referenz",
+      "titel": "jhubert.de: Karriere",
+      "url": "https://jhubert.de/karriere/"
+    },
+    "ref-kontakt": {
+      "art": "referenz",
+      "titel": "jhubert.de: Kontakt",
+      "url": "https://jhubert.de/kontakt/"
+    },
+    "ref-downloads": {
+      "art": "referenz",
+      "titel": "jhubert.de: Downloads",
+      "url": "https://jhubert.de/downloads/"
+    },
+    "ref-impressum": {
+      "art": "referenz",
+      "titel": "jhubert.de: Impressum",
+      "url": "https://jhubert.de/impressum/"
+    },
+    "ref-csr": {
+      "art": "referenz",
+      "titel": "jhubert.de: Verhaltenskodex für Geschäftspartner",
+      "url": "https://jhubert.de/corporatesocialresponsibility/"
+    },
+    "ref-bewerberdaten": {
+      "art": "referenz",
+      "titel": "jhubert.de: Bewerberdaten",
+      "url": "https://jhubert.de/bewerberdaten/"
+    },
+    "ref-azubi-mechatroniker": {
+      "art": "referenz",
+      "titel": "jhubert.de: Azubis Mechatroniker",
+      "url": "https://jhubert.de/azubi-mechatroniker/"
+    },
+    "ref-bauleiter": {
+      "art": "referenz",
+      "titel": "jhubert.de: Bauleiter",
+      "url": "https://jhubert.de/bauleiter-2/"
+    },
+    "ref-berufskraftfahrer": {
+      "art": "referenz",
+      "titel": "jhubert.de: LKW-Fahrer",
+      "url": "https://jhubert.de/berufskraftfahrer/"
+    },
+    "ref-gleisbauer": {
+      "art": "referenz",
+      "titel": "jhubert.de: Gleisbauer oder Gleisbauhelfer",
+      "url": "https://jhubert.de/gleisbauer-helfer/"
+    },
+    "ref-gleisbaumaschinist": {
+      "art": "referenz",
+      "titel": "jhubert.de: Gleisbaumaschinist",
+      "url": "https://jhubert.de/gleisbaumaschinist/"
+    },
+    "ref-servicetechniker": {
+      "art": "referenz",
+      "titel": "jhubert.de: Instandhaltungs-/ Servicetechniker",
+      "url": "https://jhubert.de/instandhaltungs-servicetechniker/"
+    },
+    "ref-oberbauschweisser": {
+      "art": "referenz",
+      "titel": "jhubert.de: Oberbauschweißer",
+      "url": "https://jhubert.de/oberbauschweisser-2/"
+    },
+    "ref-sap": {
+      "art": "referenz",
+      "titel": "jhubert.de: Schweißaufsichtsperson SAP",
+      "url": "https://jhubert.de/schweissaufsichtsperson/"
+    },
+    "ref-triebfahrzeugfuehrer": {
+      "art": "referenz",
+      "titel": "jhubert.de: Triebfahrzeugführer",
+      "url": "https://jhubert.de/triebfahrzeugfuehrer/"
+    },
+    "ref-bewerbungsportal": {
+      "art": "referenz",
+      "titel": "Bewerbungsportal von Joseph Hubert (Ziel aller „Jetzt bewerben“-Knöpfe auf jhubert.de)",
+      "url": "https://joseph-hubert.onepage.me/jh-jonchancen"
+    },
+    "imagebroschuere": {
+      "art": "referenz",
+      "titel": "Joseph Hubert: Imagebroschüre (PDF, Download auf jhubert.de)",
+      "url": "https://jhubert.de/wp-content/uploads/2022/07/Ansicht_JHubert_Image_231014.pdf"
+    },
+    "maschinenbroschuere": {
+      "art": "referenz",
+      "titel": "Joseph Hubert: Maschinenpark (PDF, Download auf jhubert.de)",
+      "url": "https://jhubert.de/wp-content/uploads/2022/07/Maschinenpark_jhubert_ANSICHT2.pdf"
+    },
+    "tiefbau": {
+      "art": "gesetz",
+      "titel": "Tiefbauberufeausbildungsverordnung (TiefbauBAusbV) vom 3. Juni 2024, in Kraft seit 1. August 2026: §§ 1, 2, 10, 11, 100",
+      "url": "https://www.gesetze-im-internet.de/tiefbaubausbv/"
+    },
+    "bibb-gleisbauer": {
+      "art": "verband",
+      "titel": "Bundesinstitut für Berufsbildung: Berufeprofil Gleisbauer/Gleisbauerin",
+      "url": "https://www.bibb.de/dienst/berufesuche/de/index_berufesuche.php/profile/apprenticeship/47lpo"
+    },
+    "mechatroniker": {
+      "art": "gesetz",
+      "titel": "Verordnung über die Berufsausbildung zum Mechatroniker und zur Mechatronikerin: §§ 1 bis 7",
+      "url": "https://www.gesetze-im-internet.de/mechatronikerausbv/"
+    },
+    "indmecha": {
+      "art": "gesetz",
+      "titel": "Verordnung über die Prüfung zum anerkannten Abschluss Geprüfter Industriemeister/Geprüfte Industriemeisterin, Fachrichtung Mechatronik",
+      "url": "https://www.gesetze-im-internet.de/indmechaausbv/"
+    },
+    "baugeraet": {
+      "art": "gesetz",
+      "titel": "Verordnung über die Berufsausbildung zum Baugeräteführer/zur Baugeräteführerin: §§ 2, 3",
+      "url": "https://www.gesetze-im-internet.de/bauger_tefausbv_1997/"
+    },
+    "polier": {
+      "art": "gesetz",
+      "titel": "Verordnung über die Prüfung zum anerkannten Fortbildungsabschluss Geprüfter Polier und Geprüfte Polierin: §§ 1 bis 3",
+      "url": "https://www.gesetze-im-internet.de/polierprv_2012/"
+    },
+    "tfv": {
+      "art": "gesetz",
+      "titel": "Triebfahrzeugführerscheinverordnung (TfV): §§ 3, 5, 7, 11 und Anlage 11",
+      "url": "https://www.gesetze-im-internet.de/tfv/"
+    },
+    "ebo32": {
+      "art": "gesetz",
+      "titel": "Eisenbahn-Bau- und Betriebsordnung (EBO) § 32: Abnahme und Untersuchung der Fahrzeuge",
+      "url": "https://www.gesetze-im-internet.de/ebo/__32.html"
+    },
+    "ebo47": {
+      "art": "gesetz",
+      "titel": "Eisenbahn-Bau- und Betriebsordnung (EBO) § 47: Betriebsbeamte",
+      "url": "https://www.gesetze-im-internet.de/ebo/__47.html"
+    },
+    "ebo48": {
+      "art": "gesetz",
+      "titel": "Eisenbahn-Bau- und Betriebsordnung (EBO) § 48: Anforderungen an Betriebsbeamte",
+      "url": "https://www.gesetze-im-internet.de/ebo/__48.html"
+    },
+    "arbzg3": {
+      "art": "gesetz",
+      "titel": "Arbeitszeitgesetz (ArbZG) § 3: Arbeitszeit der Arbeitnehmer",
+      "url": "https://www.gesetze-im-internet.de/arbzg/__3.html"
+    },
+    "arbzg5": {
+      "art": "gesetz",
+      "titel": "Arbeitszeitgesetz (ArbZG) § 5: Ruhezeit",
+      "url": "https://www.gesetze-im-internet.de/arbzg/__5.html"
+    },
+    "bkrfqg": {
+      "art": "gesetz",
+      "titel": "Berufskraftfahrerqualifikationsgesetz (BKrFQG): §§ 2, 5, 7",
+      "url": "https://www.gesetze-im-internet.de/bkrfqg_2020/"
+    },
+    "bkrfqv4": {
+      "art": "gesetz",
+      "titel": "Berufskraftfahrerqualifikationsverordnung (BKrFQV) § 4: Weiterbildung",
+      "url": "https://www.gesetze-im-internet.de/bkrfqv_2020/__4.html"
+    },
+    "kraftf": {
+      "art": "gesetz",
+      "titel": "Verordnung über die Berufsausbildung zum Berufskraftfahrer/zur Berufskraftfahrerin: § 2",
+      "url": "https://www.gesetze-im-internet.de/kraftfausbv_2001/"
+    },
+    "fev6": {
+      "art": "gesetz",
+      "titel": "Fahrerlaubnis-Verordnung (FeV) § 6: Einteilung der Fahrerlaubnisklassen",
+      "url": "https://www.gesetze-im-internet.de/fev_2010/__6.html"
+    },
+    "stvo22": {
+      "art": "gesetz",
+      "titel": "Straßenverkehrs-Ordnung (StVO) § 22: Ladung",
+      "url": "https://www.gesetze-im-internet.de/stvo_2013/__22.html"
+    },
+    "eu561": {
+      "art": "gesetz",
+      "titel": "Verordnung (EG) Nr. 561/2006 (Lenk- und Ruhezeiten), konsolidierte Fassung: Artikel 6 und 7",
+      "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:02006R0561-20240522"
+    },
+    "dguv78": {
+      "art": "regelwerk",
+      "titel": "DGUV Vorschrift 78: Unfallverhütungsvorschrift „Arbeiten im Bereich von Gleisen“, Fassung Januar 2025: §§ 4, 5, 7, 8",
+      "url": "https://publikationen.dguv.de/widgets/pdf/download/article/1529"
+    },
+    "vobb4": {
+      "art": "regelwerk",
+      "titel": "VOB/B § 4: Ausführung",
+      "url": "https://dejure.org/gesetze/VOB-B/4.html"
+    },
+    "vobb14": {
+      "art": "regelwerk",
+      "titel": "VOB/B § 14: Abrechnung",
+      "url": "https://dejure.org/gesetze/VOB-B/14.html"
+    },
+    "thermit": {
+      "art": "hersteller",
+      "titel": "Goldschmidt: Broschüre „Original Thermit“ (Prozessschritte der Thermit-Schweißung, Zahlen und Fakten)",
+      "url": "https://www.goldschmidt.com/fileadmin/user_upload/company/general_brochures/original-thermit-brochure-de.pdf"
+    },
+    "din14731": {
+      "art": "norm",
+      "titel": "DIN EN ISO 14731:2019-07: Schweißaufsicht, Aufgaben und Verantwortung (Titel und Ausgabe laut DIN Media)",
+      "url": "https://www.dinmedia.de/de/norm/din-en-iso-14731/298908765"
+    },
+    "ref-baustellenlogistik": {
+      "art": "referenz",
+      "titel": "jhubert.de: Baustellenlogistik (Maschinenpark)",
+      "url": "https://jhubert.de/baustellenlogistik-2/",
+      "abruf": "2026-10-06"
+    },
+    "maschinen-datenblaetter": {
+      "art": "referenz",
+      "titel": "Joseph Hubert: Datenblätter der Maschinen (PDF, Stand docs/content/source-pdfs.json)",
+      "url": "https://jhubert.de/maschinenpark/",
+      "abruf": "2026-10-06"
+    }
+  }
+}

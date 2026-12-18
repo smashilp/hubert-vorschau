@@ -1,0 +1,112 @@
+{
+  "route": "/downloads/",
+  "abschnitte": [
+    {
+      "id": "ueberblick",
+      "titel": "Was Sie hier finden",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Joseph Hubert stellt zwei Broschüren und die Datenblätter seiner Maschinen als PDF zum Herunterladen bereit: die Imagebroschüre über das Unternehmen, die Maschinenpark-Broschüre mit allen Gruppen und je Maschine ein Datenblatt mit den technischen Daten. Diese Seite sammelt alle Dateien an einem Ort, mit Dateityp und Größe. Die Angaben der Datenblätter stehen zusätzlich als Text auf den Seiten im [[/maschinenpark/|Maschinenpark]].",
+          "quelle": [
+            "ref-downloads",
+            "maschinen-datenblaetter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "broschueren-inhalt",
+      "titel": "Was in den Broschüren steht",
+      "bloecke": [
+        {
+          "art": "karten",
+          "karten": [
+            {
+              "titel": "Imagebroschüre",
+              "text": "Die Broschüre stellt das Unternehmen vor: die Philosophie „Tradition – Kompetenz – Qualität“, die Geschichte seit 1905, das Leistungsspektrum in Gleisbau, Gleistiefbau und Schweißtechnik, den Maschinenpark und die Kontaktdaten von Hauptsitz und Niederlassung. Mehr dazu unter [[/unternehmen/|Unternehmen]] und [[/leistungen/|Leistungen]].",
+              "quelle": [
+                "imagebroschuere"
+              ]
+            },
+            {
+              "titel": "Maschinenpark",
+              "text": "Die Broschüre führt die Maschinen nach Gruppen auf: Stopf- und Messtechnik, Reinigungs- und Planumsverbesserungstechnik, Kran- und Umbautechnik und Baustellenlogistik. Zu jeder Maschine stehen Besonderheiten und technische Daten. Dieselben Angaben stehen als Text auf den Seiten im [[/maschinenpark/|Maschinenpark]].",
+              "quelle": [
+                "maschinenbroschuere"
+              ]
+            }
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Die Imagebroschüre nennt für den Gleisbau unter anderem die maschinelle Bettungsreinigung und Planumsverbesserung im Fließbandverfahren, Gleisneubau und Gleisauswechslung, Weichenerneuerung, Arbeiten für kommunale Verkehrsbetriebe mit U-Bahn, S-Bahn und Straßenbahn, die Sanierung von Bahnübergängen und die Planung von Gleisanlagen und Gleisanschlüssen.",
+          "quelle": [
+            "imagebroschuere"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Die Maschinenpark-Broschüre beginnt mit dem Satz, das Unternehmen sei stets bestrebt, den modernsten Stand der Technik anzuwenden, und verfüge über die komplette Bandbreite an Gleisbaumaschinentechnik.",
+          "quelle": [
+            "maschinenbroschuere"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lesehilfe",
+      "titel": "So ist ein Datenblatt aufgebaut",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Die Datenblätter folgen einem festen Aufbau. Am Beispiel der Bettungsreinigungsmaschine [[/maschinen/rm-800-super-3s/|RM 800 Super-3S]]:",
+          "quelle": [
+            "maschinenbroschuere"
+          ]
+        },
+        {
+          "art": "liste",
+          "punkte": [
+            "Besonderheiten: Aufbau und Ausstattung der Maschine in Stichpunkten",
+            "Technische Daten: Motor, Leistung, Gesamtgewicht, Länge über Puffer, Streckenklasse, Geschwindigkeiten, Achsen und Mindestradius",
+            "Allgemeine Daten: Hersteller, Baujahr und VDM-Nummer",
+            "Daten für den Einsatz: zum Beispiel Räumbreite, Räumkapazität, zulässige Überhöhung und Aufstelllänge"
+          ],
+          "quelle": [
+            "maschinenbroschuere"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Wer eine Maschine für ein Bauvorhaben einplant, findet die Einsatzdaten also im letzten Block. Fragen zu einer Maschine beantwortet Joseph Hubert über den [[/kontakt/|Kontakt]].",
+          "quelle": [
+            "maschinenbroschuere",
+            "ref-kontakt"
+          ]
+        },
+        {
+          "art": "folgt",
+          "text": "Aktuelle Fassungen der PDFs und barrierearme Ausgaben"
+        }
+      ]
+    }
+  ],
+  "antworten": [
+    {
+      "frage": "Wo finde ich die technischen Daten der Hubert-Maschinen als PDF?",
+      "text": "Auf dieser Seite: in der Maschinenpark-Broschüre und in den Datenblättern der einzelnen Maschinen, geordnet nach Maschinengruppe.",
+      "quelle": [
+        "ref-downloads",
+        "maschinen-datenblaetter"
+      ]
+    },
+    {
+      "frage": "Gibt es eine Imagebroschüre von Joseph Hubert?",
+      "text": "Ja. Die Imagebroschüre steht oben unter Broschüren als PDF bereit.",
+      "quelle": [
+        "ref-downloads"
+      ]
+    }
+  ]
+}

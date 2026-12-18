@@ -1,0 +1,199 @@
+{
+  "route": "/gleisbauer-helfer/",
+  "leitsatz": {
+    "kopf": "Karriere bei Joseph Hubert",
+    "text": "Tradition – Kompetenz – Qualität seit 1905",
+    "quelle": [
+      "ref-gleisbauer"
+    ]
+  },
+  "abschnitte": [
+    {
+      "id": "berufsbild",
+      "titel": "Das Berufsbild",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Gleisbauer verlegen und befestigen Schwellen und Schienen. Sie sind für das Einschottern, Heben, Richten und Stopfen der Gleise verantwortlich, halten Gleisanlagen instand und montieren, verlegen und unterhalten Weichen. Dazu kommen Bahnübergänge, Oberflächenentwässerungen und das Sichern von Baugruben und Gräben.",
+          "quelle": [
+            "bibb-gleisbauer"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Bei Joseph Hubert umfasst die Stelle laut Anzeige sämtliche anfallenden Arbeiten auf Bahnbaustellen der DB InfraGO AG. Gesucht werden Gleisbauer und Gleisbauhelfer.",
+          "quelle": [
+            "ref-gleisbauer"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Gleisbauer ist ein staatlich anerkannter Ausbildungsberuf mit drei Jahren Ausbildungsdauer. Zu seinem Berufsbild gehören unter anderem:",
+          "quelle": [
+            "tiefbau"
+          ]
+        },
+        {
+          "art": "liste",
+          "punkte": [
+            "Einrichten, Sichern, Unterhalten und Räumen von Baustellen",
+            "Bedienen und Instandhalten von Werkzeugen, Maschinen und Anlagen",
+            "Durchführen von Messungen mit analogen und digitalen Messgeräten",
+            "Herstellen von Bahnübergängen",
+            "Einbauen und Montieren von Gleisen und Weichen",
+            "Instandhalten von Gleisen und Weichen"
+          ],
+          "quelle": [
+            "tiefbau"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arbeitstag",
+      "titel": "Eine Schicht im Gleis in Schritten",
+      "art": "schichtfolge",
+      "ton": "dunkel",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Wer im Gleis arbeitet, folgt festen Regeln der Unfallverhütung. Sie geben der Schicht ihre Reihenfolge. Die Uhr zeigt die Abfolge, keine Uhrzeiten.",
+          "quelle": [
+            "dguv78"
+          ]
+        }
+      ],
+      "schritte": [
+        {
+          "titel": "Warnkleidung anlegen",
+          "text": "Der Unternehmer stellt Warnkleidung, und sie ist bei Arbeiten im Gleisbereich zu tragen.",
+          "quelle": [
+            "dguv78"
+          ]
+        },
+        {
+          "titel": "Sicherung abwarten",
+          "text": "Der Gleisbereich darf erst betreten werden, wenn die Sicherungsmaßnahmen durchgeführt sind. Das gilt auch für den Weg zur Arbeitsstelle.",
+          "quelle": [
+            "dguv78"
+          ]
+        },
+        {
+          "titel": "Arbeiten am Gleis",
+          "text": "Schwellen und Schienen verlegen und befestigen, einschottern, heben, richten und stopfen.",
+          "quelle": [
+            "bibb-gleisbauer"
+          ]
+        },
+        {
+          "titel": "Warnsignal befolgen",
+          "text": "Warnsignale sind sofort zu befolgen. Der Gleisbereich wird unverzüglich zu der Seite verlassen, die vor Beginn der Arbeiten festgelegt wurde.",
+          "quelle": [
+            "dguv78"
+          ]
+        },
+        {
+          "titel": "Erst nach Erlaubnis zurück",
+          "text": "Nach einer Räumung darf der Gleisbereich erst wieder betreten werden, wenn der Aufsichtführende es erlaubt hat.",
+          "quelle": [
+            "dguv78"
+          ]
+        },
+        {
+          "titel": "Qualität sichern und übergeben",
+          "text": "Qualitätssichernde Maßnahmen und die Übergabe der Leistung gehören zum Berufsbild.",
+          "quelle": [
+            "tiefbau"
+          ]
+        }
+      ],
+      "nach": [
+        {
+          "art": "folgt",
+          "text": "Arbeitsbedingungen dieser Stelle (Arbeitszeit, Einsatzorte)"
+        }
+      ]
+    },
+    {
+      "id": "voraussetzungen",
+      "titel": "Voraussetzungen erklärt",
+      "ton": "papier",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Die Anzeige nennt als Vorteil eine Ausbildung als Gleisbaufacharbeiter oder Tiefbaufacharbeiter. Verlangt werden selbständiges Arbeiten, Mobilität und körperliche Belastbarkeit. Die Führerscheinklassen B und C sind von Vorteil.",
+          "quelle": [
+            "ref-gleisbauer"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Die Sicherung im Gleis folgt einer festen Rangfolge: zuerst organisatorische Maßnahmen, dann technische Einrichtungen, dann Sicherungsposten und Absperrposten oder Kombinationen daraus.",
+          "quelle": [
+            "dguv78"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Für die Arbeitszeit setzt das Arbeitszeitgesetz den Rahmen: werktäglich acht Stunden, bis zu zehn Stunden nur mit Ausgleich, und nach der Arbeit mindestens elf Stunden ununterbrochene Ruhezeit.",
+          "quelle": [
+            "arbzg3",
+            "arbzg5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weiterbildung",
+      "titel": "Ausbildung und Aufstieg",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Der zweijährige Beruf Tiefbaufacharbeiter mit dem Schwerpunkt Gleisbauarbeiten ist die erste Stufe. Wer ihn abgeschlossen hat, ist von Teil 1 der Abschlussprüfung zum Gleisbauer befreit, und die Ausbildung kann mit 24 Monaten angerechnet werden, wenn Betrieb und Auszubildende das vereinbaren.",
+          "quelle": [
+            "tiefbau"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Ein Teil der Gleisbauer-Ausbildung findet außerhalb des Betriebs statt: 30 Wochen in überbetrieblichen Einrichtungen, verteilt auf 13, 11 und 6 Wochen in den drei Ausbildungsjahren.",
+          "quelle": [
+            "tiefbau"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Als Fortbildung führt das Berufeprofil des Bundesinstituts für Berufsbildung den Geprüften Polier auf. Zur Prüfung wird unter anderem zugelassen, wer einen Bauberuf abgeschlossen hat und einschließlich der Ausbildungszeit mindestens fünf Jahre einschlägige Praxis nachweist.",
+          "quelle": [
+            "bibb-gleisbauer",
+            "polier"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Die Arbeitsfelder dazu stehen unter [[/leistungen/gleisbau/|Gleisbau]] und [[/leistungen/gleistiefbau/|Gleistiefbau]]. Wer später Maschinen führen will, findet die Anforderungen bei der Stelle [[/gleisbaumaschinist/|Gleisbaumaschinist]].",
+          "quelle": [
+            "ref-unternehmen",
+            "ref-gleisbaumaschinist"
+          ]
+        }
+      ]
+    }
+  ],
+  "antworten": [
+    {
+      "frage": "Was macht ein Gleisbauhelfer?",
+      "text": "Die Stellenanzeige beschreibt die Aufgabe als Durchführung sämtlicher anfallenden Arbeiten auf Bahnbaustellen der DB InfraGO AG.",
+      "quelle": [
+        "ref-gleisbauer"
+      ]
+    },
+    {
+      "frage": "Kann ich als Quereinsteiger Gleisbauer werden?",
+      "text": "Die Stellenanzeige nennt eine Ausbildung als Gleisbaufacharbeiter oder Tiefbaufacharbeiter als Vorteil, nicht als Bedingung.",
+      "quelle": [
+        "ref-gleisbauer"
+      ]
+    }
+  ]
+}

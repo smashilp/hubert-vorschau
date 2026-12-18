@@ -1,0 +1,146 @@
+{
+  "hinweis": "Quellenverzeichnis der Familie Projekte (T-018). Jeder Absatz der Inhaltsdateien nennt mindestens einen dieser Schlüssel oder ist als „Text folgt“ markiert. art: referenz = jhubert.de, lexikon = öffentliches Fachlexikon (Wikipedia). Fremde Quellen stehen auf der Seite als Text ohne Verweis.",
+  "abruf": "2026-11-28",
+  "quellen": {
+    "ref-referenzen": {
+      "art": "referenz",
+      "titel": "jhubert.de: Referenzen",
+      "url": "https://jhubert.de/referenzen/"
+    },
+    "ref-leistungen": {
+      "art": "referenz",
+      "titel": "jhubert.de: Leistungen",
+      "url": "https://jhubert.de/leistungen/"
+    },
+    "ref-brplv": {
+      "art": "referenz",
+      "titel": "jhubert.de: BR- u. PLV-Technik",
+      "url": "https://jhubert.de/br-u-plv-technik/"
+    },
+    "ref-stopf": {
+      "art": "referenz",
+      "titel": "jhubert.de: Stopf- und Messtechnik",
+      "url": "https://jhubert.de/stopf-und-messtechnik/"
+    },
+    "ref-kran": {
+      "art": "referenz",
+      "titel": "jhubert.de: Kran- und Umbautechnik",
+      "url": "https://jhubert.de/kran-und-umbautechnik/"
+    },
+    "wiki-sfs": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Schnellfahrstrecke Hannover–Würzburg",
+      "url": "https://de.wikipedia.org/wiki/Schnellfahrstrecke_Hannover%E2%80%93W%C3%BCrzburg"
+    },
+    "wiki-frankenwaldbahn": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Bahnstrecke Hochstadt-Marktzeuln–Probstzella (Frankenwaldbahn)",
+      "url": "https://de.wikipedia.org/wiki/Bahnstrecke_Hochstadt-Marktzeuln%E2%80%93Probstzella"
+    },
+    "wiki-schwarzwaldbahn": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Schwarzwaldbahn (Baden)",
+      "url": "https://de.wikipedia.org/wiki/Schwarzwaldbahn_(Baden)"
+    },
+    "wiki-gueterstrecke": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Bahnstrecke Mülheim-Speldorf–Troisdorf",
+      "url": "https://de.wikipedia.org/wiki/Bahnstrecke_M%C3%BClheim-Speldorf%E2%80%93Troisdorf"
+    },
+    "wiki-opladen": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Bahnhof Opladen",
+      "url": "https://de.wikipedia.org/wiki/Bahnhof_Opladen"
+    },
+    "wiki-treuchtlingen": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Bahnstrecke Treuchtlingen–Würzburg",
+      "url": "https://de.wikipedia.org/wiki/Bahnstrecke_Treuchtlingen%E2%80%93W%C3%BCrzburg"
+    },
+    "wiki-cheb": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Bahnstrecke Nürnberg–Cheb",
+      "url": "https://de.wikipedia.org/wiki/Bahnstrecke_N%C3%BCrnberg%E2%80%93Cheb"
+    },
+    "wiki-weiden": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Bahnstrecke Neukirchen–Weiden",
+      "url": "https://de.wikipedia.org/wiki/Bahnstrecke_Neukirchen%E2%80%93Weiden"
+    },
+    "wiki-buchloe": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Bahnstrecke München–Buchloe",
+      "url": "https://de.wikipedia.org/wiki/Bahnstrecke_M%C3%BCnchen%E2%80%93Buchloe"
+    },
+    "wiki-ubahn": {
+      "art": "lexikon",
+      "titel": "Wikipedia: U-Bahn Nürnberg",
+      "url": "https://de.wikipedia.org/wiki/U-Bahn_N%C3%BCrnberg"
+    },
+    "wiki-hannover-hbf": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Hannover Hauptbahnhof",
+      "url": "https://de.wikipedia.org/wiki/Hannover_Hauptbahnhof"
+    },
+    "wiki-infrago": {
+      "art": "lexikon",
+      "titel": "Wikipedia: DB InfraGO",
+      "url": "https://de.wikipedia.org/wiki/DB_InfraGO"
+    },
+    "wiki-bettungsreinigung": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Bettungsreinigungsmaschine",
+      "url": "https://de.wikipedia.org/wiki/Bettungsreinigungsmaschine"
+    },
+    "wiki-pss": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Planumsschutzschicht",
+      "url": "https://de.wikipedia.org/wiki/Planumsschutzschicht"
+    },
+    "wiki-stopfen": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Gleisstopfmaschine",
+      "url": "https://de.wikipedia.org/wiki/Gleisstopfmaschine"
+    },
+    "wiki-planieren": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Schotterplaniermaschine",
+      "url": "https://de.wikipedia.org/wiki/Schotterplaniermaschine"
+    },
+    "wiki-oberbau": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Oberbau (Eisenbahn)",
+      "url": "https://de.wikipedia.org/wiki/Oberbau_(Eisenbahn)"
+    },
+    "wiki-kran": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Schienendrehkran",
+      "url": "https://de.wikipedia.org/wiki/Schienendrehkran"
+    },
+    "wiki-schienenauszug": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Schienenauszug",
+      "url": "https://de.wikipedia.org/wiki/Schienenauszug"
+    },
+    "wiki-ff": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Feste Fahrbahn",
+      "url": "https://de.wikipedia.org/wiki/Feste_Fahrbahn"
+    },
+    "wiki-mip": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Mixed-in-Place-Verfahren",
+      "url": "https://de.wikipedia.org/wiki/Mixed-in-Place-Verfahren"
+    },
+    "wiki-abstellbahnhof": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Abstellbahnhof",
+      "url": "https://de.wikipedia.org/wiki/Abstellbahnhof"
+    },
+    "wiki-lst": {
+      "art": "lexikon",
+      "titel": "Wikipedia: Sicherung von Zugfahrten (Leit- und Sicherungstechnik)",
+      "url": "https://de.wikipedia.org/wiki/Sicherung_von_Zugfahrten"
+    }
+  }
+}

@@ -1,0 +1,1617 @@
+/*
+ * Gemeinsames Gestaltungssystem aller Unterseiten (Runde 3, Paket R3-F): Musterseiten unter konzept/ und
+ * alle Seiten unter seiten/ laden diese Datei. Familienstil steht getrennt in system/familien/<familie>.css.
+ * Herkunft: T-026/T-029, Gestaltungskonzept „Kapitelfilm“ für die Unterseiten (eigener Code).
+ * Übergang: Seiten einer noch nicht umgebauten Familie zeigen ihren alten Rumpf in .alt-rumpf (Stil:
+ * system/alt-rumpf.css, erzeugt von scripts/seiten/baue.mjs). Regeln, deren Ziel auch dort vorkommt
+ * (Elementregeln, .knopf, .weiter, .zug …), tragen „:where(:not(.alt-rumpf *))“: gleiche Spezifität,
+ * gelten aber nicht im alten Rumpf. Fällt die letzte alte Familie weg, kann der Zusatz wieder entfallen.
+ * Runde 3 (09.12.2026): hell als Normalfall, Farben über die Farbliste unten. Bild zuerst; jede Seite lebt von
+ * Bild- und Videoplätzen (.medium). Wo Material fehlt, steht ein Platzhalter (.ph): reines CSS,
+ * mit Raster, gestricheltem Rand und Kennung, nie wie ein Foto.
+ * Alles Bewegte steht unter html.film; ohne JavaScript und bei „Bewegung reduzieren“ gilt der ruhige
+ * Aufbau darüber (alles sichtbar, nichts angeheftet).
+ * Formregel: Kanten scharf, nur Knöpfe sind Pillen (Ausnahme: das runde Bild im Schrittring).
+ * Eine Akzentfarbe: Magenta.
+ */
+
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("../../wp-content/themes/hubert/assets/fonts/barlow-condensed-700.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../wp-content/themes/hubert/assets/fonts/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../wp-content/themes/hubert/assets/fonts/barlow-600.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 400; font-display: swap; src: url("../../wp-content/themes/hubert/assets/fonts/fraunces-italic-400.woff2") format("woff2"); }
+/* E20/A2 (Prüfung 10.12.2026, technisch 1): Ersatzschriften mit gemessenen Maßen, damit der Wechsel auf die Webschrift
+   nichts verschiebt (Handy vorher CLS 0,153 auf /leistungen/, 0,167 auf /referenzen/). Gemessen in Chromium am
+   10.12.2026 mit deutschem Mustertext (Barlow Condensed in Versalien, wie sie fast immer steht; Barlow 600 nach den Knöpfen im Auftakt, deren Umbruch den Sprung auslöste): size-adjust = Breite Webschrift / Breite Ersatz, ascent/descent = Höhenmaß der
+   Webschrift (Barlow 100/20, Fraunces 98/26 je 100 px) geteilt durch size-adjust. Je Ersatzschrift ein eigener Satz
+   Werte; fehlt die lokale Schrift, greift die nächste Familie der Liste. Android hat weder Arial noch Georgia (nicht
+   gemessen, Roboto/Noto lagen nicht vor): dort gilt die Systemschrift ohne Angleich. */
+@font-face { font-family: "Barlow Condensed Rueckfall"; src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"); font-weight: 700; size-adjust: 81.58%; ascent-override: 122.58%; descent-override: 24.52%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow Condensed Rueckfall Arial"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 700; size-adjust: 66.89%; ascent-override: 149.5%; descent-override: 29.9%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow Rueckfall"; src: local("Arial"), local("ArialMT"); font-weight: 400; size-adjust: 92.07%; ascent-override: 108.61%; descent-override: 21.72%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow Rueckfall"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600 700; size-adjust: 94.5%; ascent-override: 105.82%; descent-override: 21.16%; line-gap-override: 0%; }
+@font-face { font-family: "Fraunces Rueckfall"; src: local("Georgia Italic"), local("Georgia-Italic"); font-style: italic; font-weight: 400; size-adjust: 90.58%; ascent-override: 108.19%; descent-override: 28.7%; line-gap-override: 0%; }
+
+:root {
+  --magenta: #dc0062;
+  --magenta-tief: #b00050;
+  --nacht: #0d0e11;
+  --nacht-2: #16181c;
+  --nacht-3: #23262b;
+  --weiss: #ffffff;
+  --tinte: #14161a;
+  --tinte-leise: #50555d;
+  --hell: #f4f5f6;
+  --hell-leise: #b9bec6;
+  --strich-hell: rgba(20, 22, 26, 0.16);
+  --strich-dunkel: rgba(255, 255, 255, 0.2);
+
+  --display: "Barlow Condensed", "Barlow Condensed Rueckfall", "Barlow Condensed Rueckfall Arial", "Arial Narrow", sans-serif;
+  --lauf: "Barlow", "Barlow Rueckfall", Arial, sans-serif;
+  --akzent: "Fraunces", "Fraunces Rueckfall", Georgia, serif;
+
+  --t-riesig: clamp(4.2rem, 18vw, 13.5rem);
+  --t-kapitel: clamp(2.4rem, 6.2vw, 6.25rem);
+  --t-gross: clamp(1.6rem, 3vw, 2.9rem);
+  --t-satz: clamp(1.45rem, 2.5vw, 2.5rem);
+  --t-lauf: clamp(1.125rem, 1.32vw, 1.4rem);
+  --t-klein: 0.875rem;
+
+  --rand: clamp(1.25rem, 4.5vw, 4.5rem);
+  --luft: clamp(4.5rem, 10vw, 10rem);
+  /* Runde 7 (Punkt 35): Abstandsskala auf einem 4-px-Raster. Feste Stufen --a-N = N × 4 px; fließende Stufen wachsen
+     mit der Fensterbreite (--a-f…) bzw. -höhe in angehefteten Bühnen (--a-h…) und werden unten mit round() aufs Raster
+     gerundet, ebenso --rand und --luft. Margin, Padding und Gap im Rahmen nutzen nur diese Werte. */
+  --a-1: 0.25rem; --a-2: 0.5rem; --a-3: 0.75rem; --a-4: 1rem; --a-5: 1.25rem; --a-6: 1.5rem;
+  --a-8: 2rem; --a-10: 2.5rem; --a-12: 3rem; --a-16: 4rem; --a-20: 5rem;
+  --a-fs: clamp(1rem, 2vw, 2rem);
+  --a-fm: clamp(1.5rem, 3vw, 3rem);
+  --a-fl: clamp(2rem, 4vw, 4rem);
+  --a-fxl: clamp(2.5rem, 5vw, 5rem);
+  --a-f2xl: clamp(3rem, 6vw, 6rem);
+  --a-hs: clamp(0.75rem, 2.5svh, 2rem);
+  --a-hm: clamp(1.5rem, 5svh, 4rem);
+  --a-hl: clamp(2rem, 7svh, 5rem);
+  --kopf: 5.5rem; /* hohe Leiste (E26); beim Scrollen schmaler: --kopf-ist am .kopf */
+  --kopf-schmal: 4rem;
+  --weich: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --zieh: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Ebenen: Inhalt 1, Bühne 0, Leiste 30, Kopf 40, Menü 50 */
+  --e-leiste: 30;
+  --e-kopf: 40;
+}
+
+
+/* ---------- Farbliste: Hell (Normalfall) und Dunkel ----------
+   Komponenten nutzen nur die Bedeutungsnamen (--grund, --text, --linie …). Hell gilt für die Seite,
+   Dunkel für Bereiche über Fotos und die Rahmenleisten. data-thema="dunkel" am <html> schaltet die
+   ganze Seite um (Wunsch Wim 09.12.2026: später Hell und Dunkel). */
+:root, [data-thema="hell"] {
+  color-scheme: light;
+  --grund: var(--weiss);
+  --grund-2: #f3f4f6;
+  --grund-3: #e6e8eb;
+  --text: var(--tinte);
+  --text-leise: var(--tinte-leise);
+  --linie: var(--strich-hell);
+  --vorn: var(--tinte);
+  --vorn-gegen: var(--weiss);
+  --knopf-ueber: var(--magenta-tief);
+  --knopf-ueber-rand: var(--magenta-tief);
+}
+[data-thema="dunkel"], .auftakt, .kino, .sz, .abspann, .fuss, .bewerbeleiste:where(:not(.alt-rumpf *)), .film .szene--plaetze, .film .einfahrt__inhalt {
+  color-scheme: dark;
+  --grund: var(--nacht);
+  --grund-2: var(--nacht-2);
+  --grund-3: var(--nacht-3);
+  --text: var(--hell);
+  --text-leise: var(--hell-leise);
+  --linie: var(--strich-dunkel);
+  --vorn: var(--weiss);
+  --vorn-gegen: var(--tinte);
+  /* Punkt 35: Auf dunklem Grund wird der Knopf beim Zeigen und Drücken nicht dunkler (das tiefe Magenta hätte gegen
+     den Grund nur 2,7:1, WCAG 1.4.11 verlangt 3:1); stattdessen erscheint ein weißer Rand. */
+  --knopf-ueber: var(--magenta);
+  --knopf-ueber-rand: var(--weiss);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: rgba(220, 0, 98, 0.25); scroll-padding-top: calc(var(--kopf) + 1rem); scroll-padding-bottom: 5.5rem; }
+body { margin: 0; background: var(--grund); color: var(--text); color-scheme: inherit; font: 400 var(--t-lauf)/1.55 var(--lauf); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img:where(:not(.alt-rumpf *)) { display: block; max-width: 100%; height: auto; }
+h1:where(:not(.alt-rumpf *)), h2:where(:not(.alt-rumpf *)), h3:where(:not(.alt-rumpf *)), p:where(:not(.alt-rumpf *)), ol:where(:not(.alt-rumpf *)), ul:where(:not(.alt-rumpf *)), dl:where(:not(.alt-rumpf *)), dd:where(:not(.alt-rumpf *)), figure:where(:not(.alt-rumpf *)) { margin: 0; }
+ol:where(:not(.alt-rumpf *)), ul:where(:not(.alt-rumpf *)) { padding: 0; list-style: none; }
+a:where(:not(.alt-rumpf *)) { color: inherit; }
+a:where(:not(.alt-rumpf *)), button:where(:not(.alt-rumpf *)), summary:where(:not(.alt-rumpf *)) { touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--grund); outline-offset: 3px; box-shadow: 0 0 0 6px var(--magenta); }
+.nv { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sprung { position: absolute; left: 1rem; top: -4rem; z-index: 60; padding: var(--a-3) var(--a-4); background: var(--weiss); color: var(--tinte); font-weight: 600; }
+.sprung:focus { top: 1rem; }
+
+.display { font: 700 var(--t-kapitel)/0.92 var(--display); text-transform: uppercase; letter-spacing: 0.005em; text-wrap: balance; }
+.satz { font: italic 400 var(--t-satz)/1.22 var(--akzent); text-wrap: pretty; padding-bottom: 0.1em; }
+.marke { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; }
+.lauf > * + * { margin-top: 1.1em; }
+.lauf { max-width: 62ch; text-wrap: pretty; }
+.lauf a, .verweis { color: inherit; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.lauf a, .lies__kern a, .kachel__text a, .zeile__zusatz a, .platz__text a, .zug__text a, .stufe__text a, .streifen__text a, .tafel__text a, .km__blatt a, .punkt a { padding-block: var(--a-1); }
+.lauf a:hover, .verweis:hover { background: var(--magenta); color: var(--weiss); }
+.zahlen { font-variant-numeric: tabular-nums; }
+.hinweis:where(:not(.alt-rumpf *)) { font-size: var(--t-klein); line-height: 1.5; color: var(--text-leise); max-width: 60ch; }
+.dunkel .hinweis:where(:not(.alt-rumpf *)) { color: var(--text-leise); }
+
+/* ---------- Knöpfe (einzige runde Form) ---------- */
+.knopf:where(:not(.alt-rumpf *)) { display: inline-flex; align-items: center; justify-content: center; gap: var(--a-2); min-height: 3rem; padding: var(--a-3) var(--a-6); border-radius: 999px; border: 2px solid var(--magenta); background: var(--magenta); color: var(--weiss); font: 600 1rem/1.1 var(--lauf); letter-spacing: 0.02em; text-decoration: none; text-align: center; text-wrap: balance; max-width: 100%; transition: background-color 180ms var(--weich), border-color 180ms var(--weich), transform 120ms var(--weich); }
+.knopf:hover:where(:not(.alt-rumpf *)) { background: var(--knopf-ueber, var(--magenta-tief)); border-color: var(--knopf-ueber-rand, var(--magenta-tief)); }
+.knopf:active:where(:not(.alt-rumpf *)) { transform: scale(0.97); }
+/* Punkt 35: auch auf dunklen Fotoflächen ohne dunkle Farbliste (Stellenkacheln, Zahlen über Foto, Fragen-Foto) */
+:where(.jobkachel, .zfoto, .fragen__kopf) { --knopf-ueber: var(--magenta); --knopf-ueber-rand: var(--weiss); }
+.knopf--linie { background: transparent; border-color: currentColor; color: inherit; }
+/* Runde 3: Fläche und Schrift wechseln beim Überfahren sofort; eine Überblendung ginge durch einen Grauton, in dem Schrift
+   und Fläche fast gleich hell sind (gemessen 1,07:1). Nur das Eindrücken bleibt bewegt. */
+.knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(--weich); }
+.knopf--linie:hover { background: var(--vorn); border-color: var(--vorn); color: var(--vorn-gegen); }
+
+/* ---------- Kopfleiste ---------- */
+/* Registriert, damit der Übergang die Zahl selbst weich zieht: Höhe, Logo, Deckkraft und Unschärfe folgen gemeinsam */
+@property --kopf-t { syntax: "<number>"; inherits: true; initial-value: 0; }
+.kopf { --kopf-t: 0; --kopf-ist: calc(var(--kopf) - (var(--kopf) - var(--kopf-schmal)) * var(--kopf-t)); position: fixed; inset: 0 0 auto 0; z-index: var(--e-kopf); height: var(--kopf-ist); display: flex; align-items: center; gap: var(--a-6); padding: 0 max(var(--rand), env(safe-area-inset-right)) 0 max(var(--rand), env(safe-area-inset-left)); color: var(--tinte); background: var(--weiss); background: color-mix(in srgb, var(--weiss) calc(100% - var(--kopf-t) * 24%), transparent); -webkit-backdrop-filter: saturate(calc(1 + var(--kopf-t) * 0.4)) blur(calc(var(--kopf-t) * 16px)); backdrop-filter: saturate(calc(1 + var(--kopf-t) * 0.4)) blur(calc(var(--kopf-t) * 16px)); box-shadow: 0 1px 0 var(--strich-hell); transition: --kopf-t 200ms var(--weich); }
+/* Runde 7 (Wim 16.12., Punkt 1): Die Leiste wird beim Scrollen fließend schmaler und zugleich Milchglas (halbtransparentes Weiß
+   mit Unschärfe, Schrift bleibt dunkel und lesbar). hubert.js setzt --kopf-t (0 oben, 1 nach 160 px) an jedem Bild;
+   der kurze Übergang glättet die Sprünge des Mausrads. Ohne Skript bleibt sie hoch und weiß. Das große Menü bleibt deckend. */
+.kopf.kopf--offen { background: var(--weiss); }
+.kopf__marke { display: flex; align-items: center; margin-right: auto; min-height: 2.75rem; text-decoration: none; }
+.kopf__logo { width: auto; height: calc(var(--kopf-ist) - 1.25rem); aspect-ratio: 1; }
+.kopf__nav { display: none; gap: var(--a-1); }
+.kopf__nav > a, .kopf__link:not(.knopf) { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--a-3); font: 600 0.9375rem/1 var(--lauf); text-decoration: none; background: linear-gradient(var(--magenta), var(--magenta)) no-repeat 0.75rem calc(100% - 0.55rem) / 0 2px; transition: background-size 220ms var(--weich); }
+.kopf__nav > a:hover, .kopf__nav > a[aria-current], .kopf__link:not(.knopf):is(:hover, [aria-current], [aria-expanded="true"]) { background-size: calc(100% - 1.5rem) 2px; }
+.kopf .knopf:where(:not(.alt-rumpf *)) { min-height: 2.75rem; padding-block: var(--a-2); }
+.kopf__menue { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; min-height: 2.75rem; min-width: 2.75rem; padding: 0 var(--a-4); border: 2px solid var(--tinte); border-radius: 999px; background: transparent; color: var(--tinte); font: 600 0.9375rem/1 var(--lauf); cursor: pointer; }
+.kopf__menue:hover { background: var(--tinte); color: var(--weiss); }
+@media (min-width: 1000px) { .kopf__nav { display: flex; } .kopf__menue { display: none; } }
+@media (max-width: 899px) { :root { --kopf: 4.5rem; --kopf-schmal: 3.75rem; } }
+
+.menue { overscroll-behavior: contain; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: calc(var(--kopf) + 0.5rem) var(--rand) var(--a-8); border: 0; background: var(--weiss); color: var(--tinte); }
+.menue::backdrop { background: var(--weiss); }
+.menue__zu { position: absolute; top: 0.75rem; right: var(--rand); }
+.menue__liste > li > a, .menue__haupt { display: flex; align-items: center; min-height: 3.5rem; font: 700 clamp(2.2rem, 11vw, 4rem)/1 var(--display); text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--linie); }
+.menue__liste > li > a:hover, .menue__haupt:hover { color: var(--magenta-tief); }
+
+/* Lesefortschritt: dünne Linie unter der Kopfleiste (nur mit Bewegung) */
+.fortschritt { display: none; }
+.film .fortschritt { display: block; position: fixed; inset: 0 0 auto 0; z-index: calc(var(--e-kopf) + 1); height: 3px; background: var(--magenta); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+
+/* Kapitelleiste: Gleis am rechten Rand, eine Schwelle je Kapitel */
+.leiste { display: none; }
+@media (min-width: 1100px) and (min-height: 620px) {
+  .leiste { display: block; position: fixed; right: 0.5rem; top: 50%; z-index: var(--e-leiste); translate: 0 -50%; mix-blend-mode: difference; color: #fff; }
+  .leiste ol { display: grid; }
+  .leiste a { position: relative; display: flex; align-items: center; justify-content: flex-end; width: 2.75rem; height: 1.75rem; text-decoration: none; }
+  .leiste a::after { content: ""; width: 1.75rem; height: 2px; margin-right: var(--a-2); background: currentColor; opacity: 0.55; transform: scaleX(0.5); transform-origin: 100% 50%; transition: transform 220ms var(--weich), opacity 220ms var(--weich); }
+  .leiste a[aria-current]::after, .leiste a:hover::after, .leiste a:focus-visible::after { transform: none; opacity: 1; }
+  .leiste span { position: absolute; right: 100%; padding: var(--a-1) var(--a-2); white-space: nowrap; font: 600 0.8125rem/1.2 var(--lauf); letter-spacing: 0.06em; text-transform: uppercase; opacity: 0; transition: opacity 160ms var(--weich); pointer-events: none; }
+  .leiste a:hover span, .leiste a:focus-visible span { opacity: 1; }
+  /* Escape blendet die Beschriftung aus (WCAG 1.4.13), bis Zeiger oder Fokus auf ein anderes Kapitel wechseln (hubert.js) */
+  html.leiste-still .leiste span { opacity: 0; }
+}
+
+/* ---------- Flächen ---------- */
+main { position: relative; }
+.kapitel { position: relative; z-index: 1; }
+.dunkel { background: var(--grund); color: var(--text); }
+.dunkel--2 { background: var(--grund-2); }
+.blatt { background: var(--grund); color: var(--text); }
+.blatt--2 { background: var(--grund-2); }
+.innen { width: 100%; max-width: 100rem; margin-inline: auto; padding: var(--luft) var(--rand); }
+.innen--eng { padding-block: var(--a-fl); }
+.raster:where(:not(.alt-rumpf *)) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--a-fs); row-gap: var(--a-fl); }
+.raster > *:where(:not(.alt-rumpf *)) { grid-column: 1 / -1; }
+.kapitel__titel { margin-bottom: var(--a-fl); }
+:where(.kapitel__titel) + :where(.lauf) { margin-top: calc(-1 * var(--a-5)); } /* ohne Gewicht: Familien mit eigenem Titelabstand (z. B. .kstellen__kopf) gewinnen */
+
+/* Bild- und Videoplätze: immer im festen Rahmen (Seitenverhältnis aus medien.mjs), damit nichts springt */
+.medium { position: relative; overflow: hidden; background: var(--grund-3); aspect-ratio: var(--verh, 3 / 2); }
+.medium--fuell { position: absolute; inset: 0; aspect-ratio: auto; }
+.medium picture { display: block; width: 100%; height: 100%; }
+.medium img, .medium video { width: 100%; height: 100%; object-fit: cover; }
+.medium video { position: absolute; inset: 0; z-index: 1; }
+/* Fotos, die es nur in 480 Pixel Breite gibt, werden nie größer gezeigt */
+.medium--klein { max-width: 30rem; }
+.medium__rahmen { margin: 0; }
+/* Klick-Filme der Unterseiten (T-035, klickfilmFigur in bausteine.mjs): Rahmen im Format des Bildinhalts, Bildzeile,
+   Textfassung oder Beschreibung zum Aufklappen; gleichwertig zu .sfilm der Startseite */
+.klickfilm { margin: 0; }
+.klickfilm__rahmen { background: var(--nacht); }
+/* Fokusring des Films (Tastatur) nicht am Rahmen abschneiden: der Film füllt den Rahmen ohnehin genau */
+.klickfilm__rahmen:has(video:focus-visible) { overflow: visible; }
+.klickfilm video::cue { font: 500 1.125rem/1.4 var(--lauf); background: color-mix(in srgb, var(--nacht) 82%, transparent); }
+.klickfilm__unter { display: flex; flex-wrap: wrap; gap: var(--a-1) var(--a-3); margin-top: var(--a-4); font-size: 1rem; line-height: 1.45; color: var(--text-leise); }
+.klickfilm__herkunft { flex-basis: 100%; font-size: var(--t-klein); }
+.klickfilm__text { margin-top: var(--a-5); }
+.klickfilm__text summary { font-size: clamp(1.1rem, 1.6vw, 1.5rem); }
+.klickfilm__text .lauf { max-width: 70ch; }
+.klickfilm__liste { margin: var(--a-3) 0 var(--a-5); gap: var(--a-2); }
+/* T-038: großer Abspielknopf auf dem Standbild (filmStart() in bausteine.mjs, Startseite .sfilm und Unterseiten).
+   Die Knopffläche deckt das ganze Standbild, also startet auch ein Klick irgendwo aufs Bild den Film; in der Mitte ein
+   Magenta-Kreis mit weißem Dreieck, darunter „Film ansehen · m:ss“. Steht mit hidden im Markup, erst hubert.js zeigt
+   ihn; nach dem Start ist er weg und die Bedienleiste des Browsers bleibt. Schmale Rahmen (Handy, Imagefilm im
+   Breitformat): Kreis und Zeile nebeneinander, damit beides in die Höhe passt. */
+.medium--ton, .sfilm__rahmen { container: filmrahmen / inline-size; }
+.filmstart { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: var(--a-4); margin: 0; padding: var(--a-4); border: 0; border-radius: 0; background: color-mix(in srgb, var(--nacht) 22%, transparent); color: var(--weiss); font: 600 1rem/1.2 var(--lauf); letter-spacing: 0.02em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.filmstart[hidden] { display: none; }
+.filmstart__kreis { display: grid; place-items: center; width: clamp(4.5rem, 8vw, 6.5rem); aspect-ratio: 1; border-radius: 50%; background: var(--magenta); color: var(--weiss); box-shadow: 0 0.5rem 1.75rem color-mix(in srgb, var(--nacht) 45%, transparent); }
+.filmstart__kreis svg { width: 44%; height: auto; fill: currentColor; translate: 7% 0; }
+.filmstart__marke { display: inline-flex; align-items: center; gap: var(--a-2); min-height: 2.75rem; padding: var(--a-2) var(--a-5); border-radius: 999px; background: color-mix(in srgb, var(--nacht) 80%, transparent); white-space: nowrap; }
+.filmstart__zeit { font-variant-numeric: tabular-nums; }
+.filmstart__zeit::before { content: "·" / ""; margin-right: var(--a-2); }
+.filmstart:hover { background: color-mix(in srgb, var(--nacht) 34%, transparent); }
+.filmstart:is(:hover, :active) .filmstart__kreis { background: var(--magenta-tief); }
+/* Hoher Kontrast (Windows): Hintergründe fallen weg, Kreis und Zeile bekommen eine Linie in Systemfarbe */
+@media (forced-colors: active) { .filmstart__kreis, .filmstart__marke { border: 2px solid ButtonText; } }
+/* Fokusring innen am Rand des Standbilds (der Rahmen schneidet außen ab), dazu ein Ring um den Kreis */
+.filmstart:focus-visible { outline: 3px solid var(--weiss); outline-offset: -9px; box-shadow: inset 0 0 0 6px var(--magenta); }
+.filmstart:focus-visible .filmstart__kreis { box-shadow: 0 0 0 4px var(--weiss), 0 0 0 8px var(--magenta); }
+@container filmrahmen (max-width: 34rem) {
+  .filmstart { grid-auto-flow: column; align-items: center; gap: var(--a-3); }
+  .filmstart__kreis { width: 3.5rem; }
+}
+.bild__zeile { margin-top: var(--a-2); font-size: var(--t-klein); line-height: 1.45; color: var(--text-leise); }
+
+/* Platzhalter: dunkle Fläche mit feinem Raster, Bildkreuz und gestricheltem Rand; Kennung groß, Wunsch darunter */
+.ph { container-type: inline-size; background-color: #121418; background-image: linear-gradient(to top right, transparent calc(50% - 0.5px), rgba(255, 255, 255, 0.1) 50%, transparent calc(50% + 0.5px)), linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgba(255, 255, 255, 0.1) 50%, transparent calc(50% + 0.5px)), linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 2rem 2rem, 2rem 2rem; outline: 2px dashed rgba(255, 255, 255, 0.42); outline-offset: -0.6rem; }
+.ph__flaeche { position: absolute; inset: 0; display: grid; align-content: center; justify-items: start; gap: var(--a-2); padding: clamp(1.25rem, 7cqw, 3.5rem); color: var(--text); }
+.ph__art { display: inline-flex; align-items: center; gap: var(--a-2); padding: var(--a-1) var(--a-2) var(--a-1) var(--a-2); border-left: 4px solid var(--magenta); background: var(--grund); font: 600 0.75rem/1.2 var(--lauf); letter-spacing: 0.12em; text-transform: uppercase; }
+.ph__kennung { font: 700 clamp(1.5rem, 9cqw, 5.5rem)/0.9 var(--display); letter-spacing: 0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ph__format { font: 600 0.8125rem/1.3 var(--lauf); letter-spacing: 0.04em; color: var(--text-leise); font-variant-numeric: tabular-nums; }
+.ph__motiv { max-width: 36ch; padding: var(--a-1) var(--a-2); margin-left: calc(-1 * var(--a-2)); background: #121418; font: 400 clamp(0.9375rem, 2.4cqw, 1.3125rem)/1.35 var(--lauf); text-wrap: pretty; }
+@container (max-width: 15rem) { .ph__format, .ph__motiv { display: none; } .ph__flaeche { padding: var(--a-4); } .ph__kennung { font-size: 1rem; } .ph__art { font-size: 0.625rem; letter-spacing: 0.06em; } }
+/* Videoplatz: Abspielzeichen oben rechts, Laufbalken unten */
+.medium--video.ph .ph__flaeche::before { content: ""; position: absolute; top: clamp(1.25rem, 7cqw, 3.5rem); right: clamp(1.25rem, 7cqw, 3.5rem); width: clamp(1.75rem, 6cqw, 3.5rem); aspect-ratio: 0.87; background: var(--text); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.medium--wartet::after { content: ""; position: absolute; inset: auto 0 0 0; height: 4px; background: var(--magenta); transform-origin: 0 50%; transform: scaleX(0.3); }
+/* Videoplatz mit Standbild: das Foto bleibt, eine Marke nennt das Video */
+.ph__flaeche--marke { inset: 1rem 1rem auto auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--a-1) var(--a-3); max-width: calc(100% - 2rem); padding: var(--a-2) var(--a-3) var(--a-2) 0; background: rgba(13, 14, 17, 0.88); outline: 2px dashed rgba(255, 255, 255, 0.42); outline-offset: 3px; }
+.ph__flaeche--marke .ph__kennung { font-size: 1.25rem; }
+.kino__bild .ph__flaeche--marke { inset: calc(6% + var(--kopf) + 1rem) var(--rand) auto auto; padding: var(--a-2) var(--a-3) var(--a-2) 0; align-content: center; text-align: left; }
+.ph__flaeche--marke .ph__art { background: none; padding-block: 0; }
+/* Pause-Knopf einer Videobühne */
+.pause { position: absolute; right: 1rem; bottom: 1rem; z-index: 3; display: inline-flex; align-items: center; gap: var(--a-2); min-height: 2.75rem; padding: 0 var(--a-4) 0 var(--a-4); border: 2px solid var(--weiss); border-radius: 999px; background: rgba(13, 14, 17, 0.86); color: var(--weiss); font: 600 0.9375rem/1 var(--lauf); cursor: pointer; transition: background-color 180ms var(--weich), color 180ms var(--weich), transform 120ms var(--weich); }
+.pause:hover { background: var(--weiss); color: var(--tinte); }
+.pause:active { transform: scale(0.97); }
+.pause__zeichen { width: 0.75rem; height: 0.875rem; border-inline: 0.25rem solid currentColor; }
+.ist-pause > .pause .pause__zeichen { width: 0; height: 0; border: 0.4375rem solid transparent; border-left: 0.75rem solid currentColor; border-right: 0; }
+
+/* ---------- Auftakt (Bildbühne, erste Bildschirmhöhe) ---------- */
+.auftakt { position: relative; z-index: 0; min-height: 100svh; display: grid; align-items: end; background: var(--grund); color: var(--weiss); overflow: hidden; }
+.auftakt__bild { position: absolute; inset: 0; }
+.auftakt__bild img { object-position: var(--fokus, 50% 50%); }
+/* Runde 9, Helfer F (Fund K2): das Video im Kopf liegt mit z-index 1 über dem Bild; die Abdunklung (::after, z-index 2)
+   liegt jetzt darüber, der Pause-Knopf (z-index 3) bleibt oben. Beim Wegscrollen blendet der Knopf aus (hubert.js setzt
+   knopf-weg), statt halb unter die Kopfleiste zu rutschen. */
+.auftakt__bild .pause { transition: opacity 200ms var(--weich); }
+.film .auftakt.knopf-weg .auftakt__bild .pause { opacity: 0; pointer-events: none; }
+.auftakt__bild .ph__flaeche--marke { inset: calc(var(--kopf) + 1rem) var(--rand) auto auto; }
+/* Oben 0.7 statt 0.5: die weiße Kopfleiste bleibt auch auf Schnee und hellem Himmel bei mindestens 4,5:1 (gemessen am Karriere-Video) */
+/* Runde 9, Helfer F (Prüfer 2, 4): links zusätzlich abgedunkelt, wo Titel, Einleitung und Knöpfe stehen; weiße Kursivschrift
+   war auf hellem Orange und Gelb (Warnkleidung, Maschinen) kaum lesbar */
+.auftakt__bild::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to right, rgba(13, 14, 17, 0.62) 0%, rgba(13, 14, 17, 0.3) 45%, rgba(13, 14, 17, 0) 70%), linear-gradient(to top, rgba(13, 14, 17, 0.94) 0%, rgba(13, 14, 17, 0.55) 38%, rgba(13, 14, 17, 0.18) 68%, rgba(13, 14, 17, 0.7) 100%); }
+/* E20/A18 (ai-slop U4): Am Handy reicht der Text im Auftakt bis weit in die Bildmitte (Titel, kursiver Lead, Fakten);
+   die Abdunklung hält dort deshalb länger, damit Lead und Fakten auch auf hellen, unruhigen Fotos lesbar bleiben. */
+@media (max-width: 899px) { .auftakt:not(.auftakt--platz) .auftakt__bild::after { background: linear-gradient(to top, rgba(13, 14, 17, 0.95) 0%, rgba(13, 14, 17, 0.82) 48%, rgba(13, 14, 17, 0.4) 74%, rgba(13, 14, 17, 0.7) 100%); } }
+.auftakt__inhalt { position: relative; width: 100%; max-width: 100rem; margin-inline: auto; padding: calc(var(--kopf) + 2rem) var(--rand) var(--a-fxl); }
+.krumen { margin-bottom: var(--a-5); font: 600 var(--t-klein)/1.2 var(--lauf); letter-spacing: 0.06em; text-transform: uppercase; }
+.krumen ol { display: flex; flex-wrap: wrap; gap: 0 var(--a-2); }
+.krumen a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.krumen a:hover { text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.krumen li + li::before { content: "/"; margin-right: var(--a-2); opacity: 0.6; }
+.krumen li { display: flex; align-items: center; min-height: 2.75rem; }
+.auftakt__titel { font: 700 var(--t-riesig)/0.84 var(--display); text-transform: uppercase; letter-spacing: -0.005em; }
+.auftakt__titel--lang { font-size: clamp(2.5rem, 9.2vw, 9.5rem); }
+.auftakt__titel--zeilen { font-size: clamp(2.6rem, 7.4vw, 7.5rem); line-height: 0.9; }
+.auftakt__titel span { display: block; }
+.auftakt__titel { overflow-wrap: anywhere; hyphens: auto; }
+/* Runde 9, Helfer F (Prüfer 2, 4): große Zwischenüberschriften trennen nur lange Wörter (ab 14 Buchstaben, je Teil
+   mindestens 6), also kein „BET-TUNG“ oder „UNTER-GRUND“; „pretty“ statt „balance“, damit Zeilen nicht künstlich schmal
+   werden und dadurch trennen. Ganz ohne Trennung liefen lange Wörter bei 1024 px über den Rand (Planumsschutzschicht). */
+.unterseite :is(.stufe__titel, .kapitel__titel, .sz__titel, .kanz h2) { hyphens: auto; hyphenate-limit-chars: 14 6 6; -webkit-hyphenate-limit-before: 6; -webkit-hyphenate-limit-after: 6; overflow-wrap: break-word; text-wrap: pretty; }
+.auftakt__unter { display: block; margin-top: 0.35em; font: 700 clamp(1.3rem, 2.9vw, 2.9rem)/1 var(--display); letter-spacing: 0.01em; color: var(--weiss); }
+.auftakt__fuss { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--a-6) var(--a-12); margin-top: var(--a-fm); padding-top: var(--a-6); border-top: 2px solid var(--magenta); }
+.auftakt__lede { max-width: 34ch; font: italic 400 clamp(1.2rem, 1.9vw, 1.75rem)/1.3 var(--akzent); }
+.fakten:where(:not(.alt-rumpf *)) { display: flex; flex-wrap: wrap; gap: var(--a-5) var(--a-10); }
+.fakten dt:where(:not(.alt-rumpf *)) { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
+.fakten dd:where(:not(.alt-rumpf *)) { margin-top: var(--a-1); font: 600 1.0625rem/1.35 var(--lauf); overflow-wrap: anywhere; hyphens: auto; }
+.fakten > div:where(:not(.alt-rumpf *)) { min-width: 0; }
+.fakten a:where(:not(.alt-rumpf *)) { display: inline-block; padding-block: var(--a-1); }
+.auftakt__knoepfe { display: flex; flex-wrap: wrap; gap: var(--a-3); }
+@media (min-width: 900px) { .auftakt__fuss { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
+/* Auftakt mit Platzhalter (Projekt): Angaben des Platzhalters stehen oben rechts, der Titel bleibt frei */
+.auftakt--platz .ph__flaeche { align-content: start; justify-items: end; text-align: right; padding: calc(var(--kopf) + 16svh) calc(var(--rand) + 6%) 0; }
+.auftakt--platz .auftakt__bild::after { background: linear-gradient(to top, rgba(13, 14, 17, 0.96) 0%, rgba(13, 14, 17, 0.7) 45%, rgba(13, 14, 17, 0) 75%); }
+.auftakt__gleis { position: absolute; inset: calc(var(--kopf) + 7svh) var(--rand) auto var(--rand); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--a-5); font: 700 clamp(1rem, 1.6vw, 1.5rem)/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
+.auftakt__gleis i { height: 1.4rem; background: linear-gradient(var(--magenta), var(--magenta)) 0 50% / 100% 4px no-repeat, repeating-linear-gradient(to right, var(--grund-3) 0 0.35rem, transparent 0.35rem 1.6rem); transform-origin: 0 50%; }
+@media (max-height: 700px) { .auftakt__gleis { display: none; } }
+
+/* ---------- Lesepassage ---------- */
+.lese__satz { grid-column: 1 / -1; }
+.lese__text { grid-column: 1 / -1; }
+@media (min-width: 900px) {
+  .lese__satz { grid-column: 1 / span 9; }
+  .lese__text { grid-column: 6 / span 6; }
+  .lese__text--links { grid-column: 1 / span 6; }
+  .lese__spalte-l { grid-column: 1 / span 5; }
+  .lese__spalte-r { grid-column: 7 / span 6; }
+}
+
+/* ---------- Listen in großer Schrift ---------- */
+.grossliste { display: grid; gap: 0 var(--a-fl); }
+.grossliste li { position: relative; padding: var(--a-4) 0 var(--a-4) var(--a-8); font: 700 clamp(1.25rem, 2vw, 1.9rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+.grossliste li::before { content: ""; position: absolute; left: 0; top: 1.55rem; width: 1.1rem; height: 4px; background: var(--magenta); }
+@media (min-width: 900px) { .grossliste { grid-template-columns: 1fr 1fr; } }
+
+/* Zeilen mit Verweis (Projekte, Stellen, verwandte Seiten) */
+.zeilen { border-top: 2px solid currentColor; }
+.zeile { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--a-1) var(--a-8); padding: var(--a-6) 0; border-bottom: 1px solid var(--linie); }
+.dunkel .zeile { border-bottom-color: var(--linie); }
+.zeile__name { display: inline-block; padding-block: var(--a-1); font: 700 clamp(1.5rem, 3.4vw, 3.4rem)/0.98 var(--display); text-transform: uppercase; text-decoration: none; transition: translate 260ms var(--weich), color 180ms var(--weich); }
+.zeile__name::after { content: ""; position: absolute; inset: 0; }
+.zeile__zusatz { grid-column: 1; font-size: 1rem; color: var(--text-leise); }
+.dunkel .zeile__zusatz { color: var(--text-leise); }
+.zeile__pfeil { grid-row: 1 / span 2; grid-column: 2; width: clamp(2rem, 3.4vw, 3.25rem); height: clamp(2rem, 3.4vw, 3.25rem); color: var(--magenta); transition: translate 260ms var(--weich); }
+.zeile::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--magenta); transform: scaleX(0); transform-origin: 0 50%; transition: transform 420ms var(--zieh); }
+@media (hover: hover) {
+  .zeile:hover::before { transform: scaleX(1); }
+  .zeile:hover .zeile__name { translate: 0.75rem 0; }
+  .zeile:hover .zeile__pfeil { translate: 0.4rem 0; }
+}
+.zeile:focus-within::before { transform: scaleX(1); }
+
+/* Begriffe und Fragen: natives Aufklappen */
+.klapp { border-top: 2px solid currentColor; }
+.klapp details { border-bottom: 1px solid var(--linie); }
+.dunkel .klapp details { border-bottom-color: var(--linie); }
+.klapp summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--a-6); min-height: 4rem; padding: var(--a-4) 0; cursor: pointer; list-style: none; font: 700 clamp(1.3rem, 2.3vw, 2.2rem)/1.05 var(--display); text-transform: uppercase; }
+.klapp summary::-webkit-details-marker { display: none; }
+.klapp summary::after { content: ""; width: 1.25rem; height: 1.25rem; background: linear-gradient(var(--magenta), var(--magenta)) center / 100% 3px no-repeat, linear-gradient(var(--magenta), var(--magenta)) center / 3px 100% no-repeat; transition: rotate 260ms var(--weich); }
+.klapp details[open] summary::after { rotate: 135deg; }
+.klapp summary:hover { color: var(--magenta); }
+.klapp .lauf { padding: 0 0 1.75rem; }
+.klapp--fragen summary { font: 600 clamp(1.1rem, 1.5vw, 1.4rem)/1.3 var(--lauf); text-transform: none; }
+
+/* ---------- Szene: angeheftetes Filmkapitel ---------- */
+.szene { position: relative; z-index: 1; }
+.szene__vor { max-width: 100rem; margin-inline: auto; padding: var(--luft) var(--rand) 0; }
+.szene__vor .lauf { margin-top: var(--a-6); color: var(--text-leise); }
+.szene__buehne { position: relative; max-width: 100rem; margin-inline: auto; padding: var(--a-fl) var(--rand) var(--luft); }
+.szene__marke { display: none; }
+/* Mit Bewegung: Überschrift und Einleitung stehen vor der Bühne, auf der Bühne nur eine kleine Marke */
+.film .szene__vor { padding-bottom: var(--a-fl); }
+/* Runde 3: Tempo 0.62 (Wim 09.12.2026: weniger Leerlauf beim Scrollen); die Länge je Szene bleibt im Verhältnis */
+.film .szene__strecke { height: max(100svh, calc(var(--laenge, 300) * var(--tempo, 0.62) * 1svh)); }
+.film .szene__buehne { position: sticky; top: 0; height: 100svh; max-width: none; overflow: hidden; padding: calc(var(--kopf) + var(--a-hs)) var(--rand) var(--a-hs); display: flex; flex-direction: column; }
+.film .szene__marke { display: block; margin-bottom: var(--a-hs); color: var(--text-leise); }
+.szene__stand { display: none; }
+.film .szene__stand { display: flex; align-items: baseline; gap: var(--a-3); font: 700 clamp(1rem, 1.4vw, 1.25rem)/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
+.film .szene__stand b { font: 700 clamp(3rem, 7vw, 7rem)/0.8 var(--display); color: var(--magenta); min-width: 1.15em; }
+
+/* ---------- Runde 9 (Wim 17.12., Punkt 1): Grundsätze am echten Schriftzug (Baustein schriftzugBuehne) ----------
+   Ruhig (Handy, ohne Skript, „Bewegung reduzieren“): Überschrift, Foto mit freigestellten Worten, darunter die Worte mit
+   Satz, alle hell. Mit Bewegung leuchtet ein Wort nach dem anderen auf (Schritte .ist-aktiv/.war aus hubert.js): am Foto
+   öffnet sich ein Fenster im dunklen Schleier und ein pinker Strich zieht unter dem Wort durch; darunter wird das Wort
+   weiß. Am Rechner haftet die Bühne, das Foto füllt sie und rückt beim Scrollen leicht näher. Keine Deckkraft auf Text. */
+.sz { background: var(--grund); color: var(--text); }
+.sz .szene__buehne { display: grid; gap: var(--a-fm); padding: var(--luft) var(--rand); }
+.sz__kopf { display: grid; gap: var(--a-4); max-width: 52rem; }
+.sz__marke { color: var(--text-leise); }
+.sz__titel { font-size: var(--t-kapitel); color: var(--weiss); }
+.sz__einleitung { max-width: 44ch; color: var(--hell); }
+.sz__bild { position: relative; overflow: hidden; aspect-ratio: var(--verh, 3 / 2); background: var(--grund-3); }
+.sz__lage { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sz__schleier { fill: rgba(13, 14, 17, 0.58); }
+.sz__fenster { opacity: 1; transition: opacity 520ms var(--weich); }
+.sz__strich { fill: var(--magenta); transform-box: fill-box; transform-origin: 0 50%; transition: transform 620ms var(--zieh); }
+.sz__worte { display: grid; gap: var(--a-fs) var(--a-fm); }
+.sz__wort { position: relative; display: grid; gap: var(--a-2); align-content: start; padding-top: var(--a-4); border-top: 2px solid var(--linie); }
+.sz__wort::before { content: ""; position: absolute; left: 0; top: -2px; width: 100%; height: 4px; background: var(--magenta); transform-origin: 0 50%; transition: transform 620ms var(--zieh); }
+.sz__name { font: 700 clamp(2.4rem, 5vw, 4.75rem)/0.9 var(--display); text-transform: uppercase; color: var(--weiss); transition: color 360ms var(--weich); }
+.sz__satz { max-width: 38ch; font-size: 1.0625rem; line-height: 1.5; color: var(--hell); transition: color 360ms var(--weich); }
+@media (min-width: 600px) { .sz__worte { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Unter 900 px steht das Foto in voller Breite und damit klein: Ausschnitt näher am Schriftzug (Foto und Lage gemeinsam) */
+@media (max-width: 899px) { .sz--schrift .sz__bild > * { transform: scale(1.45); transform-origin: 59% 56%; } }
+/* Mit Bewegung: erst dunkel, dann Wort für Wort hell */
+.film .sz__fenster { opacity: 0; }
+.film .sz__strich { transform: scaleX(0); }
+.film .sz__wort::before { transform: scaleX(0); }
+.film .sz__name { color: var(--hell-leise); }
+.film .sz__satz { color: var(--hell-leise); }
+.film .sz__wort:is(.ist-aktiv, .war) .sz__name { color: var(--weiss); }
+.film .sz__wort.ist-aktiv .sz__satz { color: var(--hell); }
+.film .sz__wort:is(.ist-aktiv, .war)::before { transform: none; }
+.film .sz:has(.sz__wort[data-wort="0"]:is(.ist-aktiv, .war)) .sz__fenster[data-wort="0"],
+.film .sz:has(.sz__wort[data-wort="1"]:is(.ist-aktiv, .war)) .sz__fenster[data-wort="1"],
+.film .sz:has(.sz__wort[data-wort="2"]:is(.ist-aktiv, .war)) .sz__fenster[data-wort="2"],
+.film .sz:has(.sz__wort[data-wort="3"]:is(.ist-aktiv, .war)) .sz__fenster[data-wort="3"],
+.film .sz:has(.sz__wort[data-wort="4"]:is(.ist-aktiv, .war)) .sz__fenster[data-wort="4"] { opacity: 1; }
+.film .sz:has(.sz__wort[data-wort="0"]:is(.ist-aktiv, .war)) .sz__strich[data-wort="0"],
+.film .sz:has(.sz__wort[data-wort="1"]:is(.ist-aktiv, .war)) .sz__strich[data-wort="1"],
+.film .sz:has(.sz__wort[data-wort="2"]:is(.ist-aktiv, .war)) .sz__strich[data-wort="2"],
+.film .sz:has(.sz__wort[data-wort="3"]:is(.ist-aktiv, .war)) .sz__strich[data-wort="3"],
+.film .sz:has(.sz__wort[data-wort="4"]:is(.ist-aktiv, .war)) .sz__strich[data-wort="4"] { transform: none; }
+/* Runde 9, Helfer F (Wim: das bildschirmfüllende, über 2 bis 2,5 Bildschirme angeheftete Foto war unpassend): die Bühne
+   haftet nirgends mehr, die Worte leuchten beim Hereinscrollen nacheinander auf. Höchstens etwa ein Bildschirm hoch. */
+.film .sz .szene__strecke { height: auto; }
+.film .sz .szene__buehne { position: relative; height: auto; overflow: visible; display: grid; padding: var(--luft) var(--rand); }
+/* Rechner: links Überschrift und die drei Worte untereinander, rechts das Foto in seinem Format (nicht bildschirmfüllend) */
+@media (min-width: 900px) {
+  .sz .szene__buehne, .film .sz .szene__buehne { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: var(--a-fm) var(--a-fl); align-items: start; max-width: 100rem; margin-inline: auto; }
+  .sz__kopf { grid-column: 1; grid-row: 1; }
+  .sz__titel { font-size: clamp(2.6rem, 4.6vw, 5rem); }
+  .sz__bild { grid-column: 2; grid-row: 1 / span 2; align-self: center; max-height: 80svh; }
+  .sz__worte, .film .sz__worte { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr); gap: var(--a-5); }
+  .sz__name { font-size: clamp(2rem, 3vw, 3.25rem); }
+  .sz__satz { font-size: 1rem; }
+}
+
+/* ---------- Runde 9 (Wim 17.12., Punkt 2): große Bildkacheln mit kurzem Film (Baustein filmKacheln) ----------
+   Film oder Foto füllt die Kachel, Name groß unten, ein Satz darunter, dunkler Verlauf nur unten. Am Rechner stehen die
+   Kacheln über die ganze Breite nebeneinander; die Kachel unter Zeiger oder Fokus wird breiter. Beim Scrollen rückt das
+   Bild leicht zurück (nur Bild, kein Text bewegt). Pause-Knopf je Film oben rechts, rund. */
+.filmkacheln { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--a-2); margin-top: var(--a-fl); padding-inline: clamp(var(--a-2), 1.5vw, var(--a-6)); }
+.filmkachel { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; min-height: clamp(20rem, 92vw, 28rem); background: var(--nacht-3); color: var(--weiss); }
+.filmkachel > .medium img, .filmkachel > .medium video { object-position: var(--fokus, 50% 50%); }
+.filmkachel > .medium::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to top, rgba(13, 14, 17, 0.9) 0%, rgba(13, 14, 17, 0.55) 32%, rgba(13, 14, 17, 0) 62%); }
+.filmkachel::before { content: ""; position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: 4px; background: var(--magenta); transform: scaleX(0.16); transform-origin: 0 50%; transition: transform 520ms var(--zieh); }
+.filmkachel__verweis { display: grid; gap: var(--a-3); padding: var(--a-fm) var(--a-fs) var(--a-fs); text-decoration: none; color: inherit; }
+/* Ebenen: das Bild ist eine eigene Ebene ganz unten (Film, Verlauf und Pause-Knopf darin), darüber Text und Verweisfläche.
+   Die Verweisfläche lässt oben einen Streifen frei, dort liegt der Pause-Knopf. */
+.filmkachel > .medium { z-index: 0; }
+.filmkachel__verweis::after { content: ""; position: absolute; inset: calc(var(--a-4) + 3.25rem) 0 0 0; }
+.filmkachel__verweis > * { position: relative; }
+.filmkachel__verweis:focus-visible { outline: none; box-shadow: none; }
+.filmkachel:has(.filmkachel__verweis:focus-visible) { outline: 3px solid var(--weiss); outline-offset: -3px; box-shadow: inset 0 0 0 7px var(--magenta); }
+.filmkachel__titel { font: 700 clamp(2rem, 2.6vw, 3.25rem)/0.9 var(--display); text-transform: uppercase; hyphens: manual; text-wrap: balance; }
+.filmkachel__text { max-width: 30ch; font-size: 1rem; line-height: 1.45; color: var(--hell); }
+.filmkachel__pfeil { width: 2.75rem; height: 1.25rem; color: var(--magenta); transition: translate 260ms var(--weich); }
+.filmkachel .pause { top: var(--a-4); right: var(--a-4); bottom: auto; width: 2.75rem; padding: 0; justify-content: center; }
+.filmkachel .pause [data-pause-text] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (hover: hover) {
+  .filmkachel:hover::before { transform: none; }
+  .filmkachel:hover .filmkachel__pfeil { translate: 0.5rem 0; }
+}
+@media (min-width: 600px) {
+  .filmkacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filmkachel { min-height: clamp(22rem, 56vw, 30rem); }
+}
+/* Runde 9, Helfer F: vier Kacheln nebeneinander erst ab 1200 px; bei 1000 px waren sie 240 px schmal und der Text
+   (min-width 16rem) rechts abgeschnitten (Prüfer 1). Darunter zwei Spalten, der Text bricht in der Kachel um. */
+@media (min-width: 1200px) {
+  .filmkacheln { display: flex; height: clamp(30rem, 74svh, 48rem); }
+  .filmkachel { flex: 1 1 0; min-width: 0; min-height: 0; transition: flex-grow 620ms var(--zieh); }
+  .filmkachel:is(:hover, :focus-within) { flex-grow: 1.7; }
+}
+.filmkachel__verweis { min-width: 0; overflow-wrap: break-word; }
+/* Mit Bewegung: das Bild rückt beim Durchscrollen leicht zurück (--p aus hubert.js, Szene „durch“), auch das Foto ohne
+   Film; nur an das Scrollen gebunden, also keine Dauerbewegung, die einen eigenen Pause-Knopf bräuchte (WCAG 2.2.2) */
+.film .filmkachel > .medium img, .film .filmkachel > .medium video { transform: scale(calc(1.14 - var(--p, 0) * 0.14)); will-change: transform; }
+
+/* Arbeitszug (Leistung): Schritte fahren quer durchs Bild, das Gleis läuft mit */
+.zug__spur { display: grid; gap: var(--a-fxl); counter-reset: halt; }
+.zug__halt { display: grid; gap: var(--a-5); align-content: start; counter-increment: halt; }
+.zug__kopf { display: grid; gap: var(--a-2); }
+.zug__nr { font: 700 1.5rem/1 var(--display); color: var(--magenta); letter-spacing: 0.04em; }
+.zug__titel { font: 700 clamp(1.7rem, 3.4vw, 3.3rem)/0.95 var(--display); text-transform: uppercase; }
+.zug__text { max-width: 46ch; color: var(--text); }
+@media (min-width: 900px) { .zug__spur { grid-template-columns: 1fr 1fr; } }
+.film .zug:where(:not(.alt-rumpf *)) { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; margin-inline: calc(var(--rand) * -1); }
+.film .zug:where(:not(.alt-rumpf *)) { --halt: clamp(20rem, 58vw, 60rem); }
+.film .zug__spur { position: relative; display: flex; gap: 0; width: max-content; padding: 0 calc(100vw - var(--halt) - var(--rand)) 0 var(--rand); transform: translate3d(calc(var(--p, 0) * (100vw - 100%)), 0, 0); will-change: transform; }
+.film .zug__halt { width: var(--halt); padding: 0 var(--a-fs) var(--a-hm) 0; grid-template-rows: auto auto 1fr; }
+/* Runde 3 (hell): inaktive Schritte entsättigt statt durchscheinend; Deckkraft auf Weiß wirkt milchig */
+.film .zug__halt > :not(.medium) { opacity: 0.64; transition: opacity 360ms var(--weich); }
+.film .zug__halt .medium { filter: grayscale(0.85); transition: filter 360ms var(--weich); }
+.film .zug__halt.ist-aktiv > :not(.medium) { opacity: 1; }
+.film .zug__halt.ist-aktiv .medium { filter: none; }
+.film .zug__halt .medium { order: -1; height: clamp(9rem, 44svh, 32rem); aspect-ratio: auto; }
+.film .zug__halt.ist-aktiv .medium { outline: 3px solid var(--magenta); outline-offset: -3px; }
+.film .zug__text { font-size: clamp(0.9375rem, 1.05vw, 1.125rem); line-height: 1.5; }
+/* Gleis unter der Spur: zwei Schienen, Schwellen im Takt */
+.film .zug__spur::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5rem; background: linear-gradient(var(--text-leise), var(--text-leise)) 0 0.25rem / 100% 2px no-repeat, linear-gradient(var(--text-leise), var(--text-leise)) 0 1.1rem / 100% 2px no-repeat, repeating-linear-gradient(to right, var(--grund-3) 0 0.5rem, transparent 0.5rem 2.25rem); }
+.zug__stelle { display: none; }
+.film .zug__stelle { display: block; position: absolute; left: var(--rand); bottom: clamp(1rem, 3svh, 2rem); width: 4px; height: 3.25rem; background: var(--magenta); }
+
+/* Schrittbühne (Maschine, Stelle, Projekt): ein Schritt nach dem anderen an fester Stelle */
+.stufen:where(:not(.alt-rumpf *)) { display: grid; gap: 2.25rem; }
+.stufe__nr { font: 700 1.5rem/1 var(--display); color: var(--magenta); }
+.stufe__titel { margin-top: var(--a-2); font: 700 clamp(1.9rem, 5vw, 5.25rem)/0.92 var(--display); text-transform: uppercase; }
+.stufe__text { margin-top: var(--a-4); max-width: 46ch; font-size: clamp(1.0625rem, 1.5vw, 1.5rem); line-height: 1.45; }
+.film .stufen:where(:not(.alt-rumpf *)) { position: relative; flex: 1; min-height: 0; display: block; }
+/* Zurückgetretene Schritte bleiben vorlesbar und per Tab erreichbar; der Fokus holt sie ins Bild (konzept.js) */
+/* E20/B10: Schritte wechseln über Maske und Verschiebung, nie über Deckkraft. Der kommende Schritt ist von unten maskiert,
+   der vergangene nach oben; der aktive steht ganz offen (die Zugabe von 2rem lässt den Fokusring frei). */
+.film .stufe { position: absolute; inset: 0 0 auto 0; pointer-events: none; clip-path: inset(0 0 100% 0); transform: translate3d(0, 1.75rem, 0); transition: clip-path 320ms var(--weich), transform 420ms var(--weich); }
+.film .stufe.ist-aktiv { pointer-events: auto; clip-path: inset(-2rem); transform: none; transition: clip-path 320ms var(--weich) 60ms, transform 320ms var(--weich) 60ms; }
+.film .stufe.war { clip-path: inset(100% 0 0 0); transform: translate3d(0, -1.75rem, 0); }
+
+/* E20/A17 (ai-slop U3, E18 „keine leeren Flächen“): Eine Schrittfolge ohne Bild und ohne Grafik haftet nicht. Angeheftet
+   stand dort ein Schritt oben in einer leeren Bühne, darunter bis zu 600 px Weiß (BR 211 am Rechner). Ohne Bühne stehen
+   alle Schritte nebeneinander und untereinander, wie ohne Bewegung; der Block gleitet als Ganzes herein. */
+.film .szene__strecke[data-szene="stufen"]:not(:has(.stufe__bild, .medium, figure, svg, canvas, .buehne__flaeche)) { height: auto; }
+.film .szene__strecke[data-szene="stufen"]:not(:has(.stufe__bild, .medium, figure, svg, canvas, .buehne__flaeche)) .szene__buehne { position: relative; height: auto; max-width: 100rem; margin-inline: auto; overflow: visible; display: block; padding: var(--a-fs) var(--rand) var(--a-fl); }
+.film .szene__strecke[data-szene="stufen"]:not(:has(.stufe__bild, .medium, figure, svg, canvas, .buehne__flaeche)) :is(.szene__stand, .szene__marke) { display: none; }
+.film .szene__strecke[data-szene="stufen"]:not(:has(.stufe__bild, .medium, figure, svg, canvas, .buehne__flaeche)) .stufen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--a-fm) var(--a-fm); }
+.film .szene__strecke[data-szene="stufen"]:not(:has(.stufe__bild, .medium, figure, svg, canvas, .buehne__flaeche)) .stufe { position: relative; inset: auto; clip-path: none; transform: none; pointer-events: auto; padding-top: var(--a-4); border-top: 2px solid var(--magenta); }
+.film .szene__strecke[data-szene="stufen"]:not(:has(.stufe__bild, .medium, figure, svg, canvas, .buehne__flaeche)) .stufe__titel { font-size: clamp(1.6rem, 2.4vw, 2.5rem); }
+/* Runde 9, Helfer F (Prüfer 1, 2, Wim: „01/02/03 wirkt wie KI-Slop“): im Raster ohne Bild Schrittnummern nur bei echten
+   Abläufen; die Familie markiert sie mit .stufen--ablauf (ol), sonst keine Nummern */
+.film .szene__strecke[data-szene="stufen"]:not(:has(.stufe__bild, .medium, figure, svg, canvas, .buehne__flaeche)) .stufen--ablauf .nur-ruhig { display: block; }
+
+.stufe__bild { max-width: 34rem; margin-bottom: var(--a-4); }
+/* Schritt mit Bild: links öffnet sich das Bild des Schritts wie ein Verschluss, rechts steht der Text */
+.film .stufen--bild .stufe { inset: 0; display: grid; gap: var(--a-fl); grid-template-rows: minmax(0, 42%) auto; align-content: start; }
+.film .stufen--bild .stufe__bild { max-width: none; margin: 0; height: 100%; aspect-ratio: auto; clip-path: inset(0 0 100% 0); transition: clip-path 300ms var(--zieh); }
+.film .stufen--bild .stufe.ist-aktiv .stufe__bild { clip-path: inset(0); }
+@media (min-width: 900px) { .film .stufen--bild .stufe { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: minmax(0, 1fr); align-items: center; } }
+
+.film .nur-ruhig { display: none; }
+
+/* Wagenkette (Maschine): Schema der Bauteile, das arbeitende Teil leuchtet */
+.kette:where(:not(.alt-rumpf *)) { margin-bottom: var(--a-hs); }
+.kette__reihe { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--a-2); padding-bottom: var(--a-4); background: linear-gradient(var(--text-leise), var(--text-leise)) 0 calc(100% - 0.6rem) / 100% 2px no-repeat, repeating-linear-gradient(to right, var(--grund-3) 0 0.4rem, transparent 0.4rem 1.6rem) 0 100% / 100% 1rem no-repeat; }
+.kette__wagen { position: relative; display: flex; align-items: flex-end; min-height: clamp(3rem, 10svh, 6rem); padding: var(--a-2) var(--a-2); border: 2px solid var(--text-leise); font: 700 clamp(0.75rem, 1.5vw, 1.35rem)/1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; hyphens: auto; overflow-wrap: anywhere; transition: background-color 320ms var(--weich), border-color 320ms var(--weich), color 320ms var(--weich); }
+.kette__wagen.ist-dran { background: var(--magenta); border-color: var(--magenta); color: var(--weiss); }
+.kette__wagen.ist-ganz { border-color: var(--magenta); box-shadow: inset 0 -0.5rem 0 var(--magenta); }
+.kette__richtung { display: flex; align-items: center; gap: var(--a-3); margin-top: var(--a-3); font: 600 var(--t-klein)/1.2 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
+.kette__richtung svg { width: 3rem; height: 0.75rem; color: var(--magenta); }
+.kette__lauf { display: none; }
+.film .kette__lauf { display: block; height: 4px; margin-top: var(--a-2); background: var(--magenta); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+
+/* Maßband (Maschine): Länge der Maschine als Strecke über die ganze Bildbreite */
+.mass__werte { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--a-8) var(--a-fl); }
+.mass__wert dt { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
+.mass__wert dd { margin-top: var(--a-1); font: 700 clamp(2.4rem, 7.6vw, 8.5rem)/0.86 var(--display); white-space: nowrap; }
+.mass__wert dd small { font-size: 0.36em; margin-left: 0.15em; letter-spacing: 0.04em; }
+@media (min-width: 900px) { .mass__werte { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.film .mass__wert { opacity: 0.46; transition: opacity 420ms var(--weich); }
+.film .mass__wert.ist-aktiv, .film .mass__wert.war { opacity: 1; }
+.mass__band { margin-top: var(--a-hm); }
+/* Das Maßband haftet nur, wo es sicher ganz ins Bild passt; sonst steht es im Fluss und wächst beim Hereinscrollen */
+@media not ((min-width: 900px) and (min-height: 840px)) {
+  .film .szene__strecke[data-szene="mass"] { height: auto; }
+  .film .szene__strecke[data-szene="mass"] .szene__buehne { position: relative; height: auto; overflow: visible; padding-bottom: var(--luft); }
+  .film .szene__strecke[data-szene="mass"] .mass__band { margin-top: var(--a-10); }
+}
+.film .mass__band { margin-top: auto; padding-top: var(--a-6); }
+.film .szene__buehne > .mass__werte { margin-top: auto; }
+.mass__zeile { display: grid; grid-template-columns: minmax(6.5rem, 14rem) minmax(0, 1fr); align-items: center; gap: var(--a-3) var(--a-4); padding: clamp(0.25rem, 0.8svh, 0.5rem) 0; font: 600 clamp(0.875rem, 1.15vw, 1.2rem)/1.2 var(--lauf); }
+.mass__zeile a { color: inherit; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; display: inline-flex; align-items: center; min-height: 1.75rem; }
+.mass__balken { position: relative; height: clamp(0.6rem, 2.6svh, 1.6rem); }
+.mass__balken i { position: absolute; inset: 0 auto 0 0; width: calc(var(--anteil) * 100%); background: var(--text-leise); transform-origin: 0 50%; }
+.mass__balken b { position: absolute; left: calc(var(--anteil) * 100% + 0.6rem); top: 50%; translate: 0 -50%; font-weight: 600; white-space: nowrap; }
+.mass__zeile--selbst .mass__balken i { background: var(--magenta); }
+.mass__zeile--selbst .mass__balken { height: clamp(0.9rem, 4svh, 2.6rem); }
+.film .mass__balken i { transform: scaleX(var(--p, 0)); }
+/* E20/B10: der Wert am Balken öffnet sich über eine Maske mit dem Balken, nicht über Deckkraft */
+.film .mass__balken b { clip-path: inset(-0.2em calc((1 - var(--p, 0)) * 100%) -0.2em 0); }
+
+/* Kilometerfahrt (Projekt): die Strecke zieht durchs Bild, der Kilometerstand läuft mit */
+.km__stand { font: 700 clamp(4rem, 16vw, 17rem)/0.8 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
+.km__stand small { font-size: max(0.2em, 1.2rem); letter-spacing: 0.08em; color: var(--text-leise); margin-right: 0.3em; }
+.km__ort { margin-top: var(--a-4); min-height: 1.2em; font: 700 clamp(1.4rem, 3vw, 3rem)/1 var(--display); text-transform: uppercase; color: var(--magenta); }
+.km__linie { position: relative; margin-top: var(--a-hm); }
+.km__halte { position: relative; display: grid; gap: 0; border-left: 4px solid var(--magenta); margin-left: var(--a-2); }
+.km__halt { position: relative; padding: var(--a-4) 0 var(--a-4) var(--a-6); }
+.km__halt::before { content: ""; position: absolute; left: -0.7rem; top: 1.35rem; width: 1rem; height: 1rem; background: var(--grund); border: 4px solid var(--vorn); }
+.km__halt b { display: block; font: 700 clamp(1.3rem, 2.2vw, 2rem)/1 var(--display); text-transform: uppercase; }
+.km__halt span { font: 600 var(--t-klein)/1.4 var(--lauf); letter-spacing: 0.06em; color: var(--text-leise); }
+.km__texte { margin-top: var(--a-8); display: grid; gap: var(--a-4); max-width: 62ch; }
+@media (min-width: 900px) { .km__kopf { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--a-12); align-items: end; } }
+.film .km { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.film .km__linie { margin-inline: calc(var(--rand) * -1); height: 7.5rem; }
+.film .km__halte { display: block; position: absolute; left: 50vw; top: 2.5rem; width: clamp(60rem, 300vw, 260rem); height: 4px; margin: 0; border: 0; background: var(--magenta); transform: translate3d(calc(var(--p, 0) * -100%), 0, 0); will-change: transform; }
+.film .km__halte::after { content: ""; position: absolute; inset: -0.9rem 0 auto 0; height: 2.1rem; background: repeating-linear-gradient(to right, var(--grund-3) 0 0.35rem, transparent 0.35rem 1.75rem); z-index: -1; }
+.film .km__halt { position: absolute; left: calc(var(--lage) * 100%); top: 0; padding: var(--a-6) 0 0; translate: -0.5rem 0; white-space: nowrap; }
+.film .km__halt::before { left: 0; top: -0.45rem; }
+.film .km__zeiger { position: absolute; left: 50vw; top: 0.25rem; width: 4px; height: 4.75rem; margin-left: -2px; background: var(--vorn); }
+.km__zeiger { display: none; }
+.film .km__zeiger { display: block; }
+.film .km__texte { position: relative; margin-top: var(--a-hs); min-height: calc(clamp(5rem, 22svh, 15rem) + 9.5em); display: block; font-size: clamp(1rem, 1.3vw, 1.35rem); line-height: 1.45; }
+/* E20/A17: Ohne Bild in den Blättern nur Platz für den Text (Grafrath am Handy: vorher rund 280 px Leerraum bis zum Band) */
+.film .km__texte:not(:has(.km__bild)) { min-height: 7.5em; }
+.km__blatt { display: grid; gap: var(--a-4); }
+.km__bild { max-width: 30rem; }
+/* Zurückgetretene Blätter bleiben vorlesbar; der Fokus holt sie ins Bild (konzept.js) */
+/* E20/B10: Blätter der Kilometerfahrt wechseln über eine Maske (von links), nie über Deckkraft */
+.film .km__texte .km__blatt { position: absolute; inset: 0 auto auto 0; width: 100%; max-width: 62ch; pointer-events: none; clip-path: inset(0 100% 0 0); transition: clip-path 240ms var(--weich); }
+.film .km__texte .km__blatt.ist-aktiv { pointer-events: auto; clip-path: inset(-1rem); transition: clip-path 320ms var(--zieh) 60ms; }
+.film .km__bild { max-width: none; height: clamp(5rem, 22svh, 15rem); aspect-ratio: auto; clip-path: inset(0 100% 0 0); transition: clip-path 300ms var(--zieh); }
+.film .km__blatt.ist-aktiv .km__bild { clip-path: inset(0); }
+.film .km__ort { transition: opacity 240ms var(--weich); }
+
+/* Große Mengen (Projekt) */
+.mengen { display: grid; gap: var(--a-fl); }
+.menge dt { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
+.menge dd { font: 700 clamp(4rem, 13vw, 13rem)/0.82 var(--display); white-space: nowrap; }
+.menge dd small { font-size: 0.3em; margin-left: 0.12em; color: var(--text); }
+.menge { border-top: 4px solid var(--magenta); padding-top: var(--a-4); }
+@media (min-width: 900px) { .mengen { grid-template-columns: repeat(3, auto); justify-content: space-between; } .menge dd { font-size: clamp(4rem, 9.4vw, 10.5rem); } }
+
+/* Stapel (Projekt): Arbeitsschritte legen sich wie Tafeln übereinander */
+.stapel { display: grid; gap: var(--a-6); }
+.tafel:where(:not(.alt-rumpf *)) { display: grid; gap: var(--a-6); padding: var(--a-fl); background: var(--grund-2); border-top: 4px solid var(--magenta); }
+.tafel__nr { font: 700 clamp(3.5rem, 8vw, 8rem)/0.8 var(--display); color: var(--magenta); }
+.tafel__titel { font: 700 clamp(1.7rem, 3.6vw, 3.6rem)/0.95 var(--display); text-transform: uppercase; }
+.tafel__text { margin-top: var(--a-4); max-width: 52ch; }
+@media (min-width: 900px) { .tafel:where(:not(.alt-rumpf *)) { grid-template-columns: minmax(0, 1fr) minmax(0, 5fr) minmax(0, 4fr); align-items: start; } }
+.film .stapel { gap: 0; }
+/* Stapeln nur, wo eine Tafel sicher ganz ins Bild passt */
+@media (min-width: 900px) and (min-height: 700px) { .film .tafel:where(:not(.alt-rumpf *)) { position: sticky; top: calc(var(--kopf) + 1rem + var(--i) * 0.9rem); margin-bottom: var(--a-10); min-height: min(62svh, 34rem); box-shadow: 0 -1.5rem 3rem rgba(13, 14, 17, 0.55); } }
+@media not ((min-width: 900px) and (min-height: 700px)) { .film .stapel { gap: var(--a-6); } }
+
+/* Drei Plätze (Karriere): drei Arbeitsplätze schieben sich wie Tore ins Bild */
+.plaetze { display: grid; gap: var(--a-fxl); }
+.platz { position: relative; display: grid; gap: var(--a-6); }
+.platz__bild.medium--fuell { position: relative; inset: auto; aspect-ratio: 3 / 2; }
+.platz__titel { font: 700 clamp(2.6rem, 9vw, 9.5rem)/0.84 var(--display); text-transform: uppercase; }
+.platz__text { margin-top: var(--a-4); max-width: 44ch; font-size: clamp(1.0625rem, 1.3vw, 1.35rem); }
+.platz__text a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+.platz__text a:hover { background: var(--magenta); color: var(--weiss); }
+.film .szene--plaetze .szene__buehne { padding: 0; }
+.film .szene--plaetze .szene__marke { position: absolute; z-index: 5; left: var(--rand); top: calc(var(--kopf) + 1rem); margin: 0; color: var(--weiss); }
+.film .plaetze { position: absolute; inset: 0; display: block; }
+.film .platz { position: absolute; inset: 0; display: block; overflow: hidden; background: var(--grund); transform: translate3d(calc((1 - var(--p, 0)) * 100%), 0, 0); will-change: transform; }
+.film .platz:first-child { transform: none; }
+.film .platz__bild.medium--fuell { position: absolute; inset: 0; aspect-ratio: auto; transform: translate3d(calc((1 - var(--p, 0)) * -60%), 0, 0); }
+.film .platz:first-child .platz__bild { transform: none; }
+.film .platz__bild::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 14, 17, 0.95) 0%, rgba(13, 14, 17, 0.6) 42%, rgba(13, 14, 17, 0.2) 75%, rgba(13, 14, 17, 0.55) 100%); }
+.film .platz__inhalt { position: absolute; inset: auto 0 0 0; padding: 0 var(--rand) var(--a-hl); }
+.film .platz::before { content: ""; position: absolute; z-index: 2; inset: 0 auto 0 0; width: 6px; background: var(--magenta); }
+.film .platz:first-child::before { display: none; }
+
+/* Schrittring (Stelle): Ring aus sechs Abschnitten, in der Mitte öffnet sich das Bild des Schritts kreisrund */
+.uhr { display: none; }
+.film .szene--uhr .szene__inhalt { --ring: min(34svh, 62vw); position: relative; flex: 1; min-height: 0; }
+.film .uhr { display: block; position: absolute; left: 50%; top: 0; width: var(--ring); height: var(--ring); translate: -50% 0; }
+.film .uhr svg { width: 100%; height: 100%; rotate: -90deg; }
+.film .uhr circle { fill: none; stroke-width: 7; stroke: var(--grund-3); }
+.film .uhr .uhr__gang { stroke: var(--magenta); stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p, 0) * 100); }
+.film .uhr .uhr__teiler { stroke: var(--grund); stroke-width: 9; stroke-dasharray: 0.8 15.866; }
+.film .stufen--ring { position: absolute; inset: 0; }
+.film .stufen--ring .stufe { inset: 0; display: grid; grid-template-rows: var(--ring) auto; align-content: start; gap: var(--a-4); }
+.film .stufen--ring .stufe__bild { width: calc(var(--ring) * 0.74); max-width: none; margin: 0; aspect-ratio: 1; border-radius: 50%; place-self: center; outline: 0; clip-path: circle(0% at 50% 50%); transition: clip-path 320ms var(--zieh); }
+.film .stufen--ring .stufe.ist-aktiv .stufe__bild { clip-path: circle(50% at 50% 50%); }
+.film .stufen--ring .ph__flaeche { padding: 20% 16%; justify-items: center; text-align: center; }
+.film .stufen--ring .ph__motiv, .film .stufen--ring .ph__format { display: none; }
+.film .stufen--ring .stufe__inhalt { padding-top: 3.25rem; }
+.film .szene--uhr .szene__stand { position: absolute; left: 0; top: calc(var(--ring) + 1rem); }
+@media (min-width: 900px) {
+  .film .szene--uhr .szene__inhalt { --ring: min(60svh, 36vw, 34rem); }
+  .film .uhr { left: 0; top: 50%; translate: 0 -50%; }
+  .film .stufen--ring .stufe { grid-template-columns: var(--ring) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: var(--a-fxl); align-items: center; }
+  .film .stufen--ring .stufe__inhalt { padding-top: 0; }
+  .film .szene--uhr .szene__stand { left: calc(var(--ring) + clamp(2rem, 5vw, 5rem)); top: 4%; }
+}
+
+/* Schichtband (Karriere): gesetzlicher Rahmen eines Arbeitstags auf 24 Stunden */
+.band { margin-top: var(--a-10); }
+.band__leiste { display: grid; grid-template-columns: 8fr 2fr 11fr 3fr; height: clamp(3rem, 6vw, 4.5rem); border: 2px solid var(--text); }
+.band__teil { transform-origin: 0 50%; }
+.band__teil--arbeit { background: var(--magenta); }
+.band__teil--mehr { background: repeating-linear-gradient(135deg, var(--magenta) 0 6px, var(--grund) 6px 12px); }
+.band__teil--ruhe { background: var(--text-leise); }
+.band__legende { display: grid; gap: var(--a-3) var(--a-8); margin-top: var(--a-4); }
+.band__legende li { display: grid; grid-template-columns: auto 1fr; gap: var(--a-3); align-items: baseline; }
+.band__legende b { font: 700 1.75rem/1 var(--display); min-width: 3.25rem; }
+@media (min-width: 900px) { .band__legende { grid-template-columns: repeat(3, 1fr); } }
+.film .band__teil { transform: scaleX(0); transition: transform 700ms var(--zieh); }
+.film .band.ist-da .band__teil { transform: none; }
+.film .band.ist-da .band__teil--mehr { transition-delay: 600ms; transition-duration: 300ms; }
+.film .band.ist-da .band__teil--ruhe { transition-delay: 850ms; }
+
+/* Stellentafel */
+.stellen .zeile { grid-template-columns: minmax(0, 1fr); }
+.stelle__daten { display: flex; flex-wrap: wrap; gap: var(--a-1) 1.75rem; font-size: 1rem; color: var(--text-leise); }
+.stelle__daten > span > b { font-weight: 600; color: var(--text); }
+.stelle__bewerben:where(:not(.alt-rumpf *)) { position: relative; z-index: 1; justify-self: start; margin-top: var(--a-2); }
+@media (min-width: 900px) { .stellen .zeile { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) auto; } .stelle__bewerben:where(:not(.alt-rumpf *)) { margin-top: 0; } }
+
+/* Filmstreifen: Bilder nebeneinander. Im Kapitel angeheftet fährt der Streifen beim Scrollen quer durchs Bild
+   (Rechner), am Handy und als freie Galerie wird er mit dem Finger geschoben. Ohne Bewegung: Raster. */
+.streifen { display: grid; gap: var(--a-fm); }
+@media (min-width: 760px) { .streifen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.streifen__bild { position: relative; }
+.streifen__bild .medium img { transition: scale 700ms var(--weich); }
+@media (hover: hover) { .streifen__bild:hover .medium img { scale: 1.04; } }
+.streifen__name { display: block; margin-top: var(--a-3); padding-block: var(--a-1); font: 700 clamp(1.3rem, 2.2vw, 2rem)/1 var(--display); text-transform: uppercase; text-decoration: none; }
+.streifen__name::after { content: ""; position: absolute; inset: 0; }
+.streifen__bild:hover .streifen__name, .streifen__name:focus-visible { color: var(--magenta); }
+.streifen__text { margin-top: var(--a-2); font-size: 1rem; line-height: 1.45; color: var(--text-leise); }
+.streifen__hinweis { margin-top: var(--a-5); }
+.film .szene__strecke--streifen .szene__buehne { padding-inline: 0; justify-content: center; }
+.film .szene__strecke--streifen .szene__marke, .film .szene__strecke--streifen .streifen__hinweis { padding-inline: var(--rand); max-width: none; }
+.film .szene__strecke--streifen .streifen { display: flex; gap: var(--a-fs); width: max-content; padding: 0 var(--rand); transform: translate3d(calc(var(--p, 0) * (100vw - 100%)), 0, 0); will-change: transform; }
+.film .szene__strecke--streifen .streifen__bild { flex: none; width: clamp(16rem, 32vw, 32rem); }
+/* E20/A17: Am Rechner richtet sich das Bild im angehefteten Streifen nach der Fensterhöhe statt nach der Breite. Mit
+   32vw Breite blieb über und unter einer Reihe aus 3:2-Fotos je rund 300 px Weiß (Referenzen, „Projekte im Bild“). */
+@media (min-width: 900px) {
+  .film .szene__strecke--streifen .streifen__bild { width: auto; }
+  .film .szene__strecke--streifen .streifen__bild > .medium { height: min(56svh, 40rem); width: auto; aspect-ratio: var(--verh, 3 / 2); }
+}
+/* Freie Galerie: gleiche Höhe, Breite aus dem Format; Lochreihen oben und unten wie bei einem Filmstreifen */
+.streifen--frei { display: flex; grid-template-columns: none; gap: var(--a-fs); margin: var(--a-10) calc(var(--rand) * -1) 0; padding: var(--a-6) var(--rand); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--rand); scrollbar-width: thin; scrollbar-color: var(--magenta) transparent; overscroll-behavior-x: contain; background: repeating-linear-gradient(90deg, var(--grund-3) 0 0.9rem, transparent 0.9rem 1.9rem) 0 0.4rem / 100% 0.5rem no-repeat local, repeating-linear-gradient(90deg, var(--grund-3) 0 0.9rem, transparent 0.9rem 1.9rem) 0 calc(100% - 0.4rem) / 100% 0.5rem no-repeat local; }
+.streifen--frei .streifen__bild { flex: none; scroll-snap-align: start; }
+.streifen--frei .medium { height: clamp(15rem, 42vw, 30rem); width: auto; }
+
+/* Angeheftete Bildstrecke: die Bilder bleiben stehen und wechseln, die Liste läuft daran vorbei */
+.strecke:where(:not(.alt-rumpf *)) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--a-8); margin-top: var(--a-10); }
+.strecke__bilder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--a-2); }
+.strecke__liste li:where(:not(.alt-rumpf *)) { position: relative; padding: var(--a-fs) 0 var(--a-fs) 2.25rem; border-top: 1px solid var(--linie); font: 700 clamp(1.35rem, 2.7vw, 2.7rem)/1.04 var(--display); text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance; overflow-wrap: anywhere; hyphens: auto; }
+.strecke__liste li:where(:not(.alt-rumpf *))::before { content: ""; position: absolute; left: 0; top: calc(clamp(1.1rem, 2.4vw, 2.2rem) + 0.42em); width: 1.25rem; height: 4px; background: var(--magenta); }
+.strecke--lang .strecke__liste li:where(:not(.alt-rumpf *)) { font: 600 clamp(1.125rem, 1.7vw, 1.7rem)/1.3 var(--lauf); text-transform: none; letter-spacing: 0; text-wrap: pretty; }
+@media (min-width: 900px) {
+  .strecke:where(:not(.alt-rumpf *)) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--a-f2xl); align-items: start; }
+  .film .strecke__bilder { position: sticky; top: calc(var(--kopf) + 2rem); display: block; aspect-ratio: 4 / 5; max-height: calc(100svh - var(--kopf) - 4rem); }
+  .film .strecke__bild { position: absolute; inset: 0; aspect-ratio: auto; clip-path: inset(100% 0 0 0); transition: clip-path 300ms var(--zieh); }
+  .film .strecke__bild:first-child, .film .strecke__bild.ist-auf { clip-path: inset(0); }
+  .film .strecke__liste li:where(:not(.alt-rumpf *)) { opacity: 0.5; transition: opacity 320ms var(--weich); }
+  .film .strecke__liste li.ist-aktiv:where(:not(.alt-rumpf *)) { opacity: 1; }
+}
+
+/* Zwei oder drei Bilder versetzt neben dem Einstiegstext */
+.duo { display: grid; gap: var(--a-fxl); }
+.duo__bilder { position: relative; display: grid; gap: var(--a-4); align-content: start; }
+.duo__klein { z-index: 1; width: 72%; margin: -16% 0 0 auto; box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.5); }
+.duo__quer { width: 86%; }
+.duo__bilder--paar > :nth-child(2) { margin-left: auto; }
+@media (min-width: 900px) {
+  .duo { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+  .duo { align-items: center; }
+  .duo__text .lies__kern { font-size: clamp(1.75rem, 3.4vw, 3.5rem); line-height: 1.1; }
+  .duo__klein { width: 66%; margin: -22% 0 0 -18%; }
+  .duo__quer { margin-left: auto; }
+  .film .duo__klein { transform: translate3d(0, calc((0.5 - var(--p, 0.5)) * 9rem), 0); will-change: transform; }
+}
+
+/* Lesetext kurz und groß: der erste Satz steht groß, der Rest klappt auf */
+.lies { max-width: 62rem; }
+.lies__kern { font: 600 clamp(1.5rem, 2.7vw, 2.75rem)/1.16 var(--lauf); letter-spacing: -0.012em; text-wrap: pretty; hyphens: auto; overflow-wrap: anywhere; } /* Punkt 35 (1.4.10): lange Wörter wie „Gleisbaumaschinen“ brechen bei 320 px statt seitlich überzustehen */
+.lies__kern a, .kachel__text a, .zeile__zusatz a { color: inherit; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.lies__kern--schluss { margin-top: var(--luft); max-width: 56rem; }
+.lies__kern--dazu { margin-bottom: var(--a-8); color: var(--text-leise); }
+.lies__klapp summary { display: block; cursor: pointer; list-style: none; }
+.lies__klapp summary::-webkit-details-marker { display: none; }
+.lies__klapp summary::after { content: attr(data-mehr); display: flex; align-items: center; width: max-content; min-height: 2.75rem; margin-top: var(--a-5); padding: 0 var(--a-5); border: 2px solid currentColor; border-radius: 999px; font: 600 0.9375rem/1 var(--lauf); letter-spacing: 0.02em; transition: background-color 180ms var(--weich), color 180ms var(--weich); }
+.lies__klapp[open] summary::after { content: attr(data-weniger); }
+.lies__klapp summary:hover::after { background: var(--vorn); color: var(--vorn-gegen); }
+.lies__klapp .lauf { margin-top: 1.75rem; }
+.kapitel__titel + .lies { margin-top: 0; }
+
+/* Bildkacheln: Bild groß, Titel und Text darunter, versetzt gesetzt */
+.kacheln { display: grid; gap: var(--a-fm); margin-top: var(--a-fxl); }
+.kachel { position: relative; }
+.kachel__titel { margin-top: var(--a-4); font: 700 clamp(1.5rem, 2.6vw, 2.6rem)/1 var(--display); text-transform: uppercase; }
+.kachel__text { margin-top: var(--a-2); max-width: 46ch; }
+.kachel--auf .kachel__titel { position: absolute; inset: auto 0 0 0; margin: 0; padding: var(--a-16) var(--a-5) var(--a-5); background: linear-gradient(to top, rgba(13, 14, 17, 0.94) 35%, rgba(13, 14, 17, 0)); }
+@media (min-width: 900px) {
+  .kacheln--5 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .kacheln--5 .kachel:nth-child(1) { grid-column: 1 / span 7; }
+  .kacheln--5 .kachel:nth-child(2) { grid-column: 9 / span 4; margin-top: 7rem; }
+  .kacheln--5 .kachel:nth-child(3) { grid-column: 1 / span 4; }
+  .kacheln--5 .kachel:nth-child(4) { grid-column: 5 / span 3; margin-top: 6rem; }
+  .kacheln--5 .kachel:nth-child(5) { grid-column: 8 / span 5; margin-top: var(--a-8); }
+  .kacheln--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kacheln--4 .kachel:nth-child(even) { margin-top: 6rem; }
+  .kacheln--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kacheln--3 .kachel:nth-child(2) { margin-top: var(--a-16); }
+  .kacheln--3 .kachel:nth-child(3) { margin-top: 8rem; }
+  .kachel:nth-child(even) { --tiefe: 6rem; }
+  /* Punkt 4: nur Bild (und der Titel, der darauf liegt) zieht versetzt mit, der Text der Kachel steht */
+  .film .kachel > .medium, .film .kachel--auf .kachel__titel { transform: translate3d(0, calc((0.5 - var(--p, 0.5)) * var(--tiefe, 2.5rem)), 0); will-change: transform; }
+}
+.strichliste { display: grid; gap: var(--a-4); }
+.strichliste li { position: relative; padding-left: 1.75rem; }
+.strichliste li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 1rem; height: 3px; background: var(--magenta); }
+
+/* Vorher/Nachher: ohne Skript zwei Hälften nebeneinander, mit Skript übereinander mit Trennlinie am Regler */
+.vn { --s: 0.5; position: relative; display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 16 / 9; margin-block: var(--a-2) var(--a-fxl); overflow: hidden; background: var(--grund-3); }
+.vn__bild { position: relative; overflow: hidden; }
+.vn__marke { position: absolute; z-index: 2; top: 1.25rem; left: 1.25rem; padding: var(--a-2) var(--a-3); background: var(--grund); font: 600 var(--t-klein)/1.2 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; }
+.vn__bild--nachher .vn__marke { left: auto; right: 1.25rem; background: var(--magenta); }
+.vn .ph__flaeche { align-content: end; }
+.vn__regler { display: none; }
+.js .vn { display: block; }
+.js .vn__bild { position: absolute; inset: 0; }
+.js .vn__bild--vorher .ph__flaeche { padding-right: 52%; }
+.js .vn__bild--nachher .ph__flaeche { padding-left: 54%; }
+.js .vn__bild--nachher { clip-path: inset(0 0 0 calc(1.5rem + (100% - 3rem) * var(--s))); }
+.js .vn::after { content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; left: calc(1.5rem + (100% - 3rem) * var(--s)); width: 4px; margin-left: -2px; background: var(--weiss); pointer-events: none; }
+.js .vn__regler { display: block; position: absolute; inset: 0; z-index: 3; }
+.vn__regler input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 100%; margin: 0; background: transparent; cursor: ew-resize; touch-action: pan-y; }
+.vn__regler input:focus-visible { outline-offset: -8px; }
+.vn__regler input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.vn__regler input::-moz-range-track { height: 100%; background: transparent; }
+.vn__regler input::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 3rem; height: 3rem; margin-top: calc(50cqh - 1.5rem); border: 3px solid var(--weiss); border-radius: 50%; background: var(--magenta); }
+.vn__regler input::-moz-range-thumb { box-sizing: border-box; width: 3rem; height: 3rem; border: 3px solid var(--weiss); border-radius: 50%; background: var(--magenta); }
+.vn__regler { container-type: size; }
+
+/* Bild- und Videobühne über die volle Breite, optional mit Inhalt darauf */
+.kino { position: relative; z-index: 1; display: grid; align-items: end; min-height: clamp(20rem, 56.25vw, 100svh); overflow: hidden; background: var(--grund); color: var(--text); }
+.kino__bild { position: absolute; inset: -6% 0; }
+.kino__bild .pause { right: var(--rand); bottom: calc(6% + 1.5rem); }
+.kino__bild .ph__flaeche:not(.ph__flaeche--marke) { padding: 12% var(--rand); }
+.kino__inhalt { position: relative; z-index: 2; width: 100%; max-width: 100rem; margin-inline: auto; padding: var(--luft) var(--rand); }
+.kino__inhalt > * + * { margin-top: var(--a-fm); }
+.kino--text .kino__bild::after, .kino--zahlen .kino__bild::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, rgba(13, 14, 17, 0.96) 0%, rgba(13, 14, 17, 0.8) 40%, rgba(13, 14, 17, 0.1) 78%); pointer-events: none; }
+.kino--text .ph__flaeche:not(.ph__flaeche--marke), .kino--zahlen .ph__flaeche:not(.ph__flaeche--marke) { align-content: start; justify-items: end; text-align: right; padding-top: calc(6% + var(--kopf) + 1.5rem); }
+.kino--text .kino__bild .pause, .kino--zahlen .kino__bild .pause { bottom: auto; top: calc(6% + var(--kopf) + 1.5rem); right: auto; left: var(--rand); }
+.kino--text, .kino--zahlen { min-height: min(100svh, 60rem); }
+.film .kino__bild { transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * 10%), 0); will-change: transform; }
+/* Blende: die Bühne ohne Text öffnet sich beim Hereinfahren von einem Fenster auf die volle Breite */
+.film .kino:not(.kino--text):not(.kino--zahlen) .kino__bild { --o: min(1, calc(var(--p, 1) * 2.6)); clip-path: inset(calc(6% + (1 - var(--o)) * 5%) calc((1 - var(--o)) * 9vw)); }
+
+/* Video mit Ton (Interview): ganzes Bild ohne Beschnitt und ohne Bewegung, Bedienleiste und Untertitel bleiben sichtbar */
+.kino--ton { display: block; min-height: 0; padding-block: var(--a-fl); }
+.kino--ton .kino__bild, .film .kino--ton .kino__bild { position: relative; inset: auto; width: min(100%, 100rem); margin-inline: auto; padding-inline: var(--rand); transform: none; clip-path: none; will-change: auto; }
+.kino--ton .medium { position: relative; aspect-ratio: 16 / 9; height: auto; }
+.kino--ton .medium video { object-fit: contain; background: var(--grund); }
+.kino--ton video::cue { font: 500 1.125rem/1.4 var(--lauf); background: rgba(13, 14, 17, 0.82); }
+
+/* Runde 3 (Wim 09.12.2026: „leere Flächen weg“): Plätze ohne Material sind unsichtbar. Kacheln, Streifen,
+   Tafeln und Schritte stehen dann nur als Text; Bausteine, die ohne Bild nichts zeigen (Vorher/Nachher, Panorama,
+   Bildbühne), fallen ganz weg. Mit ?platzhalter in der Adresse setzt konzept.js die Klasse mit-platzhalter. */
+html:not(.mit-platzhalter) .ph,
+html:not(.mit-platzhalter) .medium__rahmen:has(> .ph),
+html:not(.mit-platzhalter) .vn:has(.ph),
+html:not(.mit-platzhalter) .kino:has(.ph),
+html:not(.mit-platzhalter) .pano__spur:has(.ph),
+html:not(.mit-platzhalter) .ph__flaeche--marke,
+html:not(.mit-platzhalter) .medium--wartet > .pause,
+html:not(.mit-platzhalter) .medium--wartet::after { display: none; }
+
+/* Echtes Video im Seitenkopf: Pause-Knopf oben rechts unter der Kopfleiste, über dem Verlauf.
+   Die Textebene des Kopfs reicht über die ganze Fläche; ihre leere Fläche lässt Zeiger und Fokus-Sicht zum Knopf durch,
+   Brotkrumen, Titel und Knöpfe darin bleiben bedienbar (gemessen mit design-beweis, WCAG 2.4.11). */
+/* Punkt 35: Das Kopfbild ist beim Laden um 8 % vergrößert (Bewegung); der Knopf steht deshalb 2rem unter der Leiste,
+   damit er auch vergrößert ganz unter ihr liegt (vorher 6 px darunter verdeckt). */
+.auftakt__bild .pause { top: calc(var(--kopf) + var(--a-8)); right: var(--rand); bottom: auto; }
+.auftakt__inhalt { pointer-events: none; }
+.auftakt__inhalt > * { pointer-events: auto; }
+/* Punkt 35 (WCAG 2.4.11, 2.5.8): Die Brotkrumen-Zeile reicht über die ganze Breite und lag am Handy über dem Pause-Knopf
+   des Kopfvideos (Tippen und Fokus trafen die Liste). Nur die Verweise nehmen Zeiger an, und neben dem Knopf bleibt Platz. */
+.auftakt__inhalt > .krumen { pointer-events: none; }
+.krumen a { pointer-events: auto; }
+.auftakt:has(.auftakt__bild .pause) .krumen ol { padding-right: 7.5rem; }
+
+/* Hineinscrollen (Runde 3, Wim 09.12.2026): Die Bühne haftet; das Bild öffnet sich vom Fenster zum Vollbild und
+   zoomt dann hinein, ein Text kommt zuletzt. Nur transform, clip-path und opacity (kein Layout je Bild).
+   Ohne Bewegung: ruhiges Bild in voller Breite, Text darunter. */
+.einfahrt:where(:not(.alt-rumpf *)) { position: relative; z-index: 1; background: var(--grund); color: var(--text); }
+.einfahrt__bild:where(:not(.alt-rumpf *)) { position: relative; aspect-ratio: 16 / 9; max-height: 100svh; overflow: hidden; background: var(--grund-3); }
+.einfahrt__inhalt { max-width: 100rem; margin-inline: auto; padding: var(--luft) var(--rand); }
+.einfahrt__inhalt > * + * { margin-top: var(--a-fm); }
+/* Runde 9, Helfer F (Wim 17.12.: „überdimensionierte Bilder“): Das Bild öffnet sich schon beim Hereinscrollen und ist
+   offen, wenn es oben ankommt; danach haftet es nur noch 0,4 Fensterhöhen (Strecke 1,4 statt 2,3 Fensterhöhen). Nie größer
+   als das Fenster, kein Zoom (vorher scale bis 1,32, Bilder wurden weich). Fortschritt vom Eintritt unten bis zum Ende
+   (hubert.js, art „einfahrt“). Öffnungsrahmen über --zu-o/-r/-u/-l (Anteil, der am Anfang oben, rechts, unten, links fehlt),
+   daran hängt auch der Pause-Knopf: er bleibt immer in der sichtbaren Ecke. */
+.film .einfahrt:where(:not(.alt-rumpf *)) { height: 140svh; }
+.film .einfahrt__buehne { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.film .einfahrt__bild:where(:not(.alt-rumpf *)) { --zu-o: 16%; --zu-r: 22%; --zu-u: 16%; --zu-l: 22%; --o: min(1, calc(var(--p, 0) * 1.65)); position: absolute; inset: 0; aspect-ratio: auto; max-height: none; clip-path: inset(calc((1 - var(--o)) * var(--zu-o)) calc((1 - var(--o)) * var(--zu-r)) calc((1 - var(--o)) * var(--zu-u)) calc((1 - var(--o)) * var(--zu-l))); }
+/* E20/B10: Der Text der Einfahrt öffnet sich von unten über eine Maske und gleitet nach oben, nie über Deckkraft */
+/* color: die dunkle Farbliste gilt hier, die Schriftfarbe erbte aber noch die helle Fassung der Einfahrt (#14161a auf
+   abgedunkeltem Foto, ai-slop U4); deshalb hier ausdrücklich gesetzt. */
+.film .einfahrt__inhalt { --zeig: clamp(0, (var(--p, 0) - 0.6) * 3.4, 1); color: var(--text); position: absolute; inset: auto 0 0 0; z-index: 3; max-width: none; padding-bottom: var(--a-hl); clip-path: inset(calc((1 - var(--zeig)) * 100%) 0 0 0); transform: translate3d(0, calc((1 - var(--zeig)) * 6svh), 0); }
+.film .einfahrt__inhalt > * { max-width: 62rem; }
+/* E20/A18 (ai-slop U4, U9): Jede Einfahrt mit Text bekommt die Abdunklung, nicht nur .einfahrt--text. Ohne sie stand
+   der helle Kicker (#b9bec6) auf hellen Fotostellen (gemessen 1,87:1 bei 14 px, Unternehmen „Unsere Grundsätze“).
+   Runde 9: nur das untere Drittel, wo der Text steht; keine dunkle Fläche über das ganze Bild. */
+.film .einfahrt--text .einfahrt__bild:where(:not(.alt-rumpf *))::after, .film .einfahrt:has(.einfahrt__inhalt) .einfahrt__bild:where(:not(.alt-rumpf *))::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, rgba(13, 14, 17, 0.9) 0%, rgba(13, 14, 17, 0.55) 30%, rgba(13, 14, 17, 0) 58%); opacity: var(--zeig, 0); --zeig: clamp(0, (var(--p, 0) - 0.55) * 3, 1); pointer-events: none; }
+/* Pause-Knopf in der oberen rechten Ecke des sichtbaren Ausschnitts, unter der Kopfleiste (haftet die Bühne oben) */
+.einfahrt .pause:where(:not(.alt-rumpf *)) { top: calc(var(--kopf) + 1rem); bottom: auto; right: var(--rand); }
+.film .einfahrt:not(.einfahrt--ruhig) .einfahrt__bild .pause:where(:not(.alt-rumpf *)) { top: calc(var(--kopf) + 1rem + (1 - var(--o)) * var(--zu-o)); right: calc(var(--rand) + (1 - var(--o)) * var(--zu-r)); transform: none; }
+
+/* Daumenkino (Runde 3): eine Serienaufnahme läuft beim Scrollen ab, gemalt auf eine Zeichenfläche über dem Standbild */
+.medium--folge canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
+
+/* Panorama (Maschine): das Bild der ganzen Maschine ist viel breiter als das Fenster und zieht vorbei */
+.pano__kopf { max-width: 100rem; margin-inline: auto; padding: var(--luft) var(--rand) var(--a-6); }
+.pano__titel { display: grid; gap: var(--a-3); }
+.pano__titel .marke { color: var(--text-leise); }
+.pano__zahl { font: 700 clamp(5rem, 21vw, 19rem)/0.78 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
+.pano__zahl small { font-size: 0.26em; letter-spacing: 0.04em; color: var(--magenta); }
+.pano { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--magenta) transparent; padding-bottom: var(--luft); }
+.pano__spur { width: max-content; }
+.pano__bild { height: clamp(11rem, 46svh, 30rem); aspect-ratio: 32 / 9; }
+.pano__bild .ph__flaeche { padding-inline: var(--rand); }
+.pano__mass { height: 1.75rem; margin-top: var(--a-2); background: linear-gradient(var(--magenta), var(--magenta)) 0 0 / 100% 4px no-repeat, repeating-linear-gradient(to right, var(--text-leise) 0 2px, transparent 2px calc(100% / 110)) 0 4px / 100% 0.6rem no-repeat, repeating-linear-gradient(to right, var(--text) 0 3px, transparent 3px calc(100% / 11)) 0 4px / 100% 1.4rem no-repeat; }
+.film .szene__strecke--pano .szene__buehne { padding-inline: 0; justify-content: center; gap: var(--a-hm); }
+.film .pano__kopf { width: 100%; padding: 0 var(--rand); }
+.film .pano { overflow: hidden; padding-bottom: var(--a-hm); }
+.film .pano__spur { transform: translate3d(calc(var(--p, 0) * (100vw - 100%)), 0, 0); will-change: transform; }
+
+/* Datenblatt: drei Gruppen statt einer langen Tabelle */
+.daten:where(:not(.alt-rumpf *)) { display: grid; gap: var(--a-fl); }
+.daten__gruppe h3 { padding-bottom: var(--a-3); margin-bottom: var(--a-2); border-bottom: 4px solid var(--magenta); font: 700 clamp(1.3rem, 2vw, 1.8rem)/1 var(--display); text-transform: uppercase; }
+.daten__gruppe div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--a-4); padding: var(--a-2) 0; }
+.daten__gruppe dt { color: var(--text-leise); }
+.daten__gruppe div + div { border-top: 0; }
+.daten__gruppe dd { font-weight: 600; }
+@media (min-width: 900px) { .daten:where(:not(.alt-rumpf *)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Begriffsraster (Einsatzgebiete, Schritte der Bewerbung) */
+.punkte:where(:not(.alt-rumpf *)) { display: grid; gap: 2.25rem var(--a-fl); }
+.punkt h3 { font: 700 clamp(1.3rem, 2vw, 1.8rem)/1.05 var(--display); text-transform: uppercase; }
+.punkt h3::before { content: ""; display: block; width: 2rem; height: 4px; margin-bottom: var(--a-3); background: var(--magenta); }
+.punkt p { margin-top: var(--a-2); }
+@media (min-width: 760px) { .punkte:where(:not(.alt-rumpf *)) { grid-template-columns: 1fr 1fr; } .punkte--3 { grid-template-columns: repeat(3, 1fr); } }
+.folge { counter-reset: folge; }
+.folge .punkt h3::before { content: counter(folge, decimal-leading-zero); counter-increment: folge; width: auto; height: auto; background: none; color: var(--magenta); font-size: 1.5em; }
+
+.zitat { border-left: 6px solid var(--magenta); padding: var(--a-1) 0 var(--a-1) var(--a-fm); }
+.zitat p { font: italic 400 clamp(1.5rem, 3.2vw, 3.2rem)/1.18 var(--akzent); padding-bottom: 0.12em; text-wrap: balance; }
+.zitat footer { margin-top: var(--a-4); font-size: 1rem; color: var(--text); }
+
+/* ---------- Abspann ---------- */
+.abspann { position: relative; z-index: 1; background: var(--grund); color: var(--text); }
+.weiter:where(:not(.alt-rumpf *)) { position: relative; display: grid; min-height: min(64svh, 40rem); align-items: end; overflow: hidden; text-decoration: none; color: var(--weiss); }
+.weiter .medium:where(:not(.alt-rumpf *))::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 14, 17, 0.94), rgba(13, 14, 17, 0.35) 60%, rgba(13, 14, 17, 0.6)); transition: opacity 500ms var(--weich); }
+.weiter .medium img:where(:not(.alt-rumpf *)) { transition: scale 1200ms var(--weich); }
+.weiter__inhalt > * { display: block; }
+.weiter__inhalt .marke span { display: inline; }
+.weiter__inhalt { position: relative; padding: var(--luft) var(--rand) var(--a-fxl); }
+.weiter__titel { margin-top: var(--a-3); font: 700 clamp(2.4rem, 8.4vw, 9rem)/0.86 var(--display); text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
+.weiter__pfeil { display: block; width: clamp(3rem, 7vw, 7rem); height: auto; margin-top: var(--a-6); color: var(--magenta); transition: translate 420ms var(--weich); }
+@media (hover: hover) { .weiter:hover .medium img:where(:not(.alt-rumpf *)) { scale: 1.05; } .weiter:hover .weiter__pfeil:where(:not(.alt-rumpf *)) { translate: 1.5rem 0; } }
+.weiter:focus-visible:where(:not(.alt-rumpf *)) { outline-offset: -8px; }
+/* Runde 9, Helfer F (Prüfer 3): ohne Bild keine leere schwarze Fläche von 64svh, nur der Verweis */
+.weiter:not(:has(.medium)) { min-height: 0; }
+/* E26: ein schlanker Fuß (section.kontakt umhüllt nur div.fuss): Logo, Familienunternehmen, drei Standorte in einer Reihe, Knopf, Rechtslinks */
+.fuss .innen { padding-block: var(--a-fm); display: grid; gap: var(--a-5); font-size: 0.9375rem; }
+.fuss__kopf { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a-3) var(--a-6); }
+.fuss__logo { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.fuss__logo img { width: 3rem; height: 3rem; background: var(--weiss); padding: 2px; }
+.fuss__text { margin-right: auto; display: grid; gap: var(--a-1); flex: 1 1 22rem; }
+.fuss__firma { font: 700 clamp(1.25rem, 2vw, 1.625rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
+.fuss__kurz { color: var(--text-leise); max-width: 75ch; font-size: var(--t-klein); }
+.fuss__orte { display: grid; gap: var(--a-4) var(--a-8); padding-top: var(--a-5); border-top: 1px solid var(--linie); }
+.fuss__orte h3 { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); margin-bottom: var(--a-1); }
+.fuss address { font-style: normal; }
+.fuss a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.fuss__kontakt { display: flex; flex-wrap: wrap; gap: 0 var(--a-5); }
+.fuss .fuss__orte a { min-height: 2.75rem; font-weight: 600; }
+.fuss .fuss__logo, .fuss .knopf { text-decoration: none; }
+.fuss__recht { display: flex; flex-wrap: wrap; gap: 0 var(--a-6); padding-top: var(--a-3); border-top: 1px solid var(--linie); font-size: var(--t-klein); }
+.fuss__vorschau { color: var(--text-leise); font-size: var(--t-klein); }
+@media (min-width: 900px) { .fuss__orte { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Bewerbeleiste (Stelle) */
+.bewerbeleiste:where(:not(.alt-rumpf *)) { position: fixed; inset: auto 0 0 0; z-index: var(--e-leiste); display: flex; align-items: center; justify-content: space-between; gap: var(--a-4); padding: var(--a-2) var(--rand) max(0.5rem, env(safe-area-inset-bottom)); background: var(--grund); color: var(--weiss); border-top: 3px solid var(--magenta); font: 700 clamp(1rem, 1.6vw, 1.4rem)/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
+.film .bewerbeleiste:where(:not(.alt-rumpf *)) { transform: translate3d(0, 110%, 0); visibility: hidden; transition: transform 320ms var(--weich), visibility 0s 320ms; }
+.film .bewerbeleiste.ist-da:where(:not(.alt-rumpf *)) { transform: none; visibility: visible; transition: transform 320ms var(--weich), visibility 0s; }
+.bewerbeleiste > span:where(:not(.alt-rumpf *)) { min-width: 0; overflow-wrap: anywhere; }
+.bewerbeleiste .knopf:where(:not(.alt-rumpf *)) { flex: none; }
+@media (max-width: 359px) { .bewerbeleiste .knopf:where(:not(.alt-rumpf *)) { padding-inline: var(--a-4); } .bewerbeleiste:where(:not(.alt-rumpf *)) { font-size: 0.875rem; } }
+.mit-leiste .abspann { padding-bottom: 4.5rem; }
+html:not(.film) .mit-leiste .auftakt__inhalt { padding-bottom: 6rem; }
+
+/* Übersicht der Prototypen */
+.uebersicht { min-height: 100svh; padding: calc(var(--kopf) + 3rem) var(--rand) var(--a-16); max-width: 100rem; margin-inline: auto; }
+.uebersicht h1 { font: 700 var(--t-kapitel)/0.9 var(--display); text-transform: uppercase; }
+.uebersicht .lauf { margin: var(--a-6) 0 var(--a-12); color: var(--text-leise); }
+
+/* ---------- Bewegung: Auftritt, Auftakt, Einblenden ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Großes Menü (T-033): Fläche gleitet kurz herein, Abdunklung und Gruppen am Handy blenden ein */
+  .mega:not([hidden]) { animation: mega-auf 220ms var(--weich) both; }
+  .kopf--offen::after { animation: mega-ein 220ms linear both; }
+  @keyframes mega-auf { from { opacity: 0; transform: translate3d(0, -0.5rem, 0); } to { opacity: 1; transform: none; } }
+  @keyframes mega-ein { from { opacity: 0; } to { opacity: 1; } }
+  /* Abspielknopf der Klick-Filme (T-038): Kreis wächst beim Zeigen leicht, gibt beim Drücken nach */
+  .filmstart { transition: background-color 180ms var(--weich); }
+  .filmstart__kreis { transition: transform 200ms var(--weich), background-color 180ms var(--weich); }
+  .filmstart:hover .filmstart__kreis { transform: scale(1.06); }
+  .filmstart:active .filmstart__kreis { transform: scale(0.96); }
+  /* Seitenwechsel zwischen Unterseiten und zur Startseite: dieselbe Magenta-Blende wie auf der Startseite (View Transitions, ohne Skript) */
+  @view-transition { navigation: auto; }
+  ::view-transition { background: var(--magenta); }
+  ::view-transition-old(root) { animation: blende-zu 260ms linear both; }
+  ::view-transition-new(root) { animation: blende-auf 300ms linear 260ms both; }
+  /* Auftritt beim Laden: Titel ist die Hauptfigur, Rest folgt kürzer; nichts blockiert die Bedienung */
+  .film .auftakt__titel span, .film .auftakt__unter { animation: auf 900ms var(--weich) both; }
+  .film .auftakt__titel span:nth-child(2) { animation-delay: 90ms; }
+  .film .auftakt__titel span:nth-child(3) { animation-delay: 160ms; }
+  .film .auftakt__titel .auftakt__unter { animation-delay: 200ms; animation-duration: 700ms; }
+  /* Runde 3 (Ladezeit): der Text im Fuß des Auftakts ist oft das größte Element (LCP); er gleitet nur, statt
+     einzublenden, damit er sofort als sichtbar zählt (Handy gedrosselt vorher 3,2 bis 3,4 s) */
+  .film .auftakt__fuss { animation: gleite 700ms var(--weich) both; }
+  .film .auftakt__bild { animation: ein 1100ms linear both; }
+  .film .auftakt__gleis i { animation: zieh 1400ms var(--zieh) 200ms both; }
+  .film .auftakt__gleis span:last-child { animation: ein 400ms linear 1400ms both; }
+  /* Videoplatz ohne Datei: der Laufbalken zeigt, dass hier ein Video läuft; der Pause-Knopf hält ihn an */
+  .medium--wartet::after { z-index: 2; animation: lauf 14s linear infinite; }
+  .medium--wartet.ist-pause::after { animation-play-state: paused; }
+  @keyframes lauf { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes zieh { from { transform: scaleX(0); } to { transform: none; } }
+  @keyframes auf { from { opacity: 0; transform: translate3d(0, 0.5em, 0); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(-20% -5% -20% -5%); } }
+  @keyframes ein { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes gleite { from { transform: translate3d(0, 0.75rem, 0); } to { transform: none; } }
+
+  /* Einmaliges Auftauchen ruhiger Inhalte: nur der Block als Ganzes, keine Kaskade je Zeile.
+     E20/B10: nur noch Verschiebung, keine Deckkraft. Text ist vor dem Scrollen sichtbar und lesbar (auch für Suchmaschinen,
+     die ein hohes Fenster ohne Scrollen rendern), und bleibt es, wenn hubert.js vor „ist-da“ abbricht. */
+  /* Runde 7 (Wim 16.12., Punkt 4): Beim Scrollen bewegen sich nur Überschriften und Bilder; Fließtext und Listen stehen
+     sofort an ihrem Platz. Der Block selbst bleibt deshalb stehen, nur seine Überschriften und Bilder gleiten nach. */
+  .film [data-zeig]:not([data-zeig="tor"]) :is(h2, h3, h4, .medium, figure > picture) { transform: translate3d(0, 1.5rem, 0); transition: transform 400ms var(--weich); }
+  .film [data-zeig].ist-da :is(h2, h3, h4, .medium, figure > picture) { transform: none; }
+  .film [data-zeig="tor"] { opacity: 1; transform: none; background: transparent; transition: none; }
+  .film [data-zeig="tor"] picture { display: block; height: 100%; clip-path: inset(0 100% 0 0); transition: clip-path 300ms var(--zieh); }
+  .film [data-zeig="tor"].ist-da picture { clip-path: inset(0); }
+  .film [data-zeig="tor"] img { scale: 1.12; transition: scale 500ms var(--weich); }
+  .film [data-zeig="tor"].ist-da img { scale: 1; }
+
+  /* Seitenwechsel: Magenta-Verschluss wie auf der Startseite */
+  @view-transition { navigation: auto; }
+  ::view-transition { background: var(--magenta); }
+  ::view-transition-old(root) { animation: zu 280ms var(--zieh) both; }
+  ::view-transition-new(root) { animation: offen 360ms var(--zieh) 280ms both; }
+  @keyframes zu { to { clip-path: inset(0 0 0 100%); } }
+  @keyframes offen { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+}
+/* Auftakt bleibt stehen, das nächste Kapitel schiebt sich wie ein Blatt darüber */
+/* Ist der Auftakt höher als das Fenster, haftet er erst, wenn sein Ende im Bild ist (--oben setzt konzept.js) */
+.film .auftakt { position: sticky; top: var(--oben, 0px); }
+/* Runde 3: unsichtbar, aber per Tastatur erreichbar (visibility hätte Brotkrumen und Knöpfe aus der Tab-Folge genommen);
+   bekommt der Auftakt den Fokus, holt hubert.js ihn wieder ins Bild */
+.film .auftakt.ist-weg { opacity: 0; pointer-events: none; }
+.film .auftakt__bild { transform: translate3d(calc(var(--p, 0) * var(--zug-x, 0%)), calc(var(--p, 0) * 6%), 0) scale(calc(1.08 - var(--p, 0) * 0.06)); will-change: transform; }
+.film .auftakt__inhalt { transform: translate3d(0, calc(var(--p, 0) * -14svh), 0); opacity: calc(1 - var(--p, 0) * 1.25); will-change: transform, opacity; }
+
+/* Handy: eigene Fassung. Bildzug und Filmstreifen haften nicht, sondern werden mit dem Finger geschoben. */
+@media (max-width: 899px) {
+  .mass__zeile { grid-template-columns: minmax(0, 1fr); gap: var(--a-1); }
+  .film .szene__stand b { font-size: 3rem; }
+  .film .szene__strecke[data-szene="zug"] { height: auto; }
+  .film .szene__strecke[data-szene="zug"] .szene__buehne { position: relative; height: auto; overflow: visible; padding: 0 0 var(--luft); }
+  .film .szene__strecke[data-szene="zug"] .szene__marke, .film .zug__stelle { display: none; }
+  .film .zug:where(:not(.alt-rumpf *)) { margin-inline: 0; }
+  .film .zug__spur, .film .szene__strecke--streifen .streifen { width: auto; transform: none; gap: var(--a-4); padding: 0 var(--rand) var(--a-4); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--rand); overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--magenta) transparent; }
+  .film .zug__spur::after { display: none; }
+  .film .zug__halt, .film .szene__strecke--streifen .streifen__bild { flex: none; width: 84vw; padding: 0; opacity: 1; scroll-snap-align: start; }
+  .film .zug__halt > :not(.medium) { opacity: 1; }
+  .film .zug__halt .medium { filter: none; }
+  .film .zug__halt .medium { height: auto; aspect-ratio: var(--verh); }
+  .film .zug__halt.ist-aktiv .medium { outline: 0; }
+  .film .szene__strecke--streifen .streifen__hinweis { margin-top: var(--a-6); }
+  .kino__bild .pause, .kino--text .kino__bild .pause, .kino--zahlen .kino__bild .pause { top: calc(6% + 1rem); bottom: auto; left: auto; right: var(--rand); }
+  .kino--text .ph__flaeche:not(.ph__flaeche--marke), .kino--zahlen .ph__flaeche:not(.ph__flaeche--marke) { padding-top: calc(6% + 5rem); }
+  .kino { min-height: clamp(20rem, 110vw, 100svh); }
+  .kino--text .kino__bild::after, .kino--zahlen .kino__bild::after { background: linear-gradient(to top, rgba(13, 14, 17, 0.96) 0%, rgba(13, 14, 17, 0.86) 60%, rgba(13, 14, 17, 0.55) 100%); }
+  .auftakt__bild .ph__flaeche--marke { inset: calc(var(--kopf) + 0.75rem) auto auto calc(var(--rand) + 5%); max-width: 78%; }
+  .vn { aspect-ratio: 1; }
+  .vn .ph__motiv, .vn .ph__format { display: none; }
+  .vn .ph__kennung { font-size: 1.25rem; }
+  .vn .ph__flaeche { padding: var(--a-5); }
+  .vn .ph__art { display: none; }
+  .kino__bild .ph__flaeche--marke { inset: calc(6% + 4.5rem) auto auto var(--rand); max-width: 80%; }
+  .film .szene--uhr .szene__inhalt { --ring: min(40svh, 78vw); }
+}
+/* „Bewegung reduzieren“: auch Übergänge bei Hover und Fokus entfallen, Fotos wachsen nicht */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; }
+  .streifen__bild:hover .medium img, .weiter:hover .medium img:where(:not(.alt-rumpf *)) { scale: 1; }
+  :is(.zeile__bild, .rzeile__bild, .mega__mini, .menue__mini) img { scale: 1 !important; }
+}
+@media print { .kopf, .leiste, .fortschritt, .bewerbeleiste:where(:not(.alt-rumpf *)), .pause { display: none; } }
+
+/* ---------- Runde 3, Fundament (R3-F): Bausteine aller Unterseiten ---------- */
+/* Auftakt ohne Foto (Rechtliches, Downloads, Seiten ohne Kopfbild): hell, großer Titel, Kopfleiste bleibt dunkel */
+:root .auftakt.auftakt--ohne-bild, [data-thema="hell"] .auftakt.auftakt--ohne-bild { color-scheme: light; --grund: var(--weiss); --grund-2: #f3f4f6; --grund-3: #e6e8eb; --text: var(--tinte); --text-leise: var(--tinte-leise); --linie: var(--strich-hell); --vorn: var(--tinte); --vorn-gegen: var(--weiss); --knopf-ueber: var(--magenta-tief); --knopf-ueber-rand: var(--magenta-tief); }
+[data-thema="dunkel"] .auftakt.auftakt--ohne-bild { color-scheme: dark; --grund: var(--nacht); --text: var(--hell); --text-leise: var(--hell-leise); --linie: var(--strich-dunkel); --vorn: var(--weiss); --vorn-gegen: var(--tinte); }
+.auftakt--ohne-bild { min-height: auto; color: var(--text); border-bottom: 1px solid var(--linie); }
+.auftakt--ohne-bild .auftakt__inhalt { padding-top: calc(var(--kopf) + var(--a-f2xl)); }
+.auftakt--ohne-bild .auftakt__unter { color: var(--text); }
+.auftakt__lede + .auftakt__knoepfe { margin-top: var(--a-6); }
+
+/* Rumpf der ersten Fassung (Übergang): deckt den haftenden Auftakt ab wie jedes Kapitel */
+.alt-rumpf { position: relative; z-index: 1; background: var(--weiss); }
+/* Die alte body-Regel (dunkler Grund, Abstand unter der alten Kopfleiste) gilt hier nicht: die Hülle hat ihren eigenen Auftakt */
+main > .alt-rumpf, main > .alt-rumpf > .alt-koerper { padding-top: 0; background: var(--weiss); }
+
+/* Weiter-Bühne ohne Foto */
+/* Punkt 35: ohne eigene graue Fläche (die hob sich mit 1,09:1 kaum vom dunklen Abspann ab, WCAG 1.4.11); der dunkle
+   Abspann trägt die Bühne, ein pinker Strich oben und eine feine Linie zum Fuß gliedern sie (wie Zahlen über Foto). */
+.weiter:not(:has(.medium)):where(:not(.alt-rumpf *)) { min-height: clamp(18rem, 48svh, 30rem); background: transparent; border-bottom: 1px solid var(--linie); }
+.weiter:not(:has(.medium)):where(:not(.alt-rumpf *))::before { content: ""; position: absolute; top: 0; left: var(--rand); width: clamp(4rem, 9vw, 7.5rem); height: 4px; background: var(--magenta); }
+
+/* Vermerk umformulierter Seiten (E19): seit E20 nur in der Prüfansicht (?pruefen), sonst kein sichtbarer Text */
+.vermerk { display: none; }
+.pruefen .vermerk { display: block; justify-self: start; }
+
+/* Prüfansicht (E20): interne Notizen als auffälliger Kasten, nur mit ?pruefen (hubert.js). Gelb-schwarz wie ein
+   Baustellenhinweis, damit niemand ihn für Inhalt hält; Kontrast Schrift zu Fläche 12,9:1 (#14161a auf #ffd60a, berechnet). */
+template.pruefnotiz { display: none; }
+.pruefkasten { display: block; width: fit-content; max-width: min(100%, 62ch); margin: var(--a-2) 0; padding: var(--a-2) var(--a-3); border: 2px dashed #14161a; background: #ffd60a; color: #14161a; font: 600 0.9375rem/1.4 var(--lauf); letter-spacing: 0; text-transform: none; text-align: left; opacity: 1; transform: none; }
+.pruefkasten b { font-weight: 700; }
+
+/* Faktenblock: kurze, belegte Werte als Definitionsliste (zitierfähig für Suchmaschinen und KI-Suchen) */
+/* Faktenblock: seit Runde 7 „Zahlen über großem Foto“ (.zfoto, unten) */
+
+/* Standorte als Karten: Foto, Name, Anschrift, Telefon und E-Mail als echte Verweise; der Hauptsitz groß */
+.ort__einstieg { max-width: 52rem; }
+.orte { display: grid; gap: var(--a-f2xl) var(--a-fm); margin-top: var(--a-fxl); }
+.ort { display: grid; gap: var(--a-6); align-content: start; min-width: 0; }
+.ort__text { position: relative; display: grid; gap: var(--a-4); align-content: start; }
+.ort__text > span[id] { position: absolute; top: 0; }
+.ort__name { display: grid; gap: var(--a-2); }
+.ort__art { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
+.ort__stadt { font: 700 clamp(2.4rem, 4.6vw, 4.6rem)/0.9 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
+.ort--haupt .ort__stadt { font-size: var(--t-kapitel); }
+.ort__adresse { font: normal 600 clamp(1.125rem, 1.5vw, 1.4rem)/1.4 var(--lauf); }
+.ort__wege { margin-top: var(--a-1); border-top: 2px solid currentColor; }
+.ort__wege > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; gap: var(--a-4); border-bottom: 1px solid var(--linie); }
+.ort__wege dt { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
+.ort__wege a { display: inline-flex; align-items: center; min-height: 3.25rem; font: 600 clamp(1.0625rem, 1.4vw, 1.3rem)/1.3 var(--lauf); overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.25em; transition: color 180ms var(--weich); }
+.ort__wege a:hover { color: var(--magenta-tief); }
+@media (min-width: 900px) {
+  .orte { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ort--haupt { grid-column: 1 / -1; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--a-fl); align-items: end; }
+}
+
+/* Ansprechwege: Zitat, Wege als Punkte, Firmenangaben */
+.zitat + .wege { margin-top: var(--a-f2xl); }
+.punkt p a, .anfahrt__text a, .wege__impressum a, .formular__hinweis a { color: inherit; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.punkt p a, .anfahrt__text a { padding-block: var(--a-1); }
+.wege__impressum { margin-top: var(--a-6); }
+
+/* Kontaktformular (Vorschau ohne Versand; in WordPress das echte Formular) */
+.formular { display: grid; gap: var(--a-6); }
+.formular__felder { display: grid; gap: var(--a-5) var(--a-6); }
+.formular__feld { display: grid; gap: var(--a-2); min-width: 0; }
+.formular label { font: 600 1rem/1.3 var(--lauf); }
+.formular__optional { font-weight: 400; color: var(--text-leise); }
+.formular input, .formular textarea { width: 100%; min-height: 3.25rem; padding: var(--a-3) var(--a-4); border: 2px solid var(--text); border-radius: 0; background: var(--grund); color: var(--text); font: 400 1.0625rem/1.4 var(--lauf); }
+.formular textarea { min-height: 10rem; resize: vertical; }
+.formular input:hover, .formular textarea:hover { border-color: var(--magenta); }
+.formular__hinweis { max-width: 60ch; font-size: var(--t-klein); line-height: 1.5; color: var(--text-leise); }
+.formular .knopf:where(:not(.alt-rumpf *)) { justify-self: start; }
+.formular .knopf:disabled:where(:not(.alt-rumpf *)) { cursor: not-allowed; background: var(--grund-3); border-color: var(--grund-3); color: var(--text-leise); transform: none; }
+.formular__status { padding-left: var(--a-3); border-left: 4px solid var(--magenta); font-size: var(--t-klein); line-height: 1.5; color: var(--text-leise); }
+.formular__einstieg { margin-top: var(--a-5); color: var(--text-leise); }
+@media (min-width: 700px) { .formular__felder { grid-template-columns: repeat(2, minmax(0, 1fr)); } .formular__feld--breit { grid-column: 1 / -1; } }
+
+/* Anfahrt: Anschrift je Standort, Text und Sprung zur Karte */
+.anfahrt { margin-top: var(--a-fxl); border-top: 2px solid currentColor; }
+.anfahrt__ort { display: grid; gap: var(--a-3) var(--a-8); padding: var(--a-fm) 0; border-bottom: 1px solid var(--linie); }
+.anfahrt__stadt { font: 700 clamp(2rem, 4vw, 3.75rem)/0.9 var(--display); text-transform: uppercase; }
+.anfahrt__adresse { font: normal 600 1.0625rem/1.45 var(--lauf); }
+.anfahrt__text { max-width: 60ch; color: var(--text-leise); }
+.anfahrt__text > * + * { margin-top: var(--a-3); }
+.anfahrt__sprung { display: inline-flex; align-items: center; justify-self: start; min-height: 2.75rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+@media (min-width: 900px) { .anfahrt__ort { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 6fr); align-items: start; } .anfahrt__sprung { grid-column: 3; } }
+.anfahrt__einstieg { margin-top: var(--a-5); color: var(--text-leise); }
+
+/* Seitenwechsel: Schlüsselbilder der Magenta-Blende (Regeln im Block „Bewegung erlaubt“) */
+@keyframes blende-zu { to { clip-path: inset(0 0 0 100%); } }
+@keyframes blende-auf { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+/* Fußzeile: Firma und Entitätssatz (zitierfähig, docs/seo/geo-paket.md) */
+
+.ort__satz { max-width: 44ch; color: var(--text-leise); }
+.ort__unternehmen { margin-top: var(--a-6); color: var(--text-leise); }
+
+/* ---------- Großes Menü (Runde 4, T-033) ----------
+   Kopfleiste mit sechs Bereichen; Unternehmen, Leistungen, Maschinenpark, Projekte und Karriere öffnen am Rechner
+   (ab 900 px) je eine helle Fläche unter der dunklen Kopfleiste (hubert.js: Zeigen mit Verzögerung, Klick, Enter,
+   Leertaste, Escape, Klick außerhalb). Ohne Skript bleiben die Flächen verborgen und die Bereiche sind Verweise.
+   Am Handy öffnet „Menü“ das Vollbild mit aufklappbaren Gruppen (details mit name: immer nur eine offen).
+   Die Fläche passt bei 1280 × 800 ohne Scrollen; Projekte und Stellen stehen dafür in Spalten. */
+.mega, :root .mega, [data-thema="hell"] .mega { color-scheme: light; --grund: var(--weiss); --grund-2: #f3f4f6; --grund-3: #e6e8eb; --text: var(--tinte); --text-leise: var(--tinte-leise); --linie: var(--strich-hell); --vorn: var(--tinte); --vorn-gegen: var(--weiss); }
+[data-thema="dunkel"] .mega { color-scheme: dark; --grund: var(--nacht-2); --grund-2: var(--nacht-3); --grund-3: var(--nacht-3); --text: var(--hell); --text-leise: var(--hell-leise); --linie: var(--strich-dunkel); --vorn: var(--weiss); --vorn-gegen: var(--tinte); }
+.kopf--mega .kopf__nav { display: flex; }
+.kopf__liste { display: flex; align-items: center; gap: var(--a-1); }
+.kopf__punkt { position: relative; }
+/* Pfeil-Knopf neben dem Verweis: klappt das Menü per Tastatur und Fingertipp auf (nur mit Skript, nur ab 900 px) */
+.kopf__pfeil { display: none; }
+@media (min-width: 900px) {
+  .js .kopf__pfeil { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; min-height: 2.75rem; margin-left: -0.5rem; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
+  .js .kopf__pfeil::before { content: ""; width: 0.4rem; height: 0.4rem; translate: 0 -0.15rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; rotate: 45deg; transition: rotate 180ms var(--weich), translate 180ms var(--weich); }
+  .js .kopf__pfeil[aria-expanded="true"]::before { rotate: -135deg; translate: 0 0.15rem; }
+  .js .kopf__punkt--karriere .kopf__pfeil { margin-left: 0; }
+}
+.kopf__punkt { display: flex; align-items: center; }
+.kopf__pfeil:focus-visible { outline-offset: -2px; }
+/* Abdunklung unter der Fläche: ein Klick darauf schließt (hubert.js, Klick außerhalb) */
+.kopf--offen::after { content: ""; position: fixed; inset: var(--kopf-ist) 0 0 0; z-index: -1; background: rgba(13, 14, 17, 0.55); }
+.mega[hidden] { display: none; }
+.mega { position: fixed; inset: var(--kopf-ist) 0 auto 0; max-height: calc(100dvh - var(--kopf-ist)); overflow-y: auto; overscroll-behavior: contain; background: var(--grund); color: var(--text); border-top: 3px solid var(--magenta); box-shadow: 0 1.5rem 3rem rgba(13, 14, 17, 0.3); }
+.mega__innen { max-width: 100rem; margin-inline: auto; padding: var(--a-8) max(var(--rand), env(safe-area-inset-right)) var(--a-10) max(var(--rand), env(safe-area-inset-left)); display: grid; grid-template-columns: minmax(13.5rem, 2fr) minmax(0, 10fr); gap: var(--a-8) var(--a-fl); align-items: start; }
+.mega__kopf { display: grid; gap: var(--a-5); align-content: start; justify-items: start; }
+.mega__titel { font: 700 clamp(2rem, 2.6vw, 3rem)/0.9 var(--display); text-transform: uppercase; letter-spacing: 0.005em; }
+.mega__alle { display: inline-flex; align-items: center; gap: var(--a-3); min-height: 2.75rem; font: 600 1rem/1.2 var(--lauf); text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.mega__alle svg { flex: none; width: 1.75rem; height: auto; color: var(--magenta); transition: translate 180ms var(--weich); }
+.mega__alle:hover svg { translate: 0.3rem 0; }
+.mega .knopf.mega__bewerben { min-height: 2.75rem; padding-block: var(--a-2); }
+/* Karten: Leistungen (4) und Maschinengruppen (5) in einer Reihe, Bild immer 3:2 beschnitten */
+.mega__karten { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--a-fs); }
+.mega__karte { display: grid; align-content: start; gap: var(--a-3); text-decoration: none; padding-bottom: var(--a-1); }
+.mega__bild { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--grund-3); }
+.mega__bild picture, .mega__bild img { display: block; width: 100%; height: 100%; }
+.mega__bild img { object-fit: cover; transition: scale 400ms var(--weich); }
+.mega__karte .mega__name { font: 700 clamp(1.25rem, 1.45vw, 1.5rem)/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; transition: color 160ms var(--weich); }
+.mega__satz { font: 400 0.9375rem/1.45 var(--lauf); color: var(--text-leise); text-wrap: pretty; }
+.mega__karte:hover .mega__name { color: var(--magenta-tief); }
+@media (hover: hover) { .mega__karte:hover .mega__bild img { scale: 1.05; } }
+/* Zeilen: Projekte (12) und Stellen (11) in zwei, ab 1360 px drei Spalten; Unternehmen als kurze Liste */
+.mega__zeilen { columns: 2; column-gap: var(--a-fm); }
+.mega__zeilen li { break-inside: avoid; border-bottom: 1px solid var(--linie); }
+.mega__zeile { display: flex; align-items: baseline; justify-content: space-between; gap: var(--a-4); min-height: 3rem; padding: var(--a-3) 0; font: 600 1.0625rem/1.25 var(--lauf); text-decoration: none; }
+.mega__zeile .mega__name { min-width: 0; overflow-wrap: break-word; text-decoration: underline 2px transparent; text-underline-offset: 0.25em; transition: text-decoration-color 160ms var(--weich); }
+.mega__zeile:hover .mega__name { text-decoration-color: var(--magenta); }
+.mega__zeile[aria-current] .mega__name, .mega__karte[aria-current] .mega__name { color: var(--magenta-tief); }
+.mega__jahr { flex: none; font: 600 var(--t-klein)/1 var(--lauf); letter-spacing: 0.04em; color: var(--text-leise); font-variant-numeric: tabular-nums; }
+@media (min-width: 1360px) { .mega__zeilen--liste { columns: 3; } }
+.mega--klein { position: absolute; inset: calc(100% + (var(--kopf-ist) - 2.75rem) / 2) auto auto 0.25rem; width: max-content; min-width: 15rem; max-height: none; overflow: visible; }
+.mega--klein .mega__innen { display: block; padding: var(--a-1) var(--a-5) var(--a-2); }
+.mega--klein .mega__zeilen { columns: 1; }
+.mega--klein li:last-child { border-bottom: 0; }
+/* Handy (unter 900 px): nur Logo, Karriere und „Menü“; die Flächen gibt es dort nicht */
+@media (max-width: 899px) {
+  .kopf--mega .kopf__punkt:not(.kopf__punkt--karriere) { display: none; }
+  .kopf--mega .mega, .kopf--offen::after { display: none; }
+}
+@media (min-width: 900px) { .kopf--mega .kopf__menue { display: none; } }
+/* Schmaler Rechner: engere Abstände */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .kopf--mega { gap: var(--a-4); }
+  .kopf--mega .kopf__link:not(.knopf) { padding-inline: var(--a-2); background-position-x: 0.6rem; }
+  .kopf--mega .kopf__link:not(.knopf):is(:hover, [aria-current], [aria-expanded="true"]) { background-size: calc(100% - 1.2rem) 2px; }
+}
+/* Fläche passt in niedrige Fenster (1280 × 800 und flacher): weniger Luft, Bild 16:9 */
+@media (max-height: 860px) {
+  .mega__innen { padding-block: var(--a-6) 1.75rem; }
+  .mega__bild { aspect-ratio: 16 / 9; }
+  .mega__zeile { min-height: 2.75rem; padding-block: var(--a-2); }
+}
+/* Handy-Menü: Gruppen zum Aufklappen, Unterpunkte in Laufschrift */
+.menue__zeile { display: flex; align-items: stretch; border-bottom: 1px solid var(--linie); }
+.menue__zeile .menue__haupt { flex: 1; min-width: 0; border-bottom: 0; }
+.menue__pfeil { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 3.5rem; min-height: 3.5rem; padding: 0; border: 0; border-left: 1px solid var(--linie); background: transparent; color: inherit; cursor: pointer; }
+.menue__pfeil::before { content: ""; width: 0.6rem; height: 0.6rem; translate: 0 -0.2rem; border-right: 3px solid currentColor; border-bottom: 3px solid currentColor; rotate: 45deg; transition: rotate 180ms var(--weich), translate 180ms var(--weich); }
+.menue__pfeil[aria-expanded="true"]::before { rotate: -135deg; translate: 0 0.2rem; }
+@media (hover: hover) { .menue__pfeil:hover { color: var(--magenta-tief); } }
+.menue__unter[hidden] { display: none; }
+.menue__gruppe:has(> .menue__haupt) > .menue__haupt { border-bottom: 1px solid var(--linie); }
+.menue__unter { display: grid; padding: var(--a-2) 0 var(--a-5); border-bottom: 1px solid var(--linie); }
+.menue__unter:not([hidden]) { animation: mega-ein 200ms linear both; }
+.menue__unter a { display: flex; align-items: center; min-height: 2.75rem; padding-block: var(--a-2); overflow-wrap: anywhere; font: 600 1.0625rem/1.3 var(--lauf); text-decoration: none; color: var(--text); }
+.menue__unter a:hover, .menue__unter a[aria-current] { text-decoration: underline 2px var(--magenta); text-underline-offset: 0.25em; }
+.menue__unter .menue__bewerben { justify-self: start; margin-top: var(--a-3); padding: var(--a-2) var(--a-6); border-radius: 999px; background: var(--magenta); color: var(--weiss); }
+.menue__unter .menue__bewerben:hover { background: var(--magenta-tief); text-decoration: none; }
+
+/* ---------- E26: kleine Vorschaubilder vor Namen in Listen und im Menü ----------
+   Das Kopfbild der Zielseite, damit man sieht, wohin ein Verweis führt. Schmuck (aria-hidden, alt leer), der Name
+   daneben trägt die Aussage; der große Verweis der Zeile (.zeile__name::after) deckt das Bild mit ab. */
+.zeile__bild, .rzeile__bild, .mega__mini, .menue__mini { display: block; flex: none; overflow: hidden; aspect-ratio: 4 / 3; background: var(--grund-3); }
+:is(.zeile__bild, .rzeile__bild, .mega__mini, .menue__mini) :is(picture, img) { display: block; width: 100%; height: 100%; }
+:is(.zeile__bild, .rzeile__bild, .mega__mini, .menue__mini) img { object-fit: cover; transition: scale 400ms var(--weich); }
+.zeile:has(> .zeile__bild) { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--a-fs); }
+.zeile:has(> .zeile__bild) > .zeile__name, .zeile:has(> .zeile__bild) > .zeile__zusatz { grid-column: 2; }
+.zeile:has(> .zeile__bild) > .zeile__pfeil { grid-column: 3; }
+.zeile__bild { grid-column: 1; grid-row: 1 / span 2; align-self: center; width: clamp(4.5rem, 10vw, 8.5rem); }
+@media (hover: hover) { .zeile:hover .zeile__bild img { scale: 1.06; } }
+.mega__zeile--bild { align-items: center; justify-content: flex-start; }
+.mega__zeile--bild .mega__name { flex: 1; }
+.mega__mini { width: 3.75rem; }
+@media (hover: hover) { .mega__zeile--bild:hover .mega__mini img { scale: 1.06; } }
+.menue__unter .menue__mit-bild { gap: var(--a-3); }
+
+/* ---------- Runde 9 (Wim 17.12., Punkt 5): „Mehr dazu“ als große Bildkacheln ----------
+   Foto der Zielseite groß, Name in großer Schrift unten auf dem Bild (dunkler Verlauf nur dort), Verweisfläche über die
+   ganze Kachel. Am Handy untereinander, am Tablet zwei, am Rechner bis vier nebeneinander; eine Kachel allein wird
+   nicht bildschirmbreit. Das Bild trägt die Klasse der kleinen Vorschau (zeile__bild), hier groß gesetzt. */
+.mehrkacheln { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--a-fs); }
+.mehrkachel { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; min-height: clamp(14rem, 52vw, 22rem); background: var(--nacht-3); color: var(--weiss); }
+.mehrkachel .zeile__bild { position: absolute; inset: 0; z-index: -1; grid-area: auto; place-self: stretch; width: auto; aspect-ratio: auto; background: var(--nacht-3); }
+.mehrkachel .zeile__bild::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 14, 17, 0.88) 0%, rgba(13, 14, 17, 0.5) 38%, rgba(13, 14, 17, 0) 70%); }
+.mehrkachel__verweis { display: grid; gap: var(--a-2); padding: var(--a-fs) calc(var(--a-fs) + 3.5rem) var(--a-fs) var(--a-fs); text-decoration: none; }
+.mehrkachel__verweis::after { content: ""; position: absolute; inset: 0; }
+.mehrkachel__verweis:focus-visible { outline: none; box-shadow: none; }
+.mehrkachel:has(.mehrkachel__verweis:focus-visible) { outline: 3px solid var(--weiss); outline-offset: -3px; box-shadow: inset 0 0 0 7px var(--magenta); }
+.mehrkachel__art { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--hell); }
+.mehrkachel__name { font: 700 clamp(1.75rem, 3vw, 2.75rem)/0.95 var(--display); text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
+.mehrkachel__pfeil { position: absolute; right: var(--a-fs); bottom: var(--a-fs); width: 2.75rem; height: 2.75rem; color: var(--magenta); pointer-events: none; transition: translate 260ms var(--weich); }
+.mehrkachel::before { content: ""; position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: 4px; background: var(--magenta); transform: scaleX(0.12); transform-origin: 0 50%; transition: transform 420ms var(--zieh); }
+@media (hover: hover) {
+  .mehrkachel:hover .zeile__bild img { scale: 1.06; }
+  .mehrkachel:hover .mehrkachel__pfeil { translate: 0.4rem 0; }
+  .mehrkachel:hover::before { transform: none; }
+}
+@media (min-width: 600px) {
+  .mehrkacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mehrkachel { min-height: clamp(16rem, 34vw, 24rem); }
+  /* Runde 9, Helfer F (Prüfer 1): eine einzelne Kachel stand einsam links; jetzt mittig und breiter */
+  .mehrkacheln--1 { grid-template-columns: minmax(0, 1fr); max-width: 56rem; margin-inline: auto; }
+}
+@media (min-width: 900px) {
+  .mehrkacheln--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mehrkacheln--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mehrkachel { min-height: clamp(20rem, 30vw, 30rem); }
+  .mehrkacheln--4 .mehrkachel { min-height: clamp(18rem, 24vw, 26rem); }
+}
+.menue__mini { width: 3.5rem; }
+
+/* ---------- E26 (Wim, 15.12.2026): Brotkrumen immer oben links direkt unter der Kopfleiste ----------
+   Der Textblock des Auftakts füllt die ganze Höhe; die Brotkrumen stehen oben, Titel und Text bleiben unten. */
+.auftakt:not(.auftakt--ohne-bild) { align-items: stretch; }
+.auftakt:not(.auftakt--ohne-bild) > .auftakt__inhalt { display: flex; flex-direction: column; justify-content: flex-end; padding-top: calc(var(--kopf) + 0.75rem); }
+.auftakt:not(.auftakt--ohne-bild) > .auftakt__inhalt > .krumen { margin-bottom: auto; padding-bottom: var(--a-8); }
+.auftakt--ohne-bild .krumen { margin-top: calc(var(--a-3) - var(--a-f2xl)); margin-bottom: var(--a-fxl); }
+
+/* ---------- E26 (Wim, 15.12.2026): Ersatz für eine zweite Einfahrt auf derselben Seite ----------
+   Wechsel: Text und Bild nebeneinander, die Seite des Bilds wechselt; das Bild öffnet sich beim Hereinscrollen (tor).
+   Kachel: Das Bild steht zuerst als Kachel rechts neben seinem Namen und wächst beim Scrollen auf die ganze Fläche. */
+.wechsel .duo__bilder .medium { aspect-ratio: 4 / 3; }
+@media (min-width: 900px) {
+  .wechsel__raster { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .wechsel--links .wechsel__raster { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .wechsel--links .duo__bilder { order: -1; }
+}
+/* Runde 9 (Helfer F): Die Kachel zeigte daneben ihren Namen groß, der war aber die Bildbeschreibung („Video: …“,
+   Prüfer 2 und 4). Der Name steht nur noch für Vorleser an der Bühne (aria-label); die Kachel beginnt rechts. */
+.einfahrt__name { display: none; }
+.film .einfahrt--kachel .einfahrt__bild:where(:not(.alt-rumpf *)) { --zu-o: 14%; --zu-r: 5%; --zu-u: 14%; --zu-l: 30%; }
+
+/* ---------- Runde 7 (Wim 16.12.2026, docs/PLAN-RUNDE7-2026-12-16.md) ---------- */
+
+/* Punkt 2: Quellen nur als kleine Zeile ganz unten; ein Klick klappt die Liste auf (natives details) */
+.quellenzeile { position: relative; z-index: 1; background: var(--grund); color: var(--text-leise); border-top: 1px solid var(--linie); }
+.quellenzeile__klapp { max-width: 100rem; margin-inline: auto; padding: 0 var(--rand); }
+.quellenzeile__klapp > summary { display: flex; align-items: center; gap: var(--a-2); min-height: 2.75rem; padding-block: var(--a-2); cursor: pointer; list-style: none; width: max-content; max-width: 100%; }
+.quellenzeile__klapp > summary::-webkit-details-marker { display: none; }
+.quellenzeile__klapp > summary::after { content: ""; width: 0.45rem; height: 0.45rem; translate: 0 -0.15rem; border-right: 2px solid var(--magenta); border-bottom: 2px solid var(--magenta); rotate: 45deg; transition: rotate 180ms var(--weich); }
+.quellenzeile__klapp[open] > summary::after { rotate: -135deg; translate: 0 0.1rem; }
+.quellenzeile__titel { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; }
+.quellenzeile__klapp > summary:hover .quellenzeile__titel { color: var(--text); }
+.quellenzeile__liste { display: grid; gap: var(--a-3); padding: var(--a-1) 0 var(--a-6); font-size: var(--t-klein); line-height: 1.5; }
+.quellenzeile__liste :is(.innen, .quellen__spalten, div) { padding: 0; margin: 0; max-width: none; }
+.quellenzeile__liste ul { display: grid; gap: var(--a-1) var(--a-8); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); padding: 0; list-style: none; }
+.quellenzeile__liste li::before { content: none; }
+.quellenzeile__liste p { max-width: 70ch; }
+.quellenzeile__liste .marke { margin: var(--a-2) 0 var(--a-1); font-size: 0.75rem; }
+
+/* Punkt 3: Zahlen über großem Foto statt grauem Kasten (wie das Zahlenband der Startseite). Das Foto ist abgedunkelt
+   und deckend, die Werte stehen groß und weiß darüber, pinke Striche führen das Auge. */
+.zfoto { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: clamp(20rem, 34vw, 32rem); margin-top: var(--a-fxl); background: var(--nacht); color: var(--hell); color-scheme: dark; --text: var(--hell); --text-leise: var(--hell-leise); --linie: var(--strich-dunkel); }
+.zfoto__bild { position: absolute; inset: 0; z-index: -1; }
+/* Runde 9 (Helfer F): ohne eigenes Foto Zahlen auf dunkler Fläche, ohne leere Höhe darüber */
+.zfoto:has(.zfoto__bild:empty) { min-height: 0; }
+.zfoto__bild:not(:empty)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 14, 17, 0.94) 0%, rgba(13, 14, 17, 0.8) 50%, rgba(13, 14, 17, 0.62) 100%); }
+.zfoto::before { content: ""; position: absolute; top: 0; left: 0; z-index: 1; width: clamp(4rem, 9vw, 7.5rem); height: 4px; background: var(--magenta); }
+.zfoto__innen { padding: var(--a-fl) var(--a-fl); }
+.zfoto__titel { margin-bottom: var(--a-fm); font: 700 var(--t-gross)/1 var(--display); text-transform: uppercase; color: var(--weiss); text-wrap: balance; }
+.zfoto__liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); gap: var(--a-fm) var(--a-fm); }
+.zfoto__eintrag { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--a-2); padding-top: var(--a-4); border-top: 3px solid var(--magenta); }
+.zfoto__eintrag dt { font: 600 var(--t-klein)/1.35 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--hell-leise); overflow-wrap: anywhere; hyphens: auto; }
+.zfoto__eintrag dd { font: 600 clamp(1.125rem, 1.5vw, 1.375rem)/1.3 var(--lauf); color: var(--weiss); overflow-wrap: anywhere; hyphens: auto; }
+.zfoto__eintrag--gross dd { font: 700 clamp(2.6rem, 5vw, 4.5rem)/0.92 var(--display); font-variant-numeric: tabular-nums; }
+.zfoto a { color: var(--weiss); text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+/* Punkt 35: beim Zeigen weiß auf Magenta (4,98:1) statt Magenta auf dunklem Foto (3,88:1, zu wenig für Text) */
+.zfoto a:hover, .zfoto .zfoto__eintrag dd a:hover { background: var(--magenta); color: var(--weiss); } /* zweiter Teil schlägt .faktenblock__liste dd a:hover der Familien */
+
+/* Punkt 7: Häufige Fragen. Links große Überschrift über einem Foto (am Rechner fest stehend), rechts weiße Karten mit
+   leichtem Schatten; die Antwort klappt weich auf (wo der Browser es kann), die offene Karte ist pink markiert.
+   .klapp--fragen gilt auch im eigenen Fragenkapitel der Karriere-Familie (kfragen). */
+.fragen__raster { display: grid; gap: var(--a-fm); }
+.fragen__kopf { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: clamp(13rem, 44vw, 20rem); padding: var(--a-fm); background: var(--nacht); color: var(--weiss); }
+.fragen__foto { position: absolute; inset: 0; z-index: -1; }
+.fragen__foto:not(:empty)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 14, 17, 0.9) 0%, rgba(13, 14, 17, 0.55) 60%, rgba(13, 14, 17, 0.35) 100%); }
+.fragen__kopf::before { content: ""; position: absolute; top: 0; left: 0; z-index: 1; width: clamp(4rem, 9vw, 7.5rem); height: 4px; background: var(--magenta); }
+.fragen__titel { font-size: var(--t-kapitel); line-height: 0.95; color: var(--weiss); text-wrap: balance; }
+/* Runde 9 (Helfer F): ohne eigenes Foto (früher das Kopfbild ein zweites Mal) steht nur die Überschrift, kein leerer dunkler Kasten */
+.fragen__kopf:has(.fragen__foto:empty) { min-height: 0; padding: 0; background: none; color: var(--text); }
+.fragen__kopf:has(.fragen__foto:empty) .fragen__titel { color: var(--text); }
+.fragen__raster:has(.klapp--fragen details:nth-child(4)) .fragen__kopf:has(.fragen__foto:empty) { min-height: 0; }
+/* Runde 9 (Wim 17.12., Punkt 4): Sind die Fragen kürzer als das Bild, stehen sie senkrecht mittig daneben (die Zeile ist
+   dann so hoch wie das Bild). Sind sie länger, füllen sie die Zeile, das Bild steht oben und bleibt beim Scrollen
+   stehen, aber mit Abstand zur Kopfleiste (nicht an der Oberkante klebend). Reines CSS, gilt für jedes Fragenkapitel. */
+@media (min-width: 900px) {
+  .fragen__raster { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: var(--a-fl); }
+  .fragen__liste { align-self: center; }
+  .fragen__kopf { min-height: clamp(15rem, 22vw, 21rem); }
+  .film .fragen__kopf { position: sticky; top: calc(var(--kopf-schmal) + clamp(2.5rem, 9svh, 6rem)); }
+  /* Viele Fragen: das Foto wächst mit, damit die Spalte links nicht leer wirkt */
+  .fragen__raster:has(.klapp--fragen details:nth-child(4)) .fragen__kopf { min-height: min(68svh, 38rem); }
+}
+.klapp--fragen { display: grid; gap: var(--a-3); border-top: 0; }
+.klapp--fragen details { position: relative; border: 0; border-left: 4px solid transparent; background: var(--weiss); color: var(--tinte); box-shadow: 0 1px 2px rgba(13, 14, 17, 0.06), 0 8px 24px -12px rgba(13, 14, 17, 0.18); transition: border-color 200ms var(--weich), box-shadow 200ms var(--weich); }
+.klapp--fragen details:hover { box-shadow: 0 1px 2px rgba(13, 14, 17, 0.06), 0 14px 32px -14px rgba(13, 14, 17, 0.26); }
+.klapp--fragen details[open] { border-left-color: var(--magenta); }
+.klapp--fragen summary { min-height: 3.5rem; padding: var(--a-4) var(--a-fs); color: var(--tinte); }
+.klapp--fragen details[open] summary, .klapp--fragen summary:hover { color: var(--magenta); }
+.klapp--fragen .lauf { padding: 0 var(--a-fs) var(--a-6); color: var(--tinte-leise); }
+.klapp--fragen .lauf a { color: var(--tinte); }
+@supports selector(::details-content) {
+  .klapp--fragen details { interpolate-size: allow-keywords; }
+  .klapp--fragen details::details-content { block-size: 0; overflow: clip; transition: block-size 260ms var(--weich), content-visibility 260ms allow-discrete; }
+  .klapp--fragen details[open]::details-content { block-size: auto; }
+}
+
+/* Punkt 8 (und Zusatz): Kapitelleiste für lange Texte. Am Rechner links fest stehend ohne Kasten, das aktuelle Kapitel
+   ist pink markiert (hubert.js, data-spy), Klick springt. Am Handy steht sie schlank oben und klappt auf. */
+.seitenleiste { position: sticky; top: var(--kopf-schmal); z-index: 2; margin-inline: calc(var(--rand) * -1); background: color-mix(in srgb, var(--grund) 94%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linie); }
+.seitenleiste__klapp > summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--a-3); min-height: 3rem; padding: var(--a-2) var(--rand); cursor: pointer; list-style: none; }
+.seitenleiste__klapp > summary::-webkit-details-marker { display: none; }
+.seitenleiste__klapp > summary::after { content: ""; width: 0.45rem; height: 0.45rem; translate: 0 -0.15rem; border-right: 2px solid var(--magenta); border-bottom: 2px solid var(--magenta); rotate: 45deg; transition: rotate 180ms var(--weich); }
+.seitenleiste__klapp[open] > summary::after { rotate: -135deg; translate: 0 0.1rem; }
+.seitenleiste__titel { color: var(--text-leise); }
+.seitenleiste__jetzt { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 600 0.9375rem/1.2 var(--lauf); }
+.seitenleiste__liste { display: grid; max-height: min(60svh, 30rem); overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--rand) var(--a-3); }
+/* Am Handy liegt die Leiste unter der Kopfleiste: Sprungziele und Fokus landen darunter, nicht verdeckt (WCAG 2.4.11) */
+@media (max-width: 999px) { html:has(.seitenleiste) { scroll-padding-top: calc(var(--kopf) + 4.5rem); } }
+.seitenleiste__liste a { position: relative; display: flex; align-items: center; min-height: 2.75rem; padding: var(--a-1) 0 var(--a-1) var(--a-4); font-size: 1rem; line-height: 1.3; color: var(--text-leise); text-decoration: none; overflow-wrap: anywhere; hyphens: auto; }
+.seitenleiste__liste a::before { content: ""; position: absolute; left: 0; top: 0.5rem; bottom: 0.5rem; width: 2px; background: var(--linie); transition: background-color 160ms var(--weich); }
+.seitenleiste__liste a:hover { color: var(--text); }
+.seitenleiste__liste a[aria-current] { color: var(--text); font-weight: 600; }
+.seitenleiste__liste a[aria-current]::before { width: 3px; background: var(--magenta); }
+@media (min-width: 1000px) {
+  .seitenleiste { top: calc(var(--kopf-schmal) + 1.5rem); margin: 0; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; align-self: start; }
+  .seitenleiste__klapp > summary { display: block; min-height: 0; padding: 0 0 var(--a-3); cursor: default; }
+  .seitenleiste__klapp > summary::after, .seitenleiste__jetzt { display: none; }
+  /* Innenabstand, damit der Fokusrahmen in der eigenen Scrollfläche nicht abgeschnitten wird */
+  .seitenleiste__liste { max-height: calc(100svh - var(--kopf-schmal) - 6rem); padding: var(--a-2); margin-left: calc(-1 * var(--a-2)); }
+}
+@media print { .seitenleiste { display: none; } }
+
+/* Punkt 6: weitere Einfahrten und Kacheln direkt neben einer öffnenden Bühne werden ruhige Bildbühnen
+   (vorlage.mjs, begrenzeEinfahrten): Bild in voller Breite, kein Haften, kein Zoom, Text darunter auf hellem Grund. */
+.film .einfahrt--ruhig:where(:not(.alt-rumpf *)) { height: auto; }
+.film .einfahrt--ruhig .einfahrt__buehne { position: relative; height: auto; overflow: visible; }
+.film .einfahrt--ruhig .einfahrt__bild:where(:not(.alt-rumpf *)) { position: relative; inset: auto; aspect-ratio: 16 / 9; max-height: 100svh; clip-path: none; }
+.film .einfahrt--ruhig .einfahrt__bild > .medium:where(:not(.alt-rumpf *)) { transform: none; will-change: auto; }
+.film .einfahrt--ruhig .einfahrt__bild:where(:not(.alt-rumpf *))::after { content: none; }
+.film .einfahrt--ruhig .einfahrt__inhalt { position: relative; inset: auto; max-width: 100rem; margin-inline: auto; padding: var(--luft) var(--rand); clip-path: none; color-scheme: light; --grund: var(--weiss); --text: var(--tinte); --text-leise: var(--tinte-leise); --linie: var(--strich-hell); --vorn: var(--tinte); --vorn-gegen: var(--weiss); color: var(--text); }
+
+/* Punkt 5: keine großen weißen Leerflächen. Auf den Unterseiten (die Startseite behält ihren Takt) ist der Abstand der
+   Kapitel kleiner, und zwei Kapitel mit derselben Fläche hintereinander teilen sich einen Abstand statt zwei.
+   Gemessen 1440 px: vorher 275 bis 300 px leer zwischen zwei Kapiteln, jetzt rund 190 px; gleiche Fläche rund 130 px. */
+.unterseite { --luft: clamp(3.5rem, 6.5vw, 6.5rem); }
+.unterseite .kapitel.blatt:not(.blatt--2) + .kapitel.blatt:not(.blatt--2) > .innen,
+.unterseite .kapitel.blatt--2 + .kapitel.blatt--2 > .innen { padding-top: calc(var(--luft) * 0.35); }
+
+/* Runde 7 I: Sprachlink „EN“/„DE“ am Ende der Kopfleiste (Startseite, Leistungen, Karriere und ihre englischen Gegenstücke, scripts/seiten/sprachen.mjs) */
+.kopf__sprache { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; margin-left: -0.75rem; padding: 0 var(--a-1); font: 700 0.875rem/1 var(--lauf); letter-spacing: 0.08em; color: inherit; text-decoration: underline 2px transparent; text-underline-offset: 0.3em; transition: text-decoration-color 160ms var(--weich); }
+.kopf__sprache:hover { text-decoration-color: var(--magenta); }
+
+/* ---------- Runde 7, Punkt 35: Abstände auf dem 4-px-Raster ----------
+   Wo der Browser round() kennt, landen die fließenden Abstände (Rand, Kapitelluft, --a-f…, --a-h…) auf vollen 4 px;
+   sonst gelten die ungerundeten Werte aus :root (höchstens 2 px anders). */
+@supports (width: round(nearest, 1px, 4px)) {
+  :root {
+    --rand: round(nearest, clamp(1.25rem, 4.5vw, 4.5rem), 4px);
+    --luft: round(nearest, clamp(4.5rem, 10vw, 10rem), 4px);
+    --a-fs: round(nearest, clamp(1rem, 2vw, 2rem), 4px);
+    --a-fm: round(nearest, clamp(1.5rem, 3vw, 3rem), 4px);
+    --a-fl: round(nearest, clamp(2rem, 4vw, 4rem), 4px);
+    --a-fxl: round(nearest, clamp(2.5rem, 5vw, 5rem), 4px);
+    --a-f2xl: round(nearest, clamp(3rem, 6vw, 6rem), 4px);
+    --a-hs: round(nearest, clamp(0.75rem, 2.5svh, 2rem), 4px);
+    --a-hm: round(nearest, clamp(1.5rem, 5svh, 4rem), 4px);
+    --a-hl: round(nearest, clamp(2rem, 7svh, 5rem), 4px);
+  }
+  .unterseite { --luft: round(nearest, clamp(3.5rem, 6.5vw, 6.5rem), 4px); }
+  .lauf > * + * { margin-top: round(nearest, 1.1em, 4px); }
+  .unterseite .kapitel.blatt:not(.blatt--2) + .kapitel.blatt:not(.blatt--2) > .innen,
+  .unterseite .kapitel.blatt--2 + .kapitel.blatt--2 > .innen { padding-top: round(nearest, calc(var(--luft) * 0.35), 4px); }
+}
+
+/* Punkt 35 (WCAG 2.4.11): Springt der Tastaturfokus in eine angeheftete Bühne, steht der Schritt sofort da (hubert.js setzt
+   die Klasse für zwei Bilder); sonst läge das fokussierte Element während der Überblendung kurz verdeckt. */
+html.fokus-sofort .szene *, html.fokus-sofort .szene *::before, html.fokus-sofort .szene *::after { transition: none !important; }
+
+/* ---------- Punkt 28 (Wim 16.12., Helfer M 17.12.2026): Handy und iPad ----------
+   Gemessen mit Playwright bei 320 bis 1920 px (Handy hoch und quer, iPad hoch und quer, Rechner), mit Touch-Emulation. */
+
+/* Große Zeilen trennen nur lange Wörter (ab 12 Buchstaben, mindestens 5 je Teil): keine einzelnen Silben wie „ZU-KUNFT“
+   oder „Jo-seph“ in Überschriften und Einstiegssätzen. Safari liest die Grenze aus den -webkit-Angaben. */
+:is(h1, h2, h3, h4, .display, .lies__kern, .satz, .auftakt__titel, .zeile__name, .weiter__titel, .kvk__wert, .jobkachel__titel) { hyphenate-limit-chars: 12 5 5; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 5; }
+
+/* Stellenseiten bei 320 px: „Schweißaufsichtsperson“ in „Weitere Stellen“ war breiter als das Fenster (28 px seitlich
+   scrollbar, am Handy zoomte die Seite heraus). Der Name bleibt in seiner Spalte und trennt notfalls. */
+.zeile__name { max-width: 100%; hyphens: auto; overflow-wrap: break-word; }
+
+/* Auftakt über Foto oder Film: helle Stellen (Schnee, Warnkleidung) liegen auch unter dem Verlauf noch hinter der kleinen
+   Schrift (Brotkrumen, Marke, Kurzfakten). Ein enger Schatten an der Schrift statt mehr Abdunkeln. */
+.auftakt:not(.auftakt--ohne-bild) .auftakt__inhalt { text-shadow: 0 1px 2px color-mix(in srgb, var(--nacht) 70%, transparent), 0 0 1.25em color-mix(in srgb, var(--nacht) 55%, transparent); }
+.auftakt__inhalt .knopf { text-shadow: none; }
+
+/* Tippziele: Logo mindestens 44 px breit; mit Finger (pointer: coarse) auch die Pfeile im Kopfmenü (iPad quer) und die
+   Telefon- und Mail-Verweise in Kurzfakten über Fotos. Am Rechner mit Maus bleibt alles wie bisher. */
+.kopf__marke { min-width: 2.75rem; }
+@media (pointer: coarse) {
+  .js .kopf__pfeil { position: relative; }
+  .js .kopf__pfeil::after { content: ""; position: absolute; inset: 0 -0.75rem 0 -0.25rem; z-index: 1; }
+  .fakten dd a, .zfoto__eintrag dd a, .faktenblock__liste dd a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  /* Kapitelleiste rechts (ab 1100 px, also iPad quer): Schwellen 44 statt 28 px hoch; bei höchstens 12 Kapiteln 528 px */
+  .leiste a { height: 2.75rem; }
+}
+
+/* Angeheftete Bühnen auf Seiten mit Bewerben-Leiste (Startseite, Stellen): Die feste Leiste unten lag über dem unteren Rand
+   der Bühne (z. B. iPad quer: Bild „01 Gleisbau“ bis unter die Leiste). Unten bleibt Platz in Höhe der Leiste; Bühnen mit
+   randlosem Bild (Plätze) bleiben randlos. */
+.film .mit-leiste .szene__buehne:where(:not(.szene--plaetze .szene__buehne)) { padding-bottom: calc(var(--a-hs) + 4.25rem + env(safe-area-inset-bottom)); }
+
+/* Handy und iPad (bis 1279 px): Hinweise in ganzen Sätzen, Formularhilfe, Quellenliste und der Firmentext im Fuß in
+   Lesegröße (16 px statt 14 px). Bildhinweise der Projekte (.pbildhinweis) bleiben klein. Ersetzt die gleichlautenden
+   Regeln von Helfer N in projekte.css, leistungen.css, maschinen.css und englisch.css. Marken (.marke) und Zeitangaben
+   (.rzeile__zeit) sind kurze Beschriftungen in Versalien, kein Lesetext; sie bleiben 14 px. */
+@media (max-width: 1279px) {
+  .hinweis:where(:not(.alt-rumpf *)):not(.pbildhinweis), .formular__hinweis, .formular__status, .fuss__kurz, .quellenzeile__liste { font-size: 1rem; }
+}
+@media (max-width: 899px) { .fuss .innen { font-size: 1rem; } }
+
+/* Hineinscroll-Bühnen (.einfahrt) im Hochformat (Handy, iPad hoch): Der Startausschnitt war ein schmaler Streifen
+   (26 % links und rechts weg) mit viel Weiß rundherum. Hochkant beginnt das Bild schon fast in voller Breite; das
+   Aufziehen bleibt, nur der Weg ist kürzer. Bildkachel-Einfahrten (.einfahrt--kachel) ebenso. */
+@media (orientation: portrait) {
+  .film .einfahrt__bild:where(:not(.alt-rumpf *)) { --zu-o: 10%; --zu-r: 5%; --zu-u: 10%; --zu-l: 5%; }
+  .film .einfahrt--kachel .einfahrt__bild:where(:not(.alt-rumpf *)) { --zu-o: 18%; --zu-r: 4%; --zu-u: 6%; --zu-l: 4%; }
+}
+/* Runde 9 (Helfer F): Hochkant (Handy, iPad hoch) und bei flachen oder kleinen Quellen (Panorama, unter 1200 px;
+   vorlage.mjs setzt einfahrt__bild--flach) steht die Einfahrt im Fluss: kein Haften, Bild in seinem Format (hochkant 4:3,
+   sonst das Format der Quelle), es öffnet sich beim Hereinscrollen, der Text steht darunter. So wird kein Querformat
+   hochkant 2- bis 4-fach hochgezogen (Prüfer 2, 3, 4). */
+@media (orientation: portrait) {
+  .film .einfahrt:where(:not(.alt-rumpf *, .einfahrt--ruhig)) { height: auto; }
+  .film .einfahrt:not(.einfahrt--ruhig) .einfahrt__buehne { position: relative; height: auto; overflow: visible; padding: 0; display: block; }
+  .film .einfahrt:not(.einfahrt--ruhig) .einfahrt__bild:where(:not(.alt-rumpf *)) { position: relative; inset: auto; aspect-ratio: 4 / 3; max-height: 100svh; --o: min(1, calc(var(--p, 0) * 1.4)); }
+}
+.film .einfahrt:where(:not(.alt-rumpf *)):has(.einfahrt__bild--flach) { height: auto; }
+.film .einfahrt:has(.einfahrt__bild--flach) .einfahrt__buehne { position: relative; height: auto; overflow: visible; padding: 0; display: block; }
+.film .einfahrt .einfahrt__bild--flach:where(:not(.alt-rumpf *)) { position: relative; inset: auto; aspect-ratio: var(--verh-bild, 16 / 9); max-height: 100svh; --o: min(1, calc(var(--p, 0) * 1.4)); }
+@media (orientation: portrait) { .film .einfahrt .einfahrt__bild--flach:where(:not(.alt-rumpf *)) { aspect-ratio: 4 / 3; } }
+@media (orientation: portrait) { .film .einfahrt:not(.einfahrt--ruhig) .einfahrt__inhalt { position: relative; inset: auto; max-width: 100rem; margin-inline: auto; padding: var(--a-fm) var(--rand) var(--luft); clip-path: none; transform: none; color-scheme: light; --grund: var(--weiss); --text: var(--tinte); --text-leise: var(--tinte-leise); --linie: var(--strich-hell); --vorn: var(--tinte); --vorn-gegen: var(--weiss); color: var(--text); } }
+.film .einfahrt:has(.einfahrt__bild--flach) .einfahrt__inhalt { position: relative; inset: auto; max-width: 100rem; margin-inline: auto; padding: var(--a-fm) var(--rand) var(--luft); clip-path: none; transform: none; color-scheme: light; --grund: var(--weiss); --text: var(--tinte); --text-leise: var(--tinte-leise); --linie: var(--strich-hell); --vorn: var(--tinte); --vorn-gegen: var(--weiss); color: var(--text); }
+@media (orientation: portrait) { .film .einfahrt:not(.einfahrt--ruhig) .einfahrt__bild:where(:not(.alt-rumpf *))::after { content: none; } .film .einfahrt:not(.einfahrt--ruhig) .einfahrt__bild .pause:where(:not(.alt-rumpf *)) { top: calc(var(--a-4) + (1 - var(--o)) * var(--zu-o)); } }
+.film .einfahrt:has(.einfahrt__bild--flach) .einfahrt__bild--flach:where(:not(.alt-rumpf *))::after { content: none; }
+.film .einfahrt:not(.einfahrt--ruhig) .einfahrt__bild--flach .pause:where(:not(.alt-rumpf *)) { top: calc(var(--a-4) + (1 - var(--o)) * var(--zu-o)); }
+
+/* Gezeichnetes Gleis im Auftakt (Projekte) unter 700 px: Die Brotkrumen brechen bei langen Namen um, das Gleis lag dann
+   darüber. Es rückt darunter, die Bahnhöfe stehen links und rechts über der Linie (vorher in projekte.css). */
+@media (max-width: 699px) {
+  .auftakt__gleis { top: calc(var(--kopf) + 7svh + var(--a-12)); grid-template-columns: auto 1fr; grid-template-rows: auto auto; row-gap: var(--a-2); column-gap: var(--a-3); font-size: 0.9375rem; }
+  .auftakt__gleis span:first-child { grid-column: 1; grid-row: 1; }
+  .auftakt__gleis span:last-child { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; }
+  .auftakt__gleis i { grid-column: 1 / -1; grid-row: 2; }
+}
+/* Zahlen-Kino bis 899 px: der Knopf „Pause“ oben stand dicht an der Überschrift (vorher in projekte.css) */
+@media (max-width: 899px) { .kino--zahlen .kino__inhalt { padding-top: calc(var(--luft) + var(--a-8)); } }
+/* Kacheln zwischen 600 und 899 px (iPad hoch, Handy quer) in zwei Spalten statt je einem Bild über die ganze Breite;
+   bei ungerader Zahl steht die erste groß über den anderen (vorher in leistungen.css und englisch.css) */
+@media (min-width: 600px) and (max-width: 899px) {
+  .kacheln:where(:not(.alt-rumpf *)) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--a-6); }
+  .kacheln > .kachel:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+}
+
+/* Handy quer (z. B. 844 × 390): Kopfleiste gleich schmal und die Bewerben-Leiste flacher, damit vom Bildschirm genug
+   für den Inhalt bleibt (vorher 72 + 70 px von 390 px) */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --kopf: var(--kopf-schmal); }
+  .bewerbeleiste:where(:not(.alt-rumpf *)) { padding-block: var(--a-1) max(0.25rem, env(safe-area-inset-bottom)); }
+  .bewerbeleiste .knopf:where(:not(.alt-rumpf *)) { min-height: 2.75rem; }
+  /* der riesige Seitentitel (18vw) nahm quer fast die halbe Höhe ein */
+  .auftakt__titel:not(.auftakt__titel--lang, .auftakt__titel--zeilen) { font-size: min(var(--t-riesig), 26svh); }
+  /* Menü: sechs Einträge passen ohne Scrollen auf den flachen Bildschirm (vorher 64 px Schrift, 490 von 390 px) */
+  .menue__liste > li > a, .menue__haupt, .menue__pfeil { min-height: 2.75rem; }
+  .menue__liste > li > a, .menue__haupt { font-size: clamp(1.5rem, 8svh, 4rem); }
+}
+
+/* Kilometerfahrt der Projekte am iPad hoch (768, 1024 × 1366): Die angeheftete Bühne ist viel höher als ihr Inhalt, oben
+   und unten standen 150 bis 200 px Weiß. Größere Kilometerzahl und gleichmäßig verteilte Abstände statt zwei Leerflächen. */
+@media (orientation: portrait) and (min-width: 700px) {
+  .film .km { justify-content: space-evenly; }
+  .film .km__stand { font-size: clamp(4rem, 24vw, 17rem); }
+}
+/* Kennwerte-Bühne (Maßband) am iPad Pro hoch (1024 × 1366): angeheftet verteilten zwei automatische Abstände den Rest der
+   Höhe, über und unter den Kennwerten standen je rund 250 px Weiß. Hochkant steht sie im Fluss wie auf schmaleren
+   Fenstern und wächst beim Hereinscrollen (gleiche Regeln wie oben unter „Das Maßband haftet nur …“). */
+@media (orientation: portrait) {
+  .film .szene__strecke[data-szene="mass"] { height: auto; }
+  .film .szene__strecke[data-szene="mass"] .szene__buehne { position: relative; height: auto; overflow: visible; padding-bottom: var(--luft); }
+  .film .szene__strecke[data-szene="mass"] .mass__band { margin-top: var(--a-10); }
+}

@@ -1,0 +1,28 @@
+{
+  "seite": "/leistungen/gleisbau/",
+  "hinweis": "Runde 3 (R3-L): Leitsatz, Faktenblock, Karriere, Titel und überarbeitete erste Sätze der Seite /leistungen/gleisbau/. Getrennt von gleisbau.json, weil die Musterseite unter demo-scrollfilm/konzept/ gleisbau.json wörtlich zeigt; der Seitengenerator legt diese Datei darüber.",
+  "leitsatz": { "text": "Joseph Hubert erneuert Gleise und Weichen, reinigt die Bettung und verbessert das Planum: maschinell im Fließbandverfahren oder konventionell, für Bahn, Industrie und Verkehrsbetriebe.", "quelle": ["jh-leistungen", "jh-start"] },
+  "ueberblick": [
+    { "text": "Im Gleisbau erneuert Joseph Hubert Gleise und Weichen, setzt sie instand und arbeitet sie durch. Das reicht vom Fließbandverfahren mit Großmaschinen bis zur konventionellen Erneuerung. Qualifizierte und motivierte Mitarbeiter erledigen zusammen mit einem modernen Maschinenpark alle Aufgaben im Gleisbau aus einer Hand, zuverlässig und effektiv.", "quelle": ["jh-leistungen"] },
+    { "text": "Seit über 100 Jahren ist das familiengeführte Unternehmen Joseph Hubert GmbH & Co. KG untrennbar mit dem Gleisbau verbunden. Die Instandsetzung und Erneuerung von Gleisen und Weichen sowie die Erhaltung der Schieneninfrastruktur sind unsere Leidenschaft und Motivation.", "quelle": ["jh-unternehmen"] },
+    { "text": "Ein Gleis besteht aus den zwei Schienen, den Schwellen, die sie tragen und miteinander verbinden, und den Befestigungsmitteln. Zusammen mit der Bettung, heute in der Regel Schotter, bildet es den Oberbau. Der Oberbau nimmt die Kräfte der Fahrzeuge auf und verteilt sie in den Unterbau.", "quelle": ["wp-gleis", "wp-oberbau"] }
+  ],
+  "fakten": {
+    "titel": "Gleisbau auf einen Blick",
+    "quelle": "jhubert.de, Seiten Leistungen, Unternehmen und Referenzen",
+    "paare": [
+      { "name": "Leistungen", "text": "Gleis- und Weichenerneuerung, Bettungsreinigung, Planumsverbesserung, Bahnübergänge, rangiertechnische Anlagen, Gleisanschlüsse", "quelle": ["jh-leistungen"] },
+      { "name": "Verfahren", "text": "Fließbandverfahren und konventionelle Gleiserneuerung", "quelle": ["jh-leistungen"] },
+      { "name": "Auftraggeber", "text": "Deutsche Bahn AG, Industrie, private und kommunale Verkehrsbetriebe, ausländische Staats- und Privatbahnen", "quelle": ["jh-start"] },
+      { "name": "Standorte", "text": "Nürnberg, Fürth und Bochum, Einsatz bundesweit", "quelle": ["jh-unternehmen"] },
+      { "name": "Längste Gleiserneuerung der Referenzliste", "text": "147,7 km auf der SFS 1733 Hannover-Göttingen, 2019", "quelle": ["jh-referenzen"] }
+    ]
+  },
+  "titel": { "umfang": "Leistungsumfang", "maschinen": "Eingesetzte Maschinen", "projekte": "Passende Projekte" },
+  "einsatz": {
+    "absaetze": [
+      { "text": "Joseph Hubert baut Gleise und Weichen auf Strecken und in Bahnhöfen, bei U-Bahn, S-Bahn und Straßenbahn, an Bahnübergängen, in Rangieranlagen und an Gleisanschlüssen. Auftraggeber sind die Deutsche Bahn AG, die Industrie, private und kommunale Verkehrsbetriebe sowie ausländische Staats- und Privatbahnen.", "quelle": ["jh-leistungen", "jh-start"] }
+    ]
+  },
+  "karriere": { "titel": "Arbeiten im Gleisbau", "text": "Auf den Bahnbaustellen führen [Gleisbauer und Gleisbauhelfer](/gleisbauer-helfer/) sämtliche anfallenden Arbeiten durch. [Gleisbaumaschinisten](/gleisbaumaschinist/) bedienen die Gleisbaumaschinen eigenverantwortlich und übernehmen Wartung, Reparaturen und Messarbeiten. Beide Stellen sind in Nürnberg oder Bochum ausgeschrieben.", "quelle": ["jh-stelle-gleisbauer", "jh-stelle-maschinist"] }
+}

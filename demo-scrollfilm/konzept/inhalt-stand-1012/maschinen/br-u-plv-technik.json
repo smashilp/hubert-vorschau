@@ -1,0 +1,37 @@
+{
+  "route": "/br-u-plv-technik/",
+  "kurz": { "satz": "BR- und PLV-Technik steht für Bettungsreinigung und Planumsverbesserung. Dazu gehören bei Joseph Hubert die Reinigungs- und Planumsmaschinen und die Wagen und Beladestationen, die Schotter und Aushub fördern, speichern und verladen.", "quelle": ["jhubert"] },
+  "fachgebiet": {
+    "titel": "Bettungsreinigung und Planumsverbesserung kurz erklärt",
+    "absaetze": [
+      { "text": "BR steht für Bettungsreinigung, PLV für Planumsverbesserung. Beide Arbeiten betreffen das, was unter den Schwellen liegt: das Schotterbett und den Boden darunter. Die Gruppe hat neun Einträge, von der 110 m langen Bettungsreinigungsmaschine bis zur Beladestation, die auf einen Lastwagen passt.", "quelle": ["jhubert", "datenblatt"] },
+      { "text": "Das Schotterbett trägt das Gleis, verteilt die Lasten auf den Untergrund und lässt Regenwasser abfließen. Das gelingt nur, solange der Schotter sauber und wasserdurchlässig ist. Mit den Jahren setzen Abrieb von Schotter, Schienen und Bremsen, Pflanzenreste und aufsteigender Schlamm die Hohlräume zu.", "quelle": ["wiki-oberbau"] },
+      { "text": "Nach 25 bis 30 Jahren ist ein Gleisbett meist so verschmutzt, dass eine Reinigung ansteht. Als Maßstab gilt häufig ein Feinkornanteil von 30 Prozent oder mehr. Dabei wird versucht, den vorhandenen Schotter zu reinigen und wieder einzubauen, damit möglichst wenig neuer Schotter gebraucht wird.", "quelle": ["wiki-bettungsreinigung", "wiki-oberbau"] },
+      { "text": "Hält der Untergrund den Lasten nicht stand, reicht die Reinigung nicht. Dann wird zwischen Erdplanum und Schotterbett eine Planumsschutzschicht eingebaut. Sie verteilt die Last, leitet Wasser zur Seite ab und trennt Schotter und Boden.", "quelle": ["wiki-pss"] },
+      { "text": "Beide Arbeiten nennt die Leistungsseite im Fließbandverfahren. Kontinuierlich arbeitende Maschinen brauchen durchgehende Gleissperrungen und möglichst lange Arbeitsabschnitte. In kurzen Sperrpausen und auf kleinen Baustellen wird deshalb konventionell gearbeitet; dafür steht in dieser Gruppe die [BLS Gleis](/maschinen/bls-gleis/).", "quelle": ["jhubert-leistungen", "wiki-gleisbaumaschine", "jhubert"] }
+    ]
+  },
+  "ablauf": {
+    "titel": "Ablauf auf der Baustelle",
+    "einleitung": [
+      { "text": "So greifen die Maschinen dieser Gruppe bei einer Bettungsreinigung mit Planumsverbesserung ineinander.", "quelle": ["wiki-bettungsreinigung", "jhubert"] }
+    ],
+    "schritte": [
+      { "titel": "Material bereitstellen", "text": "Für die Planumsschutzschicht wird Material gebraucht. Die Beladestation [BLS 2000 R](/maschinen/bls-2000-r/) verlädt es in die Silowagen, auch unter abgeschalteter Oberleitung.", "quelle": ["jhubert"] },
+      { "titel": "Schotter ausheben und sieben", "text": "Die Bettungsreinigungsmaschine hebt das Gleis an, hebt den Schotter mit der Räumkette aus und trennt ihn auf den Sieben vom Abraum. Im Maschinenpark sind das die [RM 800 Super 3S](/maschinen/rm-800-super-3s/) und die [RM 800](/maschinen/rm-800/).", "quelle": ["wiki-bettungsreinigung", "jhubert"] },
+      { "titel": "Abraum abfahren", "text": "Den Abraum übernehmen Materialförder- und Siloeinheiten: [MFS 100 und MFS 38](/maschinen/mfs-100-bzw-mfs-38/) oder [MFS 120](/maschinen/mfs-120/). Volle Wagen fahren zur Entladestelle.", "quelle": ["wiki-bettungsreinigung", "wiki-mfs", "jhubert"] },
+      { "titel": "Planumsschutzschicht einbauen", "text": "Die [SVV 100](/maschinen/svv-100/) glättet das Erdplanum, bringt das Material mit einem schwenkbaren Förderband ein, planiert und verdichtet es.", "quelle": ["jhubert"] },
+      { "titel": "Ränder und Entwässerung", "text": "Am Rand des Gleises verfüllt das [Querverladeband](/maschinen/querverladeband/) Schüttgut für Randweg und Entwässerung. Der Umladewagen [ULW](/maschinen/ulw/) verlädt laut Datenblatt 3,5 bis 5,5 m ab Gleisachse.", "quelle": ["jhubert", "datenblatt"] },
+      { "titel": "Stopfen und planieren", "text": "Nach der Bettungsreinigung arbeiten eine Stopfmaschine und eine Schotterplaniermaschine das Gleisbett durch. Diese Maschinen stehen in der Gruppe [Stopf- und Messtechnik](/stopf-und-messtechnik/).", "quelle": ["wiki-bettungsreinigung", "jhubert-maschinenpark"] }
+    ]
+  },
+  "leistungen": [
+    { "route": "/leistungen/gleisbau/", "text": "Maschinelle Bettungsreinigung und -erneuerung im Fließbandverfahren sowie maschinelle Planumsverbesserung mit Bettungsreinigung stehen an der Spitze der Leistungsliste im Gleisbau.", "quelle": ["jhubert-leistungen"] },
+    { "route": "/leistungen/gleistiefbau/", "text": "Zum Gleistiefbau gehören der Einbau von Geotextilien und Schutzschichten, der Aus- und Einbau von Erdstoffen und die Entwässerung im Gleisbereich.", "quelle": ["jhubert-leistungen"] }
+  ],
+  "fragen": [
+    { "frage": "Wie funktioniert eine Bettungsreinigungsmaschine?", "antwort": "Sie hebt das Gleis an, hebt den Schotter aus, zum Beispiel mit einer Schrapperkette, und trennt ihn auf mehreren Sieblagen vom Abraum. Der Abraum wird abtransportiert, der gereinigte Schotter verteilt und planiert, dann wird das Gleis wieder abgesenkt.", "quelle": ["wiki-bettungsreinigung"] },
+    { "frage": "Was macht eine Planumsverbesserungsmaschine?", "antwort": "Sie baut im Gleis eine Planumsschutzschicht ein. Die [SVV 100](/maschinen/svv-100/) glättet dazu das Erdplanum, bringt das Material ein und stellt mit Planiervorrichtung, Platten- und Flankenverdichtern die fertige Schicht und ein verdichtetes Grundschotterplanum her.", "quelle": ["jhubert"] },
+    { "frage": "Wozu dienen MFS-Wagen?", "antwort": "Materialförder- und Siloeinheiten transportieren Schotter oder Abraum. Sie haben ein Förderband im Boden und ein schwenkbares Übergabeband; Laden, Fördern und Entladen laufen vollständig mechanisch. Mehrere Wagen bilden eine Kette.", "quelle": ["wiki-mfs", "db-maschinentechnik"] }
+  ]
+}

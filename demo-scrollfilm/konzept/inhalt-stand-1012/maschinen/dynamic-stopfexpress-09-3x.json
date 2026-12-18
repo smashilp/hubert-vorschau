@@ -1,0 +1,127 @@
+{
+  "route": "/maschinen/dynamic-stopfexpress-09-3x/",
+  "kurz": { "satz": "Der Dynamic Stopfexpress 09-3X ist eine kontinuierlich arbeitende Dreischwellen-Stopfmaschine mit dynamischem Gleisstabilisator. Er stopft drei Schwellen gleichzeitig; das Datenblatt nennt 520 KW Leistung und 33,540 m Länge über Puffer.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Kontinuierlich arbeitende Dreischwellen-Stopfmaschine"], "quelle": ["jhubert"] },
+  "besonderheiten": {
+    "beschreibung": "Die Dreischwellen-Stopfmaschine für Gleise arbeitet kontinuierlich und hat einen integrierten dynamischen Gleisstabilisator. Ihre Stopfaggregate unterstopfen drei Schwellen gleichzeitig.",
+    "punkte": [
+      "Angelenkter Anhänger mit zwei Stabilisationsaggregaten",
+      "40 % höhere Dauerleistung gegenüber konventionellen Stopfmaschinen",
+      "Arbeitskomfort in allen Kabinen durch den kontinuierlich fahrenden Hauptrahmen",
+      "Rollhebe- und Richtaggregat: gleichmäßiges und sicheres Heben mit vier Rollhebezangen",
+      "3-Schwellen-Stopfaggregate nach dem asynchronen Gleichdruck-Stopfprinzip, Stopffrequenz 35 Hz",
+      "Präzise Messsysteme zur Gleislagekorrektur",
+      "Verlängerte Messbasis für Höhe und Richtung mit Laser-Langsehne",
+      "Frontkabine mit automatischem Leitcomputer WIN-ALC für die Steuerung der Messsysteme während der Arbeit",
+      "Ausführung mit dynamischer Gleisstabilisation und Rußpartikelfilter"
+    ],
+    "quelle": ["jhubert"]
+  },
+  "einsatz": [
+    {
+      "text": "Eine Gleisstopfmaschine verdichtet den Schotter unter den Schwellen. Vibrierende Stopfpickel tauchen in das Schotterbett ein und drücken den Schotter unter die Schwelle. Seit den 1970er Jahren richten solche Maschinen den Gleisrost im selben Arbeitsgang.",
+      "quelle": [
+        "wiki-gleisstopfmaschine"
+      ]
+    },
+    {
+      "text": "Der Dynamic Stopfexpress 09-3X arbeitet kontinuierlich und unterstopft je Eingriff drei Schwellen gleichzeitig. Bei dieser Arbeitsweise fährt die Maschine langsam weiter, während die Stopfaggregate auf einem längsbeweglichen Schlitten über den Schwellen stehen bleiben, bis der Stopfvorgang beendet ist.",
+      "quelle": [
+        "jhubert",
+        "wiki-gleisstopfmaschine",
+        "db-maschinentechnik"
+      ]
+    },
+    {
+      "text": "Die Ausführung „Dynamic“ stopft und stabilisiert in einem Arbeitsgang. Der dynamische Gleisstabilisator bringt waagerechte Schwingungen in den Gleisrost ein und verdichtet so das Schotterbett gleichmäßig. Anfangssetzungen nach der Oberbauarbeit werden damit vorweggenommen.",
+      "quelle": [
+        "db-maschinentechnik"
+      ]
+    },
+    {
+      "text": "Das Datenblatt nennt zwei Maschinen: eine am Standort Nürnberg und eine am Standort Bochum, gebaut 2003 und 2001 von Plasser & Theurer.",
+      "quelle": [
+        "datenblatt"
+      ]
+    }
+  ],
+  "arbeitsweise": {
+    "titel": "So arbeitet der Stopfexpress",
+    "einleitung": [
+      {
+        "text": "Das Datenblatt nennt drei Arbeitsleistungen: 700 m/h im Verdichtgang, 1000 m/h bei der ersten und 1200 m/h bei der zweiten Stabilisierung.",
+        "quelle": [
+          "datenblatt"
+        ]
+      }
+    ],
+    "schritte": [
+      {
+        "titel": "Vormessen",
+        "text": "Vor dem Stopfen werden die Hebe- und Richtwerte ermittelt. Sie geben vor, wie weit das Gleis an jeder Stelle gehoben und zur Seite gerückt wird. Dafür steht im Maschinenpark das [GEDO CE System](/maschinen/gedo-ce-system/).",
+        "quelle": [
+          "db-maschinentechnik",
+          "jhubert-maschinenpark"
+        ]
+      },
+      {
+        "titel": "Heben und Richten",
+        "text": "Das Rollhebe- und Richtaggregat fasst die Schienen mit vier Rollhebezangen, hebt das Gleis leicht an und bringt es in die gewünschte Lage.",
+        "quelle": [
+          "jhubert",
+          "wiki-gleisstopfmaschine"
+        ]
+      },
+      {
+        "titel": "Stopfen",
+        "text": "Die Stopfpickel tauchen vibrierend in das Schotterbett ein. Sie arbeiten mit einer Stopffrequenz von 35 Hz und verdichten den Schotter unter drei Schwellen zugleich.",
+        "quelle": [
+          "jhubert",
+          "wiki-gleisstopfmaschine"
+        ]
+      },
+      {
+        "titel": "Stabilisieren",
+        "text": "Der angelenkte Anhänger trägt zwei Stabilisationsaggregate. Sie versetzen das frisch gestopfte Gleis in Schwingung, damit sich der Schotter gleichmäßig setzt.",
+        "quelle": [
+          "jhubert",
+          "db-maschinentechnik"
+        ]
+      },
+      {
+        "titel": "Messen und Aufzeichnen",
+        "text": "Vor dem Heben und nach dem Stopfen erfassen Messgeräte die Gleislage. In der Frontkabine steuert der Leitcomputer WIN-ALC die Messsysteme während der Arbeit.",
+        "quelle": [
+          "wiki-gleisstopfmaschine",
+          "jhubert"
+        ]
+      }
+    ]
+  },
+  "leistungen": [
+    {
+      "route": "/leistungen/gleisbau/",
+      "text": "Die Leistungsseite Gleisbau nennt Durcharbeitungen in Gleisen und Weichen sowie die Bettungsreinigung im Fließbandverfahren. Nach einer Bettungsreinigung wird das Gleisbett mit Stopfmaschine und Schotterplaniermaschine durchgearbeitet.",
+      "quelle": [
+        "jhubert-leistungen",
+        "wiki-bettungsreinigung"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Wie viele Schwellen stopft die 09-3X gleichzeitig?",
+      "antwort": "Drei. Die Maschine ist mit Stopfaggregaten zum gleichzeitigen Unterstopfen von drei Schwellen ausgestattet.",
+      "quelle": [
+        "jhubert"
+      ]
+    },
+    {
+      "frage": "Was macht der dynamische Gleisstabilisator?",
+      "antwort": "Er bringt waagerechte Schwingungen in den Gleisrost ein und verdichtet das Schotterbett gleichmäßig. Das Gleis liegt danach stabiler, und die Setzungen nach der Oberbauarbeit sind vorweggenommen.",
+      "quelle": [
+        "db-maschinentechnik"
+      ]
+    }
+  ]
+}

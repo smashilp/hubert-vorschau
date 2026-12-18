@@ -1,0 +1,420 @@
+/*
+ * Familienstil „leistungen“ (Runde 3). Geladen nach system/hubert.css, nur auf den Seiten dieser Familie
+ * (Zuordnung in scripts/seiten/vorlage.mjs, FAMILIENSTIL). Hier schreibt allein das Familien-Paket.
+ * Regeln: nur die Farbliste aus hubert.css (--grund, --text, --text-leise, --linie, --vorn, --magenta …),
+ * keine neuen festen Farben; alles Bewegte nur unter html.film.
+ * Bausteine dieser Familie (scripts/seiten/familien/leistungen.mjs):
+ *   .buehne__flaeche   Schrittbühne mit Zeichnung (Querschnitt im Gleistiefbau, Naht in der Schweißtechnik)
+ *   .bereich           die vier Bereiche der Übersicht im Einzelnen (Zeilen ohne Nummern)
+ *   .pflichthinweis    Hinweis zur Richtlinie 826 im Wortlaut: steht immer, nie ausgeblendet
+ */
+
+/* ---------- Gemeinsames ---------- */
+.mehr-verweis { margin-top: clamp(var(--a-8), 4vw, var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); }
+.zeilen--projekte { margin-top: var(--a-10); }
+.lies__kern--dazu { max-width: 56rem; }
+.grossliste--eins { grid-template-columns: minmax(0, 1fr); margin-top: var(--a-8); }
+.grossliste--eins li { font: 600 clamp(1.0625rem, 1.5vw, 1.4rem)/1.3 var(--lauf); text-transform: none; letter-spacing: 0; border-top: 1px solid var(--linie); }
+.grossliste--eins li::before { top: 1.75rem; }
+.umfang__unter { margin-top: var(--a-2); color: var(--text-leise); }
+.einsatz__punkte { margin-top: clamp(var(--a-8), 4vw, var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); }
+.ablauf__einleitung { margin-bottom: clamp(var(--a-8), 4vw, var(--a-12)); margin-bottom: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); color: var(--text-leise); }
+.ablauf__hinweis { margin-top: var(--a-6); }
+.platz__verweise { display: flex; flex-wrap: wrap; gap: var(--a-1) var(--a-5); margin-top: var(--a-5); font-weight: 600; }
+.platz__verweise a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 3px; text-underline-offset: 0.25em; }
+.platz__verweise a:hover { background: var(--magenta); color: var(--weiss); }
+.mass__kopf { margin-bottom: var(--a-3); }
+.mass__zeile a { min-height: 2.75rem; }
+.kachel__verweis { text-decoration: none; }
+.kachel__verweis::after { content: ""; position: absolute; inset: 0; }
+.kachel:hover .kachel__verweis, .kachel__verweis:focus-visible { color: var(--magenta); }
+.kachel .medium img { transition: scale 700ms var(--weich); }
+@media (hover: hover) { .kachel:hover .medium img { scale: 1.04; } }
+
+/* Kapitel mit Text links und Faktenblock rechts */
+@media (min-width: 900px) {
+  .lese__breit { grid-column: 1 / span 7; }
+  .ueberblick__fakten { grid-column: 9 / span 4; }
+  .ueberblick__fakten .faktenblock { margin-top: 0; }
+  .verfahren__bild { position: sticky; top: calc(var(--kopf) + 2rem); align-self: start; }
+}
+
+/* Einsatzgebiete (Gleisbau): Liste links, Foto rechts */
+.einsatz { display: grid; gap: clamp(var(--a-8), 5vw, var(--a-20)); gap: round(nearest, clamp(var(--a-8), 5vw, var(--a-20)), 4px); }
+@media (min-width: 900px) {
+  .einsatz { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+  .einsatz__bild { position: sticky; top: calc(var(--kopf) + 2rem); }
+}
+
+/* Leistungsumfang mit Bildpaar */
+.duo--umfang { align-items: start; }
+@media (min-width: 900px) { .duo--umfang .duo__bilder { position: sticky; top: calc(var(--kopf) + 2rem); } }
+
+/* Karriere: kurze Einladung, ohne Bild über die ganze Breite */
+.karriere-ruf .duo__text:only-child { max-width: 62rem; }
+@media (min-width: 900px) { .karriere-ruf .duo:not(:has(.duo__bilder)) { grid-template-columns: minmax(0, 1fr); } }
+
+/* Ablauf als Tafeln (Gleistiefbau). Runde 7 (Punkt 37, Wim 16.12.2026): keine leeren grauen Flächen mehr. Jede Tafel
+   hat ein Bild, das ihre ganze Höhe füllt (Foto oder der Querschnitt mit der Lage des Schritts); der Text steht mittig
+   daneben. Die große Ziffer weicht einer kleinen Zeile „Schritt 3 von 7“. Eigene Klasse .ablauf-tafeln, damit der
+   gemeinsame Baustein .tafel in hubert.css (auch auf Projektseiten) unverändert bleibt. */
+.ablauf-tafeln .tafel { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; overflow: hidden; background: var(--grund); border: 1px solid var(--linie); border-top: 4px solid var(--magenta); }
+.ablauf-tafeln .tafel__inhalt { padding: clamp(var(--a-5), 3.5vw, var(--a-12)); padding: round(nearest, clamp(var(--a-5), 3.5vw, var(--a-12)), 4px); align-self: center; }
+.ablauf-tafeln .tafel__schritt { margin-bottom: var(--a-3); font: 700 0.875rem/1.2 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--magenta-tief); }
+.ablauf-tafeln .tafel__bild { order: -1; min-width: 0; }
+.ablauf-tafeln .tafel__bild .medium img { object-position: var(--fokus, 50% 50%); }
+.tafel__bild--schnitt { display: grid; place-items: center; aspect-ratio: 3 / 2; padding: clamp(var(--a-4), 3vw, var(--a-10)); padding: round(nearest, clamp(var(--a-4), 3vw, var(--a-10)), 4px); background-color: var(--grund); background-image: linear-gradient(var(--linie) 1px, transparent 1px), linear-gradient(90deg, var(--linie) 1px, transparent 1px); background-size: 1.5rem 1.5rem; background-position: center; }
+.schnitt--tafel { width: 100%; }
+.schnitt--tafel .tlage:not(.tlage--hervor) { opacity: 0.28; }
+.schnitt--tafel .tlage--hervor .lage__flaeche { stroke: var(--magenta); stroke-width: 3; }
+/* Runde 8 (Punkt 28): ab 700 px (iPad hoch, Handy quer) Bild und Text nebeneinander, sonst füllt jedes Bild den Schirm */
+@media (min-width: 700px) {
+  .ablauf-tafeln .tafel { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  .ablauf-tafeln .tafel__bild { order: 0; display: flex; }
+  .ablauf-tafeln .tafel__bild .medium { flex: 1; min-height: 20rem; aspect-ratio: auto; }
+  .ablauf-tafeln .tafel__bild--schnitt { aspect-ratio: auto; min-height: 20rem; }
+}
+@media (min-width: 900px) and (min-height: 700px) { .film .ablauf-tafeln .tafel { min-height: min(56svh, 30rem); box-shadow: 0 -0.5rem 1.5rem -0.75rem color-mix(in srgb, var(--nacht) 35%, transparent); } }
+
+/* ---------- Pflichthinweis (Schweißtechnik, Richtlinie 826): immer sichtbar ---------- */
+/* Runde 7 (Wim: keine grauen Kästen): pinker Strich links, keine Fläche */
+.pflichthinweis { margin-top: clamp(var(--a-8), 4vw, var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); max-width: 62rem; padding: var(--a-1) 0 var(--a-1) clamp(var(--a-4), 2.5vw, 1.75rem); padding: var(--a-1) 0 var(--a-1) round(nearest, clamp(var(--a-4), 2.5vw, 1.75rem), 4px); border-left: 6px solid var(--magenta); font-style: italic; }
+
+/* Leistungsumfang der Schweißtechnik: Gruppen wie in der Referenz */
+.umfang-gruppen { margin-top: var(--a-10); }
+.umfang-gruppen .strichliste { margin-top: var(--a-4); }
+/* Reflow bei 320 px (WCAG 1.4.10): lange Verfahrensnamen brechen um, statt die Seite zu verbreitern */
+.umfang-gruppen :is(h3, p, li) { min-width: 0; hyphens: auto; overflow-wrap: anywhere; }
+.umfang-gruppen .daten__gruppe { min-width: 0; }
+@media (min-width: 900px) { .umfang-gruppen:where(:not(.alt-rumpf *)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- Schrittbühne mit Zeichnung ---------- */
+.buehne__flaeche { display: grid; gap: var(--a-8); }
+.buehne__schritte { position: relative; }
+.schnitt, .naht { margin: 0; }
+.schnitt svg, .naht svg { display: block; width: 100%; height: auto; overflow: visible; }
+.schnitt .hinweis, .naht .hinweis { margin-top: var(--a-3); }
+.film .buehne__flaeche { flex: 1; min-height: 0; grid-template-rows: minmax(0, 38%) minmax(0, 1fr); gap: clamp(var(--a-4), 3svh, var(--a-8)); gap: round(nearest, clamp(var(--a-4), 3svh, var(--a-8)), 4px); }
+.film .buehne__flaeche > figure { min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.film .buehne__flaeche svg { max-height: 100%; }
+.film .buehne__schritte { display: flex; flex-direction: column; min-height: 0; }
+.film .buehne__schritte .szene__stand { margin-bottom: clamp(var(--a-2), 2svh, var(--a-6)); margin-bottom: round(nearest, clamp(var(--a-2), 2svh, var(--a-6)), 4px); }
+/* Querschnitt: Überschrift steht in der angehefteten Bühne über Zeichnung und Schritten (Punkt 37) */
+.buehne--schnitt .szene__buehne > .szene__vor { max-width: none; margin: 0; padding: 0 0 clamp(var(--a-6), 3vw, var(--a-10)); padding: 0 0 round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); }
+.film .buehne--schnitt .szene__buehne > .szene__vor { padding-bottom: clamp(var(--a-3), 3svh, var(--a-10)); padding-bottom: round(nearest, clamp(var(--a-3), 3svh, var(--a-10)), 4px); }
+.film .buehne--schnitt .szene__buehne > .szene__vor .lauf { margin-top: clamp(var(--a-2), 1.5svh, var(--a-6)); margin-top: round(nearest, clamp(var(--a-2), 1.5svh, var(--a-6)), 4px); }
+.film .buehne--schnitt .szene__buehne { max-width: 100rem; margin-inline: auto; }
+@media (min-width: 900px) { .buehne--schnitt .buehne__flaeche { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); } }
+@media (min-width: 900px) {
+  .buehne__flaeche { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: clamp(var(--a-8), 5vw, var(--a-20)); gap: round(nearest, clamp(var(--a-8), 5vw, var(--a-20)), 4px); }
+  .film .buehne__flaeche { grid-template-rows: minmax(0, 1fr); }
+  .film .buehne__flaeche .stufe__titel { font-size: clamp(2rem, 4vw, 4.25rem); }
+}
+
+/* Querschnitt (Gleistiefbau): Flächen in Grautönen, Schiene in Magenta */
+.lage__flaeche { fill: var(--grund-3); stroke: var(--text-leise); stroke-width: 1.5; }
+.lage__muster { fill-opacity: 1; }
+.schnitt pattern path, .schnitt pattern circle { fill: var(--text-leise); }
+.lage__vlies { fill: none; stroke: var(--magenta); stroke-width: 3; stroke-dasharray: 9 6; }
+.lage__teil { fill: var(--text); }
+.lage__akzent { fill: var(--magenta); }
+/* Mit Bewegung: jede Lage kommt mit ihrer Stufe und bleibt; die gerade erklärte ist umrandet. Runde 7 (Punkt 37): die
+   noch nicht gebauten Lagen stehen blass als Umriss da, damit über der Zeichnung keine leere weiße Fläche bleibt. */
+.film .buehne--schnitt .lage { opacity: 0.14; transform: translate3d(0, -14px, 0); transition: opacity 420ms var(--weich), transform 520ms var(--weich); }
+.film .buehne--schnitt:has([data-lage="planum"]:is(.ist-aktiv, .war)) .lage--planum,
+.film .buehne--schnitt:has([data-lage="vlies"]:is(.ist-aktiv, .war)) .lage--vlies,
+.film .buehne--schnitt:has([data-lage="pss"]:is(.ist-aktiv, .war)) .lage--pss,
+.film .buehne--schnitt:has([data-lage="schotter"]:is(.ist-aktiv, .war)) .lage--schotter,
+.film .buehne--schnitt:has([data-lage="schwelle"]:is(.ist-aktiv, .war)) .lage--schwelle,
+.film .buehne--schnitt:has([data-lage="schiene"]:is(.ist-aktiv, .war)) .lage--schiene { opacity: 1; transform: none; }
+.film .buehne--schnitt:has([data-lage="planum"].ist-aktiv) .lage--planum .lage__flaeche,
+.film .buehne--schnitt:has([data-lage="pss"].ist-aktiv) .lage--pss .lage__flaeche,
+.film .buehne--schnitt:has([data-lage="schotter"].ist-aktiv) .lage--schotter .lage__flaeche { stroke: var(--magenta); stroke-width: 3; }
+
+/* ---------- Ablauf als Nahtfolge (Schweißtechnik) ----------
+   Wim 15.12.2026: der Ablauf sah leer aus. Jeder Schritt hat ein Bild, abwechselnd links und rechts, an einer Spur
+   entlang, die beim Scrollen wie eine Naht wächst: ein eigenes Foto mit kleiner Naht in der Ecke oder die Naht groß auf
+   dunkler Tafel. Ohne Bewegung zeigt jede Naht ihren Zustand fertig; mit Bewegung glüht sie auf und kühlt ab, sobald
+   ihr Schritt ins Bild kommt (data-zeig → .ist-da, hubert.js). */
+.naht-ablauf__einleitung { max-width: 46rem; }
+.nahtfolge { --spur-x: 0.5rem; --knoten: 1.1rem; position: relative; margin-top: clamp(var(--a-10), 6vw, var(--a-20)); margin-top: round(nearest, clamp(var(--a-10), 6vw, var(--a-20)), 4px); }
+.nahtfolge__spur { position: absolute; top: 0; bottom: 0; left: var(--spur-x); width: 4px; translate: -50% 0; background: var(--grund-3); }
+.nahtfolge__spur i { position: absolute; inset: 0; background: var(--magenta); transform-origin: 50% 0; }
+.nahtfolge__liste { display: grid; gap: clamp(var(--a-12), 7vw, 6rem); gap: round(nearest, clamp(var(--a-12), 7vw, 6rem), 4px); }
+.nahtschritt { position: relative; display: grid; gap: var(--a-5); padding-left: calc(var(--spur-x) + var(--knoten) + var(--a-4)); }
+/* Knoten auf der Spur: der Schweißpunkt des Schritts */
+.nahtschritt::before { content: ""; position: absolute; z-index: 1; left: var(--spur-x); top: 0; width: var(--knoten); height: var(--knoten); translate: -50% 0; background: var(--magenta); border: 4px solid var(--grund); outline: 2px solid var(--magenta); }
+.nahtschritt__bild { position: relative; }
+.nahtschritt__nr { font: 700 clamp(2.75rem, 6vw, 5.5rem)/0.82 var(--display); color: var(--magenta); letter-spacing: -0.01em; }
+.nahtschritt__titel { margin-top: var(--a-2); font: 700 clamp(1.6rem, 3vw, 3rem)/0.95 var(--display); text-transform: uppercase; text-wrap: balance; }
+.nahtschritt__lauf { margin-top: var(--a-3); max-width: 40ch; font-size: clamp(1.0625rem, 1.3vw, 1.3rem); line-height: 1.5; text-wrap: pretty; }
+.nahtfolge__hinweis { margin-top: clamp(var(--a-8), 4vw, var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); }
+
+/* Kennwert: eine Zahl des Schritts groß (steht wörtlich im Text daneben) */
+.kennwert { display: grid; justify-items: start; margin-top: var(--a-6); padding-left: var(--a-4); border-left: 4px solid var(--magenta); }
+.kennwert__vor { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
+.kennwert__zahl { font: 700 clamp(3.25rem, 7vw, 6.5rem)/0.9 var(--display); text-transform: uppercase; }
+.kennwert__zahl { word-spacing: -0.14em; }
+.kennwert__zahl small { font-size: 0.42em; word-spacing: normal; letter-spacing: 0.02em; text-transform: uppercase; }
+.kennwert__text { margin-top: var(--a-1); font-size: 1rem; line-height: 1.4; color: var(--text-leise); }
+
+/* Fotos: Ausschnitt über --fokus, ein schon gezeigtes Foto nah herangeholt über --zoom */
+.nahtschritt__bild--foto img { object-position: var(--fokus, 50% 50%); transform-origin: var(--fokus, 50% 50%); scale: var(--zoom, 1); }
+/* Tafel: die Naht groß auf dunklem Grund mit feinem Raster wie auf Millimeterpapier */
+.nahtschritt__bild--tafel { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: clamp(var(--a-4), 4vw, var(--a-12)); padding: round(nearest, clamp(var(--a-4), 4vw, var(--a-12)), 4px); background: var(--nacht); }
+.naht--tafel { width: 100%; padding: clamp(var(--a-3), 2vw, var(--a-6)); padding: round(nearest, clamp(var(--a-3), 2vw, var(--a-6)), 4px); background-color: var(--grund); background-image: linear-gradient(var(--linie) 1px, transparent 1px), linear-gradient(90deg, var(--linie) 1px, transparent 1px); background-size: 1.5rem 1.5rem; background-position: center; }
+/* Marke: dieselbe Naht klein in der äußeren Ecke des Fotos */
+.naht--marke { position: absolute; z-index: 2; bottom: 0.75rem; left: 0.75rem; width: clamp(7rem, 32%, 11rem); padding: var(--a-2) var(--a-3); background: var(--grund); }
+.nahtschritt--rechts .naht--marke { left: auto; right: 0.75rem; }
+
+/* Naht: Teile je Zustand. Ohne Zustand (nirgends mehr) stünde die fertige Naht da */
+.naht__stahl { fill: var(--text-leise); }
+.naht__stahl--steg { fill: var(--grund-3); }
+/* fertige Naht in der Farbe des Stahls: hell glüht nur, was heiß ist (Magenta, Weiß) */
+.naht__fertig { fill: var(--text-leise); }
+.naht__warm { fill: var(--magenta); fill-opacity: 0.28; }
+.naht__glut { fill: var(--magenta); }
+.naht__weiss { fill: var(--weiss); }
+.naht__form { fill: var(--grund-3); stroke: var(--text); stroke-width: 2; }
+.naht__funken { fill: none; stroke: var(--magenta); stroke-width: 3; stroke-linecap: square; }
+.naht__mass { fill: none; stroke: var(--magenta); stroke-width: 3; }
+.naht__warm, .naht__glut, .naht__weiss, .naht__form, .naht__funken { display: none; }
+.naht__mass { display: none; }
+[data-naht="ausrichten"] .naht__mass { display: inline; }
+:is([data-naht="ausrichten"], [data-naht="form"], [data-naht="vorwaermen"], [data-naht="zuenden"]) .naht__fertig { display: none; }
+:is([data-naht="form"], [data-naht="vorwaermen"], [data-naht="zuenden"], [data-naht="giessen"]) .naht__form { display: inline; }
+:is([data-naht="vorwaermen"], [data-naht="zuenden"], [data-naht="giessen"], [data-naht="abscheren"]) .naht__warm { display: inline; }
+:is([data-naht="giessen"], [data-naht="abscheren"]) .naht__glut { display: inline; }
+[data-naht="giessen"] .naht__weiss { display: inline; }
+:is([data-naht="zuenden"], [data-naht="giessen"]) .naht__funken { display: inline; }
+/* Abscheren: die Schweißstelle kühlt ab, die Glut wird matt */
+[data-naht="abscheren"] .naht__glut { opacity: 0.5; }
+[data-naht="abscheren"] .naht__warm { fill-opacity: 0.12; }
+
+@media (min-width: 900px) {
+  /* Spur in der Mitte, Bild und Text wechseln die Seite */
+  .nahtfolge { --spur-x: 50%; }
+  .nahtschritt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(var(--a-20), 9vw, 9rem); column-gap: round(nearest, clamp(var(--a-20), 9vw, 9rem), 4px); align-items: center; padding-left: 0; }
+  .nahtschritt::before { top: 50%; translate: -50% -50%; }
+  .nahtschritt__bild { grid-column: 1; grid-row: 1; }
+  .nahtschritt__text { grid-column: 2; grid-row: 1; }
+  .nahtschritt--rechts .nahtschritt__bild { grid-column: 2; }
+  .nahtschritt--rechts .nahtschritt__text { grid-column: 1; justify-self: end; }
+  .nahtschritt--rechts .nahtschritt__text > * { margin-left: auto; }
+  .nahtschritt--rechts .naht--marke { left: auto; right: 0.75rem; }
+  .nahtschritt:not(.nahtschritt--rechts) .naht--marke { left: 0.75rem; }
+  .nahtschritt--rechts .nahtschritt__text { text-align: right; }
+  .nahtschritt--rechts .kennwert { justify-items: end; padding: 0 var(--a-4) 0 0; border-left: 0; border-right: 4px solid var(--magenta); }
+  /* Tafeln etwas schmaler als Fotos: der Wechsel bekommt einen Takt */
+  .nahtschritt__bild--tafel { width: 88%; }
+  .nahtschritt--rechts .nahtschritt__bild--tafel { justify-self: start; }
+  .nahtschritt:not(.nahtschritt--rechts) .nahtschritt__bild--tafel { justify-self: end; }
+}
+
+/* Mit Bewegung: die Spur wächst mit dem Scrollen, jeder Schritt zeigt seinen Zustand, sobald er ins Bild kommt */
+/* --p läuft vom Eintritt unten bis zum Austritt oben (Szene „durch“); umgerechnet steht die Spitze der Naht etwa in
+   der Bildmitte, beim gerade gelesenen Schritt */
+.film .nahtfolge__spur i { transform: scaleY(clamp(0, calc(var(--p, 0) * 1.24 - 0.12), 1)); }
+.film .nahtschritt::before { background: var(--grund-3); outline-color: var(--grund-3); transition: background 300ms var(--weich), outline-color 300ms var(--weich); }
+.film .nahtschritt.ist-da::before { background: var(--magenta); outline-color: var(--magenta); }
+.film .nahtschritt__bild--foto .medium { background: transparent; }
+.film .nahtschritt__bild--foto picture { clip-path: inset(0 0 0 100%); transition: clip-path 600ms var(--zieh); }
+.film .nahtschritt--rechts .nahtschritt__bild--foto picture { clip-path: inset(0 100% 0 0); }
+.film .nahtschritt.ist-da .nahtschritt__bild--foto picture { clip-path: inset(0); }
+.film .nahtschritt__bild--foto img { scale: calc(var(--zoom, 1) * 1.1); transition: scale 900ms var(--weich); }
+.film .nahtschritt.ist-da .nahtschritt__bild--foto img { scale: var(--zoom, 1); }
+.film .nahtschritt .naht * { animation-play-state: paused; }
+.film .nahtschritt.ist-da .naht * { animation-play-state: running; }
+.film [data-naht="ausrichten"] .naht__schiene--links { animation: naht-links 900ms var(--weich) 250ms both; }
+.film [data-naht="ausrichten"] .naht__schiene--rechts { animation: naht-rechts 900ms var(--weich) 250ms both; }
+.film [data-naht="ausrichten"] .naht__mass { animation: naht-ein 300ms linear 1050ms both; }
+.film [data-naht="form"] .naht__form { animation: naht-form 700ms var(--weich) 250ms both; }
+.film [data-naht="vorwaermen"] .naht__warm { animation: naht-waerme 1100ms ease-in-out 250ms 3 both; }
+.film [data-naht="zuenden"] .naht__funken { animation: naht-funke 420ms steps(2, jump-none) 300ms 6 both; }
+.film [data-naht="giessen"] :is(.naht__glut, .naht__weiss) { transform-box: fill-box; transform-origin: 50% 100%; animation: naht-steigt 1000ms var(--weich) 250ms both; }
+.film [data-naht="giessen"] .naht__weiss { animation-delay: 650ms; }
+.film [data-naht="giessen"] .naht__funken { animation: naht-funke 420ms steps(2, jump-none) 900ms 4 both; }
+/* Abscheren: kommt weißglühend ins Bild und kühlt ab */
+.film [data-naht="abscheren"] .naht__weiss { display: inline; animation: naht-weg 1400ms ease-out 300ms both; }
+.film [data-naht="abscheren"] .naht__glut { animation: naht-kuehlt 2200ms ease-out 300ms both; }
+.film [data-naht="schleifen"] .naht__fertig { animation: naht-erkaltet 1600ms ease-out 250ms both; }
+@keyframes naht-links { from { transform: translateX(-40px); } to { transform: none; } }
+@keyframes naht-rechts { from { transform: translateX(40px); } to { transform: none; } }
+@keyframes naht-ein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes naht-form { from { opacity: 0; transform: translateY(-36px); } to { opacity: 1; transform: none; } }
+@keyframes naht-waerme { 0% { fill-opacity: 0; } 50% { fill-opacity: 0.42; } 100% { fill-opacity: 0.28; } }
+@keyframes naht-funke { 0% { opacity: 0.25; transform: translateY(4px); } 100% { opacity: 1; transform: none; } }
+@keyframes naht-steigt { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes naht-weg { from { opacity: 1; } to { opacity: 0; } }
+@keyframes naht-kuehlt { from { opacity: 1; } to { opacity: 0.5; } }
+@keyframes naht-erkaltet { from { fill: var(--magenta); } to { fill: var(--text-leise); } }
+
+/* ---------- Übersicht: vier Bereiche (Runde 9, Wim 17.12., Punkte 2, 6, 7) ----------
+   Oben nur kurzer Titel, zwei Sätze und die Filmkacheln (Baustein filmKacheln, Stil in hubert.css); weiter unten die
+   längeren Texte in kleinen Abschnitten: zwei Absätze mit Zwischenzeile, daneben der Faktenblock, darunter je Bereich eine
+   Zeile (Name links, haftet beim Lesen; Text, Leistungsumfang und Verweis rechts). Keine Nummern. */
+.bereiche__kopf { padding-bottom: 0; }
+.bereiche__marke { margin-bottom: var(--a-4); color: var(--text-leise); }
+.bereiche__satz { max-width: 40ch; margin-top: var(--a-6); font: 500 clamp(1.25rem, 2vw, 1.75rem)/1.35 var(--lauf); text-wrap: pretty; }
+
+.einzeln__kopf { display: grid; gap: var(--a-fxl); }
+.einzeln__absaetze { display: grid; gap: var(--a-fm); margin-top: var(--a-fm); }
+.einzeln__teil p, .auftraggeber__teil p { max-width: 50ch; margin-top: var(--a-3); font-size: var(--t-lauf); line-height: 1.55; text-wrap: pretty; }
+.einzeln__zwischen, .auftraggeber__zwischen { font: 700 clamp(1.25rem, 1.8vw, 1.6rem)/1.05 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+.einzeln__zwischen::before, .auftraggeber__zwischen::before { content: ""; display: block; width: 2rem; height: 4px; margin-bottom: var(--a-3); background: var(--magenta); }
+@media (min-width: 700px) { .einzeln__absaetze { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .einzeln__kopf { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+  .einzeln__fakten { position: sticky; top: calc(var(--kopf) + 2rem); }
+}
+
+.bereiche__liste { display: grid; margin: var(--a-f2xl) 0 0; padding: 0; list-style: none; }
+.bereich { display: grid; gap: var(--a-fs); padding-block: var(--a-fl); border-top: 2px solid var(--vorn); scroll-margin-top: calc(var(--kopf) + 1rem); }
+.bereich:last-child { padding-bottom: 0; }
+.bereich__titel { margin: 0; font: 700 clamp(2.2rem, 4.2vw, 4.5rem)/0.92 var(--display); text-transform: uppercase; }
+.bereich__titel a { text-decoration: none; }
+.bereich__titel a:hover, .bereich__titel a:focus-visible { color: var(--magenta); }
+.bereich__kern { max-width: 40ch; font: 600 clamp(1.25rem, 1.8vw, 1.65rem)/1.3 var(--lauf); text-wrap: pretty; }
+.bereich__text .lauf { max-width: 60ch; margin-top: var(--a-4); }
+.bereich__weiter { margin-top: var(--a-8); }
+.bereich__umfang { margin-top: var(--a-8); border-top: 2px solid currentColor; border-bottom: 1px solid var(--linie); }
+.bereich__umfang summary { display: flex; align-items: center; justify-content: space-between; gap: var(--a-4); min-height: 3.5rem; padding: var(--a-3) 0; cursor: pointer; list-style: none; font: 700 clamp(1.1rem, 1.6vw, 1.5rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+.bereich__umfang summary::-webkit-details-marker { display: none; }
+.bereich__umfang summary::after { content: ""; width: 1.1rem; height: 1.1rem; flex: none; background: linear-gradient(var(--magenta), var(--magenta)) center / 100% 3px no-repeat, linear-gradient(var(--magenta), var(--magenta)) center / 3px 100% no-repeat; transition: rotate 200ms var(--weich); }
+.bereich__umfang[open] summary::after { rotate: 135deg; }
+.bereich__umfang summary:hover { color: var(--magenta); }
+.bereich__liste { padding: var(--a-2) 0 var(--a-6); }
+.bereich__liste .strichliste { margin-top: var(--a-3); }
+.umfang__gruppe { margin-top: var(--a-5); font: 700 1.125rem/1.2 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
+.bereich .pflichthinweis { margin-top: var(--a-6); }
+@media (min-width: 900px) {
+  .bereich { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(var(--a-4), 2vw, var(--a-8)); column-gap: round(nearest, clamp(var(--a-4), 2vw, var(--a-8)), 4px); align-items: start; }
+  .bereich__titel { grid-column: 1 / span 5; position: sticky; top: calc(var(--kopf) + 2rem); }
+  .bereich__text { grid-column: 6 / span 7; }
+}
+
+/* Sprungziele zu den vier Bereichen */
+.sprungziele ul { display: flex; flex-wrap: wrap; gap: var(--a-3); margin-top: var(--a-8); }
+
+/* Arbeitszug aus den vier Bereichen: vier Wagen statt fünf */
+.kette--vier .kette__reihe { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* Auftraggeber und Einsatzgebiete: zwei kurze Teile links, rechts die Länder auf dunkler Fläche mit Verweis zur Europakarte */
+.auftraggeber__raster { display: grid; gap: var(--a-fxl); }
+.auftraggeber__teil { margin-top: var(--a-fm); }
+.ausland { align-self: start; padding: var(--a-fm); border-top: 4px solid var(--magenta); background: var(--grund); color: var(--text); }
+.ausland__titel { font: 700 clamp(1.8rem, 3vw, 2.8rem)/0.95 var(--display); text-transform: uppercase; }
+.ausland__satz { max-width: 36ch; margin-top: var(--a-3); color: var(--text-leise); }
+.ausland__laender { display: flex; flex-wrap: wrap; gap: var(--a-2) var(--a-5); margin: var(--a-6) 0 0; padding: 0; list-style: none; }
+.ausland__laender li { display: inline-flex; align-items: center; gap: var(--a-2); font: 700 1.125rem/1.3 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
+.ausland__laender li::before { content: ""; width: 0.55rem; height: 0.55rem; flex: none; background: var(--magenta); }
+.ausland__weiter { margin-top: var(--a-8); }
+/* Neue Überschriften der Übersicht: Zeilen ausgewogen, lange Wörter brechen um */
+:is(.bereich__titel, .einzeln__zwischen, .auftraggeber__zwischen, .ausland__titel) { text-wrap: balance; overflow-wrap: break-word; hyphens: manual; }
+/* Maschinenpark: Gliederung unter dem großen Satz, offen */
+.maschinenpark__lauf { max-width: 60ch; margin-top: var(--a-5); }
+@media (min-width: 900px) { .auftraggeber__raster { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; } }
+.anfrage { margin-top: clamp(var(--a-10), 5vw, var(--a-16)); margin-top: round(nearest, clamp(var(--a-10), 5vw, var(--a-16)), 4px); margin-bottom: var(--a-6); }
+
+/* Lange Fachwörter (Abbrennstumpfschweißmaschinen …) brechen auf schmalen Bildschirmen um, statt überzustehen.
+   Runde 9 (Prüfer 2: „BET-TUNG“, „UNTER-GRUND“): große Schrift trennt nicht selbst, sondern nur an den Wortfugen, die
+   satzbild() (maschinen.mjs) als weiche Trennzeichen setzt; kurze Wörter wandern ganz in die nächste Zeile. */
+:is(.unterseite--service-index, .unterseite--service-detail) main :is(h1, h2, h3, h4, .auftakt__titel, .auftakt__lede, .lies__kern, .display, .kapitel__titel, .stufe__titel, .nahtschritt__titel, .zug__titel, .platz__titel, .tafel__titel, .bereich__titel, .zeile__name, .kachel__titel, .streifen__name, .filmkachel__titel, .einsatzkarte__name, .bereiche__satz, .sz__name, .bereich__kern) { hyphens: manual; overflow-wrap: break-word; }
+:is(.unterseite--service-index, .unterseite--service-detail) main :is(h2, h3, .display, .kapitel__titel, .stufe__titel) { text-wrap: balance; }
+.ganz { white-space: nowrap; }
+
+/* Projektzeilen: Auftraggeber, Bauzeit und Mengen als getrennte Stücke */
+.zeilen--projekte .zeile__zusatz { display: flex; flex-wrap: wrap; gap: 0 var(--a-5); }
+
+/* Überblick mit Faktenblock: das Bildpaar bleibt beim Lesen stehen */
+@media (min-width: 900px) { .duo:has(.faktenblock) { align-items: start; } .duo:has(.faktenblock) .duo__bilder { position: sticky; top: calc(var(--kopf) + 2rem); } }
+
+/* „Bewegung reduzieren“: Fotos der Kacheln wachsen beim Zeigen nicht */
+@media (prefers-reduced-motion: reduce) { .kachel:hover .medium img { scale: 1; } }
+
+/* Knöpfe mit Linie auf heller Fläche: Hintergrund und Schrift wechseln zugleich (kein Zwischenzustand Weiß auf Weiß) */
+main .knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(--weich); }
+
+/* Fokus im Auftakt (Brotkrumen, Knöpfe): der haftende Auftakt kommt nach vorn, statt unter dem nächsten Kapitel zu liegen (WCAG 2.4.11) */
+.film .auftakt:focus-within { z-index: 2; }
+/* Fokus in einem Schritt einer angehefteten Bühne: der Schritt steht sofort vorn, noch bevor die Seite zu ihm fährt */
+.film .stufe:focus-within { z-index: 2; opacity: 1; clip-path: inset(-2rem); pointer-events: auto; transform: none; }
+.film .stufen--bild .stufe:focus-within .stufe__bild { clip-path: inset(0); }
+.umfang__anmerkung { margin-top: var(--a-6); }
+
+/* ---------- Runde 7 (Wim, 16.12.2026): Textwände gliedern ----------
+   Lange Kernsätze (mehr als 16 Wörter, langeKerne() in familien/leistungen.mjs) in Lesegröße statt in der großen
+   Kernschrift; der Karriere-Abschnitt mit Text in Lesegröße und einer Karte je Stelle. */
+.lies__kern.lies__kern--lang, .duo__text .lies__kern.lies__kern--lang { max-width: 46ch; font-size: clamp(1.25rem, 1.6vw, 1.6rem); line-height: 1.32; letter-spacing: -0.005em; }
+.ruf__text { max-width: 54ch; font-size: clamp(1.125rem, 1.35vw, 1.3rem); line-height: 1.55; text-wrap: pretty; }
+.ruf__text a { color: inherit; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.ruf-stellen { display: grid; gap: var(--a-3); margin-top: clamp(var(--a-6), 3vw, 2.25rem); margin-top: round(nearest, clamp(var(--a-6), 3vw, 2.25rem), 4px); }
+.ruf-stelle { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--a-1) var(--a-5); min-height: 4.5rem; padding: var(--a-4) var(--a-5) var(--a-4) var(--a-6); border: 2px solid var(--vorn); color: inherit; text-decoration: none; }
+.ruf-stelle::before { content: ""; position: absolute; left: -2px; top: -2px; bottom: -2px; width: 6px; background: var(--magenta); }
+.ruf-stelle__marke { grid-column: 1; font: 600 var(--t-klein)/1.2 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
+.ruf-stelle__name { grid-column: 1; font: 700 clamp(1.3rem, 1.9vw, 1.75rem)/1.02 var(--display); text-transform: uppercase; text-wrap: balance; }
+.ruf-stelle__pfeil { grid-column: 2; grid-row: 1 / span 2; width: 2.4rem; height: 1.1rem; color: var(--magenta); transition: translate 260ms var(--weich); }
+.ruf-stelle__pfeil svg { display: block; width: 100%; height: 100%; }
+/* Fläche und Schrift wechseln gemeinsam und sofort (beim Überblenden stünde die Schrift kurz auf der alten Fläche) */
+.ruf-stelle:hover, .ruf-stelle:focus-visible { background: var(--vorn); border-color: var(--vorn); color: var(--vorn-gegen); }
+.ruf-stelle:hover .ruf-stelle__marke, .ruf-stelle:focus-visible .ruf-stelle__marke { color: inherit; }
+.ruf-stelle:hover .ruf-stelle__pfeil { translate: 0.35rem 0; }
+@media (min-width: 900px) { .karriere-ruf .duo:not(:has(.duo__bilder)) .ruf-stellen { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 62rem; } }
+
+/* ---------- Maschinen im Einsatz (Runde 7, Punkt 29) ----------
+   Karten mit Foto (Vorschaubild der Maschinenseite, 480 px) und Verweis; die ganze Karte ist der Verweis.
+   Schmal genug, dass das Foto auch auf hochauflösenden Bildschirmen scharf bleibt. */
+.einsatzkarten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: clamp(var(--a-5), 2.5vw, var(--a-8)) clamp(var(--a-4), 2vw, 1.75rem); gap: round(nearest, clamp(var(--a-5), 2.5vw, var(--a-8)), 4px) round(nearest, clamp(var(--a-4), 2vw, 1.75rem), 4px); margin: clamp(var(--a-6), 3vw, var(--a-10)) 0 0; margin: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px) 0 0; padding: 0; list-style: none; }
+@media (min-width: 600px) { .einsatzkarten { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); } }
+.einsatzkarte { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "bild bild" "name pfeil" "text text"; grid-template-rows: auto auto 1fr; gap: var(--a-2) var(--a-3); align-items: center; align-content: start; height: 100%; padding-bottom: var(--a-3); border-bottom: 2px solid var(--linie); color: inherit; text-decoration: none; }
+.einsatzkarte .zeile__bild { grid-area: bild; width: 100%; margin-bottom: var(--a-1); }
+.einsatzkarte__name { grid-area: name; font: 700 clamp(1.1rem, 1.6vw, 1.55rem)/1 var(--display); text-transform: uppercase; hyphens: manual; overflow-wrap: break-word; }
+.einsatzkarte__text { grid-area: text; align-self: start; font-size: 0.9375rem; line-height: 1.45; color: var(--text-leise); }
+.einsatzkarte__pfeil { grid-area: pfeil; width: 2.25rem; height: 1rem; color: var(--magenta); }
+.einsatzkarte__pfeil svg { display: block; width: 100%; height: 100%; }
+.einsatzkarte:hover .einsatzkarte__name, .einsatzkarte:focus-visible .einsatzkarte__name { color: var(--magenta); }
+.einsatzkarte:hover, .einsatzkarte:focus-visible { border-bottom-color: var(--magenta); }
+.einsatzkarte:focus-visible { outline: 3px solid var(--magenta); outline-offset: 4px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .einsatzkarte:hover .zeile__bild img { scale: 1.05; } }
+.dunkel .einsatzkarte__text { color: var(--text-leise); }
+
+/* ---------- Runde 8 (Punkt 28, Wim 16.12.2026): Handy und iPad ----------
+   Am Rechner (1280 px und breiter, Maus) bleibt alles, wie es war. */
+/* Bildkacheln zwischen 600 und 899 px in zwei Spalten: zentral in hubert.css (Punkt 28, Helfer M) */
+/* „Schicht für Schicht“ im Hochformat (Handy, iPad): Zeichnung und Schritt stehen in der Mitte der angehefteten Bühne
+   statt oben mit einer weißen unteren Hälfte; die Schritte liegen übereinander in einer Rasterzelle */
+@media (max-width: 899px) and (orientation: portrait) {
+  .film .buehne--schnitt .buehne__flaeche { flex: none; margin-block: auto; grid-template-rows: auto auto; }
+  .film .buehne--schnitt .buehne__flaeche svg { max-height: 38svh; }
+  .film .buehne--schnitt .buehne__schritte .stufen { flex: none; display: grid; }
+  .film .buehne--schnitt .buehne__schritte .stufe { position: relative; inset: auto; grid-area: 1 / 1; }
+}
+/* Fließtext auf Handy und iPad mindestens 16 px (Karten „Maschinen im Einsatz“, vorher 15 px) */
+@media (max-width: 1279px) { .einsatzkarte__text { font-size: 1rem; } }
+/* Tippziele auf Touch: kurze Maschinennamen im Kennwerte-Band (BR 211 …) mindestens 44 px breit */
+@media (pointer: coarse) {
+  .mass__zeile a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; }
+}
+
+/* Runde 8: Hinweise in Lesegröße stehen jetzt zentral in hubert.css (Punkt 28, Helfer M) */
+
+/* Runde 9 (Prüfer 2): das kleine Bild der Bildpaare ragt nicht in die Textspalte (Text lief bei 1000 px darunter) */
+@media (min-width: 900px) {
+  :is(.unterseite--service-index, .unterseite--service-detail) .duo__klein { margin-left: auto; }
+}
+
+/* Runde 9 (Wim: die RM 800 im Schnee stand über mehrere Bildschirme): Grundsätze am Schriftzug auf /leistungen/ kürzer
+   und nicht bildschirmfüllend, als gerahmtes Bild mit Rand wie die übrigen Bilder; die Worte leuchten auf kürzerem Weg auf */
+@media (min-width: 900px) and (min-height: 600px) {
+  .film .leistung-werte .szene__strecke { --laenge: 190 !important; }
+  .film .leistung-werte .szene__buehne { top: calc(var(--kopf) + var(--a-6)); height: min(72svh, 46rem); margin-inline: var(--rand); }
+}
+.film .leistung-werte, .film .leistung-werte .szene__strecke { background: var(--grund); }
+
+/* Runde 9: am Handy dürfen nur sehr lange Fachwörter in großer Schrift trennen (sonst stünden sie über den Rand) */
+@media (max-width: 599px) {
+  main :is(.lies__kern, .auftakt__lede, .display, .kapitel__titel, h2, h3) { hyphens: auto; hyphenate-limit-chars: 14 6 6; }
+}
+/* Schmale Spalten (Lagen im Querschnitt, Fahrzeugkarten am Handy): sehr lange Wörter („Planumsschutzschicht“) trennen
+   an einer Silbe statt die Seite seitlich zu verbreitern */
+:is(.unterseite--service-index, .unterseite--service-detail) main :is(.buehne--schnitt .stufe__titel, .einsatzkarte__name) { hyphens: auto; hyphenate-limit-chars: 14 6 6; overflow-wrap: anywhere; }

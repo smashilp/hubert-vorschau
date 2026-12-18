@@ -1,0 +1,250 @@
+{
+ "hinweis": "Erzeugt von scripts/medien/klickfilme.mjs manifest (T-032). Nicht von Hand ändern. Filme mit Ton: nie von selbst starten, preload=\"none\".",
+ "ordner": "demo-scrollfilm/assets/konzept",
+ "filme": [
+  {
+   "stamm": "imagefilm-wir-bauen-deutschland",
+   "titel": "Imagefilm „Wir bauen Deutschland“",
+   "laufzeit": 101.84,
+   "sprache": true,
+   "untertitel": "imagefilm-wir-bauen-deutschland.vtt",
+   "beschreibung": null,
+   "posterZeit": 42.5,
+   "fassungen": [
+    {
+     "datei": "imagefilm-wir-bauen-deutschland-1920.mp4",
+     "breite": 1920,
+     "hoehe": 1080,
+     "typ": "video/mp4; codecs=\"avc1.640028, mp4a.40.2\"",
+     "bytes": 27283386,
+     "laufzeit": 101.84
+    },
+    {
+     "datei": "imagefilm-wir-bauen-deutschland-1280.mp4",
+     "breite": 1280,
+     "hoehe": 720,
+     "typ": "video/mp4; codecs=\"avc1.640028, mp4a.40.2\"",
+     "bytes": 14084331,
+     "laufzeit": 101.84
+    },
+    {
+     "datei": "imagefilm-wir-bauen-deutschland-1920.webm",
+     "breite": 1920,
+     "hoehe": 1080,
+     "typ": "video/webm; codecs=\"av01.0.08M.08, opus\"",
+     "bytes": 18112198,
+     "laufzeit": 101.848
+    },
+    {
+     "datei": "imagefilm-wir-bauen-deutschland-1280.webm",
+     "breite": 1280,
+     "hoehe": 720,
+     "typ": "video/webm; codecs=\"av01.0.08M.08, opus\"",
+     "bytes": 10560972,
+     "laufzeit": 101.848
+    }
+   ],
+   "poster": [
+    {
+     "breite": 1280,
+     "hoehe": 720,
+     "avif": "imagefilm-wir-bauen-deutschland-poster-1280.avif",
+     "avifBytes": 110787,
+     "webp": "imagefilm-wir-bauen-deutschland-poster-1280.webp",
+     "webpBytes": 128730
+    },
+    {
+     "breite": 1920,
+     "hoehe": 1080,
+     "avif": "imagefilm-wir-bauen-deutschland-poster-1920.avif",
+     "avifBytes": 198190,
+     "webp": "imagefilm-wir-bauen-deutschland-poster-1920.webp",
+     "webpBytes": 223124
+    }
+   ]
+  },
+  {
+   "stamm": "karrierefilm",
+   "titel": "Karrierefilm",
+   "laufzeit": 58.542,
+   "sprache": true,
+   "untertitel": "karrierefilm.vtt",
+   "beschreibung": null,
+   "posterZeit": 18.6,
+   "fassungen": [
+    {
+     "datei": "karrierefilm-1920.mp4",
+     "breite": 1920,
+     "hoehe": 1080,
+     "typ": "video/mp4; codecs=\"avc1.640028, mp4a.40.2\"",
+     "bytes": 15619808,
+     "laufzeit": 58.542
+    },
+    {
+     "datei": "karrierefilm-1280.mp4",
+     "breite": 1280,
+     "hoehe": 720,
+     "typ": "video/mp4; codecs=\"avc1.640028, mp4a.40.2\"",
+     "bytes": 8039002,
+     "laufzeit": 58.542
+    },
+    {
+     "datei": "karrierefilm-1920.webm",
+     "breite": 1920,
+     "hoehe": 1080,
+     "typ": "video/webm; codecs=\"av01.0.08M.08, opus\"",
+     "bytes": 10531589,
+     "laufzeit": 58.549
+    },
+    {
+     "datei": "karrierefilm-1280.webm",
+     "breite": 1280,
+     "hoehe": 720,
+     "typ": "video/webm; codecs=\"av01.0.08M.08, opus\"",
+     "bytes": 6100132,
+     "laufzeit": 58.549
+    }
+   ],
+   "poster": [
+    {
+     "breite": 1280,
+     "hoehe": 720,
+     "avif": "karrierefilm-poster-1280.avif",
+     "avifBytes": 49446,
+     "webp": "karrierefilm-poster-1280.webp",
+     "webpBytes": 58214
+    },
+    {
+     "breite": 1920,
+     "hoehe": 1080,
+     "avif": "karrierefilm-poster-1920.avif",
+     "avifBytes": 105460,
+     "webp": "karrierefilm-poster-1920.webp",
+     "webpBytes": 118306
+    }
+   ]
+  },
+  {
+   "stamm": "interview-nicolas",
+   "titel": "Interview Nicolas",
+   "laufzeit": 34.708,
+   "sprache": true,
+   "untertitel": "interview-nicolas.vtt",
+   "beschreibung": null,
+   "posterZeit": 3.2,
+   "fassungen": [
+    {
+     "datei": "interview-nicolas-1920.mp4",
+     "breite": 1920,
+     "hoehe": 1080,
+     "typ": "video/mp4; codecs=\"avc1.640028, mp4a.40.2\"",
+     "bytes": 9548030,
+     "laufzeit": 34.708
+    },
+    {
+     "datei": "interview-nicolas-1280.mp4",
+     "breite": 1280,
+     "hoehe": 720,
+     "typ": "video/mp4; codecs=\"avc1.640028, mp4a.40.2\"",
+     "bytes": 4914326,
+     "laufzeit": 34.708
+    },
+    {
+     "datei": "interview-nicolas-1920.webm",
+     "breite": 1920,
+     "hoehe": 1080,
+     "typ": "video/webm; codecs=\"av01.0.08M.08, opus\"",
+     "bytes": 5540160,
+     "laufzeit": 34.716
+    },
+    {
+     "datei": "interview-nicolas-1280.webm",
+     "breite": 1280,
+     "hoehe": 720,
+     "typ": "video/webm; codecs=\"av01.0.08M.08, opus\"",
+     "bytes": 3261630,
+     "laufzeit": 34.716
+    }
+   ],
+   "poster": [
+    {
+     "breite": 1280,
+     "hoehe": 720,
+     "avif": "interview-nicolas-poster-1280.avif",
+     "avifBytes": 65718,
+     "webp": "interview-nicolas-poster-1280.webp",
+     "webpBytes": 78288
+    },
+    {
+     "breite": 1920,
+     "hoehe": 1080,
+     "avif": "interview-nicolas-poster-1920.avif",
+     "avifBytes": 112500,
+     "webp": "interview-nicolas-poster-1920.webp",
+     "webpBytes": 127768
+    }
+   ]
+  },
+  {
+   "stamm": "stellenfilm-zweiwegebagger",
+   "titel": "Stellenfilm Zweiwegebaggerfahrer",
+   "laufzeit": 30.75,
+   "sprache": false,
+   "untertitel": null,
+   "beschreibung": "stellenfilm-zweiwegebagger.txt",
+   "posterZeit": 19.9,
+   "fassungen": [
+    {
+     "datei": "stellenfilm-zweiwegebagger-1920.mp4",
+     "breite": 1920,
+     "hoehe": 1080,
+     "typ": "video/mp4; codecs=\"avc1.640028, mp4a.40.2\"",
+     "bytes": 8241141,
+     "laufzeit": 30.75
+    },
+    {
+     "datei": "stellenfilm-zweiwegebagger-1280.mp4",
+     "breite": 1280,
+     "hoehe": 720,
+     "typ": "video/mp4; codecs=\"avc1.640028, mp4a.40.2\"",
+     "bytes": 4252323,
+     "laufzeit": 30.75
+    },
+    {
+     "datei": "stellenfilm-zweiwegebagger-1920.webm",
+     "breite": 1920,
+     "hoehe": 1080,
+     "typ": "video/webm; codecs=\"av01.0.08M.08, opus\"",
+     "bytes": 5436858,
+     "laufzeit": 30.758
+    },
+    {
+     "datei": "stellenfilm-zweiwegebagger-1280.webm",
+     "breite": 1280,
+     "hoehe": 720,
+     "typ": "video/webm; codecs=\"av01.0.08M.08, opus\"",
+     "bytes": 3148937,
+     "laufzeit": 30.758
+    }
+   ],
+   "poster": [
+    {
+     "breite": 1280,
+     "hoehe": 720,
+     "avif": "stellenfilm-zweiwegebagger-poster-1280.avif",
+     "avifBytes": 47718,
+     "webp": "stellenfilm-zweiwegebagger-poster-1280.webp",
+     "webpBytes": 55648
+    },
+    {
+     "breite": 1920,
+     "hoehe": 1080,
+     "avif": "stellenfilm-zweiwegebagger-poster-1920.avif",
+     "avifBytes": 78102,
+     "webp": "stellenfilm-zweiwegebagger-poster-1920.webp",
+     "webpBytes": 90770
+    }
+   ]
+  }
+ ]
+}

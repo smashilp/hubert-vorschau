@@ -1,0 +1,155 @@
+{
+  "route": "/bauleiter-2/",
+  "leitsatz": {
+    "kopf": "Karriere bei Joseph Hubert",
+    "text": "Tradition – Kompetenz – Qualität seit 1905",
+    "quelle": [
+      "ref-bauleiter"
+    ]
+  },
+  "abschnitte": [
+    {
+      "id": "berufsbild",
+      "titel": "Das Berufsbild",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Die Bauleitung führt ein Bauvorhaben von der Planung bis zur Rechnung. Joseph Hubert beschreibt das Aufgabengebiet so: eigenverantwortliche Planung, Durchführung und Abrechnung von Bauvorhaben für die DB InfraGO AG sowie Privatbahnen, und zwar termin-, kosten- und qualitätsgerecht.",
+          "quelle": [
+            "ref-bauleiter"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Was das im Bauvertrag bedeutet, steht in der VOB/B: Der Auftragnehmer führt die Leistung unter eigener Verantwortung nach dem Vertrag aus, beachtet die anerkannten Regeln der Technik und die gesetzlichen und behördlichen Bestimmungen, leitet die Ausführung und sorgt für Ordnung auf seiner Arbeitsstelle.",
+          "quelle": [
+            "vobb4"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Im Gleis kommt eine Besonderheit dazu. Arbeiten im Gleisbereich dürfen erst beginnen, wenn die für den Bahnbetrieb zuständige Stelle die Sicherungsanweisungen aufgestellt und eine Sicherungsaufsicht bestimmt hat.",
+          "quelle": [
+            "dguv78"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arbeitstag",
+      "titel": "Ein Bauvorhaben in Schritten",
+      "art": "schichtfolge",
+      "ton": "dunkel",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Die Stellenanzeige nennt drei Phasen: Planung, Durchführung, Abrechnung. Die Uhr zeigt die Abfolge, keine Uhrzeiten.",
+          "quelle": [
+            "ref-bauleiter"
+          ]
+        }
+      ],
+      "schritte": [
+        {
+          "titel": "Planen",
+          "text": "Ablauf, Personal, Maschinen und Material werden auf den Auftrag abgestimmt. Die Planung liegt laut Anzeige in eigener Verantwortung.",
+          "quelle": [
+            "ref-bauleiter"
+          ]
+        },
+        {
+          "titel": "Sicherung abstimmen",
+          "text": "Vor Arbeiten im Gleisbereich müssen die Sicherungsanweisungen vorliegen. Sie regeln die Sicherungsmaßnahmen und stimmen alle Unternehmen ab, die im Gleisbereich tätig sind.",
+          "quelle": [
+            "dguv78"
+          ]
+        },
+        {
+          "titel": "Ausführung leiten",
+          "text": "Die Ausführung der vertraglichen Leistung zu leiten ist Sache des Auftragnehmers, ebenso die Ordnung auf der Arbeitsstelle.",
+          "quelle": [
+            "vobb4"
+          ]
+        },
+        {
+          "titel": "Termin, Kosten, Qualität halten",
+          "text": "Die termin-, kosten- und qualitätsgerechte Durchführung der Projekte hat laut Anzeige oberste Priorität.",
+          "quelle": [
+            "ref-bauleiter"
+          ]
+        },
+        {
+          "titel": "Prüfbar abrechnen",
+          "text": "Leistungen sind prüfbar abzurechnen: übersichtliche Rechnung, dazu Mengenberechnungen, Zeichnungen und andere Belege als Nachweis von Art und Umfang.",
+          "quelle": [
+            "vobb14"
+          ]
+        }
+      ],
+      "nach": [
+        {
+          "art": "folgt",
+          "text": "Arbeitsbedingungen dieser Stelle (Arbeitszeit, Einsatzorte)"
+        }
+      ]
+    },
+    {
+      "id": "voraussetzungen",
+      "titel": "Voraussetzungen erklärt",
+      "ton": "papier",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Joseph Hubert verlangt fundierte Fachkenntnisse im Gleisbau und nennt drei Wege dorthin: Ingenieurstudium, Techniker- oder Meisterausbildung. Dazu kommen Motivation, Mobilität, Flexibilität, Teamfähigkeit, Einsatzbereitschaft und der Führerschein der Klasse B.",
+          "quelle": [
+            "ref-bauleiter"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Auftraggeber der Bauvorhaben sind laut Anzeige die DB InfraGO AG und Privatbahnen. Auf der Unternehmensseite nennt Joseph Hubert außerdem die Industrie sowie private und kommunale Verkehrsbetriebe als Partner.",
+          "quelle": [
+            "ref-bauleiter",
+            "ref-unternehmen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weiterbildung",
+      "titel": "Wege in die Bauleitung",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Ein geregelter Aufstieg von der Baustelle aus ist der Fortbildungsabschluss Geprüfter Polier. Die Prüfung weist nach, dass jemand Prozesse im Hochbau oder Tiefbau organisieren und überwachen und die dafür nötigen Fach- und Führungsaufgaben übernehmen kann. Geprüft werden Baubetrieb, Bautechnik sowie Mitarbeiterführung und Personalmanagement.",
+          "quelle": [
+            "polier"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Was Bauleiter bei Joseph Hubert planen und abrechnen, zeigen die Leistungen im [[/leistungen/gleisbau/|Gleisbau]] und [[/leistungen/gleistiefbau/|Gleistiefbau]] und die [[/referenzen/|Projekte]]. Die Großmaschinen dazu stehen im [[/maschinenpark/|Maschinenpark]].",
+          "quelle": [
+            "ref-unternehmen"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Zur Weiterentwicklung schreibt Joseph Hubert: Um die Fähigkeiten der Belegschaft in fachlicher wie persönlicher Hinsicht zu fördern, legt das Unternehmen viel Wert auf die Aus- und Weiterbildung seiner Mitarbeiter.",
+          "quelle": [
+            "ref-karriere"
+          ]
+        }
+      ]
+    }
+  ],
+  "antworten": [
+    {
+      "frage": "Welche Ausbildung braucht ein Bauleiter Gleisbau?",
+      "text": "Joseph Hubert nennt in der Stellenanzeige ein Ingenieurstudium, eine Techniker- oder eine Meisterausbildung, jeweils mit fundierten Fachkenntnissen im Gleisbau.",
+      "quelle": [
+        "ref-bauleiter"
+      ]
+    }
+  ]
+}

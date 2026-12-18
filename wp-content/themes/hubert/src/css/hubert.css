@@ -1,0 +1,2551 @@
+/* Hubert-Theme: Startseite als Scrollfilm (E12).
+   CI: Weiß, Magenta #DC0062, Anthrazit. Schriften lokal (E02).
+   Grundsatz: Ohne JavaScript ist alles sichtbar und im normalen Seitenfluss.
+   Der Filmmodus (angeheftete Bühne) gilt nur, wenn der Controller läuft (Klasse
+   bewegung-an am html-Element) und ohne reduzierte Bewegung;
+   scheitert der Film (data-hubert-fehler), gilt wieder der normale Seitenfluss. */
+
+/* Seitenübergang, gemeinsam für Startseite und Unterseiten (@import muss vor allen Regeln stehen). */
+@import "./uebergang.css";
+
+/* ---------- Schriften ---------- */
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/fraunces-italic-400.woff2") format("woff2");
+}
+
+/* T-015: Barlow 700 für die fette Schrift des Entwurfsvideos. Eigener Familienname: nur die
+   Startseite ruft ihn auf; fette Stellen der Unterseiten bleiben wie bisher (Barlow 600). */
+@font-face {
+  font-family: "Barlow Fett";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-700.woff2") format("woff2");
+}
+
+/* Rückfall mit angepasster Laufweite, damit der Schriftwechsel nichts verschiebt. */
+@font-face {
+  font-family: "Barlow Condensed Rueckfall";
+  src: local("Arial Bold"), local("Arial");
+  font-weight: 700;
+  size-adjust: 74%;
+  ascent-override: 100%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Barlow Rueckfall";
+  src: local("Arial");
+  size-adjust: 98%;
+  ascent-override: 100%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+
+/* ---------- Grundwerte ---------- */
+
+:root {
+  --magenta: #dc0062;
+  --magenta-dunkel: #b00050;
+  --weiss: #ffffff;
+  --anthrazit: #1d1f22;
+  --anthrazit-hell: #2a2d31;
+  --nacht: #111315;
+  --text: #f4f5f6;
+  --text-leise: #c3c8ce;
+  --linie: rgba(255, 255, 255, 0.18);
+  --kachel: rgba(17, 19, 21, 0.86);
+
+  --schrift-display: "Barlow Condensed", "Barlow Condensed Rueckfall", "Arial Narrow", sans-serif;
+  --schrift-text: "Barlow", "Barlow Rueckfall", Arial, sans-serif;
+  --schrift-akzent: "Fraunces", Georgia, serif;
+
+  --kopf-hoehe: 4.25rem;
+  --rand: clamp(1.25rem, 4.5vw, 4.5rem);
+  /* Wie im Entwurf: Kacheln und Karten leicht gerundet, der Karriere-Knopf als Pille. */
+  --ecke: 8px;
+  --pille: 999px;
+  /* Länge der angehefteten Filmstrecke; hier wird der Film langsamer oder schneller (T-024: 360 statt 580svh). */
+  --film-strecke: 360svh;
+  /* Fette Schrift des Entwurfsvideos: Barlow 700 (lokal, T-015). */
+  --schrift-fett: "Barlow Fett", "Barlow", "Barlow Rueckfall", Arial, sans-serif;
+
+  /* Ebenen: Inhalt 1, Bühnenschichten 2 bis 4, Kopfleiste 20. */
+  --ebene-kopf: 20;
+
+  --weich: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--anthrazit);
+  -webkit-tap-highlight-color: rgba(220, 0, 98, 0.3);
+  scroll-padding-top: calc(var(--kopf-hoehe) + 1rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  /* Die Kopfleiste steht fest; der Inhalt beginnt darunter. */
+  padding-top: var(--kopf-hoehe);
+  background: var(--anthrazit);
+  color: var(--text);
+  font-family: var(--schrift-text);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/* `hidden` gilt immer: die Regel oben würde versteckte Videos sonst wieder anzeigen
+   (die Clip-Ebenen der Kamerafahrten sind per `hidden` ein- und ausgeschaltet). */
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+address {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+address {
+  font-style: normal;
+}
+
+a {
+  color: inherit;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+/* Fokus ist auf dunklem wie hellem Grund sichtbar (weißer Ring, dunkler Saum). */
+:focus-visible {
+  outline: 3px solid var(--weiss);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px var(--nacht);
+}
+
+.nur-vorleser {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sprung {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: calc(var(--ebene-kopf) + 1);
+  padding: 0.75rem 1rem;
+  background: var(--weiss);
+  color: var(--anthrazit);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.sprung:focus {
+  transform: none;
+}
+
+/* ---------- Knopf ---------- */
+
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--magenta);
+  border-radius: var(--ecke);
+  background: var(--magenta);
+  color: var(--weiss);
+  font-family: var(--schrift-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 160ms var(--weich),
+    border-color 160ms var(--weich),
+    transform 120ms var(--weich);
+}
+
+.knopf:hover {
+  border-color: var(--magenta-dunkel);
+  background: var(--magenta-dunkel);
+}
+
+.knopf:active {
+  transform: scale(0.98);
+}
+
+.knopf--gross {
+  min-height: 3.75rem;
+  padding: 1rem 2rem;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+}
+
+/* ---------- Platzhalter-Marke (jede Platzhalterfläche ist beschriftet) ---------- */
+
+.platzhalter-marke {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.25rem 0.5rem;
+  border: 1px dashed rgba(255, 255, 255, 0.7);
+  border-radius: var(--ecke);
+  background: rgba(17, 19, 21, 0.88);
+  color: var(--weiss);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* T-028: Kennzeichnung der Zug-Szene. Das Bild der Maschine ist eine KI-gestützte Visualisierung,
+   kein Foto. Klein und ruhig, aber immer lesbar: weiße Schrift auf fast deckendem dunklem Grund
+   (über rein weißem Bild noch gut 13:1). */
+.ki-marke {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--ecke);
+  background: rgba(17, 19, 21, 0.88);
+  color: var(--weiss);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+/* ---------- Kopfleiste ---------- */
+
+.kopf {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--ebene-kopf);
+  background: var(--nacht);
+  border-bottom: 1px solid var(--linie);
+}
+
+.kopf__innen {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: var(--kopf-hoehe);
+  padding: 0 var(--rand);
+}
+
+.kopf__marke {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+  margin-right: auto;
+  color: var(--weiss);
+  font-family: var(--schrift-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* Das Original-Logo ist schwarz und magenta: es steht deshalb immer auf Weiß. */
+.logo-platte {
+  display: block;
+  flex: none;
+  padding: 0.25rem;
+  border-radius: var(--ecke);
+  background: var(--weiss);
+}
+
+.kopf__marke .logo-platte img {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.kopf__menue {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.25rem, 1.6vw, 1.5rem);
+}
+
+.kopf__verweis {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.kopf__verweis::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.5rem 0.5rem;
+  height: 2px;
+  background: var(--magenta);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 180ms var(--weich);
+}
+
+.kopf__verweis:hover::after {
+  transform: scaleX(1);
+}
+
+.kopf__karriere {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: var(--pille);
+  font-family: var(--schrift-text);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Im Abspann tritt die Kopfleiste zurück; mit Tastatur-Fokus ist sie sofort wieder da. */
+.kopf {
+  transition: opacity 300ms var(--weich);
+}
+
+.kopf--weg:not(:focus-within) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kopf__schalter {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .kopf__schalter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 5.5rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: var(--ecke);
+    color: var(--weiss);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .kopf__marke span:last-child {
+    display: none;
+  }
+
+  /* Ohne JS bleibt das Menü zu; der Schalter führt dann zur Fußnavigation. */
+  .kopf__menue {
+    display: none;
+  }
+
+  .kopf--offen .kopf__menue {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem var(--rand) 1.25rem;
+    background: var(--nacht);
+    border-bottom: 1px solid var(--linie);
+  }
+
+  .kopf--offen .kopf__verweis {
+    min-height: 3.25rem;
+    padding: 0;
+    border-bottom: 1px solid var(--linie);
+    font-size: 1.125rem;
+  }
+
+  .kopf--offen .kopf__verweis::after {
+    content: none;
+  }
+}
+
+/* ---------- Scrollfilm V1 bis V3 ---------- */
+
+.film {
+  position: relative;
+  background: var(--nacht);
+}
+
+.film__fahrt,
+.film__halt {
+  position: relative;
+  display: grid;
+  min-height: calc(100vh - var(--kopf-hoehe));
+  min-height: calc(100svh - var(--kopf-hoehe));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.film__poster,
+.film__canvas,
+.film__kamera,
+.film__clip {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.film__poster img,
+.film__kamera img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Die Zeichenfläche legt sich erst über das Poster, wenn ein Bild gemalt ist. */
+.film__canvas {
+  opacity: 0;
+}
+
+.film--bereit .film__canvas {
+  opacity: 1;
+}
+
+.film__claim-block {
+  align-self: start;
+  justify-self: center;
+  width: 100%;
+  /* Der Claim steht mittig auf rund 40 % der Bühnenhöhe. */
+  margin-top: 31vh;
+  margin-top: 31svh;
+  padding: 0 var(--rand);
+  text-align: center;
+}
+
+.film__claim {
+  color: var(--weiss);
+  font-family: var(--schrift-display);
+  font-size: clamp(3.25rem, 7.6vw, 8.5rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+
+.film__unterzeile {
+  margin-top: 1rem;
+  color: var(--weiss);
+  font-family: var(--schrift-akzent);
+  font-size: clamp(1.25rem, 2.1vw, 2rem);
+  font-style: italic;
+  line-height: 1.25;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.7);
+}
+
+/* Wie im Entwurf blendet der Claim beim Start in etwa 0,25 s weich ein. Die
+   Unschärfe liegt nur auf der Schrift, nicht auf dem Bild. */
+@media (prefers-reduced-motion: no-preference) {
+  .bewegung-an .film__claim-block {
+    animation: claim-ein 250ms var(--weich) both;
+  }
+}
+
+@keyframes claim-ein {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Schalter der Vorschau: Die Platzhalterfolge hat den Claim im Bild. Die H1
+   bleibt im DOM und für Vorleser, wird aber optisch zurückgenommen. */
+.film[data-claim="zurueck"] .film__claim-block {
+  opacity: 0;
+}
+
+.film__marke {
+  position: absolute;
+  left: var(--rand);
+  bottom: 1.25rem;
+}
+
+/* V3: Zug-Szene mit Wegweiser. Im Filmmodus ist sie das gehaltene letzte Filmbild;
+   das Standbild hier trägt die Szene ohne Film (ohne JavaScript, reduzierte Bewegung,
+   Film nicht ladbar) und solange das letzte Filmbild noch nicht geladen ist. */
+
+.film__halt {
+  background: var(--nacht);
+}
+
+.film__halt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* Leichte Abdunklung für die Lesbarkeit der Kacheln, flach und ohne Verlauf. */
+  background: rgba(13, 15, 18, 0.18);
+}
+
+/* Standbild und die beiden Clip-Ebenen (hin, zurück) liegen deckungsgleich unter den Kacheln. */
+.film__kamera,
+.film__clip {
+  z-index: -2;
+}
+
+/* Das Standbild zoomt mit dem Film um die Bildmitte: so bleibt es deckungsgleich. */
+.film__maschine {
+  transform-origin: 50% 50%;
+}
+
+/* Lädt das Zugbild nicht, bleibt ruhiger Grund statt eines kaputten Bildes. */
+.film__halt--ohne-bild .film__kamera,
+.film__halt--ohne-bild::before {
+  display: none;
+}
+
+/* Unsichtbarer Streifen über die Fahrt (bis der Zug kommt). Kommt er wieder ins
+   Bild, hat man die Zug-Szene nach oben verlassen. Nur im Filmmodus. */
+.film__grenze {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: calc(var(--film-strecke) * 0.7);
+  pointer-events: none;
+}
+
+.wegweiser {
+  position: relative;
+  display: grid;
+  width: 100%;
+  padding: clamp(2rem, 7vh, 4.5rem) var(--rand) 5rem;
+}
+
+.wegweiser__liste {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 0.75rem;
+}
+
+/* Dunkle, halbdurchsichtige, gerundete Kacheln wie im Entwurf. */
+.wegweiser__kachel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 4.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  background-color: rgba(34, 38, 44, 0.74);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(1.25rem, 1.9vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform 220ms var(--weich),
+    background-color 220ms var(--weich),
+    color 220ms var(--weich);
+}
+
+/* Überfahren und Fokus: etwas größer, heller, Schrift kräftiger. */
+.wegweiser__kachel:hover,
+.wegweiser__kachel:focus-visible {
+  background-color: rgba(70, 76, 86, 0.9);
+  color: var(--weiss);
+  transform: scale(1.05);
+}
+
+.wegweiser__kachel:hover .wegweiser__name,
+.wegweiser__kachel:focus-visible .wegweiser__name {
+  text-shadow: 0 0 0.6px currentColor, 0 0 0.6px currentColor;
+}
+
+.wegweiser__kachel:active {
+  transform: scale(0.99);
+}
+
+/* Kacheln treten zurück, sobald ein Feld offen ist. */
+.wegweiser {
+  transition: opacity 200ms var(--weich);
+}
+
+.wegweiser--offen .wegweiser {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Felder im Bild (E14) ---------- */
+
+.feld {
+  position: absolute;
+  top: 1.5rem;
+  bottom: 5rem;
+  z-index: 2;
+  display: none;
+  flex-direction: column;
+  width: min(38rem, 46%);
+  border-top: 4px solid var(--magenta);
+  border-radius: var(--ecke);
+  background: var(--nacht);
+  color: var(--text);
+}
+
+.feld--offen {
+  display: flex;
+}
+
+/* Ein Feld, das gerade schließt, nimmt keine Klicks mehr an. */
+.feld--schliesst {
+  pointer-events: none;
+}
+
+.feld--links {
+  left: var(--rand);
+}
+
+.feld--rechts {
+  right: var(--rand);
+}
+
+.feld__kopf {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.5rem 1rem 2rem;
+}
+
+.feld__titel {
+  font-family: var(--schrift-display);
+  font-size: clamp(2.25rem, 3.6vw, 3.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+/* Der Titel bekommt beim Öffnen den Fokus, damit Vorleser im Feld ankommen. */
+.feld__titel:focus-visible {
+  outline-offset: 6px;
+}
+
+.feld__zu {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--ecke);
+  background: transparent;
+  color: var(--weiss);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms var(--weich);
+}
+
+.feld__zu:hover {
+  background: var(--magenta-dunkel);
+}
+
+.feld__inhalt {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 2rem 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.feld__inhalt > * + * {
+  margin-top: 1.25rem;
+}
+
+.feld__vorspann {
+  font-size: 1.125rem;
+}
+
+.feld__liste li {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--linie);
+  color: var(--text-leise);
+}
+
+.feld__liste li > strong,
+.feld__liste li > a:first-child {
+  display: block;
+  color: var(--weiss);
+  font-family: var(--schrift-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.feld a:not(.knopf) {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--magenta);
+}
+
+.feld a:not(.knopf):hover {
+  text-decoration-thickness: 4px;
+}
+
+.feld__liste li > a:first-child,
+.feld__stelle,
+.feld__kontakt a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.feld__kontakt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.feld__kontakt a {
+  color: var(--weiss);
+  white-space: nowrap;
+}
+
+.feld__marken {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.feld__marken a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--ecke);
+  color: var(--weiss);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 160ms var(--weich),
+    border-color 160ms var(--weich);
+}
+
+.feld__marken a:hover {
+  border-color: var(--magenta);
+  background: var(--magenta-dunkel);
+}
+
+.feld__bilder {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.feld__bilder--zwei {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.feld__bilder img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--ecke);
+}
+
+.feld__fuss {
+  padding: 1rem 2rem 1.5rem;
+  border-top: 1px solid var(--linie);
+}
+
+.knopf--rand {
+  background: transparent;
+  border-color: var(--weiss);
+}
+
+.knopf--rand:hover {
+  border-color: var(--magenta-dunkel);
+}
+
+/* Desktop: Lage und Größe der sechs Kacheln wie im Entwurfsvideo (Anteile der
+   Bühne): oben klein, klein und etwas höher, breit; unten groß und fett, mittel, mittel. */
+@media (min-width: 900px) {
+  .wegweiser {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+  }
+
+  .wegweiser__liste {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  .wegweiser__eintrag {
+    position: absolute;
+  }
+
+  /* Der Zug steht im Filmbild links der Mitte (rund 2 bis 74 % der Breite, 25 bis 72 %
+     der Höhe). Die obere Reihe liegt im Himmel darüber, die untere im Gleisbett darunter. */
+  .wegweiser__eintrag:nth-child(1) { left: 6.7%; top: 4.5%; width: 19.5%; height: 12.5%; }
+  .wegweiser__eintrag:nth-child(2) { left: 30.2%; top: 3.5%; width: 21%; height: 11%; }
+  .wegweiser__eintrag:nth-child(3) { left: 63%; top: 6%; width: 29.5%; height: 12.8%; }
+  .wegweiser__eintrag:nth-child(4) { left: 6.7%; top: 74.5%; width: 29%; height: 15.5%; }
+  .wegweiser__eintrag:nth-child(5) { left: 40%; top: 77%; width: 20%; height: 11.8%; }
+  .wegweiser__eintrag:nth-child(6) { left: 65.3%; top: 74.5%; width: 26.2%; height: 13%; }
+
+  /* Die untere Reihe liegt im Entwurf fast ohne Fläche über dem Schotter. */
+  .wegweiser__eintrag:nth-child(n + 4) .wegweiser__kachel {
+    background-color: rgba(34, 38, 44, 0.5);
+  }
+
+  .wegweiser__eintrag:nth-child(n + 4) .wegweiser__kachel:hover,
+  .wegweiser__eintrag:nth-child(n + 4) .wegweiser__kachel:focus-visible {
+    background-color: rgba(70, 76, 86, 0.9);
+  }
+
+  .wegweiser__eintrag:nth-child(3) .wegweiser__kachel {
+    font-size: clamp(1.4rem, 2.1vw, 2.1rem);
+  }
+
+  .wegweiser__eintrag:nth-child(4) .wegweiser__kachel {
+    font-size: clamp(1.75rem, 2.9vw, 2.9rem);
+    font-weight: 600;
+    text-shadow: 0 0 0.8px currentColor, 0 0 0.8px currentColor;
+  }
+}
+
+@media (max-width: 899px) {
+  .film__claim {
+    font-size: clamp(3.25rem, 16.5vw, 6.5rem);
+  }
+
+  .film__claim-block {
+    margin-top: 24vh;
+    margin-top: 24svh;
+  }
+
+  /* Handy: das Filmbild füllt die Szene, die Kacheln liegen im Raster unten auf dem
+     Gleisbett, der Zug darüber bleibt frei. Das Feld fährt von unten herein. */
+  .film__halt .film__marke {
+    top: 0.75rem;
+    bottom: auto;
+    max-width: calc(100% - 2 * var(--rand));
+  }
+
+  /* Die Kachelzeile bekommt die ganze Höhe, damit das Raster wirklich unten sitzt. */
+  .film__halt {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+
+  .wegweiser {
+    align-self: end;
+    padding-top: 1rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .feld,
+  .feld--links,
+  .feld--rechts {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-height: 84%;
+  }
+
+  .feld__kopf {
+    padding: 1.25rem 1.25rem 0.75rem;
+  }
+
+  .feld__inhalt {
+    padding: 0 1.25rem 1rem;
+  }
+
+  .feld__fuss {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .wegweiser__kachel {
+    min-height: 4.5rem;
+    font-size: clamp(1.2rem, 5.4vw, 1.75rem);
+  }
+}
+
+/* Filmmodus: nur mit laufendem Controller und ohne reduzierte Bewegung. Die Strecke ist
+   reine CSS-Höhe und damit ab dem ersten Layout reserviert (kein Nachrutschen). */
+@media (prefers-reduced-motion: no-preference) {
+  .bewegung-an .film:not([data-hubert-fehler]) {
+    height: calc(100vh - var(--kopf-hoehe) + 360vh);
+    height: calc(100svh - var(--kopf-hoehe) + var(--film-strecke));
+  }
+
+  .bewegung-an .film:not([data-hubert-fehler]) .film__grenze {
+    display: block;
+  }
+
+  .bewegung-an .film:not([data-hubert-fehler]) .film__buehne {
+    position: sticky;
+    top: var(--kopf-hoehe);
+    height: calc(100vh - var(--kopf-hoehe));
+    height: calc(100svh - var(--kopf-hoehe));
+    overflow: hidden;
+  }
+
+  .bewegung-an .film:not([data-hubert-fehler]) .film__fahrt,
+  .bewegung-an .film:not([data-hubert-fehler]) .film__halt {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+  }
+
+  /* Unsichtbar, aber per Tastatur erreichbar: Fokus scrollt den Wegweiser ins Bild.
+     Die Szene hat im Film keinen eigenen Grund: darunter steht das gehaltene Filmbild. */
+  .bewegung-an .film:not([data-hubert-fehler]) .film__halt {
+    opacity: 0;
+    pointer-events: none;
+    background: transparent;
+  }
+
+  /* Keine Abdunklung über dem Film: das Bild bleibt beim Übergang in die Szene gleich. */
+  .bewegung-an .film:not([data-hubert-fehler]) .film__halt::before {
+    display: none;
+  }
+
+  /* Steht das letzte Filmbild auf der Zeichenfläche, wird das Standbild nicht gebraucht.
+     Ausnahme: ein Bereich ohne Clip zoomt ersatzweise im Standbild (wegweiser--zoom). */
+  .bewegung-an .film--endbild:not([data-hubert-fehler]) .film__halt:not(.wegweiser--zoom) .film__kamera {
+    visibility: hidden;
+  }
+
+  /* T-028: An der Szene gilt ihr eigener Hinweis („Visualisierung, KI-gestützt“); er blendet mit
+     der Szene ein. Der Platzhalter-Hinweis der Fahrt tritt dort zurück, damit nur einer steht. */
+  .bewegung-an .film:not([data-hubert-fehler]) .film__fahrt .film__marke {
+    transition: opacity 200ms linear;
+  }
+
+  .bewegung-an .film--halt:not([data-hubert-fehler]) .film__fahrt .film__marke {
+    opacity: 0;
+  }
+
+  .bewegung-an .film--halt:not([data-hubert-fehler]) .film__halt {
+    pointer-events: auto;
+  }
+
+  /* Fokus im Wegweiser, bevor der Film ihn zeigt (etwa vor dem Nachladen):
+     dann ist er sofort zu sehen und bedienbar. */
+  .bewegung-an .film .film__halt:focus-within,
+  .bewegung-an .film .film__halt.wegweiser--offen {
+    opacity: 1 !important;
+    pointer-events: auto;
+  }
+
+  /* Solange der Fokus im Wegweiser steht, sind auch seine Kacheln ganz da,
+     egal wo die Zeitleiste gerade ist. */
+  .bewegung-an .film .film__halt:focus-within .wegweiser__eintrag {
+    opacity: 1 !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+  :root {
+    --film-strecke: 280svh;
+  }
+}
+
+/* ---------- Stellenkarten (Grundregeln; die Karriere-Unterseite lädt diese Datei mit) ----------
+   Seit T-024 nutzt die Startseite sie nicht mehr (dort steht die Abfahrtstafel .team__tafel). Die Regeln
+   bleiben unverändert stehen, damit sich an den Unterseiten nichts ändert. */
+
+/* Weiße Karte mit Magenta-Rand links, Symbolkreis oben, Merk-Zeichen oben rechts. */
+.stelle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 17rem;
+  padding: 2.5rem 0.75rem 1rem;
+  border-left: 4px solid var(--magenta);
+  border-radius: var(--ecke);
+  background-color: var(--weiss);
+  color: var(--anthrazit);
+  text-align: center;
+  transition:
+    background-color 200ms var(--weich),
+    color 200ms var(--weich);
+}
+
+.stelle::before {
+  content: "";
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid #9aa0a8;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 5px var(--weiss), inset 0 0 0 7px #c5c9ce;
+  transition: border-color 200ms var(--weich);
+}
+
+/* Reines Schmuckzeichen wie im Entwurf, ohne Funktion. */
+.stelle::after {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 0.75rem;
+  height: 1rem;
+  border: 2px solid #9aa0a8;
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+}
+
+.stelle__titel {
+  font-size: clamp(0.975rem, 1.15vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  hyphens: manual;
+  overflow-wrap: break-word;
+}
+
+.stelle__titel span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.stelle__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Die ganze Karte führt zur Stelle; „Bewerben“ liegt als eigener Verweis darüber. */
+.stelle__link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.stelle__link:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.stelle:has(.stelle__link:focus-visible) {
+  outline: 3px solid var(--weiss);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px var(--nacht);
+}
+
+.stelle__bewerben {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: auto;
+  padding: 0.25rem 0.75rem;
+  color: var(--magenta-dunkel);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.stelle:hover::before,
+.stelle:focus-within::before {
+  border-color: var(--weiss);
+  box-shadow: inset 0 0 0 5px var(--magenta), inset 0 0 0 7px var(--weiss);
+}
+
+.stelle:hover::after,
+.stelle:focus-within::after {
+  border-color: var(--weiss);
+}
+
+.stelle:hover .stelle__bewerben,
+.stelle:focus-within .stelle__bewerben {
+  color: var(--weiss);
+}
+
+@media (max-width: 1099px) {
+  .stelle {
+    min-height: 13rem;
+  }
+
+  .stelle__titel {
+    font-size: 1rem;
+  }
+}
+
+/* ---------- Schlussfahrt (T-024: läuft von selbst als Videoschleife; Claim und Knopf stehen) ---------- */
+
+.schluss {
+  position: relative;
+  background: var(--anthrazit);
+}
+
+.schluss__buehne {
+  position: relative;
+  min-height: calc(100vh - var(--kopf-hoehe));
+  min-height: calc(100svh - var(--kopf-hoehe));
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--anthrazit);
+}
+
+.schluss__fahrt,
+.schluss__poster,
+.schluss__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.schluss__fahrt {
+  z-index: -2;
+}
+
+.schluss__poster img,
+.schluss__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+/* Das Video legt sich erst über das Standbild, wenn es wirklich läuft. */
+.schluss__video {
+  opacity: 0;
+  transition: opacity 500ms var(--weich);
+}
+
+.schluss--laeuft .schluss__video,
+.schluss--angehalten .schluss__video {
+  opacity: 1;
+}
+
+.schluss__inhalt {
+  position: absolute;
+  top: 36%;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.25rem, 2.3vw, 2.75rem);
+  padding: 0 var(--rand);
+  text-align: center;
+  transform: translateY(-50%);
+}
+
+.schluss__claim {
+  color: var(--weiss);
+  font-family: var(--schrift-fett);
+  font-size: clamp(2.25rem, 4.6vw, 5.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+.schluss__marke {
+  position: absolute;
+  left: var(--rand);
+  bottom: 1.25rem;
+}
+
+/* Anhalten und Abspielen der Schleife (WCAG 2.2.2); das Skript blendet den Knopf ein, sobald ein Video da ist. */
+.schluss__pause {
+  position: absolute;
+  right: var(--rand);
+  bottom: 1.25rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--pille);
+  background: rgba(17, 19, 21, 0.88);
+  color: var(--weiss);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--weich),
+    border-color 160ms var(--weich);
+}
+
+.schluss__pause:hover {
+  border-color: var(--magenta);
+  background: var(--magenta-dunkel);
+}
+
+/* ---------- Abspann (Logo mittig auf dunklem Grund, unten die kleine Fußzeile) ---------- */
+
+.fuss {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 0 var(--rand) 1.5rem;
+  background: var(--anthrazit);
+}
+
+.fuss__kopf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.fuss__kopf .logo-platte {
+  padding: 0.75rem;
+}
+
+.fuss__kopf .logo-platte img {
+  width: clamp(6rem, 10vw, 8.5rem);
+  height: auto;
+}
+
+.fuss__firma {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.fuss__firma span {
+  display: block;
+}
+
+.fuss__firma span + span {
+  margin-top: 0.25rem;
+  color: var(--text-leise);
+  font-family: var(--schrift-akzent);
+  font-size: 1.125rem;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.fuss__klein {
+  color: var(--text-leise);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.fuss__orte {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--linie);
+}
+
+.fuss__ort h3 {
+  color: var(--weiss);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.fuss__klein a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--weiss);
+  text-underline-offset: 0.25em;
+}
+
+.fuss__klein a:hover {
+  text-decoration-color: var(--magenta);
+  text-decoration-thickness: 3px;
+}
+
+.fuss__kontaktzeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.fuss__kontaktzeile a {
+  white-space: nowrap;
+}
+
+.fuss__recht {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+  margin-top: 0.5rem;
+}
+
+.fuss__recht ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+@media (max-width: 899px) {
+  .fuss {
+    min-height: 0;
+  }
+
+  .fuss__kopf {
+    padding: 4rem 0 3rem;
+  }
+
+  .fuss__orte {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- T-024: Kacheln mit Einflug, fünf neue Abschnitte, Team als Abfahrtstafel ----------
+   Alles hängt an body.start (die Unterseiten laden diese Datei ebenfalls und haben eigene Klassen
+   gleichen Namens). Grundzustand = fertig sichtbar im Seitenfluss; was sich bewegt, setzt das Skript.
+   Angeheftete Strecken (Chronik, Leistungsbühne) gelten nur mit laufendem Skript, ab 900 px Breite
+   und ohne reduzierte Bewegung. */
+
+/* Kacheln: Glanz und Magenta-Kante. Die Kante wächst bei Zeiger und Fokus. */
+.start .wegweiser .wegweiser__kachel {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 240ms var(--weich),
+    background-color 240ms var(--weich),
+    border-color 240ms var(--weich);
+}
+
+/* Während des Einflugs führt das Skript die Kacheln; ihre Transition ruht so lange. */
+.start .wegweiser--fliegt .wegweiser .wegweiser__kachel {
+  transition: none;
+}
+
+.start .wegweiser .wegweiser__kachel::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--magenta);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 280ms var(--weich);
+}
+
+.start .wegweiser .wegweiser__eintrag .wegweiser__kachel:hover,
+.start .wegweiser .wegweiser__eintrag .wegweiser__kachel:focus-visible {
+  border-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(24, 28, 34, 0.94);
+  transform: translateY(-4px) scale(1.04);
+}
+
+.start .wegweiser .wegweiser__eintrag .wegweiser__kachel:hover::after,
+.start .wegweiser .wegweiser__eintrag .wegweiser__kachel:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.start .wegweiser .wegweiser__kachel:active {
+  transform: scale(0.99);
+}
+
+.start .wegweiser__glanz {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, 0.3) 50%, transparent 64%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-130%);
+}
+
+/* Linien von der Maschine zu den Kacheln: nur am Desktop, wo die Kacheln frei im Bild liegen. */
+.start .wegweiser__linien {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.start .wegweiser__linien path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.72);
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+
+.start .wegweiser__linien .wegweiser__anker {
+  stroke: var(--magenta);
+  stroke-width: 9px;
+  stroke-linecap: round;
+}
+
+@media (min-width: 900px) {
+  .start .wegweiser__linien {
+    display: block;
+  }
+
+  /* T-028: Am Desktop steht der Hinweis der Szene unten rechts, frei von den Kacheln und
+     nicht dort, wo der Hinweis der Fahrt gerade ausblendet. */
+  .start .film__halt .film__marke {
+    right: var(--rand);
+    left: auto;
+  }
+}
+
+/* Gemeinsame Bausteine der neuen Abschnitte. */
+.start .start-titel {
+  max-width: 16ch;
+  color: var(--weiss);
+  font-family: var(--schrift-fett);
+  font-size: clamp(2.25rem, 4.6vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.start .start-vorspann {
+  max-width: 44ch;
+  margin-top: clamp(1rem, 1.6vw, 1.75rem);
+  color: var(--text-leise);
+  font-size: clamp(1.0625rem, 1.3vw, 1.375rem);
+  line-height: 1.5;
+}
+
+.start .start-verweis {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 2.75rem;
+  border-bottom: 2px solid var(--magenta);
+  color: var(--weiss);
+  font-family: var(--schrift-fett);
+  font-size: clamp(1.0625rem, 1.25vw, 1.375rem);
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 200ms var(--weich);
+}
+
+.start .start-verweis::after {
+  content: "\2192";
+  transition: transform 200ms var(--weich);
+}
+
+.start .start-verweis:hover {
+  border-bottom-color: var(--weiss);
+}
+
+.start .start-verweis:hover::after {
+  transform: translateX(0.35em);
+}
+
+.start .chronik,
+.start .buehne,
+.start .fuhrpark,
+.start .vorhaben,
+.start .orte,
+.start .team {
+  position: relative;
+  padding: clamp(4.5rem, 11vh, 8.5rem) var(--rand);
+  background: var(--anthrazit);
+}
+
+.start .chronik__fuss,
+.start .buehne__fuss,
+.start .fuhrpark__fuss,
+.start .vorhaben__fuss,
+.start .orte__fuss {
+  margin-top: clamp(2rem, 3.4vw, 3.5rem);
+}
+
+/* --- Seit 1905 --- */
+.start .chronik {
+  background: var(--nacht);
+}
+
+.start .chronik__bahn {
+  position: relative;
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+
+.start .chronik__halte,
+.start .buehne__liste {
+  padding: 0;
+  list-style: none;
+}
+
+.start .chronik__halte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 3vw, 3rem) clamp(1.5rem, 3vw, 3.5rem);
+}
+
+.start .chronik__halt {
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--linie);
+}
+
+.start .chronik__jahr {
+  color: var(--weiss);
+  font-family: var(--schrift-display);
+  font-size: clamp(4rem, 9.5vw, 10rem);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  transition: color 400ms var(--weich);
+}
+
+/* Eine Angabe über zwei Jahrzehnte ist länger: kleiner gesetzt, die Zeile bleibt so hoch wie bei den anderen. */
+.start .chronik__jahr-lang {
+  font-size: 0.6em;
+}
+
+.start .chronik__name {
+  margin-top: 1rem;
+  font-family: var(--schrift-fett);
+  font-size: clamp(1.25rem, 1.6vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.start .chronik__text {
+  max-width: 34ch;
+  margin-top: 0.6rem;
+  color: var(--text-leise);
+}
+
+.start .chronik__schiene {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .start .chronik__halte {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .start .chronik__halt {
+    padding: 1.5rem 0 0;
+    border-top: 2px solid var(--linie);
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+  .bewegung-an .start .chronik:not([data-hubert-fehler]) {
+    height: calc(100vh - var(--kopf-hoehe) + 170vh);
+    height: calc(100svh - var(--kopf-hoehe) + 170svh);
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .bewegung-an .start .chronik:not([data-hubert-fehler]) .chronik__buehne {
+    position: sticky;
+    top: var(--kopf-hoehe);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: calc(100vh - var(--kopf-hoehe));
+    height: calc(100svh - var(--kopf-hoehe));
+    margin: 0 calc(-1 * var(--rand));
+    padding: clamp(2.5rem, 7vh, 5rem) var(--rand) clamp(1.5rem, 4vh, 3rem);
+    overflow: hidden;
+  }
+
+  .bewegung-an .start .chronik:not([data-hubert-fehler]) .chronik__bahn {
+    align-self: center;
+    margin-top: 0;
+  }
+
+  .bewegung-an .start .chronik:not([data-hubert-fehler]) .chronik__halte {
+    display: flex;
+    gap: 0;
+    width: max-content;
+    will-change: transform;
+  }
+
+  .bewegung-an .start .chronik:not([data-hubert-fehler]) .chronik__halt {
+    flex: none;
+    width: clamp(21rem, 31vw, 34rem);
+    padding: clamp(1.25rem, 3vh, 2.5rem) 2.5rem 0 0;
+    border-top: 0;
+  }
+
+  /* Noch nicht erreichte Jahre stehen nur als Umriss da. */
+  .bewegung-an .start .chronik:not([data-hubert-fehler]) .chronik__halt:not(.ist-da) .chronik__jahr {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.6);
+  }
+
+  .bewegung-an .start .chronik:not([data-hubert-fehler]) .chronik__schiene {
+    position: absolute;
+    top: 0;
+    right: calc(-1 * var(--rand));
+    left: 0;
+    display: block;
+    height: 2px;
+    background: var(--linie);
+  }
+
+  .bewegung-an .start .chronik:not([data-hubert-fehler]) .chronik__schiene span {
+    display: block;
+    height: 100%;
+    background: var(--magenta);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
+  .bewegung-an .start .chronik:not([data-hubert-fehler]) .chronik__fuss {
+    margin-top: 0;
+  }
+}
+
+/* --- Leistungen als Bildbühne --- */
+.start .buehne__liste {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.start .buehne__bild {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--glas-ecke);
+  aspect-ratio: 3 / 2;
+}
+
+.start .buehne__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.start .buehne__text {
+  position: relative;
+  margin-top: 1rem;
+  padding-left: 1.25rem;
+}
+
+.start .buehne__text::before {
+  content: "";
+  position: absolute;
+  inset: 0.2rem auto 0.2rem 0;
+  width: 3px;
+  background: var(--magenta);
+  transform-origin: 50% 0;
+}
+
+.start .buehne__name {
+  font-family: var(--schrift-fett);
+  font-size: clamp(1.6rem, 2.7vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.start .buehne__name a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.start .buehne__name a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--magenta);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+}
+
+.start .buehne__text p {
+  max-width: 40ch;
+  color: var(--text-leise);
+}
+
+@media (min-width: 900px) {
+  .start .buehne__liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+  .bewegung-an .start .buehne:not([data-hubert-fehler]) {
+    height: calc(100vh - var(--kopf-hoehe) + 210vh);
+    height: calc(100svh - var(--kopf-hoehe) + 210svh);
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .bewegung-an .start .buehne:not([data-hubert-fehler]) .buehne__halter {
+    position: sticky;
+    top: var(--kopf-hoehe);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: calc(100vh - var(--kopf-hoehe));
+    height: calc(100svh - var(--kopf-hoehe));
+    margin: 0 calc(-1 * var(--rand));
+    padding: 2rem 56% 2rem var(--rand);
+    overflow: hidden;
+  }
+
+  .bewegung-an .start .buehne:not([data-hubert-fehler]) .buehne__liste {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(0.5rem, 1.6vh, 1.25rem);
+    margin-top: clamp(1.25rem, 3.5vh, 2.5rem);
+  }
+
+  /* Alle vier Fotos liegen übereinander in der rechten Bildhälfte; das Skript deckt sie nacheinander auf. */
+  .bewegung-an .start .buehne:not([data-hubert-fehler]) .buehne__bild {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 52%;
+    border-radius: 0;
+    aspect-ratio: auto;
+  }
+
+  .bewegung-an .start .buehne:not([data-hubert-fehler]) .buehne__text {
+    margin-top: 0;
+    /* Zurückgenommen, aber weiter lesbar (Kontrast des Fließtexts bleibt über 4,5:1). */
+    opacity: 0.64;
+    transition: opacity 320ms var(--weich);
+  }
+
+  .bewegung-an .start .buehne:not([data-hubert-fehler]) .buehne__text::before {
+    transform: scaleY(0);
+    transition: transform 320ms var(--weich);
+  }
+
+  .bewegung-an .start .buehne:not([data-hubert-fehler]) .buehne__punkt.ist-da .buehne__text,
+  .bewegung-an .start .buehne:not([data-hubert-fehler]) .buehne__punkt:focus-within .buehne__text {
+    opacity: 1;
+  }
+
+  .bewegung-an .start .buehne:not([data-hubert-fehler]) .buehne__punkt.ist-da .buehne__text::before {
+    transform: scaleY(1);
+  }
+
+  .bewegung-an .start .buehne:not([data-hubert-fehler]) .buehne__name {
+    font-size: clamp(1.4rem, min(2.3vw, 3.8vh), 2.75rem);
+  }
+
+  /* Die Bühne ist so hoch wie das Fenster: Titel und Text richten sich deshalb auch nach der Höhe. */
+  .bewegung-an .start .buehne:not([data-hubert-fehler]) .start-titel {
+    font-size: clamp(2rem, min(4.2vw, 7.2vh), 5rem);
+  }
+
+  .bewegung-an .start .buehne:not([data-hubert-fehler]) .buehne__text p {
+    font-size: clamp(0.9375rem, 1.9vh, 1.0625rem);
+    line-height: 1.45;
+  }
+
+  .bewegung-an .start .buehne:not([data-hubert-fehler]) .buehne__name a {
+    min-height: 2.75rem;
+  }
+
+  .bewegung-an .start .chronik:not([data-hubert-fehler]) .start-titel {
+    font-size: clamp(2rem, min(4.6vw, 7.6vh), 5.5rem);
+  }
+
+  .bewegung-an .start .chronik:not([data-hubert-fehler]) .chronik__jahr {
+    font-size: clamp(4rem, min(9.5vw, 17vh), 10rem);
+  }
+
+  .bewegung-an .start .buehne:not([data-hubert-fehler]) .buehne__fuss {
+    margin-top: clamp(1rem, 3vh, 2.5rem);
+  }
+}
+
+/* --- Maschinenpark als Zug --- */
+.start .fuhrpark {
+  /* clip statt hidden: der einfahrende Zug erzeugt kein Querscrollen, und ein Tastatur-Fokus auf
+     einem Wagen kann den Abschnitt nicht seitlich verschieben (hidden bleibt als Rückfall). */
+  overflow: hidden;
+  overflow: clip;
+  background: var(--nacht);
+}
+
+.start .fuhrpark__gleis {
+  margin: clamp(2.5rem, 5vw, 4.5rem) calc(-1 * var(--rand)) 0;
+  padding: 0 var(--rand);
+}
+
+.start .fuhrpark__wagenreihe {
+  --zug-luft: clamp(0.4rem, 0.7vw, 0.75rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 2rem;
+}
+
+.start .fuhrpark__link {
+  display: block;
+  color: var(--weiss);
+  text-decoration: none;
+}
+
+/* Die Hüllen der vier Bilder stoßen aneinander: ihre Unterkante ist die durchgehende Schiene. */
+.start .fuhrpark__bild {
+  display: block;
+  padding: 0 var(--zug-luft) 0.75rem;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.34);
+}
+
+.start .fuhrpark__bild img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--glas-ecke);
+  transition: transform 320ms var(--weich);
+}
+
+.start .fuhrpark__link:hover .fuhrpark__bild img {
+  transform: translateY(-6px);
+}
+
+.start .fuhrpark__name,
+.start .fuhrpark__art {
+  display: block;
+  padding: 0 var(--zug-luft);
+}
+
+.start .fuhrpark__name {
+  margin-top: 0.9rem;
+  font-family: var(--schrift-fett);
+  font-size: clamp(1.125rem, 1.7vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.start .fuhrpark__link:hover .fuhrpark__name {
+  text-decoration: underline;
+  text-decoration-color: var(--magenta);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+}
+
+.start .fuhrpark__art {
+  margin-top: 0.25rem;
+  color: var(--text-leise);
+  font-size: 0.9375rem;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+.start .fuhrpark__zahlen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(1.5rem, 3vw, 3.5rem);
+  margin: clamp(3rem, 6vw, 5.5rem) 0 0;
+}
+
+.start .fuhrpark__zahlen div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.start .fuhrpark__zahlen dt {
+  margin-top: 0.5rem;
+  color: var(--text-leise);
+  font-size: 0.9375rem;
+}
+
+.start .fuhrpark__zahlen dd {
+  margin: 0;
+  color: var(--weiss);
+  font-family: var(--schrift-display);
+  font-size: clamp(3.5rem, 7vw, 7.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+}
+
+@media (min-width: 900px) {
+  .start .fuhrpark__wagenreihe,
+  .start .fuhrpark__zahlen {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* --- Projekte --- */
+.start .vorhaben__liste {
+  display: grid;
+  gap: clamp(2rem, 3vw, 3rem) clamp(2rem, 5vw, 6rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.start .vorhaben__eintrag {
+  position: relative;
+  padding-top: clamp(1rem, 1.6vw, 1.75rem);
+}
+
+.start .vorhaben__linie {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.34);
+  transform-origin: 0 50%;
+}
+
+.start .vorhaben__eintrag--gross .vorhaben__linie {
+  background: var(--magenta);
+}
+
+.start .vorhaben__menge {
+  color: var(--weiss);
+  font-family: var(--schrift-display);
+  font-size: clamp(3rem, 5.6vw, 6rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+  white-space: nowrap;
+}
+
+.start .vorhaben__eintrag--gross .vorhaben__menge {
+  font-size: clamp(5rem, 14.5vw, 16rem);
+}
+
+.start .vorhaben__art {
+  margin-top: 0.4rem;
+  color: var(--text-leise);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.start .vorhaben__name {
+  margin-top: clamp(0.75rem, 1.2vw, 1.25rem);
+  font-family: var(--schrift-fett);
+  font-size: clamp(1.25rem, 1.7vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.start .vorhaben__eintrag--gross .vorhaben__name {
+  font-size: clamp(1.5rem, 2.6vw, 3rem);
+}
+
+.start .vorhaben__name a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration-color: var(--magenta);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.start .vorhaben__name a:hover {
+  text-decoration-thickness: 4px;
+}
+
+.start .vorhaben__zeit {
+  max-width: 38ch;
+  color: var(--text-leise);
+}
+
+@media (min-width: 900px) {
+  /* Das größte Bauvorhaben steht über die ganze Breite, die drei anderen in einer Reihe darunter. */
+  .start .vorhaben__liste {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .start .vorhaben__eintrag--gross {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(2rem, 5vw, 6rem);
+    padding-bottom: clamp(1rem, 2vw, 2rem);
+  }
+
+  .start .vorhaben__eintrag--gross .vorhaben__menge {
+    grid-row: 1 / 3;
+  }
+
+  .start .vorhaben__eintrag--gross .vorhaben__art {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .start .vorhaben__eintrag--gross .vorhaben__name {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    margin-top: 0;
+  }
+
+  .start .vorhaben__eintrag--gross .vorhaben__zeit {
+    grid-column: 2;
+    grid-row: 2 / 4;
+  }
+}
+
+/* --- Standorte --- */
+.start .orte {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 6rem);
+  align-items: center;
+  background: var(--nacht);
+}
+
+.start .orte__linie {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.start .orte__weg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+}
+
+.start .orte__punkt circle {
+  fill: var(--magenta);
+}
+
+.start .orte__punkt text {
+  fill: var(--weiss);
+  font-family: var(--schrift-fett);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.start .orte__liste {
+  display: grid;
+  gap: 1.5rem clamp(1.5rem, 2.5vw, 2.5rem);
+  margin-top: clamp(2rem, 3.5vw, 3.5rem);
+}
+
+.start .orte__ort {
+  padding-top: 1rem;
+  border-top: 2px solid var(--linie);
+}
+
+.start .orte__ort h3 {
+  font-family: var(--schrift-fett);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.start .orte__ort address {
+  margin-top: 0.35rem;
+  color: var(--text-leise);
+}
+
+.start .orte__ort a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--weiss);
+  white-space: nowrap;
+  text-decoration-color: var(--magenta);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 900px) {
+  .start .orte {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .start .orte__liste {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* --- Komm in unser Team: Abfahrtstafel --- */
+.start .team {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 6rem);
+  align-items: start;
+}
+
+.start .team__titel {
+  color: var(--weiss);
+  font-family: var(--schrift-fett);
+  font-size: clamp(2.75rem, 5.6vw, 6.75rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.start .team__vorspann {
+  max-width: 30ch;
+  margin-top: clamp(1rem, 1.6vw, 1.75rem);
+  color: var(--text-leise);
+  font-size: clamp(1.0625rem, 1.3vw, 1.375rem);
+}
+
+.start .team__knopf {
+  margin-top: clamp(1.5rem, 2.6vw, 2.75rem);
+  border-radius: var(--pille);
+}
+
+.start .team__tafel {
+  border-bottom: 1px solid var(--linie);
+  perspective: 1200px;
+}
+
+.start .team__zeile {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: clamp(4.25rem, 6.2vw, 6.25rem);
+  padding: 0.5rem clamp(0.75rem, 1.4vw, 1.5rem);
+  border-top: 1px solid var(--linie);
+  overflow: hidden;
+}
+
+/* Magenta läuft von links durch die Zeile, die Schrift rückt nach. */
+.start .team__zeile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--magenta);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 340ms var(--weich);
+}
+
+.start .team__zeile:hover::before,
+.start .team__zeile:focus-within::before {
+  transform: scaleX(1);
+}
+
+.start .team__stelle {
+  position: relative;
+  font-family: var(--schrift-display);
+  font-size: clamp(1.6rem, 2.8vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  hyphens: manual;
+  transition: transform 340ms var(--weich);
+}
+
+.start .team__zeile:hover .team__stelle,
+.start .team__zeile:focus-within .team__stelle {
+  transform: translateX(clamp(0.4rem, 0.9vw, 1rem));
+}
+
+.start .team__link {
+  color: var(--weiss);
+  text-decoration: none;
+}
+
+/* Die ganze Zeile führt zur Stelle; „Bewerben“ liegt als eigener Verweis darüber. */
+.start .team__link::after {
+  content: "";
+  position: absolute;
+  inset: -2rem -100vw -2rem -2rem;
+}
+
+.start .team__link span {
+  color: var(--text-leise);
+  font-family: var(--schrift-text);
+  font-size: max(0.875rem, 0.3em);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  transition: color 340ms var(--weich);
+}
+
+.start .team__zeile:hover .team__link span,
+.start .team__zeile:focus-within .team__link span {
+  color: var(--weiss);
+}
+
+.start .team__link:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.start .team__zeile:has(.team__link:focus-visible) {
+  outline: 3px solid var(--weiss);
+  outline-offset: -3px;
+}
+
+.start .team__bewerben {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--pille);
+  color: var(--weiss);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 200ms var(--weich),
+    color 200ms var(--weich),
+    border-color 200ms var(--weich);
+}
+
+.start .team__bewerben:hover {
+  border-color: var(--weiss);
+  background: var(--weiss);
+  color: var(--anthrazit);
+}
+
+@media (min-width: 1000px) {
+  .start .team {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+
+  .start .team__kopf {
+    position: sticky;
+    top: calc(var(--kopf-hoehe) + clamp(2rem, 8vh, 5rem));
+  }
+}
+
+/* ---------- Startseite 1:1 nach dem Entwurfsvideo (T-015) ----------
+   Alles hier hängt an body.start: Kopfleiste, Knopf, Stellenkarten und Fußzeile teilen
+   sich die Klassen mit den Unterseiten, und die bleiben unverändert.
+   Maße in vw: das Video ist eine Aufnahme in 1920 px Breite, die Seite bleibt dazu maßstäblich. */
+
+.start {
+  --anthrazit: #1f1f1f;
+  --kopf-hoehe: clamp(4rem, 5.42vw, 6.5rem);
+  --rand: clamp(1.25rem, 5.05vw, 6.1rem);
+  --glas-ecke: clamp(10px, 0.95vw, 18px);
+}
+
+/* Kopfleiste: dunkler Balken, Logo links, Menü rechts neben dem pinken Knopf. */
+.start .kopf {
+  background: #1c1c1c;
+  border-bottom-color: transparent;
+}
+
+.start .kopf__marke {
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-family: var(--schrift-fett);
+  font-size: clamp(1.25rem, 1.5vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.start .kopf__marke .logo-platte {
+  padding: 0.2rem;
+  border-radius: 6px;
+}
+
+.start .kopf__marke .logo-platte img {
+  width: clamp(2.25rem, 2.5vw, 3rem);
+  height: clamp(2.25rem, 2.5vw, 3rem);
+}
+
+.start .kopf__name {
+  display: grid;
+  gap: 0.2em;
+}
+
+.start .kopf__zusatz {
+  color: var(--text-leise);
+  font-family: var(--schrift-text);
+  font-size: max(0.6875rem, 0.46em);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.start .kopf__menue {
+  gap: clamp(0.25rem, 0.75vw, 0.9rem);
+  margin-right: clamp(0.5rem, 1.4vw, 1.7rem);
+}
+
+.start .kopf__verweis {
+  font-size: clamp(0.9375rem, 1.04vw, 1.25rem);
+}
+
+.start .kopf__karriere {
+  min-height: 2.75rem;
+  padding: 0.5rem clamp(1.25rem, 1.7vw, 2rem);
+  font-size: clamp(0.9375rem, 1.04vw, 1.25rem);
+}
+
+/* Knöpfe wie im Video: Barlow in normaler Breite, fett, versal. */
+.start .knopf:not(.kopf__karriere) {
+  font-family: var(--schrift-fett);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.start .knopf--gross {
+  min-height: clamp(3.25rem, 3.65vw, 4.4rem);
+  padding: 0.5rem clamp(1.75rem, 4.2vw, 5rem);
+  font-size: clamp(1.25rem, 2.05vw, 2.45rem);
+}
+
+/* Überschrift: breite, fette Versalien mittig auf rund 44 % der Bühne. */
+.start .film__unterzeile {
+  font-family: var(--schrift-text);
+  font-style: normal;
+}
+
+.start .film__claim-block {
+  position: absolute;
+  top: 43.6%;
+  right: 0;
+  left: 0;
+  margin: 0;
+  transform: translateY(-50%);
+}
+
+.start .film__claim {
+  font-family: var(--schrift-fett);
+  font-size: clamp(2.5rem, 5.85vw, 7.3rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.012em;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.5);
+}
+
+/* Glas-Kacheln: oben dunkles Schieferglas, unten rauchiges Glas über dem Schotter. */
+.start .wegweiser__kachel {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--glas-ecke);
+  background-color: rgba(36, 42, 50, 0.8);
+  color: var(--weiss);
+  font-family: var(--schrift-fett);
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.start .wegweiser__kachel:hover,
+.start .wegweiser__kachel:focus-visible {
+  border-color: rgba(255, 255, 255, 0.34);
+  background-color: rgba(58, 66, 78, 0.9);
+  transform: scale(1.04);
+}
+
+.start .wegweiser__kachel:hover .wegweiser__name,
+.start .wegweiser__kachel:focus-visible .wegweiser__name {
+  text-shadow: none;
+}
+
+@media (min-width: 900px) {
+  /* Lage und Größe aus dem Video bei 6,5 s (Anteile der Bühne unter der Kopfleiste).
+     T-028: Der Hubert-Zug ist oben höher als die frühere Maschine. Die obere Reihe bleibt über
+     Lautsprechern und Geländer: „Leistungen“ liegt höher (5 statt 7,4 %), und in flachen Fenstern,
+     in denen das Bild oben beschnitten wird und die Maschine nach oben rückt, weichen alle drei
+     nach oben aus. Die Rechnung je Kachel: Bühnenmitte, minus der Abstand der Dachkante von der
+     Bildmitte (Anteil der Fensterbreite, mit dem Zoom am Ende der Szene), minus Kachelhöhe und Luft. */
+  .start .wegweiser__eintrag:nth-child(1) { left: 7.55%; top: clamp(0.5rem, calc(50% - 14.3vw - 8.8% - 1.25rem), 9.5%); width: 16.6%; height: 8.8%; }
+  .start .wegweiser__eintrag:nth-child(2) { left: 30.1%; top: clamp(0.5rem, calc(50% - 16.3vw - 9.5% - 1.5rem), 5%); width: 20.3%; height: 9.5%; }
+  .start .wegweiser__eintrag:nth-child(3) { left: 65.2%; top: clamp(0.5rem, calc(50% - 12.8vw - 11.3% - 1.25rem), 9.5%); width: 26.8%; height: 11.3%; }
+  .start .wegweiser__eintrag:nth-child(4) { left: 6.8%; top: 74.6%; width: 28.4%; height: 14.1%; }
+  .start .wegweiser__eintrag:nth-child(5) { left: 39.5%; top: 75.4%; width: 20.1%; height: 12.3%; }
+  .start .wegweiser__eintrag:nth-child(6) { left: 65.2%; top: 74%; width: 26.5%; height: 12.3%; }
+
+  .start .wegweiser__eintrag:nth-child(1) .wegweiser__kachel { font-size: clamp(1.3rem, 2.4vw, 2.9rem); }
+  .start .wegweiser__eintrag:nth-child(2) .wegweiser__kachel { font-size: clamp(1.2rem, 1.9vw, 2.3rem); }
+  .start .wegweiser__eintrag:nth-child(3) .wegweiser__kachel { font-size: clamp(1.3rem, 2.2vw, 2.65rem); }
+  .start .wegweiser__eintrag:nth-child(4) .wegweiser__kachel { font-size: clamp(1.5rem, 2.9vw, 3.5rem); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55); }
+  .start .wegweiser__eintrag:nth-child(5) .wegweiser__kachel { font-size: clamp(1.3rem, 2.3vw, 2.75rem); }
+  .start .wegweiser__eintrag:nth-child(6) .wegweiser__kachel { font-size: clamp(1.3rem, 2.4vw, 2.9rem); }
+
+  .start .wegweiser__eintrag:nth-child(n + 4) .wegweiser__kachel {
+    border-color: rgba(255, 255, 255, 0.14);
+    background-color: rgba(52, 52, 54, 0.62);
+    -webkit-backdrop-filter: blur(10px) brightness(0.8);
+    backdrop-filter: blur(10px) brightness(0.8);
+  }
+
+  .start .wegweiser__eintrag:nth-child(n + 4) .wegweiser__kachel:hover,
+  .start .wegweiser__eintrag:nth-child(n + 4) .wegweiser__kachel:focus-visible {
+    background-color: rgba(58, 66, 78, 0.9);
+  }
+}
+
+/* Wer weniger Durchsicht wünscht, bekommt deckende Kacheln. */
+@media (prefers-reduced-transparency: reduce) {
+  .start .wegweiser__kachel,
+  .start .wegweiser__eintrag:nth-child(n + 4) .wegweiser__kachel {
+    background-color: #242a32;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Abspann: Logo und Name nebeneinander mittig auf dunklem Grund. */
+.start .fuss__firma {
+  font-family: var(--schrift-fett);
+  font-size: clamp(1.75rem, 2.9vw, 3.5rem);
+  font-weight: 700;
+}
+
+.start .fuss__firma span + span {
+  margin-top: 0.4em;
+  font-family: var(--schrift-text);
+  font-size: max(0.8125rem, 0.38em);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.start .fuss__kopf .logo-platte {
+  padding: 0.4rem;
+}
+
+.start .fuss__kopf .logo-platte img {
+  width: clamp(4.5rem, 7vw, 8.5rem);
+}
+
+@media (min-width: 900px) {
+  .start .fuss__kopf {
+    flex-direction: row;
+    gap: clamp(1rem, 1.6vw, 2rem);
+    text-align: left;
+  }
+}
+
+@media (max-width: 899px) {
+  .start .film__claim {
+    font-size: clamp(2.5rem, 12.6vw, 5.5rem);
+  }
+
+  .start .film__claim-block {
+    top: 34%;
+  }
+
+  .start .kopf__zusatz {
+    display: none;
+  }
+
+  .start .schluss__claim {
+    font-size: clamp(2.25rem, 10.6vw, 4.5rem);
+  }
+
+  .start .schluss__inhalt {
+    top: 30%;
+  }
+
+  /* Am Handy steht der Knopf über dem Platzhalter-Hinweis, nicht daneben. */
+  .start .schluss__pause {
+    bottom: 4.25rem;
+  }
+}
+
+/* ---------- Reduzierte Bewegung ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+}

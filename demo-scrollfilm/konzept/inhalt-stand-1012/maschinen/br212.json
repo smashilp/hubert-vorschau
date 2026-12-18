@@ -1,0 +1,81 @@
+{
+  "route": "/maschinen/br212/",
+  "kurz": { "satz": "Die BR 212 ist eine dieselhydraulische Lokomotive aus dem Maschinenpark von Joseph Hubert. Das Datenblatt nennt 1.350 PS / 994 kW Leistung, 63 t Dienstgewicht und 12,3 m Länge über Puffer.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Dieselhydraulische Lokomotive"], "quelle": ["jhubert"] },
+  "einsatz": [
+    {
+      "text": "Die Baureihe 212 ist die stärkere Variante der Lokfamilie V 100. Sie ging ab 1962 in Serie und war, anders als die im Nebenbahndienst eingesetzte V 100.10, auch für den Haupt- und Steilstreckendienst vorgesehen. Bis 1966 wurden 381 Loks in Dienst gestellt.",
+      "quelle": [
+        "wiki-v100"
+      ]
+    },
+    {
+      "text": "Für den Bau wichtig: Nachdem die Deutsche Bahn die Loks der Baureihen 212 und 213 bis 2005 abgestellt hatte, wurden ab 2008 einige nach einer Modernisierung für den Bauzugdienst wieder in Betrieb genommen.",
+      "quelle": [
+        "wiki-v100"
+      ]
+    },
+    {
+      "text": "Das Datenblatt nennt als Hersteller MaK, den Motor MTU 820Bb, 63 t Dienstgewicht und 12,3 m Länge über Puffer.",
+      "quelle": [
+        "datenblatt"
+      ]
+    },
+    {
+      "text": "Die Motorleistung der Baureihe 212 betrug 993 kW (1.350 PS), die Höchstgeschwindigkeit 100 km/h. Gefertigt wurden die Loks von MaK, Deutz, Henschel und Jung.",
+      "quelle": [
+        "wiki-v100"
+      ]
+    }
+  ],
+  "arbeitsweise": {
+    "titel": "So läuft eine Fahrt für die Baustelle",
+    "schritte": [
+      {
+        "titel": "Zug bilden",
+        "text": "Baumaschinen, Bahnwagen und Material werden zu einem Zug zusammengestellt. Die Leistungsseite nennt den Transport von Baumaschinen, Bahnwagen und Material als Aufgabe der Baustellenlogistik.",
+        "quelle": [
+          "jhubert-leistungen"
+        ]
+      },
+      {
+        "titel": "Überführen",
+        "text": "Auf der Strecke fährt die BR 212 bis zu 100 km/h. Auch die Silowagen im Maschinenpark sind in Schleppfahrt für 100 km/h ausgelegt, zum Beispiel der [MFS 120](/maschinen/mfs-120/).",
+        "quelle": [
+          "datenblatt",
+          "jhubert-maschinenpark"
+        ]
+      },
+      {
+        "titel": "Baustelle versorgen",
+        "text": "Gefüllte Materialförder- und Siloeinheiten werden einzeln oder im Zugverband zu einer Entladestelle gefahren und dort entladen.",
+        "quelle": [
+          "wiki-mfs"
+        ]
+      },
+      {
+        "titel": "Bögen und langsame Fahrt",
+        "text": "Als kleinsten befahrbaren Gleisbogen nennt das Datenblatt 100 m, als kleinste Dauerfahrgeschwindigkeit 17 km/h.",
+        "quelle": [
+          "datenblatt"
+        ]
+      }
+    ]
+  },
+  "leistungen": [
+    {
+      "route": "/leistungen/baustellenlogistik/",
+      "text": "Die Leistungsseite nennt die Durchführung und Koordinierung der schienengebundenen Baustellenlogistik mit eigenen Diesellokomotiven der Leistungsklassen von 1.000 bis 2.700 PS. Die BR 212 leistet laut Datenblatt 1.350 PS.",
+      "quelle": [
+        "jhubert-leistungen",
+        "datenblatt"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Welche technischen Daten hat die BR 212?",
+      "aus_datenblatt": true
+    }
+  ]
+}

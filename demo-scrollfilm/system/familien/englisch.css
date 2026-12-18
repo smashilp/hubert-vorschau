@@ -1,0 +1,26 @@
+/* Englische Kurzfassung unter /en/ (Runde 7 I, scripts/seiten/familien/englisch.mjs). Alles Übrige kommt aus hubert.css:
+   gleiche Bausteine wie die deutschen Seiten, hier nur zwei Spalten für Kacheln und kleine Abstände. Keine Bewegung. */
+@media (min-width: 900px) {
+  .kacheln--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kacheln--2 .kachel:nth-child(even) { margin-top: var(--a-16); }
+  .en-laender { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 40rem; column-gap: var(--a-8); }
+}
+.kacheln:not(:has(.medium)) .kachel { border-top: 2px solid currentColor; padding-top: var(--a-1); }
+.en-deutsch { display: block; margin-top: var(--a-1); font: 600 var(--t-klein)/1.2 var(--lauf); letter-spacing: 0.09em; color: var(--text-leise); }
+.en-satz { font-size: clamp(1.125rem, 1.4vw, 1.3rem); }
+.en-satz + .zeilen, .en-satz + .kacheln, .en-satz + .lauf { margin-top: clamp(var(--a-6), 3vw, var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); }
+.en-knopf { margin-top: clamp(1.75rem, 3vw, var(--a-10)); margin-top: round(nearest, clamp(1.75rem, 3vw, var(--a-10)), 4px); }
+.en-fakten { margin-top: var(--a-8); }
+.en-laender { margin-top: var(--a-5); }
+.en-fuss { margin-top: var(--a-4); }
+.en-stellen .zeile__zusatz { display: flex; flex-wrap: wrap; gap: var(--a-1) var(--a-5); }
+.en-stellen .zeile__name { font-size: clamp(1.375rem, 2.6vw, 2.6rem); }
+/* Textkacheln (Standorte, Werte, Einstieg) ohne Versatz: Anschriften und kurze Texte stehen auf einer Linie */
+@media (min-width: 900px) { .kacheln:not(:has(.medium)) .kachel:nth-child(n) { margin-top: 0; } }
+.unterseite--englisch a[href^="tel:"] { white-space: nowrap; }
+/* Runde 8 (Punkt 28): iPad hoch und Handy quer (600 bis 899 px) mit zwei Spalten statt einer langen Spalte */
+@media (min-width: 600px) and (max-width: 899px) {
+  .en-laender { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--a-8); }
+}
+
+/* Runde 8: Hinweise in Lesegröße stehen jetzt zentral in hubert.css (Punkt 28, Helfer M) */

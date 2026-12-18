@@ -1,0 +1,146 @@
+{
+  "route": "/projekte/neusorg-kirchenlaibach/",
+  "strecke": {
+    "name": "Bahnstrecke Nürnberg–Cheb",
+    "absaetze": [
+      {
+        "text": "Kirchenlaibach und Neusorg sind Bahnhöfe der Bahnstrecke Nürnberg–Cheb, die über Pegnitz, Kirchenlaibach und Marktredwitz nach Tschechien führt. Dass das Projekt an dieser Strecke lag, ergibt sich aus den Ortsnamen im Projektnamen. Die Mengen der Referenzliste entsprechen nicht dem Abstand der beiden Orte; Abschnitt und Gleise bestätigt Joseph Hubert noch.",
+        "quelle": [
+          "wiki-cheb",
+          "ref-referenzen"
+        ]
+      },
+      {
+        "text": "Kirchenlaibach liegt bei Streckenkilometer 93,7, Neusorg bei Kilometer 112,8. Dazwischen liegen die Haltepunkte Haidenaab-Göppmannsbühl und Immenreuth, der 841 Meter lange Armannsberger Tunnel und das 161 Meter lange Riglasreuther Viadukt über die Fichtelnaab.",
+        "quelle": [
+          "wiki-cheb"
+        ]
+      }
+    ],
+    "halte": [
+      {
+        "name": "Kirchenlaibach",
+        "km": "93,7",
+        "rolle": "start"
+      },
+      {
+        "name": "Haidenaab-Göppmannsbühl",
+        "km": "97,5",
+        "rolle": "halt"
+      },
+      {
+        "name": "Immenreuth",
+        "km": "102,1",
+        "rolle": "halt"
+      },
+      {
+        "name": "Armannsberger Tunnel",
+        "km": "108,1",
+        "rolle": "bauwerk",
+        "notiz": "841 m lang"
+      },
+      {
+        "name": "Riglasreuther Viadukt",
+        "km": "111,5",
+        "rolle": "bauwerk",
+        "notiz": "161 m über die Fichtelnaab"
+      },
+      {
+        "name": "Neusorg",
+        "km": "112,8",
+        "rolle": "ziel"
+      }
+    ],
+    "quelle": [
+      "wiki-cheb"
+    ]
+  },
+  "auftrag": [
+    {
+      "text": "Die Referenzliste von Joseph Hubert nennt für dieses Projekt 41,0 km Gleiserneuerung und 3 erneuerte Weichen. Für die Bettung stehen dort 33,1 km Reinigung und 7,9 km Erneuerung.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "text": "Eine Besonderheit ist der Einbau von 2 Schienenauszügen. Dazu kamen Randarbeiten. Die Bauzeit Juli – August 2020 ist eine der kürzesten der Liste.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "ablauf": [
+    {
+      "titel": "Schienenauszug",
+      "text": "Ein Schienenauszug lässt größere Längsbewegungen der Schiene zu. Die Schienen sind durch einen schrägen Schnitt in eine Backenschiene und eine innen anliegende Zungenschiene getrennt; eine der beiden kann gleiten.",
+      "quelle": [
+        "wiki-schienenauszug"
+      ]
+    },
+    {
+      "titel": "Wo er gebraucht wird",
+      "text": "Schienenauszüge sitzen vor allem an größeren Brücken im Bereich der Bewegungsfuge. Nach den Oberbaurichtlinien der Deutschen Bahn sind sie bei einseitig längsfest gelagerten Beton- oder Verbundbrücken ab mehr als 90 Metern Bauwerkslänge nötig, bei Stahlbrücken ab 60 Metern.",
+      "quelle": [
+        "wiki-schienenauszug"
+      ]
+    },
+    {
+      "titel": "Bettung reinigen",
+      "text": "Das Prinzip der Bettungsreinigung: Gleisjoch anheben, Schotter ausheben, in die Siebabteile fördern, auf mehreren Sieblagen vom Abraum trennen, gereinigten Schotter verteilen und planieren, Gleisjoch absenken.",
+      "quelle": [
+        "wiki-bettungsreinigung"
+      ]
+    },
+    {
+      "titel": "Stopfen und stabilisieren",
+      "text": "Die 09-3X ist laut Maschinenpark eine Dreischwellen-Stopfmaschine mit integrierten dynamischen Gleisstabilisatoren. Sie arbeitet kontinuierlich.",
+      "quelle": [
+        "ref-stopf"
+      ]
+    }
+  ],
+  "hintergrund": [
+    {
+      "text": "Die Bahnstrecke Nürnberg–Cheb ist 151,5 Kilometer lang. Von Nürnberg bis Marktredwitz ist sie zweigleisig; elektrifiziert ist sie bis auf einen kurzen Abschnitt bei Cheb nicht. Der Bau wurde wegen der Führung in Richtung Fichtelgebirge als Fichtelgebirgsbahn bezeichnet.",
+      "quelle": [
+        "wiki-cheb"
+      ]
+    },
+    {
+      "text": "Der Abschnitt von Schnabelwaid nach Marktredwitz, an dem Kirchenlaibach und Neusorg liegen, wurde im Mai 1878 eröffnet. Am Bahnhof Neusorg zweigte bis 1984 eine Nebenbahn nach Fichtelberg ab.",
+      "quelle": [
+        "wiki-cheb"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Was wurde zwischen Neusorg und Kirchenlaibach erneuert?",
+      "antwort": "Laut Referenzliste 41,0 km Gleis und 3 Weichen; die Bettung wurde auf 33,1 km gereinigt und auf 7,9 km erneuert. Dazu kamen 2 Schienenauszüge und Randarbeiten. Bauzeit war Juli – August 2020.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "frage": "Was ist ein Schienenauszug?",
+      "antwort": "Ein Schienenauszug ist ein Bauteil des Oberbaus, das größere Längsbewegungen der Schiene zulässt. Er wird vor allem an größeren Brücken eingebaut, damit Längenänderungen des Bauwerks keine unzulässig großen Kräfte in die Schiene leiten.",
+      "quelle": [
+        "wiki-schienenauszug"
+      ]
+    }
+  ],
+  "verwandt": [
+    {
+      "route": "/projekte/neukirchen-vilseck/",
+      "grund": "Ebenfalls in der Oberpfalz, 2019"
+    },
+    {
+      "route": "/projekte/steinach-oberdachstetten/",
+      "grund": "Ebenfalls 2020, Bettungsreinigung auf ganzer Länge"
+    },
+    {
+      "route": "/projekte/schwarzwaldbahn-los/",
+      "grund": "Bettungsreinigung und -erneuerung, 2021"
+    }
+  ]
+}

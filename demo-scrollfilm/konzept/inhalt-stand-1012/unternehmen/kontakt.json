@@ -1,0 +1,172 @@
+{
+  "route": "/kontakt/",
+  "leitsatz": {
+    "text": "Tradition – Kompetenz – Qualität seit 1905",
+    "quelle": [
+      "ref-kontakt"
+    ]
+  },
+  "abschnitte": [
+    {
+      "id": "standorte",
+      "titel": "Standorte",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Joseph Hubert hat drei Standorte: den Hauptsitz in Nürnberg, die Niederlassung in Bochum und den Bauhof mit Werkstätten in Fürth. Die Linie zeigt die Achse zwischen Nürnberg und Bochum.",
+          "quelle": [
+            "ref-kontakt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ansprechwege",
+      "titel": "Der richtige Weg für Ihr Anliegen",
+      "ton": "papier",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "In der Imagebroschüre lädt Joseph Hubert so ein: „Sie wollen mehr über unser Unternehmen und unsere Leistungen wissen? Gerne beraten wir Sie und finden mit Ihnen zusammen die beste Lösung für die optimale Instandhaltung bzw. den Neubau Ihrer Gleissysteme.“",
+          "quelle": [
+            "imagebroschuere"
+          ]
+        },
+        {
+          "art": "karten",
+          "karten": [
+            {
+              "titel": "Anfrage zu Bauleistungen",
+              "text": "Joseph Hubert berät zur Instandhaltung und zum Neubau von Gleisanlagen. Der Hauptsitz in Nürnberg ist erreichbar unter [[tel:+49911926840|+49 (0) 911 926 84-0]] oder [[mailto:info@jhubert.de|info@jhubert.de]]. Was das Unternehmen anbietet, steht unter [[/leistungen/|Leistungen]].",
+              "quelle": [
+                "imagebroschuere",
+                "ref-kontakt"
+              ]
+            },
+            {
+              "titel": "Niederlassung Bochum",
+              "text": "Die Niederlassung in der Harpener Straße 2a hat eine eigene Durchwahl und Adresse: [[tel:+49234901820|+49 (0) 234 901 82-0]] und [[mailto:info-bochum@jhubert.de|info-bochum@jhubert.de]].",
+              "quelle": [
+                "ref-kontakt"
+              ]
+            },
+            {
+              "titel": "Bewerbung",
+              "text": "Joseph Hubert bittet darum, Bewerbungen über das Karriereportal einzureichen. Auf dieser Website führt jeder Bewerben-Knopf dorthin. Die offenen Stellen stehen unter [[/karriere/|Karriere]], die Hinweise zum Umgang mit Bewerberdaten unter [[/bewerberdaten/|Bewerberdaten]].",
+              "quelle": [
+                "ref-bewerbungsportal",
+                "ref-bewerberdaten"
+              ]
+            },
+            {
+              "titel": "Lieferanten und Nachunternehmer",
+              "text": "Für Geschäftspartner gilt der [[/corporatesocialresponsibility/|Verhaltenskodex]]. Er ist Bestandteil der Auftragsvergabe.",
+              "quelle": [
+                "ref-csr"
+              ]
+            }
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Die Angaben zum Unternehmen: Joseph Hubert GmbH & Co. KG, Registergericht Nürnberg, HRA 4847, Umsatzsteuer-Identifikationsnummer DE 133494835. Die Geschäftsführung ist im Impressum genannt.",
+          "quelle": [
+            "ref-impressum"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Per Fax ist der Hauptsitz unter +49 (0) 911 926 84-50 erreichbar. Die vollständigen Angaben zum Unternehmen stehen im [[/impressum/|Impressum]].",
+          "quelle": [
+            "ref-impressum"
+          ]
+        },
+        {
+          "art": "folgt",
+          "text": "Erreichbarkeitszeiten je Standort und Ansprechpartner je Anliegen (Anfrage, Bewerbung, Einkauf)"
+        }
+      ]
+    },
+    {
+      "id": "anfahrt",
+      "titel": "Anfahrt",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Alle drei Standorte haben eine Straßenanschrift für das Navigationsgerät. Der Hauptsitz liegt in Nürnberg, unweit der Strecke, auf der 1835 die erste deutsche Eisenbahn von Nürnberg nach Fürth fuhr. Bauhof und Werkstätten liegen in der Nachbarstadt Fürth.",
+          "quelle": [
+            "ref-kontakt",
+            "ref-karriere"
+          ]
+        },
+        {
+          "art": "anfahrt"
+        },
+        {
+          "art": "karten",
+          "karten": [
+            {
+              "titel": "Nürnberg",
+              "text": "In Nürnberg hat das Unternehmen seit der Gründung 1905 seinen Stammsitz. Das Impressum nennt die Bleichstraße 15 als Anschrift der Gesellschaft.",
+              "quelle": [
+                "ref-unternehmen",
+                "ref-impressum"
+              ]
+            },
+            {
+              "titel": "Bochum",
+              "text": "Die Niederlassung Bochum wurde in den 1950er Jahren gegründet. Mehrere Stellen nennen Bochum als Arbeitsort, darunter [[/triebfahrzeugfuehrer/|Triebfahrzeugführer]] und [[/berufskraftfahrer/|Lkw-Fahrer]].",
+              "quelle": [
+                "ref-unternehmen",
+                "ref-triebfahrzeugfuehrer",
+                "ref-berufskraftfahrer"
+              ]
+            },
+            {
+              "titel": "Fürth",
+              "text": "In der Karolinenstraße liegen der Bauhof und die Werkstätten. Fürth ist neben Bochum Ausbildungsort für [[/azubi-mechatroniker/|Mechatroniker]].",
+              "quelle": [
+                "ref-kontakt",
+                "ref-azubi-mechatroniker"
+              ]
+            }
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Die Niederlassung Bochum sitzt seit 2015 in einem neu gebauten Verwaltungsgebäude.",
+          "quelle": [
+            "ref-unternehmen"
+          ]
+        },
+        {
+          "art": "folgt",
+          "text": "Anfahrtsbeschreibung je Standort: Zufahrt für Lkw, Parkplätze, nächste Haltestelle"
+        }
+      ]
+    }
+  ],
+  "antworten": [
+    {
+      "frage": "Wie erreiche ich die Niederlassung Bochum?",
+      "text": "Niederlassung Bochum, Harpener Straße 2a, 44791 Bochum, Telefon +49 (0) 234 901 82-0, E-Mail info-bochum@jhubert.de.",
+      "quelle": [
+        "ref-kontakt"
+      ]
+    },
+    {
+      "frage": "Wo liegt der Bauhof in Fürth?",
+      "text": "Bauhof und Werkstätten liegen in der Karolinenstraße 100-102, 90763 Fürth.",
+      "quelle": [
+        "ref-kontakt"
+      ]
+    },
+    {
+      "frage": "Wie bewerbe ich mich bei Joseph Hubert?",
+      "text": "Über das Bewerbungsportal. Die offenen Stellen und der Weg dorthin stehen auf der Seite Karriere.",
+      "quelle": [
+        "ref-bewerbungsportal"
+      ]
+    }
+  ]
+}

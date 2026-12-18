@@ -1,0 +1,311 @@
+{
+  "hinweis": "Quellen der Familie Leistungen (E16). art: referenz = jhubert.de, pdf = Datei von jhubert.de, fach = öffentliche Fachquelle. Jeder Absatz der Inhaltsdateien nennt seine Quellen über diese Schlüssel.",
+  "quellen": {
+    "jh-leistungen": {
+      "art": "referenz",
+      "titel": "Joseph Hubert, Leistungen",
+      "url": "https://jhubert.de/leistungen/",
+      "abruf": "2026-11-28"
+    },
+    "jh-start": {
+      "art": "referenz",
+      "titel": "Joseph Hubert, Startseite",
+      "url": "https://jhubert.de/",
+      "abruf": "2026-11-28"
+    },
+    "jh-unternehmen": {
+      "art": "referenz",
+      "titel": "Joseph Hubert, Unternehmen",
+      "url": "https://jhubert.de/unternehmen/",
+      "abruf": "2026-10-06"
+    },
+    "jh-referenzen": {
+      "art": "referenz",
+      "titel": "Joseph Hubert, Referenzen",
+      "url": "https://jhubert.de/referenzen/",
+      "abruf": "2026-10-06"
+    },
+    "jh-maschinenpark": {
+      "art": "referenz",
+      "titel": "Joseph Hubert, Maschinenpark",
+      "url": "https://jhubert.de/maschinenpark/",
+      "abruf": "2026-10-06"
+    },
+    "jh-br-plv": {
+      "art": "referenz",
+      "titel": "Joseph Hubert, BR- u. PLV-Technik",
+      "url": "https://jhubert.de/br-u-plv-technik/",
+      "abruf": "2026-10-06"
+    },
+    "jh-stopf": {
+      "art": "referenz",
+      "titel": "Joseph Hubert, Stopf- und Messtechnik",
+      "url": "https://jhubert.de/stopf-und-messtechnik/",
+      "abruf": "2026-10-06"
+    },
+    "jh-kran": {
+      "art": "referenz",
+      "titel": "Joseph Hubert, Kran- und Umbautechnik",
+      "url": "https://jhubert.de/kran-und-umbautechnik/",
+      "abruf": "2026-10-06"
+    },
+    "jh-schweiss": {
+      "art": "referenz",
+      "titel": "Joseph Hubert, Schweißtechnik (Maschinen)",
+      "url": "https://jhubert.de/schweisstechnik/",
+      "abruf": "2026-10-06"
+    },
+    "jh-logistik": {
+      "art": "referenz",
+      "titel": "Joseph Hubert, Baustellenlogistik (Fahrzeuge)",
+      "url": "https://jhubert.de/baustellenlogistik-2/",
+      "abruf": "2026-10-06"
+    },
+    "jh-stelle-gleisbauer": {
+      "art": "referenz",
+      "titel": "Joseph Hubert, Stelle Gleisbauer oder Gleisbauhelfer (m/w/d)",
+      "url": "https://jhubert.de/gleisbauer-helfer/",
+      "abruf": "2026-10-06"
+    },
+    "jh-stelle-maschinist": {
+      "art": "referenz",
+      "titel": "Joseph Hubert, Stelle Gleisbaumaschinist (m/w/d)",
+      "url": "https://jhubert.de/gleisbaumaschinist/",
+      "abruf": "2026-10-06"
+    },
+    "jh-stelle-bauleiter": {
+      "art": "referenz",
+      "titel": "Joseph Hubert, Stelle Bauleiter (m/w/d)",
+      "url": "https://jhubert.de/bauleiter-2/",
+      "abruf": "2026-10-06"
+    },
+    "jh-stelle-schweisser": {
+      "art": "referenz",
+      "titel": "Joseph Hubert, Stellen Oberbauschweißer (m/w/d) und Schweißaufsichtsperson SAP (m/w/d)",
+      "url": "https://jhubert.de/oberbauschweisser-2/",
+      "abruf": "2026-10-06"
+    },
+    "jh-stelle-tf": {
+      "art": "referenz",
+      "titel": "Joseph Hubert, Stelle Triebfahrzeugführer (m/w/d)",
+      "url": "https://jhubert.de/triebfahrzeugfuehrer/",
+      "abruf": "2026-10-06"
+    },
+    "jh-image": {
+      "art": "pdf",
+      "titel": "Joseph Hubert, Imagebroschüre",
+      "url": "https://jhubert.de/wp-content/uploads/2022/07/Ansicht_JHubert_Image_231014.pdf",
+      "abruf": "2026-10-06"
+    },
+    "jh-pdf-br211": {
+      "art": "pdf",
+      "titel": "Joseph Hubert, Datenblatt BR211",
+      "url": "https://jhubert.de/wp-content/uploads/2022/07/BR211.pdf",
+      "abruf": "2026-10-06"
+    },
+    "jh-pdf-br212": {
+      "art": "pdf",
+      "titel": "Joseph Hubert, Datenblatt BR212",
+      "url": "https://jhubert.de/wp-content/uploads/2022/07/BR212.pdf",
+      "abruf": "2026-10-06"
+    },
+    "jh-pdf-br213": {
+      "art": "pdf",
+      "titel": "Joseph Hubert, Datenblatt BR213",
+      "url": "https://jhubert.de/wp-content/uploads/2022/07/BR213.pdf",
+      "abruf": "2026-10-06"
+    },
+    "jh-pdf-br225": {
+      "art": "pdf",
+      "titel": "Joseph Hubert, Datenblatt BR225",
+      "url": "https://jhubert.de/wp-content/uploads/2022/07/BR225.pdf",
+      "abruf": "2026-10-06"
+    },
+    "jh-pdf-skl26": {
+      "art": "pdf",
+      "titel": "Joseph Hubert, Datenblatt SKL 26",
+      "url": "https://jhubert.de/wp-content/uploads/2022/07/SKL26.pdf",
+      "abruf": "2026-10-06"
+    },
+    "jh-pdf-mulden": {
+      "art": "pdf",
+      "titel": "Joseph Hubert, Datenblatt Muldenkippwagen",
+      "url": "https://jhubert.de/wp-content/uploads/2022/07/Muldenkippwagen.pdf",
+      "abruf": "2026-10-06"
+    },
+    "wp-gleis": {
+      "art": "fach",
+      "titel": "Wikipedia, Gleis",
+      "url": "https://de.wikipedia.org/w/index.php?title=Gleis&oldid=272382651",
+      "abruf": "2026-11-28"
+    },
+    "wp-oberbau": {
+      "art": "fach",
+      "titel": "Wikipedia, Oberbau (Eisenbahn)",
+      "url": "https://de.wikipedia.org/w/index.php?title=Oberbau_(Eisenbahn)&oldid=271669574",
+      "abruf": "2026-11-28"
+    },
+    "wp-unterbau": {
+      "art": "fach",
+      "titel": "Wikipedia, Unterbau (Eisenbahn)",
+      "url": "https://de.wikipedia.org/w/index.php?title=Unterbau_(Eisenbahn)&oldid=216667498",
+      "abruf": "2026-11-28"
+    },
+    "wp-bahnkoerper": {
+      "art": "fach",
+      "titel": "Wikipedia, Bahnkörper",
+      "url": "https://de.wikipedia.org/w/index.php?title=Bahnk%C3%B6rper&oldid=267987158",
+      "abruf": "2026-11-28"
+    },
+    "wp-bettung": {
+      "art": "fach",
+      "titel": "Wikipedia, Bettungsreinigungsmaschine",
+      "url": "https://de.wikipedia.org/w/index.php?title=Bettungsreinigungsmaschine&oldid=255987656",
+      "abruf": "2026-11-28"
+    },
+    "wp-gleisbaumaschine": {
+      "art": "fach",
+      "titel": "Wikipedia, Gleisbaumaschine",
+      "url": "https://de.wikipedia.org/w/index.php?title=Gleisbaumaschine&oldid=267438223",
+      "abruf": "2026-11-28"
+    },
+    "wp-stopfmaschine": {
+      "art": "fach",
+      "titel": "Wikipedia, Gleisstopfmaschine",
+      "url": "https://de.wikipedia.org/w/index.php?title=Gleisstopfmaschine&oldid=265840303",
+      "abruf": "2026-11-28"
+    },
+    "wp-stopfen": {
+      "art": "fach",
+      "titel": "Wikipedia, Stopfen (Gleisbau)",
+      "url": "https://de.wikipedia.org/w/index.php?title=Stopfen_(Gleisbau)&oldid=266278224",
+      "abruf": "2026-11-28"
+    },
+    "wp-planier": {
+      "art": "fach",
+      "titel": "Wikipedia, Schotterplaniermaschine",
+      "url": "https://de.wikipedia.org/w/index.php?title=Schotterplaniermaschine&oldid=266405673",
+      "abruf": "2026-11-28"
+    },
+    "wp-pss": {
+      "art": "fach",
+      "titel": "Wikipedia, Planumsschutzschicht",
+      "url": "https://de.wikipedia.org/w/index.php?title=Planumsschutzschicht&oldid=266804700",
+      "abruf": "2026-11-28"
+    },
+    "wp-geotextil": {
+      "art": "fach",
+      "titel": "Wikipedia, Geotextilie",
+      "url": "https://de.wikipedia.org/w/index.php?title=Geotextilie&oldid=268802967",
+      "abruf": "2026-11-28"
+    },
+    "wp-kabelkanal": {
+      "art": "fach",
+      "titel": "Wikipedia, Kabelkanal",
+      "url": "https://de.wikipedia.org/w/index.php?title=Kabelkanal&oldid=263097386",
+      "abruf": "2026-11-28"
+    },
+    "wp-weiche": {
+      "art": "fach",
+      "titel": "Wikipedia, Weiche (Schienenverkehr)",
+      "url": "https://de.wikipedia.org/w/index.php?title=Weiche_(Schienenverkehr)&oldid=271828642",
+      "abruf": "2026-11-28"
+    },
+    "wp-schiene": {
+      "art": "fach",
+      "titel": "Wikipedia, Schiene (Bahn)",
+      "url": "https://de.wikipedia.org/w/index.php?title=Schiene_(Bahn)&oldid=271999342",
+      "abruf": "2026-11-28"
+    },
+    "wp-schwelle": {
+      "art": "fach",
+      "titel": "Wikipedia, Schwelle (Bahn)",
+      "url": "https://de.wikipedia.org/w/index.php?title=Schwelle_(Bahn)&oldid=265319630",
+      "abruf": "2026-11-28"
+    },
+    "wp-schienenstoss": {
+      "art": "fach",
+      "titel": "Wikipedia, Schienenstoß",
+      "url": "https://de.wikipedia.org/w/index.php?title=Schienensto%C3%9F&oldid=272218097",
+      "abruf": "2026-11-28"
+    },
+    "wp-thermit": {
+      "art": "fach",
+      "titel": "Wikipedia, Thermitreaktion",
+      "url": "https://de.wikipedia.org/w/index.php?title=Thermitreaktion&oldid=272484782",
+      "abruf": "2026-11-28"
+    },
+    "wp-abbrenn": {
+      "art": "fach",
+      "titel": "Wikipedia, Abbrennstumpfschweißverfahren",
+      "url": "https://de.wikipedia.org/w/index.php?title=Abbrennstumpfschwei%C3%9Fverfahren&oldid=272218228",
+      "abruf": "2026-11-28"
+    },
+    "wp-auftrag": {
+      "art": "fach",
+      "titel": "Wikipedia, Auftragschweißen",
+      "url": "https://de.wikipedia.org/w/index.php?title=Auftragschwei%C3%9Fen&oldid=262092315",
+      "abruf": "2026-11-28"
+    },
+    "wp-schleifwagen": {
+      "art": "fach",
+      "titel": "Wikipedia, Schleifwagen",
+      "url": "https://de.wikipedia.org/w/index.php?title=Schleifwagen&oldid=261906329",
+      "abruf": "2026-11-28"
+    },
+    "wp-mfs": {
+      "art": "fach",
+      "titel": "Wikipedia, Material-Förder- und Siloeinheit",
+      "url": "https://de.wikipedia.org/w/index.php?title=Material-F%C3%B6rder-_und_Siloeinheit&oldid=219988997",
+      "abruf": "2026-11-28"
+    },
+    "wp-arbeitswagen": {
+      "art": "fach",
+      "titel": "Wikipedia, Arbeitswagen",
+      "url": "https://de.wikipedia.org/w/index.php?title=Arbeitswagen&oldid=258259794",
+      "abruf": "2026-11-28"
+    },
+    "wp-v100": {
+      "art": "fach",
+      "titel": "Wikipedia, DB-Baureihe V 100",
+      "url": "https://de.wikipedia.org/w/index.php?title=DB-Baureihe_V_100&oldid=272514311",
+      "abruf": "2026-11-28"
+    },
+    "wp-ff": {
+      "art": "fach",
+      "titel": "Wikipedia, Feste Fahrbahn",
+      "url": "https://de.wikipedia.org/w/index.php?title=Feste_Fahrbahn&oldid=271841968",
+      "abruf": "2026-11-28"
+    },
+    "wp-gleisbremse": {
+      "art": "fach",
+      "titel": "Wikipedia, Gleisbremse",
+      "url": "https://de.wikipedia.org/w/index.php?title=Gleisbremse&oldid=272196181",
+      "abruf": "2026-11-28"
+    },
+    "wp-prellbock": {
+      "art": "fach",
+      "titel": "Wikipedia, Prellbock",
+      "url": "https://de.wikipedia.org/w/index.php?title=Prellbock&oldid=268160998",
+      "abruf": "2026-11-28"
+    },
+    "wp-gleisanschluss": {
+      "art": "fach",
+      "titel": "Wikipedia, Gleisanschluss",
+      "url": "https://de.wikipedia.org/w/index.php?title=Gleisanschluss&oldid=271203771",
+      "abruf": "2026-11-28"
+    },
+    "wp-gleisgeometrie": {
+      "art": "fach",
+      "titel": "Wikipedia, Gleisgeometrie",
+      "url": "https://de.wikipedia.org/w/index.php?title=Gleisgeometrie&oldid=260315403",
+      "abruf": "2026-11-28"
+    },
+    "wp-rottenwarn": {
+      "art": "fach",
+      "titel": "Wikipedia, Rottenwarnanlage",
+      "url": "https://de.wikipedia.org/w/index.php?title=Rottenwarnanlage&oldid=259786330",
+      "abruf": "2026-11-28"
+    }
+  }
+}

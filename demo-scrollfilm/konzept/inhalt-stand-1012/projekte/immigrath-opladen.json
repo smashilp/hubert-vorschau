@@ -1,0 +1,126 @@
+{
+  "route": "/projekte/immigrath-opladen/",
+  "strecke": {
+    "name": "Bahnstrecke Mülheim-Speldorf–Troisdorf",
+    "absaetze": [
+      {
+        "text": "Immigrath und Opladen sind Betriebsstellen der Bahnstrecke Mülheim-Speldorf–Troisdorf in Nordrhein-Westfalen. Dass das Projekt an dieser Strecke lag, ergibt sich aus den Ortsnamen im Projektnamen. Die Mengen der Referenzliste entsprechen nicht dem Abstand der beiden Orte; Abschnitt und Gleise bestätigt Joseph Hubert noch.",
+        "quelle": [
+          "wiki-gueterstrecke",
+          "ref-referenzen"
+        ]
+      },
+      {
+        "text": "Immigrath liegt bei Streckenkilometer 41,2, Opladen bei Kilometer 48,1. Westlich am Bahnhof Opladen führt die Strecke vorbei und dient dort ausschließlich dem Güterverkehr.",
+        "quelle": [
+          "wiki-gueterstrecke",
+          "wiki-opladen"
+        ]
+      }
+    ],
+    "halte": [
+      {
+        "name": "Immigrath",
+        "km": "41,2",
+        "rolle": "start"
+      },
+      {
+        "name": "Opladen",
+        "km": "48,1",
+        "rolle": "ziel"
+      }
+    ],
+    "quelle": [
+      "wiki-gueterstrecke"
+    ]
+  },
+  "auftrag": [
+    {
+      "text": "Die Referenzliste von Joseph Hubert nennt für dieses Projekt 11,8 km Gleiserneuerung. Die Planumsverbesserung steht mit 10,4 km in der Liste, also mit fast derselben Länge; die Bettungsreinigung mit 5,1 km.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "text": "Dazu kamen 5,4 km Tiefenentwässerung. Gebaut wurde im November und Dezember 2020.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "ablauf": [
+    {
+      "titel": "Was das Planum leistet",
+      "text": "Die Planumsschutzschicht ist eine Tragschicht zwischen dem Erdplanum und dem Schotterbett. Sie verteilt die Last, leitet Oberflächenwasser zur Seite ab und verhindert, dass sich Schotter und Erdplanum vermischen.",
+      "quelle": [
+        "wiki-pss"
+      ]
+    },
+    {
+      "titel": "Material der Schutzschicht",
+      "text": "Bei der Deutschen Bahn besteht die Schicht in der Regel aus einem Mineralstoffgemisch mit festgelegter Sieblinie: dem schwach wasserdurchlässigen Korngemisch KG 1 oder dem wasserdurchlässigen KG 2.",
+      "quelle": [
+        "wiki-pss"
+      ]
+    },
+    {
+      "titel": "Maschineller Einbau",
+      "text": "Im Projekt ist die SVV 100 genannt, im Maschinenpark als Planumsverbesserungsmaschine für Gleise geführt. Die RM 800 Super 3S hat laut Maschinenpark eine Verdichteinrichtung für das Erdplanum.",
+      "quelle": [
+        "ref-referenzen",
+        "ref-brplv"
+      ]
+    },
+    {
+      "titel": "Bettung schließen",
+      "text": "Der gereinigte Schotter wird verteilt und planiert, danach senkt die Maschine das Gleis wieder ab. Stopfmaschine und Schotterplaniermaschine arbeiten das Gleisbett anschließend durch.",
+      "quelle": [
+        "wiki-bettungsreinigung"
+      ]
+    }
+  ],
+  "hintergrund": [
+    {
+      "text": "Die Bahnstrecke Mülheim-Speldorf–Troisdorf ist eine zweigleisige, elektrifizierte Hauptbahn und 81,2 Kilometer lang. Sie ist die Hauptachse des Güterverkehrs zwischen Köln und dem Ruhrgebiet sowie den Niederlanden.",
+      "quelle": [
+        "wiki-gueterstrecke"
+      ]
+    },
+    {
+      "text": "Stellenweise befahren die Strecke rund 55.000 Güterzüge im Jahr (Stand 2020, bei Duisburg-Bissingheim). In Betrieb genommen wurde sie im November 1874 von der Rheinischen Eisenbahn-Gesellschaft.",
+      "quelle": [
+        "wiki-gueterstrecke"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Was wurde zwischen Immigrath und Opladen gebaut?",
+      "antwort": "Laut Referenzliste 11,8 km Gleiserneuerung, 5,1 km Bettungsreinigung, 10,4 km Planumsverbesserung und 5,4 km Tiefenentwässerung. Bauzeit war November – Dezember 2020.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "frage": "Wie lang war die Planumsverbesserung?",
+      "antwort": "Die Referenzliste nennt 10,4 km Planumsverbesserung bei 11,8 km Gleiserneuerung.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "verwandt": [
+    {
+      "route": "/projekte/we-ge-duesseldorf-abstellbahnhof/",
+      "grund": "Ebenfalls in Nordrhein-Westfalen, 2018"
+    },
+    {
+      "route": "/projekte/grafrath-geltendorf/",
+      "grund": "Planumsverbesserung auf 6,5 km, 2017"
+    },
+    {
+      "route": "/projekte/steinach-oberdachstetten/",
+      "grund": "Ebenfalls Herbst 2020"
+    }
+  ]
+}

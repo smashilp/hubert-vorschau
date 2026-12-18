@@ -1,0 +1,119 @@
+{
+  "route": "/projekte/we-ge-duesseldorf-abstellbahnhof/",
+  "strecke": {
+    "name": null,
+    "absaetze": [
+      {
+        "text": "Ort des Projekts ist der Abstellbahnhof Düsseldorf. Ein Abstellbahnhof ist ein Betriebsbahnhof, in dem Triebfahrzeuge, Wagen und ganze Züge auf Abstellgleisen stehen.",
+        "quelle": [
+          "ref-referenzen",
+          "wiki-abstellbahnhof"
+        ]
+      },
+      {
+        "text": "In der Regel gehört eine solche Gleisanlage zu einem größeren Personenbahnhof. Sie dient dem Abstellen, Reinigen, Ausrüsten und Untersuchen der Wagen und der Zugbildung.",
+        "quelle": [
+          "wiki-abstellbahnhof"
+        ]
+      }
+    ],
+    "halte": [
+      {
+        "name": "Düsseldorf Abstellbahnhof",
+        "km": "",
+        "rolle": "ziel",
+        "notiz": "Betriebsbahnhof"
+      }
+    ],
+    "quelle": [
+      "ref-referenzen"
+    ]
+  },
+  "auftrag": [
+    {
+      "text": "Die Referenzliste von Joseph Hubert nennt für dieses Projekt 50 erneuerte Weichen und 5 erneuerte Bahnhofsgleise, mit vollständiger Bettungserneuerung. Unter den Bahnhofsprojekten der Liste ist es das mit den meisten Weichen.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "text": "Zum Auftrag gehörte auch die Logistik: Transport und Entsorgung von Altbettung und Bodenaushub sowie Transport und Versorgung mit Grund- und Fc-Schotter. Die Transporte von Joseph Hubert beschreibt die Leistung [[/leistungen/baustellenlogistik/|Baustellenlogistik]].",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "ablauf": [
+    {
+      "titel": "Weiche einheben",
+      "text": "Die Maschinenliste nennt einen 32 T Kran. Im Maschinenpark steht ein Kran dieser Größe: Der Krupp 32T ist dort für den Einbau von Weichen und Gleisjochen geeignet und trägt bis zu 32 Tonnen. Hohe Lasten kann er seitlich aufnehmen, ohne Abstützung, durch das verschiebbare Gegengewicht im Unterwagen.",
+      "quelle": [
+        "ref-kran"
+      ]
+    },
+    {
+      "titel": "Kran neben dem Betrieb",
+      "text": "Moderne Schienendrehkrane sind so gebaut, dass sie unter eingeschalteter Oberleitung Lasten bewegen können. Damit der Betrieb auf Nachbargleisen nicht eingeschränkt wird, sollen sie auch beim seitlichen Ausschwenken im Profil bleiben.",
+      "quelle": [
+        "wiki-kran"
+      ]
+    },
+    {
+      "titel": "Weiche stopfen",
+      "text": "Weichenstopfmaschinen haben einzeln bewegliche Stopfaggregate und ausschwenkbare Stopfpickel. Heute übliche Maschinen haben Hebe- und Richteinrichtungen für Gleise und Weichen und heißen deshalb Universalstopfmaschinen.",
+      "quelle": [
+        "wiki-stopfen"
+      ]
+    },
+    {
+      "titel": "Profil herstellen",
+      "text": "Die SSP ist im Maschinenpark als Universalschotterverteil- und Planiermaschine für Gleise und Weichen geführt. Sie stellt nach dem Stopfen den Querschnitt der Bettung her.",
+      "quelle": [
+        "ref-stopf",
+        "wiki-planieren"
+      ]
+    }
+  ],
+  "hintergrund": [
+    {
+      "text": "Die Referenzliste führt das Projekt als „WE / GE Düsseldorf Abstellbahnhof“ für die DB Netz AG, gebaut von März bis September 2018. Die DB Netz AG heißt seit Ende 2023 DB InfraGO AG.",
+      "quelle": [
+        "ref-referenzen",
+        "wiki-infrago"
+      ]
+    },
+    {
+      "text": "Die Entsorgung der Altbettung und die Versorgung mit Schotter stehen bei diesem Projekt als eigene Leistungen in der Liste. Bei den Streckenprojekten nennt die Liste solche Transporte nicht eigens.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Wie viele Weichen wurden im Abstellbahnhof Düsseldorf erneuert?",
+      "antwort": "Die Referenzliste nennt 50 erneuerte Weichen und 5 erneuerte Bahnhofsgleise mit vollständiger Bettungserneuerung. Bauzeit war März – September 2018.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "frage": "Wie wurde der Schotter zur Baustelle gebracht?",
+      "folgt": "Antwort folgt"
+    }
+  ],
+  "verwandt": [
+    {
+      "route": "/projekte/ge-we-hannover/",
+      "grund": "Ebenfalls Weichen und Bahnhofsgleise, 2022"
+    },
+    {
+      "route": "/projekte/immigrath-opladen/",
+      "grund": "Ebenfalls in Nordrhein-Westfalen, 2020"
+    },
+    {
+      "route": "/projekte/u-bahn-nuernberg/",
+      "grund": "Ebenfalls 2018"
+    }
+  ]
+}

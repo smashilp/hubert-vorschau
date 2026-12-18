@@ -1,0 +1,124 @@
+{
+  "route": "/stopf-und-messtechnik/",
+  "kurz": { "satz": "Stopf- und Messtechnik bringt Gleise und Weichen in die richtige Lage: Das GEDO CE System misst, Stopfmaschinen verdichten den Schotter unter den Schwellen, Schotterplaniermaschinen formen das Schotterbett.", "quelle": ["jhubert"] },
+  "fachgebiet": {
+    "titel": "Was Stopfen, Planieren und Messen leisten",
+    "absaetze": [
+      {
+        "text": "Ein Gleis liegt nicht fest auf dem Boden, es liegt im Schotter. Der Schotter verkrallt sich mit seinen scharfen Kanten zu einer stabilen, zugleich elastischen Unterlage. Unter dem Verkehr wandert er mit der Zeit unter den Schwellen nach außen, und die Lage des Gleises verändert sich.",
+        "quelle": [
+          "wiki-oberbau"
+        ]
+      },
+      {
+        "text": "Beim Stopfen wird diese Lage wiederhergestellt. Eine Stopfmaschine hebt das Gleis leicht an, taucht mit vibrierenden Stopfpickeln in das Schotterbett und verdichtet den Schotter unter den Schwellen. Heute übliche Maschinen richten den Gleisrost im selben Arbeitsgang.",
+        "quelle": [
+          "wiki-gleisstopfmaschine"
+        ]
+      },
+      {
+        "text": "Zur Gruppe gehören drei Arten von Technik. Die Stopfmaschinen bringen das Gleis in seine Lage. Die Schotterplaniermaschinen stellen danach den Querschnitt der Bettung her. Das Messsystem liefert vorher die Werte, nach denen gehoben und gerichtet wird.",
+        "quelle": [
+          "jhubert",
+          "wiki-schotterplanier",
+          "db-maschinentechnik"
+        ]
+      },
+      {
+        "text": "Stopftechnik hat bei Joseph Hubert Geschichte: 1956 führte das Unternehmen seine erste selbstfahrende Gleisstopfmaschine ein, Anfang der 1960er Jahre umfasste der Maschinenpark bereits 14 Gleisstopfmaschinen.",
+        "quelle": [
+          "jhubert-unternehmen"
+        ]
+      },
+      {
+        "text": "Die Datenblätter nennen für jede Maschine den Standort: Dynamic Stopfexpress 09-3X in Nürnberg und Bochum, Unimat 09-4X4/4S und Matisa R21 in Nürnberg, Unimat 08-475 4S in Bochum, SSP 110 in Nürnberg und Bochum.",
+        "quelle": [
+          "datenblatt"
+        ]
+      }
+    ]
+  },
+  "ablauf": {
+    "titel": "Ablauf einer Durcharbeitung",
+    "einleitung": [
+      {
+        "text": "Bei einer Durcharbeitung wird das Gleisbett mit Stopfmaschine und Schotterplaniermaschine bearbeitet. Die Leistungsseite nennt Durcharbeitungen in Gleisen und Weichen.",
+        "quelle": [
+          "wiki-bettungsreinigung",
+          "jhubert-leistungen"
+        ]
+      }
+    ],
+    "schritte": [
+      {
+        "titel": "Vormessen",
+        "text": "Das [GEDO CE System](/maschinen/gedo-ce-system/) nimmt das Gleis in Lage und Höhe auf. Daraus entstehen die Hebe- und Richtwerte für den Stopfgang.",
+        "quelle": [
+          "jhubert"
+        ]
+      },
+      {
+        "titel": "Vorbereiten",
+        "text": "Die DB Bahnbau Gruppe nennt für ihre Stopfmaschinen als Vorarbeiten: Kabel und Leitungen im Stopfbereich kennzeichnen und bei Hebungen über 40 mm vorstopfen.",
+        "quelle": [
+          "db-maschinentechnik"
+        ]
+      },
+      {
+        "titel": "Einschottern",
+        "text": "Zu den Aufgaben der [Matisa R21](/maschinen/matisa-r21/) gehört laut Hersteller das Einschottern der Stopfbereiche. Die zweite Schotterplaniermaschine im Maschinenpark ist die [SSP 110](/maschinen/ssp-110-bzw-ssp-110-h/).",
+        "quelle": [
+          "matisa-planier",
+          "jhubert"
+        ]
+      },
+      {
+        "titel": "Heben, richten, stopfen",
+        "text": "Im Gleis arbeitet der [Dynamic Stopfexpress 09-3X](/maschinen/dynamic-stopfexpress-09-3x/) und unterstopft drei Schwellen zugleich. In der Weiche übernehmen die [Unimat 09-4X4/4S](/maschinen/unimat-09-4x4-4s/) und die [Unimat 08-475 4S](/maschinen/unimat-08-475-4s/).",
+        "quelle": [
+          "jhubert"
+        ]
+      },
+      {
+        "titel": "Stabilisieren",
+        "text": "Der dynamische Gleisstabilisator versetzt das Gleis in waagerechte Schwingungen und verdichtet das Schotterbett gleichmäßig. Beim Dynamic Stopfexpress ist er eingebaut.",
+        "quelle": [
+          "db-maschinentechnik",
+          "jhubert"
+        ]
+      },
+      {
+        "titel": "Profilieren und kehren",
+        "text": "Zum Schluss formt die Schotterplaniermaschine den Bettungsquerschnitt und kehrt die Schwellen ab.",
+        "quelle": [
+          "wiki-schotterplanier"
+        ]
+      }
+    ]
+  },
+  "leistungen": [
+    {
+      "route": "/leistungen/gleisbau/",
+      "text": "Die Leistungsseite Gleisbau nennt Durcharbeitungen in Gleisen und Weichen, auch für kommunale Verkehrsbetriebe im Bereich U-Bahn, S-Bahn und Straßenbahn.",
+      "quelle": [
+        "jhubert-leistungen"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Was macht eine Stopfmaschine im Gleisbau?",
+      "antwort": "Sie verdichtet den Schotter unter den Schwellen. Dazu hebt sie das Gleis leicht an, taucht mit vibrierenden Stopfpickeln in das Schotterbett und drückt den Schotter unter die Schwelle. Zugleich richtet sie das Gleis.",
+      "quelle": [
+        "wiki-gleisstopfmaschine"
+      ]
+    },
+    {
+      "frage": "Was ist der Unterschied zwischen Gleis- und Weichenstopfmaschine?",
+      "antwort": "Bei einer Weichenstopfmaschine lassen sich Stopfaggregate und Stopfpickel einzeln verschieben und in Stellung bringen, damit sie um Zungen, Herzstück und Radlenker herum arbeiten können. Gehoben wird in der Weiche mit Haken statt mit Rollen. Solche Maschinen stopfen meist auch im Gleis, erreichen dort aber nicht die Leistung einer reinen Gleisstopfmaschine.",
+      "quelle": [
+        "wiki-gleisstopfmaschine"
+      ]
+    }
+  ]
+}

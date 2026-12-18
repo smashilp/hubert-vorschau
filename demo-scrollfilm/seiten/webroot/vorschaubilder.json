@@ -1,0 +1,424 @@
+{
+  "/azubi-mechatroniker/": {
+    "datei": "demo/assets/lieferung/haende-maulschluessel-hydraulikblock.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/haende-maulschluessel-hydraulikblock-1280.webp",
+    "breite": 1280,
+    "hoehe": 853,
+    "alt": "Hand setzt einen Maulschlüssel an einem Hydraulikblock an, daneben liegen weitere Schlüssel",
+    "teilen": {
+      "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/teilen/azubi-mechatroniker.jpg",
+      "breite": 1200,
+      "hoehe": 630,
+      "alt": "Azubis Mechatroniker (m/w/d) in Fürth oder Bochum: Ausbildungsstelle, Start ab sofort. Foto: Gelber Zweiwegebagger mit jh-Zeichen steht in der Werkstatthalle zwischen Regalen"
+    }
+  },
+  "/bauleiter-2/": {
+    "datei": "demo/assets/source/970decfcccf4c875e944.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_7042-scaled.jpg",
+    "breite": 2560,
+    "hoehe": 1709,
+    "alt": "Förderband schüttet Aushub neben das Gleis, daneben ein Bagger und zwei Arbeiter",
+    "teilen": {
+      "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/teilen/bauleiter-2.jpg",
+      "breite": 1200,
+      "hoehe": 630,
+      "alt": "Bauleiter Gleisbau (m/w/d) in Nürnberg oder Bochum: 30 Tage Urlaub, 13. Gehalt. Foto: Förderband schüttet Aushub neben das Gleis, daneben ein Bagger und zwei Arbeiter"
+    }
+  },
+  "/baustellenlogistik-2/": {
+    "datei": "demo/assets/source/1d19f9d430a15bfc2520.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/BR213_12.jpg",
+    "breite": 2016,
+    "hoehe": 1512,
+    "alt": "Grüne und schwarze Diesellok auf Nachbargleisen, daneben gestapelte Betonschwellen"
+  },
+  "/berufskraftfahrer/": {
+    "datei": "demo/assets/source/bbf7fcaa109959b4c412.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2026/06/FDS-scaled.jpg",
+    "breite": 2560,
+    "hoehe": 940,
+    "alt": "Weißer DAF-Lkw von J. Hubert mit beladenem Auflieger vor einer Halle",
+    "teilen": {
+      "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/teilen/berufskraftfahrer.jpg",
+      "breite": 1200,
+      "hoehe": 630,
+      "alt": "LKW-Fahrer (m/w/d) in Bochum: 30 Tage Urlaub, 13. Gehalt. Foto: Weißer DAF-Lkw von J. Hubert mit beladenem Auflieger vor einer Halle"
+    }
+  },
+  "/br-u-plv-technik/": {
+    "datei": "demo/assets/source/ba8fb57a1344aca9229f.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/RM-800-Super-3S_002_web-1.jpg",
+    "breite": 2016,
+    "hoehe": 1346,
+    "alt": "RM 800 Super-3S Bettungsreinigungsmaschine im Gleis, ein Arbeiter in Warnkleidung prüft die Maschine"
+  },
+  "/gleisbauer-helfer/": {
+    "datei": "demo/assets/source/9c82ddb9c6a25c6fa21a.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6845-scaled.jpg",
+    "breite": 2560,
+    "hoehe": 1709,
+    "alt": "Zwei Gleisbauer mit Gehörschutz arbeiten mit einem Werkzeug an der Schiene neben einem Radsatz",
+    "teilen": {
+      "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/teilen/gleisbauer-helfer.jpg",
+      "breite": 1200,
+      "hoehe": 630,
+      "alt": "Gleisbauer oder Gleisbauhelfer (m/w/d) in Nürnberg oder Bochum: Quereinsteiger willkommen, 30 Tage Urlaub. Foto: Zwei Gleisbauer mit Gehörschutz arbeiten mit einem Werkzeug an der Schiene neben einem Radsatz"
+    }
+  },
+  "/gleisbaumaschinist/": {
+    "datei": "demo/assets/source/175f48abfb6a95a63927.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6869-scaled.jpg",
+    "breite": 2560,
+    "hoehe": 1709,
+    "alt": "Gleisbauer in Warnkleidung arbeitet unter dem Drehgestell einer gelben Gleisbaumaschine",
+    "teilen": {
+      "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/teilen/gleisbaumaschinist.jpg",
+      "breite": 1200,
+      "hoehe": 630,
+      "alt": "Gleisbaumaschinist (m/w/d) in Nürnberg oder Bochum: 30 Tage Urlaub, 13. Gehalt. Foto: Gleisbauer in Warnkleidung arbeitet unter dem Drehgestell einer gelben Gleisbaumaschine"
+    }
+  },
+  "/instandhaltungs-servicetechniker/": {
+    "datei": "demo/assets/source/b68247bda7c376c0905b.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6956-scaled.jpg",
+    "breite": 2560,
+    "hoehe": 1709,
+    "alt": "Mitarbeiter mit jh-Logo auf der Warnjacke an der Hydraulik einer Gleisbaumaschine",
+    "teilen": {
+      "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/teilen/instandhaltungs-servicetechniker.jpg",
+      "breite": 1200,
+      "hoehe": 630,
+      "alt": "Instandhaltungs-/ Servicetechniker (m/w/d) in Nürnberg oder Bochum: 30 Tage Urlaub, 13. Gehalt. Foto: Mitarbeiter mit jh-Logo auf der Warnjacke an der Hydraulik einer Gleisbaumaschine"
+    }
+  },
+  "/karriere/": {
+    "datei": "demo/assets/lieferung/kolonne-an-der-maschine-schleife-standbild.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/kolonne-an-der-maschine-schleife-standbild-1280.webp",
+    "breite": 1280,
+    "hoehe": 720,
+    "alt": "Blick von oben auf Gleisbauer in oranger Warnkleidung neben der Maschine im Schnee",
+    "teilen": {
+      "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/teilen/karriere.jpg",
+      "breite": 1200,
+      "hoehe": 630,
+      "alt": "Karriere im Gleisbau bei Joseph Hubert: 11 offene Stellen, Nürnberg, Bochum, Fürth. Foto: Blick von oben auf Gleisbauer in oranger Warnkleidung neben der Maschine im Schnee"
+    }
+  },
+  "/kontakt/": {
+    "datei": "demo/assets/source/6d0e771213b471731387.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/34A_3CE_1567461_316348749_6.jpg",
+    "breite": 1442,
+    "hoehe": 960,
+    "alt": "Eingang des Hauptsitzes in der Bleichstraße 15 in Nürnberg mit Schriftzug „Joseph Hubert“"
+  },
+  "/kran-und-umbautechnik/": {
+    "datei": "demo/assets/source/17182f548a13fe421b6e.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/Kran_01_web.jpg",
+    "breite": 2072,
+    "hoehe": 1554,
+    "alt": "Gelber Eisenbahnkran hebt ein Gleisjoch, Arbeiter in Warnkleidung führen es"
+  },
+  "/leistungen/": {
+    "datei": "demo/assets/lieferung/kolonne-an-der-maschine-schleife-standbild.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/kolonne-an-der-maschine-schleife-standbild-1280.webp",
+    "breite": 1280,
+    "hoehe": 720,
+    "alt": "Blick von oben auf Gleisbauer in oranger Warnkleidung neben der Maschine im Schnee"
+  },
+  "/maschinenpark/": {
+    "datei": "demo/assets/source/723ed4648ce3b0ec7ec7.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_7064-scaled.jpg",
+    "breite": 2560,
+    "hoehe": 1709,
+    "alt": "Förderband eines Gleisbauzugs schüttet Aushub ab, im Vordergrund ein Schotterhaufen"
+  },
+  "/oberbauschweisser-2/": {
+    "datei": "demo/assets/source/0df7a625d491d37aa3fd.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/19_19D_1567461_175710908_6.jpg",
+    "breite": 1443,
+    "hoehe": 960,
+    "alt": "Oberbauschweißer trennt eine Schiene, Funkenflug, Kollegen schauen zu",
+    "teilen": {
+      "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/teilen/oberbauschweisser-2.jpg",
+      "breite": 1200,
+      "hoehe": 630,
+      "alt": "Oberbauschweißer (m/w/d) in Nürnberg oder Bochum: 30 Tage Urlaub, 13. Gehalt. Foto: Oberbauschweißer trennt eine Schiene, Funkenflug, Kollegen schauen zu"
+    }
+  },
+  "/referenzen/": {
+    "datei": "demo/assets/source/54bc054229dbdfa86106.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_0070-scaled.jpg",
+    "breite": 2560,
+    "hoehe": 1709,
+    "alt": "Radlader und Bagger bei Erdarbeiten neben dem Gleisbett"
+  },
+  "/schweissaufsichtsperson/": {
+    "datei": "demo/assets/source/4c346ab87045cb6d1514.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_6830-scaled.jpg",
+    "breite": 2560,
+    "hoehe": 1709,
+    "alt": "Drei Mitarbeiter mit Gehörschutz stehen neben einer arbeitenden Gleisbaumaschine",
+    "teilen": {
+      "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/teilen/schweissaufsichtsperson.jpg",
+      "breite": 1200,
+      "hoehe": 630,
+      "alt": "Schweißaufsichtsperson SAP (m/w/d) in Nürnberg: 30 Tage Urlaub, 13. Gehalt. Foto: Drei Mitarbeiter mit Gehörschutz stehen neben einer arbeitenden Gleisbaumaschine"
+    }
+  },
+  "/schweisstechnik/": {
+    "datei": "demo/assets/source/72d432a6808a93c0d681.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/DSC_6990_2011-04-24_1484_JHHailerMeerholz-scaled.jpg",
+    "breite": 2560,
+    "hoehe": 1703,
+    "alt": "Frisch geschweißter, noch glühender Schienenstoß bei Nacht"
+  },
+  "/stopf-und-messtechnik/": {
+    "datei": "demo/assets/source/d76fed14138e60b3b2f6.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/09-4x4_2_web_2v01.jpg",
+    "breite": 1264,
+    "hoehe": 948,
+    "alt": "Stopfmaschine Unimat 09-4x4/4S bei Nacht im beleuchteten Einsatz"
+  },
+  "/triebfahrzeugfuehrer/": {
+    "datei": "demo/assets/source/60bcc832f4d8e81496b6.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/BR213_18.jpg",
+    "breite": 2016,
+    "hoehe": 1512,
+    "alt": "Grüne Diesellok 213 339-5 mit gelben Bauzugwagen im verschneiten Gleis",
+    "teilen": {
+      "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/teilen/triebfahrzeugfuehrer.jpg",
+      "breite": 1200,
+      "hoehe": 630,
+      "alt": "Triebfahrzeugführer (m/w/d) in Bochum: 30 Tage Urlaub, 13. Gehalt. Foto: Grüne Diesellok 213 339-5 mit gelben Bauzugwagen im verschneiten Gleis"
+    }
+  },
+  "/unternehmen/": {
+    "datei": "demo/assets/source/4f0e4220505a28a5c59e.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/20140817-DSC_9954-scaled.jpg",
+    "breite": 2560,
+    "hoehe": 1703,
+    "alt": "Sandsteinfassade des Firmensitzes in Nürnberg mit Schriftzug „Joseph Hubert“ über dem Eingang"
+  },
+  "/mechatroniker/": {
+    "datei": "demo/assets/lieferung/werkstatthalle-zweiwegebagger.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/werkstatthalle-zweiwegebagger-1280.webp",
+    "breite": 1280,
+    "hoehe": 854,
+    "alt": "Werkstatthalle mit gelbem Zweiwegebagger, ein Mitarbeiter steht auf der Maschine",
+    "teilen": {
+      "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/teilen/mechatroniker.jpg",
+      "breite": 1200,
+      "hoehe": 630,
+      "alt": "Mechatroniker PKW / LKW / Baumaschinen (m/w/d) in Fürth: 30 Tage Urlaub, 13. Gehalt. Foto: Werkstatthalle mit gelbem Zweiwegebagger, ein Mitarbeiter steht auf der Maschine"
+    }
+  },
+  "/polier/": {
+    "datei": "demo/assets/lieferung/kolonne-gemeinsam-schnee.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/kolonne-gemeinsam-schnee-1280.webp",
+    "breite": 1280,
+    "hoehe": 1600,
+    "alt": "Kolonne in oranger Warnkleidung am verschneiten Gleis, vorn ein Rücken mit jh-Logo",
+    "teilen": {
+      "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/teilen/polier.jpg",
+      "breite": 1200,
+      "hoehe": 630,
+      "alt": "Polier (m/w/d) in Nürnberg oder Bochum: 30 Tage Urlaub, 13. Gehalt. Foto: Kolonne in Warnkleidung steht am Gleis neben der Maschine, ringsum verschneiter Wald"
+    }
+  },
+  "/maschinen/br211/": {
+    "datei": "demo/assets/source/4e7c3c7d11de6138c5e9.png",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/BR211.png",
+    "breite": 1075,
+    "hoehe": 715,
+    "alt": "Zwei Dieselloks der Baureihe 211 in Schwarz mit rotem Streifen im Bahnhof"
+  },
+  "/maschinen/br212/": {
+    "datei": "demo/assets/source/27d416cb76d667694832.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/BR212.jpg",
+    "breite": 1600,
+    "hoehe": 1200,
+    "alt": "Diesellok 212 055-8 mit beladenen Flachwagen im Bahnhof"
+  },
+  "/maschinen/br213/": {
+    "datei": "demo/assets/source/60bcc832f4d8e81496b6.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/BR213_18.jpg",
+    "breite": 2016,
+    "hoehe": 1512,
+    "alt": "Grüne Diesellok 213 339-5 mit gelben Bauzugwagen im verschneiten Gleis"
+  },
+  "/maschinen/br225/": {
+    "datei": "demo/assets/source/2fede1754c50ef89b85d.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/BR225.jpg",
+    "breite": 2048,
+    "hoehe": 1536,
+    "alt": "Rote Diesellok der Baureihe 225 am Bahnsteig, dahinter eine grüne Lok"
+  },
+  "/maschinen/skl-26/": {
+    "datei": "demo/assets/source/eb4a496296b2992f30dc.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/Gleiskraftwagen-SKL26-scaled.jpg",
+    "breite": 2560,
+    "hoehe": 1920,
+    "alt": "Gelber Gleiskraftwagen SKL 26 mit Ladekran und Ladefläche"
+  },
+  "/maschinen/muldenkippwagen/": {
+    "datei": "demo/assets/source/f9a19dcf81f6cb00fc8b.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/Muldenkippwagen_v01_web.jpg",
+    "breite": 2032,
+    "hoehe": 1524,
+    "alt": "Zug aus grauen Muldenkippwagen mit jh-Logo auf einem Abstellgleis"
+  },
+  "/maschinen/rm-800-super-3s/": {
+    "datei": "demo/assets/source/ba8fb57a1344aca9229f.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/RM-800-Super-3S_002_web-1.jpg",
+    "breite": 2016,
+    "hoehe": 1346,
+    "alt": "RM 800 Super-3S Bettungsreinigungsmaschine im Gleis, ein Arbeiter in Warnkleidung prüft die Maschine"
+  },
+  "/maschinen/rm-800/": {
+    "datei": "demo/assets/source/f924ad7294b1eca235eb.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/DSC_6224-1.jpg",
+    "breite": 1053,
+    "hoehe": 700,
+    "alt": "Arbeitsaggregate einer Bettungsreinigungsmaschine RM 800 über dem Schotterbett"
+  },
+  "/maschinen/svv-100/": {
+    "datei": "demo/assets/source/7b2d4f28d1c15dc2f3c5.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/1-4-4_-SVV-100_03-scaled.jpg",
+    "breite": 2560,
+    "hoehe": 1700,
+    "alt": "Planumsverbesserungsmaschine SVV 100 im Einsatz, Arbeiter auf der Maschine"
+  },
+  "/maschinen/mfs-100-bzw-mfs-38/": {
+    "datei": "demo/assets/source/bcc1f437e74b75ea79be.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/DSC_6565.jpg",
+    "breite": 1054,
+    "hoehe": 700,
+    "alt": "Lange Reihe gelber MFS-Materialförderwagen in einer Gleiskurve vor Bergen"
+  },
+  "/maschinen/mfs-120/": {
+    "datei": "demo/assets/source/f1694372e20b6781b6ea.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/MFS120_1-scaled.jpg",
+    "breite": 2560,
+    "hoehe": 1920,
+    "alt": "Materialförder- und Siloeinheit MFS 120 in Seitenansicht"
+  },
+  "/maschinen/ulw/": {
+    "datei": "demo/assets/source/59162d3d738a4c6ee038.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/ULW2-scaled.jpg",
+    "breite": 2560,
+    "hoehe": 1705,
+    "alt": "Umladewagen ULW mit Förderbändern, Bagger nimmt Schotter auf"
+  },
+  "/maschinen/querverladeband/": {
+    "datei": "demo/assets/source/1e44c2798f71f5ea5224.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/Querverladeband2.jpg",
+    "breite": 2016,
+    "hoehe": 1512,
+    "alt": "Querverladeband auf einem Flachwagen zwischen roten Containern"
+  },
+  "/maschinen/bls-2000-r/": {
+    "datei": "demo/assets/source/35569f2f34c969b4c81f.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/DSC_7028_web.jpg",
+    "breite": 2256,
+    "hoehe": 1501,
+    "alt": "Beladestation BLS 2000 R auf Raupen verlädt Material in MFS-Wagen, daneben ein Bagger"
+  },
+  "/maschinen/bls-gleis/": {
+    "datei": "demo/assets/source/696c0d7d23ae9acb539f.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/DSC_0624_web_v01.jpg",
+    "breite": 1549,
+    "hoehe": 1037,
+    "alt": "Zweiwegebagger Liebherr 900 vor MFS-Wagen im Gleis, daneben zwei Arbeiter"
+  },
+  "/maschinen/krupp-32t/": {
+    "datei": "demo/assets/source/17182f548a13fe421b6e.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/Kran_01_web.jpg",
+    "breite": 2072,
+    "hoehe": 1554,
+    "alt": "Gelber Eisenbahnkran hebt ein Gleisjoch, Arbeiter in Warnkleidung führen es"
+  },
+  "/maschinen/hydraulikbagger/": {
+    "datei": "demo/assets/lieferung/werkstatthalle-zweiwegebagger.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/werkstatthalle-zweiwegebagger-1280.webp",
+    "breite": 1280,
+    "hoehe": 854,
+    "alt": "Werkstatthalle mit gelbem Zweiwegebagger, ein Mitarbeiter steht auf der Maschine"
+  },
+  "/leistungen/gleisbau/": {
+    "datei": "demo/assets/lieferung/gleisbauer-am-gleis-schleife-standbild.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/gleisbauer-am-gleis-schleife-standbild-1280.webp",
+    "breite": 1280,
+    "hoehe": 720,
+    "alt": "Gleisbauer in Warnweste neben der Umbaumaschine über frischen Schwellen"
+  },
+  "/leistungen/gleistiefbau/": {
+    "datei": "demo/assets/lieferung/kettenbagger-schotterdamm-absperrung.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/20190502-DSC_0099-scaled.jpg",
+    "breite": 2560,
+    "hoehe": 1709,
+    "alt": "Kettenbagger verteilt Schotter auf einem frisch geschütteten Bahndamm"
+  },
+  "/leistungen/schweisstechnik/": {
+    "datei": "demo/assets/source/72d432a6808a93c0d681.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/DSC_6990_2011-04-24_1484_JHHailerMeerholz-scaled.jpg",
+    "breite": 2560,
+    "hoehe": 1703,
+    "alt": "Frisch geschweißter, noch glühender Schienenstoß bei Nacht"
+  },
+  "/leistungen/baustellenlogistik/": {
+    "datei": "demo/assets/source/ed2e862007b204e46d36.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/BR213_8.jpg",
+    "breite": 2016,
+    "hoehe": 1512,
+    "alt": "Grüne Diesellok 213 339-5 mit gelben Gleisbaumaschinen in hügeliger Landschaft"
+  },
+  "/maschinen/ams-100/": {
+    "datei": "demo/assets/lieferung/schweissfunken-nahaufnahme-gleisbaumaschine.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/hubert/bilder/schweissfunken-nahaufnahme-gleisbaumaschine-1280.webp",
+    "breite": 1280,
+    "hoehe": 853,
+    "alt": "Schweißfunken sprühen aus der Nähe an einem Bauteil der Gleisbaumaschine"
+  },
+  "/maschinen/dynamic-stopfexpress-09-3x/": {
+    "datei": "demo/assets/source/6a198926c29135b955b2.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/05-01-15_Dynamic-Stopf09-3x_02.jpg",
+    "breite": 1600,
+    "hoehe": 1200,
+    "alt": "Stopfmaschine Dynamic Stopfexpress 09-3X im Gleis unter einer Brücke"
+  },
+  "/maschinen/unimat-09-4x4-4s/": {
+    "datei": "demo/assets/source/d76fed14138e60b3b2f6.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/09-4x4_2_web_2v01.jpg",
+    "breite": 1264,
+    "hoehe": 948,
+    "alt": "Stopfmaschine Unimat 09-4x4/4S bei Nacht im beleuchteten Einsatz"
+  },
+  "/maschinen/unimat-08-475-4s/": {
+    "datei": "demo/assets/source/0fbc9f11650cadc0ada7.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/08-475-4S_2.jpg",
+    "breite": 2016,
+    "hoehe": 1512,
+    "alt": "Stopfmaschine Unimat 08-475 4S von vorn an einem Bahnsteig"
+  },
+  "/maschinen/ssp-110-bzw-ssp-110-h/": {
+    "datei": "demo/assets/source/992c769d6396a4634696.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/16-04-06_SSP-110_01_02_web-1.jpg",
+    "breite": 2264,
+    "hoehe": 1698,
+    "alt": "Schotterverteil- und Planiermaschine SSP 110 mit Bediener im Gleis"
+  },
+  "/maschinen/matisa-r21/": {
+    "datei": "demo/assets/source/43f046ce76c965b45dfa.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/MATISA_R21_03_web.jpg",
+    "breite": 2414,
+    "hoehe": 1810,
+    "alt": "Schotterplaniermaschine Matisa R21 im Einsatz, Staub über dem Schotter"
+  },
+  "/maschinen/gedo-ce-system/": {
+    "datei": "demo/assets/source/2e7ad4a3442e287fddb5.jpg",
+    "url": "https://jhubert.de/wp-content/uploads/2022/07/IMG_0972_GEDO_01-scaled.jpg",
+    "breite": 1920,
+    "hoehe": 2560,
+    "alt": "Messwagen des GEDO CE Systems auf einem Schottergleis"
+  }
+}

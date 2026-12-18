@@ -1,0 +1,89 @@
+{
+  "route": "/maschinen/br213/",
+  "kurz": { "satz": "Die BR 213 ist eine dieselhydraulische Lokomotive aus dem Maschinenpark von Joseph Hubert. Das Datenblatt nennt 1.347 PS / 990 kW Leistung, 63 t Dienstgewicht und 12,3 m Länge über Puffer.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Dieselhydraulische Lokomotive"], "quelle": ["jhubert"] },
+  "einsatz": [
+    {
+      "text": "Die Baureihe 213 ist die Steilstrecken-Ausführung der Lokfamilie V 100. Zehn Loks der stärkeren Variante V 100.20 erhielten dafür eine hydrodynamische Bremse und einen zusätzlichen Wärmetauscher für die Bremswärme. Ab 1968 liefen sie als Baureihe 213.",
+      "quelle": [
+        "wiki-v100"
+      ]
+    },
+    {
+      "text": "Eingesetzt wurden diese Loks auf steilen Strecken wie der Murgtalbahn, später unter anderem auf der Hunsrückbahn, der Ahrtalbahn und im Thüringer Wald. Viele Loks der Baureihen 212 und 213 konnten an private Bahnunternehmen verkauft werden.",
+      "quelle": [
+        "wiki-v100"
+      ]
+    },
+    {
+      "text": "Das Datenblatt nennt als Hersteller MaK, den Motor MB 12V 652 mit 1.347 PS, 63 t Dienstgewicht und die Achsanordnung B'B'.",
+      "quelle": [
+        "datenblatt"
+      ]
+    },
+    {
+      "text": "Als die Steilstrecken stillgelegt wurden, kamen die Loks 1998 nach Erfurt. Ab 1999 liefen sie in den Plänen der Baureihe 212 und wurden bis 2001 bei der Deutschen Bahn ausgemustert.",
+      "quelle": [
+        "wiki-v100"
+      ]
+    }
+  ],
+  "arbeitsweise": {
+    "titel": "Was die Steilstrecken-Lok anders macht",
+    "schritte": [
+      {
+        "titel": "Antrieb wie bei der V 100",
+        "text": "Dieselmotor, hydrodynamisches Getriebe und Gelenkwellen treiben alle vier Radsätze in zwei Drehgestellen an.",
+        "quelle": [
+          "wiki-v100"
+        ]
+      },
+      {
+        "titel": "Hydrodynamische Bremse",
+        "text": "Bei den steilstreckentauglichen Loks sitzt im Getriebe eine hydrodynamische Bremse an der Stelle der Strömungskupplung.",
+        "quelle": [
+          "wiki-v100"
+        ]
+      },
+      {
+        "titel": "Wärme abführen",
+        "text": "Beim Bremsen entsteht Wärme. Zwischen Motor und Kühlanlage ist dafür ein zusätzlicher Wärmetauscher eingebaut.",
+        "quelle": [
+          "wiki-v100"
+        ]
+      },
+      {
+        "titel": "Fahrt vor dem Bauzug",
+        "text": "Das Datenblatt nennt 100 km/h Höchstgeschwindigkeit, 17 km/h kleinste Dauerfahrgeschwindigkeit und 100 m als kleinsten befahrbaren Gleisbogen.",
+        "quelle": [
+          "datenblatt"
+        ]
+      }
+    ]
+  },
+  "leistungen": [
+    {
+      "route": "/leistungen/baustellenlogistik/",
+      "text": "Eigene Lokomotiven übernehmen laut Leistungsseite die schienengebundene Ver- und Entsorgung der Bauvorhaben. Die BR 213 gehört mit 1.347 PS in die genannte Leistungsklasse von 1.000 bis 2.700 PS.",
+      "quelle": [
+        "jhubert-leistungen",
+        "datenblatt"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Worin unterscheidet sich die BR 213 von der BR 212?",
+      "antwort": "Die Baureihe 213 ist die steilstreckentaugliche Ausführung: Sie hat eine hydrodynamische Bremse und einen zusätzlichen Wärmetauscher für die Bremswärme. In den Datenblättern unterscheiden sich die beiden Loks im Motor: MB 12V 652 mit 1.347 PS bei der [BR 213](/maschinen/br213/), MTU 820Bb mit 1.350 PS bei der [BR 212](/maschinen/br212/).",
+      "quelle": [
+        "wiki-v100",
+        "datenblatt",
+        "jhubert-maschinenpark"
+      ]
+    },
+    {
+      "frage": "Welche Leistung hat die BR 213?",
+      "aus_datenblatt": true
+    }
+  ]
+}

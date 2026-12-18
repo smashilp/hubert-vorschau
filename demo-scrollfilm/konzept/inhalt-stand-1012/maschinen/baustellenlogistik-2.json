@@ -1,0 +1,32 @@
+{
+  "route": "/baustellenlogistik-2/",
+  "kurz": { "satz": "Die Baustellenlogistik von Joseph Hubert bringt Material und Maschinen zur Baustelle und wieder zurück: mit Dieselloks der Baureihen 211, 212, 213 und 225, dem Gleiskraftwagen SKL 26 und Muldenkippwagen.", "quelle": ["jhubert"] },
+  "fachgebiet": {
+    "titel": "Wie eine Gleisbaustelle versorgt wird",
+    "absaetze": [
+      { "text": "Ein Bauzug ist ein Zug, der beim Bau und Unterhalt von Bahnanlagen eingesetzt wird. Er bringt das Material für Bau und Instandsetzung zur Baustelle und holt es wieder ab, oder er dient selbst als Arbeitsgerät.", "quelle": ["wiki-bauzug"] },
+      { "text": "Joseph Hubert hält dafür eigene Fahrzeuge vor. Die Leistungsseite nennt Lokomotiven, Gleiskraftwagen, Bahnwagen und Nebenfahrzeuge für die schienengebundene Ver- und Entsorgung der Bauvorhaben.", "quelle": ["jhubert-leistungen"] },
+      { "text": "Die Gruppe hat sechs Einträge. Vier davon sind dieselhydraulische Lokomotiven: die Baureihen 211, 212 und 213 aus der Lokfamilie V 100 und die Baureihe 225. Dazu kommen der Gleiskraftwagen SKL 26 und der Muldenkippwagen.", "quelle": ["jhubert", "wiki-v100"] },
+      { "text": "Die Loks decken laut Datenblättern eine Spanne von 1.100 PS bei der BR 211 bis 2.800 PS bei der BR 225 ab. Alle vier haben die Achsanordnung B'B' und befahren Gleisbögen ab 100 m Halbmesser.", "quelle": ["datenblatt"] },
+      { "text": "Die Datenblätter zeigen, warum es Loks braucht: Die Bettungsreinigungsmaschine RM 800 Super 3S fährt aus eigener Kraft höchstens 20 km/h, und für die Silowagen ist nur eine Geschwindigkeit für die Schleppfahrt angegeben. Gefüllte Silowagen werden zur Entladestelle gefahren.", "quelle": ["jhubert-maschinenpark", "wiki-mfs"] }
+    ]
+  },
+  "ablauf": {
+    "titel": "Ablauf einer Versorgungsfahrt",
+    "schritte": [
+      { "titel": "Zug bilden", "text": "Baumaschinen, Bahnwagen und Material werden zu einem Bauzug zusammengestellt.", "quelle": ["jhubert-leistungen", "wiki-bauzug"] },
+      { "titel": "Zur Baustelle fahren", "text": "Eine Diesellok überführt den Zug, zum Beispiel die [BR 212](/maschinen/br212/) mit 1.350 PS oder die [BR 225](/maschinen/br225/) mit 2.800 PS.", "quelle": ["datenblatt"] },
+      { "titel": "Personal und Kleinmaterial", "text": "Der Gleiskraftwagen [SKL 26](/maschinen/skl-26/) trägt 5,0 t Nutzlast und zieht bis zu 40 t. Fahrzeuge dieser Art bringen Arbeiter und Baumaterial zur Baustelle.", "quelle": ["datenblatt", "wiki-kleinwagen"] },
+      { "titel": "Schüttgut abladen", "text": "Die [Muldenkippwagen](/maschinen/muldenkippwagen/) kippen ihre drei Mulden einzeln zur einen oder anderen Seite ab, je 15 t.", "quelle": ["jhubert"] },
+      { "titel": "Abraum abfahren", "text": "Gefüllte Silowagen werden einzeln oder im Zugverband zur Entladestelle gefahren.", "quelle": ["wiki-mfs"] }
+    ]
+  },
+  "leistungen": [
+    { "route": "/leistungen/baustellenlogistik/", "text": "Die Leistungsseite nennt den Transport von Baumaschinen, Bahnwagen und Material sowie die Durchführung und Koordinierung der schienengebundenen Baustellenlogistik.", "quelle": ["jhubert-leistungen"] }
+  ],
+  "fragen": [
+    { "frage": "Welche Dieselloks setzt Joseph Hubert ein?", "antwort": "Auf dieser Seite stehen vier dieselhydraulische Lokomotiven mit Datenblatt: [BR 211](/maschinen/br211/), [BR 212](/maschinen/br212/) und [BR 213](/maschinen/br213/) von MaK und [BR 225](/maschinen/br225/) von Henschel.", "quelle": ["jhubert", "datenblatt"] },
+    { "frage": "Was ist ein SKL 26?", "antwort": "Ein Gleiskraftwagen für Aufgaben im Gleisbau und der Streckenunterhaltung. SKL steht für Schwerkleinwagen, ein Nebenfahrzeug der Eisenbahn. Das Datenblatt nennt den Typ SKL 26 LK von Gleisbaumechanik Brandenburg.", "quelle": ["jhubert-leistungen", "wiki-kleinwagen", "datenblatt"] },
+    { "frage": "Wie viel lädt ein Muldenkippwagen?", "antwort": "15 t je Mulde. Bei drei Mulden sind das 45 t je Wagen.", "quelle": ["jhubert"] }
+  ]
+}

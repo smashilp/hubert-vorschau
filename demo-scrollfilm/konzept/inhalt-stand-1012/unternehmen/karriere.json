@@ -1,0 +1,57 @@
+{
+  "route": "/karriere/",
+  "leitsatz": { "text": "Tradition – Kompetenz – Qualität seit 1905", "quelle": ["ref-karriere"] },
+  "abschnitte": [
+    {
+      "id": "berufe",
+      "titel": "Neun Berufe an einem Gleis",
+      "bloecke": [
+        { "art": "absatz", "text": "Eine Gleisbaustelle braucht viele Berufe zur selben Zeit. Joseph Hubert schreibt derzeit neun Stellen aus. Sie lassen sich nach ihrem Platz auf der Baustelle ordnen.", "quelle": ["ref-karriere"] },
+        { "art": "karten", "karten": [
+          { "titel": "Am Gleis", "text": "[[/gleisbauer-helfer/|Gleisbauer und Gleisbauhelfer]] führen die Arbeiten auf den Bahnbaustellen aus. [[/oberbauschweisser-2/|Oberbauschweißer]] verbinden die Schienen, die [[/schweissaufsichtsperson/|Schweißaufsichtsperson]] führt die Aufsicht über die Schweißarbeiten.", "quelle": ["ref-gleisbauer", "ref-oberbauschweisser", "ref-sap"] },
+          { "titel": "Auf der Maschine", "text": "[[/gleisbaumaschinist/|Gleisbaumaschinisten]] bedienen die Gleisbaumaschinen eigenverantwortlich. [[/triebfahrzeugfuehrer/|Triebfahrzeugführer]] fahren Güterwagen und Baumaschinen zur Baustelle, [[/berufskraftfahrer/|Lkw-Fahrer]] bringen Maschinen, Baustoffe und Ausrüstung über die Straße.", "quelle": ["ref-gleisbaumaschinist", "ref-triebfahrzeugfuehrer", "ref-berufskraftfahrer"] },
+          { "titel": "In Werkstatt und Leitung", "text": "[[/instandhaltungs-servicetechniker/|Instandhaltungs- und Servicetechniker]] halten Maschinen, Lokomotiven und Wagen einsatzbereit. [[/bauleiter-2/|Bauleiter]] planen die Bauvorhaben, führen sie durch und rechnen sie ab. [[/azubi-mechatroniker/|Auszubildende zum Mechatroniker]] lernen an den Steuerungen der Maschinen.", "quelle": ["ref-servicetechniker", "ref-bauleiter", "ref-azubi-mechatroniker"] }
+        ] }
+      ]
+    },
+    {
+      "id": "ausbildung",
+      "titel": "Ausbildung und Weiterbildung",
+      "ton": "papier",
+      "bloecke": [
+        { "art": "absatz", "text": "Joseph Hubert beschäftigt rund 200 Mitarbeiter und legt nach eigenen Worten einen starken Fokus auf deren Aus- und Weiterbildung sowie auf die Entwicklung innovativer Maschinentechniken und Arbeitsverfahren im Bahnbau.", "quelle": ["ref-karriere"] },
+        { "art": "absatz", "text": "Ausgebildet wird derzeit zum Mechatroniker, in Fürth oder Bochum, mit Übernahmegarantie nach erfolgreich absolvierter Ausbildung. Die Ausbildung dauert dreieinhalb Jahre.", "quelle": ["ref-azubi-mechatroniker", "mechatroniker"] },
+        { "art": "absatz", "text": "Der Beruf Gleisbauer ist seit dem 1. August 2026 neu geordnet. Die Ausbildung dauert drei Jahre. Der zweijährige Beruf Tiefbaufacharbeiter mit dem Schwerpunkt Gleisbauarbeiten kann als erste Stufe angerechnet werden.", "quelle": ["tiefbau"] },
+        { "art": "absatz", "text": "In der Imagebroschüre heißt es dazu: Das Unternehmen setze nicht nur auf die fachliche, sondern auch auf die persönliche Entwicklung seiner Mitarbeiter.", "quelle": ["imagebroschuere"] },
+        { "art": "folgt", "text": "Aus- und Weiterbildungsangebote bei Joseph Hubert im Einzelnen" }
+      ]
+    },
+    {
+      "id": "alltag",
+      "titel": "Arbeiten im Gleisbau",
+      "bloecke": [
+        { "art": "absatz", "text": "Gearbeitet wird dort, wo die Strecke ist: Joseph Hubert setzt Gleise und Weichen in der gesamten Bundesrepublik instand und erneuert sie. Mehrere Stellenanzeigen nennen deshalb Mobilität oder Reisebereitschaft als Anforderung.", "quelle": ["ref-karriere", "ref-bauleiter", "ref-berufskraftfahrer", "ref-gleisbauer"] },
+        { "art": "absatz", "text": "Sicherheit ist der erste Punkt der Personalpolitik. Im Gleis ist sie auch Vorschrift: Arbeiten im Gleisbereich sind nur erlaubt, wenn die Beschäftigten gegen die Gefahren aus bewegten Schienenfahrzeugen gesichert sind. Warnkleidung stellt der Unternehmer, und sie ist im Gleisbereich zu tragen.", "quelle": ["ref-karriere", "dguv78"] },
+        { "art": "absatz", "text": "Für die Arbeitszeit gilt der gesetzliche Rahmen: werktäglich acht Stunden, bis zu zehn Stunden nur mit Ausgleich, danach mindestens elf Stunden ununterbrochene Ruhezeit. Für Triebfahrzeugführer nennt die Anzeige ausdrücklich die Bereitschaft zum Schicht- und Wechseldienst.", "quelle": ["arbzg3", "arbzg5", "ref-triebfahrzeugfuehrer"] },
+        { "art": "folgt", "text": "Arbeitsbedingungen im Einzelnen (Arbeitszeit, Einsatzorte)" }
+      ]
+    },
+    {
+      "id": "ablauf",
+      "titel": "So läuft die Bewerbung",
+      "ton": "papier",
+      "bloecke": [
+        { "art": "ablauf", "schritte": [
+          { "titel": "Stelle auswählen", "text": "Auf der Tafel oben stehen alle neun Stellen mit Ort, Beschäftigung und Start. Ein Klick auf die Stelle öffnet die Beschreibung mit Aufgaben und Anforderungen.", "quelle": ["ref-karriere"] },
+          { "titel": "Im Bewerbungsportal bewerben", "text": "Jeder Knopf „Bewerben“ führt in das Bewerbungsportal von Joseph Hubert. Auf dieser Website gibt es kein Bewerbungsformular, und hier werden keine Bewerberdaten gespeichert.", "quelle": ["ref-bewerbungsportal"] },
+          { "titel": "Hinweise zum Datenschutz lesen", "text": "Wie Joseph Hubert mit Bewerberdaten umgeht, steht unter [[/bewerberdaten/|Hinweise zur Verarbeitung von Bewerberdaten]].", "quelle": ["ref-bewerberdaten"] }
+        ] },
+        { "art": "folgt", "text": "Ablauf nach dem Absenden der Bewerbung und Ansprechperson Personal" }
+      ]
+    }
+  ],
+  "antworten": [
+    { "frage": "Wie läuft die Bewerbung bei Joseph Hubert ab?", "text": "Über das Bewerbungsportal von Joseph Hubert. Jede Stellenseite und die Tafel der offenen Stellen führen mit „Bewerben“ dorthin.", "quelle": ["ref-bewerbungsportal"] },
+    { "frage": "Kann man als Quereinsteiger im Gleisbau anfangen?", "text": "Für die Stelle Gleisbauer oder Gleisbauhelfer nennt Joseph Hubert eine Ausbildung als Gleisbaufacharbeiter oder Tiefbaufacharbeiter als Vorteil, nicht als Bedingung.", "quelle": ["ref-gleisbauer"] }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "route": "/maschinen/skl-26/",
+  "kurz": { "satz": "Der SKL 26 ist ein Gleiskraftwagen aus dem Maschinenpark von Joseph Hubert. Laut Datenblatt wiegt er 12,5 t, ist 8,04 m lang über Kupplung und fährt höchstens 80 km/h.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Gleiskraftwagen"], "quelle": ["jhubert"] },
+  "einsatz": [
+    {
+      "text": "SKL steht für Schwerkleinwagen. So heißen im Eisenbahnbetrieb Nebenfahrzeuge, die schwer genug gebaut sind, um Schienenstromschließer sicher zu betätigen. Ihre Fahrten werden deshalb wie Zugfahrten behandelt, mit Hauptsignalen und Streckenblock.",
+      "quelle": [
+        "wiki-kleinwagen"
+      ]
+    },
+    {
+      "text": "Typische Schwerkleinwagen sind Rottenkraftwagen: Sie bringen Arbeiter und Baumaterial zur Gleisbaustelle und wieder zurück. Die Leistungsseite Baustellenlogistik nennt den Gleiskraftwagen SKL 26 für Aufgaben im Gleisbau und in der Streckenunterhaltung.",
+      "quelle": [
+        "wiki-kleinwagen",
+        "jhubert-leistungen"
+      ]
+    },
+    {
+      "text": "Das Datenblatt nennt den Typ SKL 26 LK des Herstellers Gleisbaumechanik Brandenburg, mit einem Motor von MAN bzw. Deutz mit 118 kW (160 PS).",
+      "quelle": [
+        "datenblatt"
+      ]
+    },
+    {
+      "text": "In der Fahrdienstvorschrift für nichtbundeseigene Eisenbahnen ist ein Schwerkleinwagen als Nebenfahrzeug mit einer Radsatzlast von mindestens 3,5 t festgelegt. Bei der Deutschen Reichsbahn hießen frühere Einheitsbauarten dieser Fahrzeuge Skl 24 und Skl 25.",
+      "quelle": [
+        "wiki-kleinwagen"
+      ]
+    },
+    {
+      "text": "Der Hersteller GBM Gleisbaumechanik Brandenburg zählt zu den Herstellern von Gleisbaumaschinen im deutschsprachigen Raum.",
+      "quelle": [
+        "wiki-gleisbaumaschine"
+      ]
+    }
+  ],
+  "arbeitsweise": {
+    "titel": "So wird der Gleiskraftwagen eingesetzt",
+    "schritte": [
+      {
+        "titel": "Beladen",
+        "text": "Der Wagen wiegt leer 12,5 t und trägt 5,0 t Nutzlast.",
+        "quelle": [
+          "datenblatt"
+        ]
+      },
+      {
+        "titel": "Anhänger kuppeln",
+        "text": "Für die meisten Schwerkleinwagen gibt es passende Anhänger. Der SKL 26 hat eine Mittelpuffer-Nebenfahrzeugkupplung und darf 40 t anhängen.",
+        "quelle": [
+          "wiki-kleinwagen",
+          "datenblatt"
+        ]
+      },
+      {
+        "titel": "Zur Baustelle fahren",
+        "text": "Die Höchstgeschwindigkeit beträgt 80 km/h. Die Fahrt läuft betrieblich wie eine Zugfahrt.",
+        "quelle": [
+          "datenblatt",
+          "wiki-kleinwagen"
+        ]
+      },
+      {
+        "titel": "Auf der Baustelle",
+        "text": "Schwerkleinwagen dieser Art bringen Arbeiter und Baumaterial zur Gleisbaustelle und wieder zurück. Ihre Anhänger werden im Gleisbau häufig zusammen mit Zweiwegebaggern eingesetzt.",
+        "quelle": [
+          "wiki-kleinwagen"
+        ]
+      }
+    ]
+  },
+  "leistungen": [
+    {
+      "route": "/leistungen/baustellenlogistik/",
+      "text": "Die Leistungsseite führt den Gleiskraftwagen SKL 26 ausdrücklich auf: für Aufgaben im Gleisbau und der Streckenunterhaltung.",
+      "quelle": [
+        "jhubert-leistungen"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Was ist ein SKL 26?",
+      "antwort": "Ein Gleiskraftwagen. SKL steht für Schwerkleinwagen, ein Nebenfahrzeug der Eisenbahn, das Arbeiter und Baumaterial zur Gleisbaustelle bringt. Das Datenblatt nennt den Typ SKL 26 LK von Gleisbaumechanik Brandenburg.",
+      "quelle": [
+        "wiki-kleinwagen",
+        "datenblatt"
+      ]
+    },
+    {
+      "frage": "Welche Anhängelast hat ein SKL 26?",
+      "antwort": "Das Datenblatt nennt eine zulässige Anhängelast von 40 t und eine Nutzlast von 5,0 t.",
+      "quelle": [
+        "datenblatt"
+      ]
+    }
+  ]
+}

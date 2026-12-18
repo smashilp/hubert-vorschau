@@ -1,0 +1,45 @@
+{
+  "route": "/maschinen/unimat-08-475-4s/",
+  "kurz": { "satz": "Die Unimat 08-475 4S ist eine Weichen- und Gleisstopfmaschine mit vier unabhängig einsetzbaren Stopfaggregaten. Das Datenblatt nennt 370 KW Leistung, 100 t Eigengewicht und 34 m Länge über Puffer.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Weichen- und Gleisstopfmaschine"], "quelle": ["jhubert"] },
+  "besonderheiten": {
+    "beschreibung": "Die Unimat 08-475 4S ist eine vierachsige Grundmaschine mit 100 t Gesamtgewicht. Ihr Weichenstopfaggregat hat Stopfwerkzeuge, die sich alle unabhängig voneinander seitlich verschieben lassen. Sie dient vor allem zum Stopfen von Weichen, ist wegen ihrer hohen Geschwindigkeit und der elektronischen Steuerung aber auch für kürzere Gleisabschnitte mit Radien über 190 m wirtschaftlich.",
+    "punkte": [
+      "Weichendurcharbeitung mit Dreistrang-Hebung und Vierstrang-Stopfung",
+      "Vier unabhängig einsetzbare Stopfaggregate mit einzeln ausschwenkbaren Stopfpickeln",
+      "Stopfaggregate drehbar am Maschinenrahmen, für schräg liegende Schwellen",
+      "Kombiniertes Hebe- und Richtaggregat mit Hebehaken und Rollenzangen",
+      "Synchrone Dreistrang-Hebeeinrichtung mit automatisch justierendem Teleskoparm",
+      "Kehrförderanlage für Gleise und Weichen",
+      "Kabine vorn mit Führerstand und automatischem Leitcomputer ALC",
+      "Arbeitskabine mit guter Sicht auf den Arbeitsbereich",
+      "Kabine hinten mit Führerstand"
+    ],
+    "quelle": ["jhubert"]
+  },
+  "einsatz": [
+    { "text": "Die Unimat 08-475 4S ist in erster Linie eine Weichenstopfmaschine. Sie hat vier Stopfaggregate, die unabhängig voneinander arbeiten, dazu die 3-Strang-Hebung und die 4-Strang-Stopfung.", "quelle": ["jhubert", "db-maschinentechnik"] },
+    { "text": "Weichenstopfmaschinen sind als Universalstopfmaschinen in der Regel auch im Gleis nutzbar. Sie erreichen dort aber nicht die Leistung einer spezialisierten Gleisstopfmaschine.", "quelle": ["wiki-gleisstopfmaschine"] },
+    { "text": "Das Datenblatt nennt eine Maschine am Standort Bochum, gebaut 1995 von Plasser & Theurer, mit Kehranlage, Leitcomputer DOS-ALC und Laser.", "quelle": ["datenblatt"] }
+  ],
+  "arbeitsweise": {
+    "titel": "So stopft die Unimat eine Weiche",
+    "einleitung": [
+      { "text": "Das Datenblatt nennt 200 m/h im Verdichtgang, 300 m/h bei der ersten und 400 m/h bei der zweiten Stabilisierung.", "quelle": ["datenblatt"] }
+    ],
+    "schritte": [
+      { "titel": "Werte einlesen", "text": "In der vorderen Kabine sitzt der automatische Leitcomputer ALC. Die Hebe- und Richtwerte werden vor dem Einsatz ermittelt.", "quelle": ["jhubert", "db-maschinentechnik"] },
+      { "titel": "Heben und Richten", "text": "Das kombinierte Hebe- und Richtaggregat arbeitet mit Hebehaken und Rollenzangen. Je nach Stelle in der Weiche greift das eine oder das andere Werkzeug.", "quelle": ["jhubert"] },
+      { "titel": "Dritten Strang heben", "text": "Die synchrone Dreistrang-Hebeeinrichtung hebt einen dritten Schienenstrang mit. Ihr Teleskoparm justiert sich automatisch.", "quelle": ["jhubert"] },
+      { "titel": "Stopfen", "text": "Die vier Stopfaggregate lassen sich einzeln einsetzen, jeder Stopfpickel einzeln ausschwenken. Für schräg liegende Schwellen sind die Aggregate drehbar am Maschinenrahmen gelagert.", "quelle": ["jhubert", "db-maschinentechnik"] },
+      { "titel": "Kehren", "text": "Zum Schluss räumt die Kehrförderanlage Gleis und Weiche ab.", "quelle": ["jhubert"] }
+    ]
+  },
+  "leistungen": [
+    { "route": "/leistungen/gleisbau/", "text": "Die Leistungsseite Gleisbau nennt Weichenerneuerung und -instandsetzung sowie Durcharbeitungen in Gleisen und Weichen. Die 08-475 4S ist für die Weichen- und Gleisbearbeitung geeignet.", "quelle": ["jhubert-leistungen", "db-maschinentechnik"] }
+  ],
+  "fragen": [
+    { "frage": "Wie werden Weichen gestopft?", "antwort": "Die Weiche wird mit Haken und Rollenzangen gehoben und gerichtet, der abzweigende Strang wird dabei mitgehoben. Danach verdichten einzeln einstellbare Stopfaggregate den Schotter unter den Weichenschwellen, auch dort, wo Zungen, Herzstück oder Radlenker im Weg liegen.", "quelle": ["jhubert", "wiki-gleisstopfmaschine"] },
+    { "frage": "Wann lohnt die 08-475 4S auch im Gleis?", "antwort": "Nach Angaben von Joseph Hubert ist sie wegen ihrer hohen Geschwindigkeit und der elektronischen Steuerung auch für kürzere Gleisabschnitte mit Radien über 190 m wirtschaftlich einsetzbar.", "quelle": ["jhubert"] }
+  ]
+}

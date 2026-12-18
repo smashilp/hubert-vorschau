@@ -1,0 +1,198 @@
+{
+  "route": "/azubi-mechatroniker/",
+  "leitsatz": {
+    "kopf": "Karriere bei Joseph Hubert",
+    "text": "Tradition – Kompetenz – Qualität seit 1905",
+    "quelle": [
+      "ref-azubi-mechatroniker"
+    ]
+  },
+  "abschnitte": [
+    {
+      "id": "berufsbild",
+      "titel": "Das Berufsbild",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Mechatroniker ist ein staatlich anerkannter Ausbildungsberuf. Die Ausbildung dauert dreieinhalb Jahre.",
+          "quelle": [
+            "mechatroniker"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Bei Joseph Hubert geht es um Bau- und Gleisbaumaschinen. Laut Stellenanzeige kontrollieren und reparieren Auszubildende elektrische, pneumatische und hydraulische Steuerungen und arbeiten an allen mechanischen Bauteilen, die mit elektrischen Elementen verbunden sind.",
+          "quelle": [
+            "ref-azubi-mechatroniker"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Was die Ausbildung mindestens vermittelt, legt die Ausbildungsverordnung fest. Dazu gehören unter anderem:",
+          "quelle": [
+            "mechatroniker"
+          ]
+        },
+        {
+          "art": "liste",
+          "punkte": [
+            "Installieren elektrischer Baugruppen und Komponenten",
+            "Messen und Prüfen elektrischer Größen",
+            "Aufbauen und Prüfen von Steuerungen",
+            "Programmieren mechatronischer Systeme",
+            "Montieren und Demontieren von Maschinen, Systemen und Anlagen",
+            "Inbetriebnehmen, Bedienen und Instandhalten mechatronischer Systeme"
+          ],
+          "quelle": [
+            "mechatroniker"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arbeitstag",
+      "titel": "Ein Arbeitsauftrag in Schritten",
+      "art": "schichtfolge",
+      "ton": "dunkel",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Die Verordnung verlangt, dass Auszubildende selbstständig planen, durchführen und kontrollieren lernen. Die Schritte ordnen Punkte des Ausbildungsberufsbilds in dieser Folge; die Reihenfolge ist eine Lesehilfe dieser Seite. Die Uhr zeigt die Abfolge, keine Uhrzeiten.",
+          "quelle": [
+            "mechatroniker"
+          ]
+        }
+      ],
+      "schritte": [
+        {
+          "titel": "Auftrag klären",
+          "text": "Am Anfang steht die betriebliche und technische Kommunikation: Was ist an der Maschine zu tun, welche Unterlagen gehören dazu?",
+          "quelle": [
+            "mechatroniker"
+          ]
+        },
+        {
+          "titel": "Arbeit planen",
+          "text": "Arbeitsabläufe planen und steuern ist ein eigener Punkt des Berufsbilds, ebenso Sicherheit und Gesundheitsschutz bei der Arbeit.",
+          "quelle": [
+            "mechatroniker"
+          ]
+        },
+        {
+          "titel": "Messen und prüfen",
+          "text": "Elektrische Größen messen, Steuerungen prüfen: So wird eingegrenzt, wo der Fehler in einer elektrischen, pneumatischen oder hydraulischen Steuerung liegt.",
+          "quelle": [
+            "mechatroniker",
+            "ref-azubi-mechatroniker"
+          ]
+        },
+        {
+          "titel": "Instand setzen",
+          "text": "Zum Ausbildungsberufsbild gehören das Montieren und Demontieren von Maschinen, Systemen und Anlagen und ausdrücklich das Instandhalten mechatronischer Systeme.",
+          "quelle": [
+            "mechatroniker"
+          ]
+        },
+        {
+          "titel": "Funktion einstellen",
+          "text": "Nach der Reparatur werden die Funktionen am mechatronischen System geprüft und eingestellt, dann geht die Maschine wieder in Betrieb.",
+          "quelle": [
+            "mechatroniker"
+          ]
+        },
+        {
+          "titel": "Ergebnis kontrollieren",
+          "text": "Zum Schluss wird das Arbeitsergebnis kontrolliert und beurteilt. Auch Qualitätsmanagement ist Teil der Ausbildung.",
+          "quelle": [
+            "mechatroniker"
+          ]
+        }
+      ],
+      "nach": [
+        {
+          "art": "folgt",
+          "text": "Arbeitsbedingungen der Ausbildung (Arbeitszeit, Berufsschule, Ablauf)"
+        }
+      ]
+    },
+    {
+      "id": "ausbildung",
+      "titel": "Aufbau der Ausbildung und Prüfung",
+      "ton": "papier",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Die Abschlussprüfung besteht aus zwei zeitlich getrennten Teilen. Teil 1 soll vor dem Ende des zweiten Ausbildungsjahres stattfinden und besteht aus dem Prüfungsbereich „Arbeiten an einem mechatronischen Teilsystem“. Teil 2 folgt am Ende der Ausbildung.",
+          "quelle": [
+            "mechatroniker"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Als Ausbildungsorte nennt die Stellenanzeige Fürth oder Bochum. In Fürth liegen der Bauhof und die Werkstätten des Unternehmens, in Bochum die Niederlassung. Die Anschriften stehen auf der Seite [[/kontakt/|Kontakt]].",
+          "quelle": [
+            "ref-azubi-mechatroniker",
+            "ref-kontakt"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Die Anzeige verlangt einen erfolgreichen Schulabschluss, Interesse an Technik, Bau und Eisenbahn, an Mathematik und Physik sowie Zuverlässigkeit und Gewissenhaftigkeit.",
+          "quelle": [
+            "ref-azubi-mechatroniker"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weiterbildung",
+      "titel": "Nach der Ausbildung",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Joseph Hubert sagt in der Stellenanzeige eine Übernahmegarantie nach erfolgreich absolvierter Ausbildung zu, dazu Unterstützung in der Ausbildung und Möglichkeiten zur Weiterbildung.",
+          "quelle": [
+            "ref-azubi-mechatroniker"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Für die Stelle [[/instandhaltungs-servicetechniker/|Instandhaltungs- und Servicetechniker]] nennt Joseph Hubert die abgeschlossene Ausbildung als Mechatroniker als eine der passenden Grundlagen.",
+          "quelle": [
+            "ref-servicetechniker"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Als Aufstiegsfortbildung gibt es den bundesweit geregelten Abschluss Geprüfter Industriemeister, Fachrichtung Mechatronik.",
+          "quelle": [
+            "indmecha"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "An welchen Maschinen gelernt wird, zeigt der [[/maschinenpark/|Maschinenpark]].",
+          "quelle": [
+            "maschinenbroschuere"
+          ]
+        }
+      ]
+    }
+  ],
+  "antworten": [
+    {
+      "frage": "Welcher Schulabschluss reicht für die Ausbildung?",
+      "text": "Die Stellenanzeige verlangt einen erfolgreichen Schulabschluss und nennt keine bestimmte Schulform.",
+      "quelle": [
+        "ref-azubi-mechatroniker"
+      ]
+    },
+    {
+      "frage": "Werde ich nach der Ausbildung übernommen?",
+      "text": "Ja. Joseph Hubert nennt in der Stellenanzeige eine Übernahmegarantie nach erfolgreich absolvierter Ausbildung.",
+      "quelle": [
+        "ref-azubi-mechatroniker"
+      ]
+    }
+  ]
+}

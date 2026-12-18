@@ -1,0 +1,38 @@
+{
+  "route": "/maschinen/matisa-r21/",
+  "kurz": { "satz": "Die Matisa R21 ist eine Universal-Schotterplaniermaschine für Gleise und Weichen mit Steilförderband und Schottersilo. Das Datenblatt nennt 350 KW Leistung, 39,840 t Eigengewicht und 17,17 m Länge über Puffer.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Universal-Schotterplaniermaschine für Gleise und Weichen"], "quelle": ["jhubert"] },
+  "besonderheiten": {
+    "beschreibung": "Die Matisa R21 kann bei Bauarbeiten auf der Strecke und an Weichen eingesetzt werden. Ihr Antrieb bringt eine hohe Zugkraft bei geringer Achslast. Ein Bediener führt die Maschine; aus der großen Kabine sieht er direkt auf die Arbeitswerkzeuge und kann die Schottermenge vor den Zentralpflügen steuern.",
+    "punkte": [
+      "Hochleistungs-Schotterplaniermaschine für Gleise und Weichen mit Steilförderband und Schottersilo",
+      "Kehrbürste, die sich per Hebel an verschiedene Schwellenformen oder an die Tiefenkehrung anpassen lässt, ohne Besenwechsel",
+      "Wegen niedriger Achslasten für Streckenklasse C zugelassen",
+      "Partikelminderungssystem für den Einsatz im innerstädtischen Bereich und in Umweltzonen"
+    ],
+    "quelle": ["jhubert"]
+  },
+  "einsatz": [
+    { "text": "Die Matisa R 21 ist eine Schotterplaniermaschine für die Strecke und für Weichen. Solche Maschinen stellen den Querschnitt der Bettung her und arbeiten meist hinter einer Stopfmaschine.", "quelle": ["matisa-planier", "wiki-schotterplanier"] },
+    { "text": "Die Besonderheit dieser Maschine ist ihr Schotterspeicher. Was die Kehrbürste von den Schwellen räumt, fördert ein Steilförderband in ein Silo. Der Schotter bleibt so auf der Baustelle und wird dort wieder abgegeben, wo er fehlt. Das Datenblatt nennt ein Schottersilo von 5 m³.", "quelle": ["jhubert", "matisa-planier", "datenblatt"] },
+    { "text": "Laut Hersteller kann die R 21 in beiden Arbeitsrichtungen pflügen, weil die Seitenpflüge symmetrisch um einen zentralen Drehpunkt angeordnet sind. Das spart Arbeitsgänge.", "quelle": ["matisa-planier"] },
+    { "text": "Das Datenblatt nennt eine Maschine am Standort Nürnberg, gebaut 2014 von Matisa.", "quelle": ["datenblatt"] }
+  ],
+  "arbeitsweise": {
+    "titel": "So arbeitet die Schotterplaniermaschine",
+    "schritte": [
+      { "titel": "Schotter von Schulter zu Schulter bringen", "text": "Die Pflüge transportieren den Schotter von einer Bettungsschulter zur anderen und füllen die Bereiche auf, die gestopft werden.", "quelle": ["matisa-planier"] },
+      { "titel": "Schwellenfächer füllen", "text": "Die Zentralpflüge verfüllen die Schwellenfächer und pflügen überschüssigen Schotter aus. Aus der Kabine sieht der Bediener direkt auf die Werkzeuge und die Schottermenge vor den Pflügen.", "quelle": ["matisa-planier", "jhubert"] },
+      { "titel": "Kehren", "text": "Die Kehrbürste passt sich durch Umlegen eines Hebels an unterschiedliche Schwellenformen an oder kehrt in die Tiefe. Ein Wechsel des Besens ist dafür nicht nötig.", "quelle": ["jhubert"] },
+      { "titel": "Schotter speichern", "text": "Das Steilförderband hebt den aufgekehrten Schotter ins Silo. Von dort wird er bei Bedarf wieder vor die Pflüge gegeben.", "quelle": ["jhubert", "matisa-planier"] },
+      { "titel": "Profil an den Schwellenköpfen nachziehen", "text": "Zum Schluss formen die Seitenpflüge die Bettung an den Schwellenköpfen.", "quelle": ["matisa-planier"] }
+    ]
+  },
+  "leistungen": [
+    { "route": "/leistungen/gleisbau/", "text": "Zum Gleisbau von Joseph Hubert gehören Durcharbeitungen in Gleisen und Weichen. Die Schotterplaniermaschine folgt dabei der Stopfmaschine und stellt den Bettungsquerschnitt her.", "quelle": ["jhubert-leistungen", "wiki-schotterplanier"] }
+  ],
+  "fragen": [
+    { "frage": "Was macht eine Schotterplaniermaschine?", "antwort": "Sie stellt den Querschnitt der Bettung her oder wieder her. Meist arbeitet sie zusammen mit einer Stopfmaschine: Die Stopfmaschine verdichtet den Schotter, die Planiermaschine folgt, verteilt den Schotter und kehrt die Schwellen ab.", "quelle": ["wiki-schotterplanier"] },
+    { "frage": "Wo darf die Matisa R21 fahren?", "antwort": "Das Datenblatt nennt die Streckenklasse C2. Nach Angaben von Joseph Hubert ist die Maschine wegen ihrer niedrigen Achslasten für Streckenklasse C zugelassen und hat ein Partikelminderungssystem für den innerstädtischen Bereich und Umweltzonen.", "quelle": ["datenblatt", "jhubert"] }
+  ]
+}

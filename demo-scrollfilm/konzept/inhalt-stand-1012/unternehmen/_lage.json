@@ -1,0 +1,8 @@
+{
+  "hinweis": "Geografische Lage der drei Städte für die schematische Linie Nürnberg–Bochum (nur Zeichnung, keine Adresskoordinaten). Quelle: Koordinatenangabe der Wikipedia-Artikel, Abruf 2026-11-28.",
+  "orte": {
+    "nuernberg": { "name": "Nürnberg", "breite": 49.4556, "laenge": 11.0786, "quelle": "https://de.wikipedia.org/wiki/N%C3%BCrnberg" },
+    "bochum": { "name": "Bochum", "breite": 51.4801, "laenge": 7.2166, "quelle": "https://de.wikipedia.org/wiki/Bochum" },
+    "fuerth": { "name": "Fürth", "breite": 49.4774, "laenge": 10.9884, "quelle": "https://de.wikipedia.org/wiki/F%C3%BCrth" }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "route": "/maschinen/querverladeband/",
+  "kurz": { "satz": "Das Querverladeband verfüllt Schüttgut für den Randweg- und Entwässerungsbau, seitlich neben dem Gleis. Das Datenblatt nennt 14,0 m Länge über Puffer und max. 40 t Gesamtgewicht.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Querverladeband zum Verfüllen von Schüttgut für den Randweg- und Entwässerungsbau"], "quelle": ["jhubert"] },
+  "einsatz": [
+    {
+      "text": "Das Querverladeband verfüllt Schüttgut für den Randweg- und Entwässerungsbau. Verladen wird seitlich neben das Gleis, laut Datenblatt stufenlos bis 4,2 m ab Gleisachse.",
+      "quelle": [
+        "jhubert",
+        "datenblatt"
+      ]
+    },
+    {
+      "text": "Entwässerung ist für ein Gleis keine Nebensache. Ein Schotterbett bleibt nur tragfähig und lagesicher, wenn es sauber und wasserdurchlässig ist und das Regenwasser einwandfrei abfließen kann.",
+      "quelle": [
+        "wiki-oberbau"
+      ]
+    },
+    {
+      "text": "Technisch ist das Querverladeband ein zweiachsiger Wagen von 14,0 m Länge mit höchstens 40 t Gesamtgewicht. Als Motor nennt das Datenblatt ein Dieselaggregat mit 32,5 kVA bzw. 26 kW.",
+      "quelle": [
+        "datenblatt"
+      ]
+    }
+  ],
+  "arbeitsweise": {
+    "titel": "So kommt das Schüttgut neben das Gleis",
+    "schritte": [
+      {
+        "titel": "Anfahren",
+        "text": "Der Wagen wird geschleppt überführt. In Schleppfahrt ist er für 100 km/h zugelassen, die Streckenklasse ist C.",
+        "quelle": [
+          "datenblatt"
+        ]
+      },
+      {
+        "titel": "Band ausrichten",
+        "text": "Das Verlademaß ist stufenlos einstellbar, bis 4,2 m ab Gleisachse.",
+        "quelle": [
+          "datenblatt"
+        ]
+      },
+      {
+        "titel": "Fördern",
+        "text": "Die Förderleistung beträgt 150 t in der Stunde.",
+        "quelle": [
+          "datenblatt"
+        ]
+      },
+      {
+        "titel": "Verfüllen",
+        "text": "Verfüllt wird Schüttgut für den Randweg- und Entwässerungsbau.",
+        "quelle": [
+          "jhubert"
+        ]
+      }
+    ]
+  },
+  "leistungen": [
+    {
+      "route": "/leistungen/gleistiefbau/",
+      "text": "Die Leistungsseite Gleistiefbau nennt den Einbau und die Herstellung von Entwässerungsanlagen im Gleisbereich, zum Beispiel Tiefenentwässerungen, Bahngräben, Entwässerungsrinnen und Sickerschlitze.",
+      "quelle": [
+        "jhubert-leistungen"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Wofür wird ein Querverladeband im Gleisbau eingesetzt?",
+      "antwort": "Zum Verfüllen von Schüttgut für den Randweg- und Entwässerungsbau. Das Datenblatt nennt Verlademaße bis 4,2 m ab Gleisachse.",
+      "quelle": [
+        "jhubert",
+        "datenblatt"
+      ]
+    },
+    {
+      "frage": "Wie weit reicht ein Querverladeband neben das Gleis?",
+      "antwort": "Das Datenblatt nennt als Verlademaß stufenlos bis 4,2 m ab Gleisachse.",
+      "quelle": [
+        "datenblatt"
+      ]
+    }
+  ]
+}

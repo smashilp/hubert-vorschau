@@ -1,0 +1,131 @@
+{
+  "route": "/projekte/steinach-oberdachstetten/",
+  "strecke": {
+    "name": "Bahnstrecke Treuchtlingen–Würzburg",
+    "absaetze": [
+      {
+        "text": "Oberdachstetten und Steinach (b Rothenburg o d Tauber) sind Bahnhöfe der Bahnstrecke Treuchtlingen–Würzburg, einer zweigleisigen, elektrifizierten Hauptbahn in Bayern. Dass das Projekt an dieser Strecke lag, ergibt sich aus den Ortsnamen im Projektnamen. Die Mengen der Referenzliste entsprechen nicht dem Abstand der beiden Orte; Abschnitt und Gleise bestätigt Joseph Hubert noch.",
+        "quelle": [
+          "wiki-treuchtlingen",
+          "ref-referenzen"
+        ]
+      },
+      {
+        "text": "Oberdachstetten liegt bei Streckenkilometer 70,8, Steinach bei Kilometer 83,1. Dazwischen liegt der Haltepunkt Burgbernheim-Wildbad. Die Trasse tritt bei Oberdachstetten an die Geländekante der Windsheimer Bucht heran und fällt an ihr bis Steinach ab.",
+        "quelle": [
+          "wiki-treuchtlingen"
+        ]
+      }
+    ],
+    "halte": [
+      {
+        "name": "Oberdachstetten",
+        "km": "70,8",
+        "rolle": "start"
+      },
+      {
+        "name": "Burgbernheim-Wildbad",
+        "km": "79,9",
+        "rolle": "halt"
+      },
+      {
+        "name": "Steinach (b Rothenburg o d Tauber)",
+        "km": "83,1",
+        "rolle": "ziel"
+      }
+    ],
+    "quelle": [
+      "wiki-treuchtlingen"
+    ]
+  },
+  "auftrag": [
+    {
+      "text": "In der Referenzliste von Joseph Hubert decken sich für dieses Projekt zwei Mengen: 22,8 km Gleiserneuerung und 22,8 km Bettungsreinigung. Auf 3,2 km wurde zusätzlich das Planum verbessert.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "text": "Zum Auftrag gehörten laut Referenzliste Entwässerungsarbeiten (Tiefenentwässerung, Sickerschlitze, Halbschalen) und Randwegarbeiten. Bauzeit war September – November 2020.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "ablauf": [
+    {
+      "titel": "Warum gereinigt wird",
+      "text": "Nach 25 bis 30 Jahren ist ein Gleisbett durch Schotterabrieb, Bremsstaub und Pflanzen so verschmutzt, dass das Oberflächenwasser nicht mehr abfließt.",
+      "quelle": [
+        "wiki-bettungsreinigung"
+      ]
+    },
+    {
+      "titel": "Reinigung mit dem Umbau",
+      "text": "Die Bettungsreinigung wird in der Regel zusammen mit einem Umbau von Gleisen oder Weichen ausgeführt. Hier nennt die Referenzliste für beide dieselbe Länge.",
+      "quelle": [
+        "wiki-bettungsreinigung",
+        "ref-referenzen"
+      ]
+    },
+    {
+      "titel": "Schotter direkt wieder einbauen",
+      "text": "Neuere Bauarten von Bettungsreinigungsmaschinen bringen den gereinigten Schotter direkt hinter der Aushubeinrichtung wieder ein. Die RM 800 Super 3S hat dafür laut Maschinenpark Förderbänder, einen Schotterspeicher und eine Schotterverteileinrichtung.",
+      "quelle": [
+        "wiki-bettungsreinigung",
+        "ref-brplv"
+      ]
+    },
+    {
+      "titel": "Böschung der Bettung",
+      "text": "Die Schotterplaniermaschine stellt mit dem Seitenpflug die Böschungskante der Bettung nach den Vorgaben des Infrastrukturbetreibers her.",
+      "quelle": [
+        "wiki-planieren"
+      ]
+    }
+  ],
+  "hintergrund": [
+    {
+      "text": "Die Bahnstrecke Treuchtlingen–Würzburg ist 140,2 Kilometer lang und führt über Gunzenhausen, Ansbach, Marktbreit und Ochsenfurt nach Würzburg. Der Abschnitt von Würzburg nach Ansbach wurde im Juli 1864 eröffnet.",
+      "quelle": [
+        "wiki-treuchtlingen"
+      ]
+    },
+    {
+      "text": "2018 erhielt der Bahnhof Oberdachstetten zur Vorbereitung auf elektronische Stellwerkstechnik neue Bahnsteige. In der Nähe des Bahnhofs befindet sich ein Unterwerk.",
+      "quelle": [
+        "wiki-treuchtlingen"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Was wurde zwischen Steinach und Oberdachstetten erneuert?",
+      "antwort": "Laut Referenzliste 22,8 km Gleis; auf derselben Länge wurde die Bettung gereinigt. Dazu kamen 3,2 km Planumsverbesserung, Entwässerungsarbeiten und Randwegarbeiten.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "frage": "Welche Entwässerungsarbeiten gehörten zum Projekt?",
+      "antwort": "Die Referenzliste nennt Tiefenentwässerung, Sickerschlitze und Halbschalen, ohne Längenangabe.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "verwandt": [
+    {
+      "route": "/projekte/ludwigsstadt-pressig/",
+      "grund": "Gleiche Entwässerungsarbeiten, 2021"
+    },
+    {
+      "route": "/projekte/immigrath-opladen/",
+      "grund": "Ebenfalls Herbst 2020"
+    },
+    {
+      "route": "/projekte/grafrath-geltendorf/",
+      "grund": "Gleiserneuerung und Bettungsreinigung in gleicher Länge, 2017"
+    }
+  ]
+}

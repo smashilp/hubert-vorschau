@@ -1,0 +1,54 @@
+{
+  "route": "/maschinen/rm-800-super-3s/",
+  "kurz": { "satz": "Die RM 800 Super 3S ist eine Hochleistungsbettungsreinigungsmaschine für Gleise mit drei Siebanlagen. Laut Datenblatt ist sie 110 m lang, wiegt 394,98 t und räumt bis zu 800 m³/h.", "quelle": ["jhubert", "datenblatt"] },
+  "wagenkette": {
+    "wagen": [{ "id": "antrieb", "name": "Antriebswagen" }, { "id": "sieb", "name": "Siebwagen" }, { "id": "aushub", "name": "Aushubteil" }, { "id": "motor", "name": "Motorwagen" }, { "id": "mess", "name": "Tank- und Messwagen" }],
+    "schritte": ["alle", "aushub", "sieb", "antrieb", "alle", "mess"],
+    "hinweis": "Vorn: Abraumförderband. Schema nach der Beschreibung von Joseph Hubert, nicht maßstäblich.",
+    "quelle": ["jhubert"]
+  },
+  "bauart": { "zeilen": ["Hochleistungsbettungsreinigungsmaschine für Gleise"], "quelle": ["jhubert"] },
+  "besonderheiten": {
+    "beschreibung": "Hochleistungsbettungsreinigungsmaschine für Gleise mit einer vollhydraulischen, in der Räumbreite verstellbaren Aushubkette und drei Siebanlagen.",
+    "punkte": [
+      "Hochleistungsbettungsreinigungsmaschine für Gleise, bestehend aus Antriebswagen, Siebwagen, Aushubteil, Motorwagen sowie Tank- und Messwagen",
+      "Antriebswagen mit schwenkbarem Abraumförderband vorn, Kabine mit Führerstand",
+      "Siebwagen mit drei getrennten Exzenterschwingsieben und hydraulischem Überhöhungsausgleich im Bogen",
+      "Aushubwagen mit großer Räumkette, vollhydraulisch in der Räumbreite verstellbar bis max. 5.300 mm, ohne Vorschubminimierung",
+      "Förderbänder für den Transport von ungereinigtem und gereinigtem Schotter",
+      "Schotterspeicher und Schotterverteileinrichtung",
+      "Verdichteinrichtung für das Erdplanum",
+      "Antriebswagen mit Caterpillar-Motoren",
+      "Tank- und Messwagen mit Führerstand: Mess- und Steuereinrichtungen für Räumtiefe, Planumsneigung, Gleisabsenkung und Ablagehöhe des gereinigten Gleises, Treibstoffvorrat 19.500 Liter"
+    ],
+    "quelle": ["jhubert"]
+  },
+  "einsatz": [
+    { "text": "Eine Bettungsreinigungsmaschine befreit den Schotter im Gleisbett von Verunreinigungen und feinem Abrieb. Nach 25 bis 30 Jahren ist ein Gleisbett durch Schotterabrieb, Bremsstaub und Pflanzen so verschmutzt, dass Regenwasser nicht mehr sicher abfließt. Damit das Gleis tragfähig und fest bleibt, muss der Schotter dann gereinigt werden.", "quelle": ["wiki-bettungsreinigung"] },
+    { "text": "Die RM 800 Super 3S ist eine Hochleistungsmaschine für diese Arbeit. Sie besteht aus Antriebswagen, Siebwagen, Aushubteil, Motorwagen sowie Tank- und Messwagen und arbeitet mit drei Siebanlagen. Das Datenblatt nennt 110 m Länge über Puffer, 394,98 t Gesamtgewicht und eine Räumkapazität von bis zu 800 m³/h.", "quelle": ["jhubert", "datenblatt"] },
+    { "text": "Zur Einordnung: Maschinen mit zwei Sieben wurden entwickelt, als höhere Leistungen von bis zu 1.000 m³/h gefordert waren. Die ersten dieser Bauart waren die Maschinen der RM 800-Serie.", "quelle": ["pt-rm800"] },
+    { "text": "Gebaut wurde die Maschine laut Datenblatt 2006 von Plasser & Theurer.", "quelle": ["datenblatt"] }
+  ],
+  "arbeitsweise": {
+    "titel": "So läuft die Bettungsreinigung",
+    "einleitung": [
+      { "text": "Die Maschine arbeitet im Fließbandverfahren: Die einzelnen Arbeitsschritte folgen unmittelbar hintereinander, während sich die Arbeitsstelle stetig weiterbewegt.", "quelle": ["wiki-gleisbaumaschine", "jhubert-leistungen"] }
+    ],
+    "schritte": [
+      { "titel": "Gleis anheben", "text": "Die Maschine fährt auf dem Arbeitsgleis und hebt das Gleisjoch an.", "quelle": ["wiki-bettungsreinigung"] },
+      { "titel": "Schotter ausheben", "text": "Die Räumkette hebt den Schotter aus. Ihre Räumbreite ist vollhydraulisch verstellbar, bis höchstens 5.300 mm; die Kette ist 350 mm hoch.", "quelle": ["jhubert", "datenblatt"] },
+      { "titel": "Sieben", "text": "Förderbänder bringen den Schotter in den Siebwagen. Drei getrennte Exzenterschwingsiebe trennen brauchbaren Schotter vom Abraum. Im Bogen gleicht eine Hydraulik die Überhöhung aus.", "quelle": ["jhubert", "wiki-bettungsreinigung"] },
+      { "titel": "Abraum abgeben", "text": "Der Abraum läuft über das schwenkbare Abraumförderband nach vorn. Abtransportiert wird er in der Regel mit Materialförder- und Siloeinheiten wie dem [MFS 120](/maschinen/mfs-120/).", "quelle": ["jhubert", "wiki-bettungsreinigung", "jhubert-maschinenpark"] },
+      { "titel": "Schotter wieder einbauen", "text": "Der gereinigte Schotter geht über Schotterspeicher und Verteileinrichtung zurück ins Gleis. Eine Verdichteinrichtung bearbeitet das Erdplanum.", "quelle": ["jhubert"] },
+      { "titel": "Gleis ablegen und messen", "text": "Das Gleis wird wieder abgesenkt. Mess- und Steuereinrichtungen im Tank- und Messwagen überwachen Räumtiefe, Planumsneigung, Gleisabsenkung und die Ablagehöhe des gereinigten Gleises.", "quelle": ["jhubert", "wiki-bettungsreinigung"] }
+    ]
+  },
+  "leistungen": [
+    { "route": "/leistungen/gleisbau/", "text": "Die Leistungsseite Gleisbau nennt an erster Stelle die maschinelle Bettungsreinigung und -erneuerung im Fließbandverfahren.", "quelle": ["jhubert-leistungen"] }
+  ],
+  "fragen": [
+    { "frage": "Wie viel Schotter reinigt eine RM 800 Super 3S?", "antwort": "Das Datenblatt nennt eine Räumkapazität von höchstens 800 m³/h.", "quelle": ["datenblatt"] },
+    { "frage": "Wie breit räumt die RM 800 Super 3S?", "antwort": "Stufenlos bis höchstens 5,3 m. Die Räumkette ist vollhydraulisch in der Breite verstellbar.", "quelle": ["datenblatt", "jhubert"] },
+    { "frage": "Was bedeutet 3S bei der RM 800?", "antwort": "Joseph Hubert erklärt das Kürzel nicht ausdrücklich. Als Merkmal der RM 800 Super 3S nennt das Unternehmen drei Siebanlagen; die [RM 800](/maschinen/rm-800/) hat zwei.", "quelle": ["jhubert", "jhubert-maschinenpark"] }
+  ]
+}

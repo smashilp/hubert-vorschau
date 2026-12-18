@@ -1,0 +1,179 @@
+{
+  "route": "/gleisbaumaschinist/",
+  "leitsatz": {
+    "kopf": "Karriere bei Joseph Hubert",
+    "text": "Tradition – Kompetenz – Qualität seit 1905",
+    "quelle": [
+      "ref-gleisbaumaschinist"
+    ]
+  },
+  "abschnitte": [
+    {
+      "id": "berufsbild",
+      "titel": "Das Berufsbild",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Gleisbaumaschinisten führen die Großmaschinen, mit denen Gleise gestopft, vermessen, gereinigt und erneuert werden. Joseph Hubert nennt drei Aufgaben: Gleisbaumaschinen eigenverantwortlich bedienen, Wartungs- und Reparaturarbeiten durchführen, Messarbeiten durchführen.",
+          "quelle": [
+            "ref-gleisbaumaschinist",
+            "maschinenbroschuere"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Joseph Hubert schreibt dazu in der Imagebroschüre: „Doch jede Maschine benötigt auch Menschen, die diese komplexe Technik im Griff haben.“ Die Mitarbeiter seien erfahrene Spezialisten und sicherten den optimalen Einsatz des Maschinenparks.",
+          "quelle": [
+            "imagebroschuere"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Wie groß diese Technik ist, zeigt ein Beispiel aus dem Maschinenpark: Die Bettungsreinigungsmaschine [[/maschinen/rm-800-super-3s/|RM 800 Super-3S]] ist laut Datenblatt 110 m lang, räumt bis zu 800 m³ je Stunde und hat Mess- und Steuereinrichtungen für Räumtiefe, Planumsneigung und Gleisabsenkung.",
+          "quelle": [
+            "maschinenbroschuere"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arbeitstag",
+      "titel": "Ein Maschineneinsatz in Schritten",
+      "art": "schichtfolge",
+      "ton": "dunkel",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Die Schritte stammen aus dem Berufsbild des Baugeräteführers, einer der Ausbildungen, die Joseph Hubert für diese Stelle nennt. Die Reihenfolge ist eine Lesehilfe dieser Seite. Die Uhr zeigt die Abfolge, keine Uhrzeiten.",
+          "quelle": [
+            "baugeraet",
+            "ref-gleisbaumaschinist"
+          ]
+        }
+      ],
+      "schritte": [
+        {
+          "titel": "In Betrieb nehmen",
+          "text": "Das Inbetriebnehmen von Baugeräten ist ein eigener Punkt des Berufsbilds.",
+          "quelle": [
+            "baugeraet"
+          ]
+        },
+        {
+          "titel": "Maschine führen",
+          "text": "Die Maschine wird eigenverantwortlich bedient.",
+          "quelle": [
+            "ref-gleisbaumaschinist"
+          ]
+        },
+        {
+          "titel": "Messen",
+          "text": "Messarbeiten gehören zur Stelle. Das Berufsbild nennt dazu das Handhaben von Vermessungsgeräten.",
+          "quelle": [
+            "ref-gleisbaumaschinist",
+            "baugeraet"
+          ]
+        },
+        {
+          "titel": "Störungen erkennen",
+          "text": "Störungen feststellen und Maßnahmen zur Fehlerbeseitigung einleiten.",
+          "quelle": [
+            "baugeraet"
+          ]
+        },
+        {
+          "titel": "Warten und reparieren",
+          "text": "Wartungs- und Reparaturarbeiten führen Maschinisten laut Anzeige selbst durch. Dazu zählt der Umgang mit Kraft- und Schmierstoffen und Hydraulikölen.",
+          "quelle": [
+            "ref-gleisbaumaschinist",
+            "baugeraet"
+          ]
+        },
+        {
+          "titel": "Außer Betrieb nehmen",
+          "text": "Am Ende steht das Außerbetriebnehmen der Maschine.",
+          "quelle": [
+            "baugeraet"
+          ]
+        }
+      ],
+      "nach": [
+        {
+          "art": "folgt",
+          "text": "Arbeitsbedingungen dieser Stelle (Arbeitszeit, Einsatzorte) und Angabe, welche Maschinen die Stelle umfasst"
+        }
+      ]
+    },
+    {
+      "id": "voraussetzungen",
+      "titel": "Voraussetzungen erklärt",
+      "ton": "papier",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Die Anzeige verlangt fundierte Fachkenntnisse im Gleisbau und nennt als Qualifikation Industriemeister Bau, Werkmeister oder Polier Gleisbau sowie eine abgeschlossene Ausbildung als Baugeräteführer, Industriemechaniker, Elektriker oder Mechatroniker. Vorkenntnisse in Gleisbau, Hydraulik, Pneumatik, Elektrotechnik, Elektrik und Mechanik sind erwünscht.",
+          "quelle": [
+            "ref-gleisbaumaschinist"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Eine Ausbildung als Triebfahrzeugführer ist von Vorteil, die Führerscheinklasse B wird genannt, Klasse C ist von Vorteil.",
+          "quelle": [
+            "ref-gleisbaumaschinist"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Baugeräteführer ist ein staatlich anerkannter Ausbildungsberuf mit drei Jahren Ausbildungsdauer.",
+          "quelle": [
+            "baugeraet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technik",
+      "titel": "Die Maschinen dazu",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Der Maschinenpark von Joseph Hubert gliedert sich in Gruppen. Zur [[/stopf-und-messtechnik/|Stopf- und Messtechnik]] gehören die Gleisstopfmaschine [[/maschinen/dynamic-stopfexpress-09-3x/|Dynamic Stopfexpress 09-3X]], die Universalstopfmaschinen [[/maschinen/unimat-09-4x4-4s/|Unimat 09-4x4/4S]] und [[/maschinen/unimat-08-475-4s/|Unimat 08-475 4S]] und die Schotterplaniermaschine [[/maschinen/ssp-110-bzw-ssp-110-h/|SSP 110]].",
+          "quelle": [
+            "maschinenbroschuere"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Zur [[/br-u-plv-technik/|Reinigungs- und Planumsverbesserungstechnik]] zählen die Hochleistungsbettungsreinigungsmaschinen RM 800 Super-3S und [[/maschinen/rm-800/|RM 800]], die Planumsverbesserungsmaschine [[/maschinen/svv-100/|SVV 100]] und die Materialförder- und Siloeinheiten [[/maschinen/mfs-100-bzw-mfs-38/|MFS 100 und MFS 38]].",
+          "quelle": [
+            "maschinenbroschuere"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Die Firmengeschichte zeigt, wie lange Joseph Hubert schon mit Maschinen arbeitet: 1956 führte das Unternehmen seine erste selbstfahrende Gleisstopfmaschine ein. Mehr dazu unter [[/unternehmen/#firmengeschichte|Firmengeschichte]].",
+          "quelle": [
+            "ref-unternehmen"
+          ]
+        }
+      ]
+    }
+  ],
+  "antworten": [
+    {
+      "frage": "Welche Ausbildung braucht ein Stopfmaschinenführer?",
+      "text": "Joseph Hubert nennt für die Stelle Gleisbaumaschinist eine abgeschlossene Ausbildung als Baugeräteführer, Industriemechaniker, Elektriker oder Mechatroniker sowie fundierte Fachkenntnisse im Gleisbau.",
+      "quelle": [
+        "ref-gleisbaumaschinist"
+      ]
+    },
+    {
+      "frage": "Brauche ich einen Triebfahrzeugführerschein?",
+      "text": "Die Stellenanzeige nennt eine Ausbildung als Triebfahrzeugführer als Vorteil, nicht als Bedingung.",
+      "quelle": [
+        "ref-gleisbaumaschinist"
+      ]
+    }
+  ]
+}

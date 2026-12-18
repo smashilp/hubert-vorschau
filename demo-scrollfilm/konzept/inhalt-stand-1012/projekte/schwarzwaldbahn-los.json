@@ -1,0 +1,155 @@
+{
+  "route": "/projekte/schwarzwaldbahn-los/",
+  "strecke": {
+    "name": "Schwarzwaldbahn (Offenburg–Singen)",
+    "absaetze": [
+      {
+        "text": "Die Schwarzwaldbahn ist eine zweigleisige, elektrifizierte Hauptbahn in Baden-Württemberg. Sie führt von Offenburg über den Schwarzwald nach Singen (Hohentwiel) und ist 149,1 Kilometer lang.",
+        "quelle": [
+          "wiki-schwarzwaldbahn"
+        ]
+      },
+      {
+        "text": "Die Referenzliste nennt das Projekt „Schwarzwaldbahn Los“ ohne Losnummer und ohne Abschnitt. Das Streckenband zeigt deshalb die ganze Strecke mit ihren großen Bahnhöfen; welcher Teil zum Los gehörte, liefert Joseph Hubert noch.",
+        "quelle": [
+          "ref-referenzen"
+        ]
+      }
+    ],
+    "halte": [
+      {
+        "name": "Offenburg",
+        "km": "0,0",
+        "rolle": "start"
+      },
+      {
+        "name": "Hausach",
+        "km": "33,2",
+        "rolle": "halt"
+      },
+      {
+        "name": "Triberg",
+        "km": "56,0",
+        "rolle": "halt"
+      },
+      {
+        "name": "St. Georgen (Schwarzw)",
+        "km": "71,3",
+        "rolle": "halt"
+      },
+      {
+        "name": "Villingen (Schwarzw)",
+        "km": "85,9",
+        "rolle": "halt"
+      },
+      {
+        "name": "Donaueschingen",
+        "km": "99,8",
+        "rolle": "halt"
+      },
+      {
+        "name": "Immendingen",
+        "km": "119,0",
+        "rolle": "halt"
+      },
+      {
+        "name": "Singen (Hohentwiel)",
+        "km": "149,1",
+        "rolle": "ziel"
+      }
+    ],
+    "quelle": [
+      "wiki-schwarzwaldbahn"
+    ],
+    "legende": "Schematische Darstellung der ganzen Strecke, nicht maßstäblich. Kilometerangaben gerundet. Welcher Abschnitt zum Los gehörte, ist nicht benannt."
+  },
+  "auftrag": [
+    {
+      "text": "Für das Los an der Schwarzwaldbahn nennt die Referenzliste 39,6 km Gleiserneuerung und 18 erneuerte Weichen. Auffällig ist das Verhältnis bei der Bettung: 36,1 km wurden erneuert, nur 3,5 km gereinigt.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "text": "Dazu kamen 0,6 km Planumsverbesserung und Randarbeiten. Die Bauzeit von März bis November 2021 ist die längste in der Referenzliste.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "ablauf": [
+    {
+      "titel": "Material abfahren und zuführen",
+      "text": "Bei der Bettungsreinigung übernehmen in der Regel Materialförder- und Siloeinheiten den Abtransport des Abraums und die Zufuhr von neuem Schotter. Die Referenzliste nennt MFS auch bei diesem Projekt.",
+      "quelle": [
+        "wiki-bettungsreinigung"
+      ]
+    },
+    {
+      "titel": "Verladen",
+      "text": "Im Maschinenpark stehen dafür Beladestationen: Die BLS ist dort als Beladestation zum Verladen von Material in MFS-Einheiten geführt.",
+      "quelle": [
+        "ref-brplv"
+      ]
+    },
+    {
+      "titel": "Planum und Bettung im Fließband",
+      "text": "Joseph Hubert nennt als Leistung die maschinelle Planumsverbesserung mit Bettungsreinigung und -erneuerung im Fließbandverfahren.",
+      "quelle": [
+        "ref-leistungen"
+      ]
+    },
+    {
+      "titel": "Stopfen in drei Schwellen",
+      "text": "Stopfmaschinen gibt es seit 1965 für das gleichzeitige Stopfen von zwei Schwellen, heute oft von drei. Die 09-3X aus dem Maschinenpark stopft drei Schwellen gleichzeitig.",
+      "quelle": [
+        "wiki-stopfen",
+        "ref-stopf"
+      ]
+    }
+  ],
+  "hintergrund": [
+    {
+      "text": "Die Schwarzwaldbahn überwindet 650 Höhenmeter und führt durch 39 Tunnel. Baulich besonders ist der 40 Kilometer lange Aufstieg von Hausach nach St. Georgen. Die Steigung bleibt dabei unter 20 Promille.",
+      "quelle": [
+        "wiki-schwarzwaldbahn"
+      ]
+    },
+    {
+      "text": "Erbaut wurde die Strecke zwischen 1863 und 1873 nach den Plänen von Robert Gerwig. Sie gilt als wichtigste Bahnstrecke durch den Schwarzwald und ist eine der wenigen zweigleisigen Gebirgsbahnen in Deutschland, wie auch die Frankenwaldbahn.",
+      "quelle": [
+        "wiki-schwarzwaldbahn"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Was wurde an der Schwarzwaldbahn erneuert?",
+      "antwort": "Laut Referenzliste 39,6 km Gleis und 18 Weichen. Die Bettung wurde auf 36,1 km erneuert und auf 3,5 km gereinigt, dazu kamen 0,6 km Planumsverbesserung und Randarbeiten. Bauzeit war März – November 2021.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    },
+    {
+      "frage": "Wie viele Weichen wurden an der Schwarzwaldbahn getauscht?",
+      "antwort": "Die Referenzliste nennt 18 erneuerte Weichen.",
+      "quelle": [
+        "ref-referenzen"
+      ]
+    }
+  ],
+  "verwandt": [
+    {
+      "route": "/projekte/ludwigsstadt-pressig/",
+      "grund": "Ebenfalls 2021, Gebirgsbahn im Frankenwald"
+    },
+    {
+      "route": "/projekte/neukirchen-vilseck/",
+      "grund": "Vollständige Bettungserneuerung, 2019"
+    },
+    {
+      "route": "/projekte/neusorg-kirchenlaibach/",
+      "grund": "Bettungsreinigung und -erneuerung, 2020"
+    }
+  ]
+}

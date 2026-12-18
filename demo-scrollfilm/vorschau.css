@@ -1,0 +1,9 @@
+/* Nur für die statische Vorschau: Hinweis in der Fußzeile. */
+
+.vorschau-hinweis {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  color: #ffffff;
+}

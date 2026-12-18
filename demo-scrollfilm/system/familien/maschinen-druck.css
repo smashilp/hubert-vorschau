@@ -1,0 +1,73 @@
+/*
+ * Druck-Datenblatt der Maschinenseiten (Runde 7, Wim 16.12.2026, Punkt 39). Eingebunden mit media="print" über die
+ * Familie Maschinen (scripts/seiten/familien/maschinen.mjs, druckTeile), nur auf den Seiten der einzelnen Maschinen.
+ * Auf eine A4-Seite: Logo, Maschinenname mit Bauart, ein Foto, Fakten, die Tabellen des Datenblatts, Kontakt und
+ * Adresse der Seite. Kopfleiste, Kapitelleiste, Filme, Animationen, Bühnen, Kennwerte-Szene, Fragen und Fuß entfallen.
+ * Maschinen ohne Datenblatt drucken statt der Tabellen den Einsatztext.
+ */
+@page { size: A4 portrait; margin: 12mm 14mm 12mm; }
+
+html, body { background: var(--weiss) !important; }
+body { color: var(--tinte); font-size: 9.5pt; }
+*, *::before, *::after { animation: none !important; transition: none !important; }
+[data-zeig], [data-einmal], [data-p], [data-schritt] { transform: none !important; opacity: 1 !important; clip-path: none !important; }
+
+/* Alles außer Kopf, Auftakt, technischen Daten und Fuß des Druckblatts fällt weg */
+.kopf, .leiste, .fortschritt, .pause, .abspann, .bewerbeleiste, .quellenzeile, .krumen, video, iframe { display: none !important; }
+main > :not(.mdruck-kopf, .auftakt, #daten, .mdruck-fuss) { display: none !important; }
+main:not(:has(> #daten)) > #einsatz { display: block !important; }
+#daten :is(.maktionen, .mzwischen, .mvergleich), #einsatz :is(.duo__bilder, .maktionen, .pruefnotiz) { display: none !important; }
+
+/* Kopf: Logo links, „Datenblatt“ rechts, pinker Strich darunter */
+.mdruck-kopf { display: flex !important; align-items: center; justify-content: space-between; margin: 0 0 5mm; padding-bottom: 3mm; border-bottom: 2px solid var(--magenta); }
+.mdruck-kopf img { display: block; width: 17mm; height: auto; }
+.mdruck-kopf p { margin: 0; font: 700 13pt/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinte); }
+
+/* Auftakt als ruhige Kopfzeile: Foto links, Name, Bauart, Kurzsatz und Fakten rechts */
+.auftakt { position: static !important; display: grid !important; grid-template-columns: 70mm minmax(0, 1fr); gap: 0 7mm; align-items: start; min-height: 0 !important; margin: 0 0 6mm; overflow: visible !important; background: none !important; color: var(--tinte) !important; opacity: 1 !important; transform: none !important; break-inside: avoid; }
+.auftakt__bild { position: relative !important; inset: auto !important; align-self: start !important; width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; overflow: hidden; transform: none !important; scale: none !important; translate: none !important; }
+.auftakt__bild::after, .auftakt::before, .auftakt::after { display: none !important; }
+.auftakt__bild :is(.medium, picture) { position: absolute !important; inset: 0 !important; transform: none !important; }
+.auftakt__bild img { width: 100% !important; height: 100% !important; object-fit: cover; }
+.auftakt__inhalt { position: static !important; max-width: none !important; margin: 0 !important; padding: 0 !important; transform: none !important; opacity: 1 !important; }
+.auftakt__titel { font-size: 30pt !important; line-height: 0.9 !important; color: var(--tinte) !important; }
+.auftakt__unter { margin-top: 1.5mm !important; font-size: 13pt !important; color: var(--tinte) !important; }
+.auftakt__fuss { display: block !important; margin-top: 4mm !important; padding-top: 3mm !important; border-top: 1.5pt solid var(--magenta) !important; }
+.auftakt__lede { max-width: none !important; margin: 0 0 3mm !important; font-size: 10.5pt !important; line-height: 1.35 !important; color: var(--tinte) !important; }
+.auftakt .mfakten { display: grid !important; grid-template-columns: 1fr 1fr; gap: 2mm 6mm !important; }
+.auftakt .mfakten dt { font-size: 7pt !important; color: var(--tinte-leise) !important; }
+.auftakt .mfakten dd { margin: 0.5mm 0 0 !important; font-size: 9pt !important; color: var(--tinte) !important; }
+.auftakt a { color: inherit !important; text-decoration: none !important; }
+/* Der Verweis auf das PDF hilft auf Papier nicht */
+.auftakt .mfakten > div:has(a[type="application/pdf"]) { display: none !important; }
+
+/* Technische Daten: die Tabellen des Datenblatts in zwei Spalten */
+:is(#daten, #einsatz) { padding: 0 !important; background: none !important; color: var(--tinte) !important; }
+:is(#daten, #einsatz) > .innen { max-width: none !important; padding: 0 !important; }
+:is(#daten, #einsatz) .kapitel__titel { margin: 0 0 3mm !important; font-size: 15pt !important; line-height: 1 !important; color: var(--tinte) !important; transform: none !important; }
+#daten .mdaten { display: block !important; columns: 2; column-gap: 7mm; margin: 0 !important; }
+#daten .mdaten > table { margin: 0 0 4mm !important; }
+#daten table.daten { font-size: 8pt; line-height: 1.3; break-inside: avoid; }
+#daten caption { padding-bottom: 1.5mm !important; border-bottom-width: 1.5pt !important; font-size: 10.5pt !important; }
+#daten :is(th, td) { padding: 0.9mm 2mm 0.9mm 0 !important; border-bottom: 0.5pt solid var(--linie) !important; color: var(--tinte) !important; }
+#daten tbody th[scope="row"] { color: var(--tinte-leise) !important; }
+#daten th[scope="colgroup"] { padding-top: 2mm !important; font-size: 8.5pt !important; }
+#einsatz .lies, #einsatz p { font-size: 10pt !important; line-height: 1.45 !important; color: var(--tinte) !important; }
+
+/* Fuß: Kontakt des Hauptsitzes und die Adresse dieser Seite */
+.mdruck-fuss { display: block !important; margin-top: 6mm; padding-top: 3mm; border-top: 0.5pt solid var(--linie); font-size: 8.5pt; line-height: 1.4; color: var(--tinte); break-inside: avoid; }
+.mdruck-fuss p { margin: 0; }
+.mdruck-fuss__adresse { margin-top: 1mm !important; font-weight: 600; color: var(--magenta); }
+/* Einsatztext (Maschinen ohne Datenblatt): aufgeklappt, ohne „Weiterlesen“ */
+#einsatz .lies__klapp::details-content { content-visibility: visible !important; display: block !important; height: auto !important; }
+#einsatz .lies__klapp > summary { display: block !important; list-style: none; pointer-events: none; }
+#einsatz .lies__klapp > summary::-webkit-details-marker { display: none; }
+#einsatz .lies__klapp > summary::before, #einsatz .lies__klapp > summary::after { display: none !important; content: none !important; }
+#einsatz .lies__kern { font-size: 11pt !important; line-height: 1.4 !important; font-weight: 600; }
+#einsatz .lies .lauf { margin-top: 2mm !important; }
+#einsatz .lies .lauf p + p { margin-top: 2mm; }
+#einsatz :is(.duo, .duo__text, .lies, .lauf, p) { max-width: none !important; }
+#einsatz .duo { display: block !important; }
+#einsatz .lies .lauf { columns: 2; column-gap: 7mm; }
+#einsatz .lies .lauf p { font-size: 9pt !important; line-height: 1.4 !important; break-inside: avoid; }
+#daten thead th { font-size: 8.5pt !important; letter-spacing: 0.04em; }

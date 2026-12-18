@@ -1,0 +1,202 @@
+{
+  "route": "/oberbauschweisser-2/",
+  "leitsatz": {
+    "kopf": "Karriere bei Joseph Hubert",
+    "text": "Tradition – Kompetenz – Qualität seit 1905",
+    "quelle": [
+      "ref-oberbauschweisser"
+    ]
+  },
+  "abschnitte": [
+    {
+      "id": "berufsbild",
+      "titel": "Das Berufsbild",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Joseph Hubert nennt für Oberbauschweißer als Aufgaben das Schienenverbindungsschweißen mit aluminothermischen und elektrischen Verfahren, das Herstellen von Isolierstößen, Schleifen, Profilieren und Brennschneiden.",
+          "quelle": [
+            "ref-oberbauschweisser"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Die Kürzel der Anzeige lassen sich mit der Imagebroschüre des Unternehmens lesen: AS und SkV stehen für das aluminothermische Verbindungsschweißen, OEV für Lichtbogenverbindungsschweißungen, OEA für das Auftragsschweißen im Lichtbogenschweißverfahren, etwa an Herzstücken, Schienen, Radlenkern und Zungenvorrichtungen.",
+          "quelle": [
+            "ref-oberbauschweisser",
+            "imagebroschuere"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Beim aluminothermischen Schweißen reagiert ein Gemisch aus Aluminium-Granulat und Metalloxid nach einer Initialzündung stark exotherm. Bei Eisenoxid entstehen Temperaturen von etwa 3.000 °C, es entsteht flüssiges Eisen. Legierungszusätze machen daraus einen Stahl mit den passenden Eigenschaften für die Schiene.",
+          "quelle": [
+            "thermit"
+          ]
+        },
+        {
+          "art": "folgt",
+          "text": "Erläuterung des Kürzels „MT-Stoß“ aus der Stellenanzeige"
+        }
+      ]
+    },
+    {
+      "id": "arbeitstag",
+      "titel": "Eine Thermit-Schweißung in acht Schritten",
+      "art": "schichtfolge",
+      "ton": "dunkel",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Der Hersteller des Verfahrens beschreibt die Schweißung in acht Prozessschritten. Die Uhr zeigt die Abfolge, keine Uhrzeiten.",
+          "quelle": [
+            "thermit"
+          ]
+        }
+      ],
+      "schritte": [
+        {
+          "titel": "Lücke herstellen",
+          "text": "Zwischen den beiden Schienenenden wird die Schweißlücke eingestellt.",
+          "quelle": [
+            "thermit"
+          ]
+        },
+        {
+          "titel": "Ausrichten",
+          "text": "Die Schienenenden werden so ausgerichtet, dass nach der Bearbeitung die geometrischen Toleranzen eingehalten werden können.",
+          "quelle": [
+            "thermit"
+          ]
+        },
+        {
+          "titel": "Gießform montieren",
+          "text": "An der Schweißlücke werden Gießformen angesetzt und abgedichtet.",
+          "quelle": [
+            "thermit"
+          ]
+        },
+        {
+          "titel": "Vorwärmen",
+          "text": "Ein Vorwärmbrenner trocknet Gießformen und Abdichtung und wärmt gleichzeitig die Schienenenden vor.",
+          "quelle": [
+            "thermit"
+          ]
+        },
+        {
+          "titel": "Reaktion starten",
+          "text": "Die Thermit-Reaktion wird im Reaktionstiegel gestartet.",
+          "quelle": [
+            "thermit"
+          ]
+        },
+        {
+          "titel": "Einguss",
+          "text": "Der flüssige Stahl läuft in die Gießformen, schmilzt beide Schienenenden an und verschweißt sie miteinander.",
+          "quelle": [
+            "thermit"
+          ]
+        },
+        {
+          "titel": "Abarbeiten",
+          "text": "Nach dem Erstarren werden die Überstände des Schweißguts abgearbeitet.",
+          "quelle": [
+            "thermit"
+          ]
+        },
+        {
+          "titel": "Feinschliff",
+          "text": "Nach dem Abkühlen folgt der Feinschliff.",
+          "quelle": [
+            "thermit"
+          ]
+        }
+      ],
+      "nach": [
+        {
+          "art": "folgt",
+          "text": "Arbeitsbedingungen dieser Stelle (Arbeitszeit, Einsatzorte)"
+        }
+      ]
+    },
+    {
+      "id": "voraussetzungen",
+      "titel": "Voraussetzungen erklärt",
+      "ton": "papier",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Verlangt wird eine abgeschlossene Berufsausbildung als Gleisbauer oder Tiefbaufacharbeiter, als Stahlbauer oder in einem metallverarbeitenden Gewerbe.",
+          "quelle": [
+            "ref-oberbauschweisser"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Dazu kommt die Qualifizierung zum Thermit- und Auftragschweißer. Die Qualifizierung zum Thermitschweißer ist laut Anzeige zwingend erforderlich, die zum Auftragsschweißer kann bei Bereitschaft noch erworben werden.",
+          "quelle": [
+            "ref-oberbauschweisser"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Geschweißt wird am Gleis. Dort gelten die Regeln der Unfallverhütung für Arbeiten im Gleisbereich, etwa Warnkleidung und das Betreten erst nach durchgeführter Sicherung.",
+          "quelle": [
+            "dguv78"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schweisstechnik",
+      "titel": "Schweißtechnik bei Joseph Hubert",
+      "bloecke": [
+        {
+          "art": "absatz",
+          "text": "Die Schweißabteilung gibt es seit Oktober 2009. Joseph Hubert gründete sie, um Komplettleistung für den Gleisbau anzubieten.",
+          "quelle": [
+            "ref-unternehmen"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Neben dem Verbindungsschweißen von Vignolschienen führt die Imagebroschüre die schleiftechnische Instandsetzung an Herzstücken, Gleisen, Isolierstoßverbindungen und Weichen auf, das mechanische Richten von Schienen und Weichenzungen und einen Schienenwärmewagen für die Herstellung lückenloser Gleise.",
+          "quelle": [
+            "imagebroschuere"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "2020 gründete Joseph Hubert das Joint Venture Optimierte Schweißtechnik OS mit, das Abbrennstumpfschweißmaschinen gemeinsam betreibt.",
+          "quelle": [
+            "ref-unternehmen"
+          ]
+        },
+        {
+          "art": "absatz",
+          "text": "Mehr zur Leistung steht unter [[/leistungen/schweisstechnik/|Schweißtechnik]], die Geräte unter [[/schweisstechnik/|Schweißtechnik im Maschinenpark]]. Die Aufsicht über die Schweißarbeiten beschreibt die Stelle [[/schweissaufsichtsperson/|Schweißaufsichtsperson]].",
+          "quelle": [
+            "ref-unternehmen",
+            "ref-sap"
+          ]
+        }
+      ]
+    }
+  ],
+  "antworten": [
+    {
+      "frage": "Welche Voraussetzungen braucht ein Oberbauschweißer?",
+      "text": "Joseph Hubert verlangt eine abgeschlossene Berufsausbildung als Gleisbauer oder Tiefbaufacharbeiter, als Stahlbauer oder in einem metallverarbeitenden Gewerbe und die Qualifizierung zum Thermitschweißer.",
+      "quelle": [
+        "ref-oberbauschweisser"
+      ]
+    },
+    {
+      "frage": "Kann man die Thermitschweißer-Qualifizierung im Betrieb erwerben?",
+      "text": "Die Stellenanzeige nennt die Qualifizierung zum Thermitschweißer als zwingend erforderlich. Nur für die Qualifizierung zum Auftragsschweißer reicht die Bereitschaft, sie zu erwerben.",
+      "quelle": [
+        "ref-oberbauschweisser"
+      ]
+    }
+  ]
+}

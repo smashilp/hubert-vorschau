@@ -1,0 +1,99 @@
+{
+  "route": "/maschinen/ulw/",
+  "kurz": { "satz": "Der ULW ist ein Umladewagen für den Materialumschlag; das Datenblatt führt ihn als Typ VLS 2000. Es nennt 90 kW Leistung, max. 80 t Gesamtgewicht und 22,22 m Länge über Puffer.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Umladewagen"], "quelle": ["jhubert"] },
+  "einsatz": [
+    {
+      "text": "ULW steht für Umladewagen. Das Datenblatt führt den Wagen als Typ VLS 2000 und nennt zwei Werte, die seine Aufgabe umreißen: eine Förderleistung von 750 m³/h und Verlademaße von 3,5 bis 5,5 m ab Gleisachse. Daraus lässt sich schließen: Der Wagen fördert Material und verlädt es seitlich neben das Gleis. Ausdrücklich beschrieben ist der Einsatz bisher nicht.",
+      "quelle": [
+        "jhubert",
+        "datenblatt"
+      ]
+    },
+    {
+      "text": "Im Maschinenpark steht der Umladewagen in der Gruppe der Bettungsreinigungs- und Planumsverbesserungstechnik, neben den Materialförder- und Siloeinheiten und den Beladestationen. Materialförder- und Siloeinheiten transportieren Schotter und Abraum.",
+      "quelle": [
+        "jhubert-maschinenpark",
+        "wiki-mfs"
+      ]
+    },
+    {
+      "text": "Zur Einordnung der Förderleistung: Für den Material-, Förder- und Silowagen MFS 100 nennt die DB Bahnbau Gruppe höchstens 800 m³/h. Der Umladewagen liegt mit 750 m³/h in derselben Größenordnung.",
+      "quelle": [
+        "db-maschinentechnik",
+        "datenblatt"
+      ]
+    },
+    {
+      "folgt": "Beschreibung von Einsatz und Besonderheiten des Umladewagens ULW folgt"
+    }
+  ],
+  "arbeitsweise": {
+    "titel": "Der Umladewagen in Zahlen",
+    "einleitung": [
+      {
+        "text": "Die folgenden Angaben stammen aus dem Datenblatt des Umladewagens.",
+        "quelle": [
+          "jhubert",
+          "datenblatt"
+        ]
+      }
+    ],
+    "schritte": [
+      {
+        "titel": "Überführen",
+        "text": "Der Wagen hat vier Achsen in zwei Drehgestellen, ist 22,22 m lang und in Schleppfahrt für 100 km/h zugelassen. Sein Gesamtgewicht beträgt höchstens 80 t, die Streckenklasse ist C.",
+        "quelle": [
+          "datenblatt"
+        ]
+      },
+      {
+        "titel": "Motor",
+        "text": "An Bord arbeitet ein Deutz-Motor mit 90 kW und Dieselpartikelfilter.",
+        "quelle": [
+          "datenblatt"
+        ]
+      },
+      {
+        "titel": "Fördern",
+        "text": "Die Förderleistung beträgt 750 m³/h.",
+        "quelle": [
+          "datenblatt"
+        ]
+      },
+      {
+        "titel": "Seitlich verladen",
+        "text": "Verladen wird in einem Abstand von 3,5 bis 5,5 m ab Gleisachse.",
+        "quelle": [
+          "datenblatt"
+        ]
+      }
+    ]
+  },
+  "leistungen": [
+    {
+      "route": "/leistungen/baustellenlogistik/",
+      "text": "Die schienengebundene Ver- und Entsorgung der Bauvorhaben ist Aufgabe der Baustellenlogistik. Dazu gehören laut Leistungsseite eigene Bahnwagen und der Transport von Material.",
+      "quelle": [
+        "jhubert-leistungen"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Was macht ein Umladewagen im Gleisbau?",
+      "antwort": "Das Datenblatt nennt eine Förderleistung von 750 m³/h und Verlademaße von 3,5 bis 5,5 m ab Gleisachse. Daraus lässt sich schließen, dass der Wagen Material fördert und seitlich neben das Gleis verlädt.",
+      "quelle": [
+        "datenblatt",
+        "jhubert"
+      ]
+    },
+    {
+      "frage": "Wie hoch ist die Förderleistung des ULW?",
+      "antwort": "Das Datenblatt nennt 750 m³/h.",
+      "quelle": [
+        "datenblatt"
+      ]
+    }
+  ]
+}

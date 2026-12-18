@@ -1,0 +1,42 @@
+{
+  "route": "/maschinen/svv-100/",
+  "kurz": { "satz": "Die SVV 100 ist eine Planumsverbesserungsmaschine für Gleise: Sie baut Planumsschutzschicht und Grundschotter ein. Das Datenblatt nennt 450 KW Leistung, 125 t Gesamtgewicht und 50,2 m Länge über Puffer.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Planumsverbesserungsmaschine für Gleise"], "quelle": ["jhubert"] },
+  "besonderheiten": {
+    "beschreibung": "Planumsverbesserungsmaschine für Gleise mit Planiervorrichtung, Platten- und Flankenverdichter zum Einbau von Planumsschutzschicht und Grundschotter.",
+    "punkte": [
+      "Glättvorrichtung für das Erdplanum",
+      "Schwenkbares Verteilförderband zum Einbringen des PSS-Materials oder Grundschotters",
+      "Planiervorrichtung, Platten- und Flankenverdichter zur Herstellung der fertigen Planumsschutzschicht",
+      "Herstellung eines verdichteten Grundschotterplanums",
+      "Vlieseinbau unter PSS oder Grundschotter"
+    ],
+    "quelle": ["jhubert"]
+  },
+  "einsatz": [
+    { "text": "Die SVV 100 verbessert das Planum unter einem Gleis. Als Planum bezeichnet man die bearbeitete Oberfläche des Bodens, auf der das Gleis mit seinem Schotterbett liegt. Trägt der Untergrund die Lasten des Schienenverkehrs nicht, wird eine Planumsschutzschicht eingebaut.", "quelle": ["jhubert", "wiki-planum", "wiki-pss"] },
+    { "text": "Eine Planumsschutzschicht, kurz PSS, ist eine Tragschicht zwischen dem Erdplanum und dem Schotterbett. Sie verteilt die Last, leitet Oberflächenwasser zur Seite ab und verhindert, dass sich Schotter und Boden vermischen.", "quelle": ["wiki-pss"] },
+    { "text": "Die SVV 100 baut diese Schicht und den Grundschotter maschinell ein. Das Datenblatt nennt eine Planumsbreite von 4 bis 6 m, eine Schichthöhe von 0,4 m und eine einzubauende Überhöhung von höchstens 80 mm.", "quelle": ["jhubert", "datenblatt"] },
+    { "text": "Gebaut wurde die Maschine laut Datenblatt 1993 von Plasser & Theurer.", "quelle": ["datenblatt"] }
+  ],
+  "arbeitsweise": {
+    "titel": "So entsteht die Planumsschutzschicht",
+    "einleitung": [
+      { "text": "Das Datenblatt nennt einen mittleren Vortrieb von 80 m/h beim Einbau der Planumsschutzschicht und 210 m/h beim Einbau von Schotter.", "quelle": ["datenblatt"] }
+    ],
+    "schritte": [
+      { "titel": "Erdplanum glätten", "text": "Eine Glättvorrichtung zieht das Erdplanum ab.", "quelle": ["jhubert"] },
+      { "titel": "Vlies einlegen", "text": "Unter der Planumsschutzschicht oder dem Grundschotter kann ein Vlies eingebaut werden.", "quelle": ["jhubert"] },
+      { "titel": "Material einbringen", "text": "Ein schwenkbares Verteilförderband bringt das PSS-Material oder den Grundschotter ein. Für die Zufuhr von Neumaterial werden bei Unterbausanierungen allgemein Materialförder- und Siloeinheiten eingesetzt.", "quelle": ["jhubert", "pt-mfs"] },
+      { "titel": "Planieren und verdichten", "text": "Planiervorrichtung, Plattenverdichter und Flankenverdichter stellen die fertige Planumsschutzschicht her.", "quelle": ["jhubert"] },
+      { "titel": "Grundschotter", "text": "Zum Schluss stellt die Maschine ein verdichtetes Grundschotterplanum her.", "quelle": ["jhubert"] }
+    ]
+  },
+  "leistungen": [
+    { "route": "/leistungen/gleistiefbau/", "text": "Zum Gleistiefbau von Joseph Hubert gehören der Einbau von Geotextilien und Schutzschichten sowie der Aus- und Einbau von Erdstoffen.", "quelle": ["jhubert-leistungen"] }
+  ],
+  "fragen": [
+    { "frage": "Was macht eine SVV 100?", "antwort": "Sie baut im Gleis eine Planumsschutzschicht und den Grundschotter ein: Planum glätten, Material mit einem Förderband einbringen, planieren und mit Platten- und Flankenverdichtern verdichten.", "quelle": ["jhubert"] },
+    { "frage": "Wie dick wird die Planumsschutzschicht eingebaut?", "antwort": "Das Datenblatt der SVV 100 nennt als Höhe der Tragschicht 0,4 m.", "quelle": ["datenblatt"] }
+  ]
+}

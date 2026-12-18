@@ -1,0 +1,1537 @@
+/* Familie Maschinen (T-013): gekuppelter Arbeitszug auf /maschinenpark/ und den
+   fünf Gruppenseiten, Kennwerte mit Maßstabsleiste und die technischen Daten als
+   Anzeigetafel auf den Maschinenseiten.
+   Diese Datei wird vor den Grundregeln von unterseiten.css eingebunden; jede
+   Auswahl beginnt deshalb mit .lese. Grundsatz wie überall: Ohne JavaScript ist
+   alles sichtbar, Bewegung nur mit transform und opacity, bei „Bewegung
+   reduzieren“ keine. */
+
+/* Die Bausteine dieser Familie bewegen sich selbst; das allgemeine Einblenden
+   der Lesefläche (lesen.js) gilt für sie nicht zusätzlich. */
+.lese .lesen-bereit [data-einblendung][data-hubert-abschnitt]:not(.ist-da) {
+  opacity: 1;
+  transform: none;
+}
+
+.lese [data-einblendung][data-hubert-abschnitt].ist-da:not(.ist-sofort) {
+  animation: none;
+}
+
+/* ---------- Arbeitszug: Abschnitt über die ganze Breite ---------- */
+
+.lese .abschnitt:has(.zug) {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.lese .abschnitt:has(.zug) .abschnitt__innen {
+  display: block;
+  max-width: none;
+}
+
+.lese .abschnitt:has(.zug) .abschnitt__titel {
+  position: static;
+  margin-bottom: 1.5rem;
+  padding: 0 var(--rand);
+}
+
+.lese .abschnitt:has(.zug) .abschnitt__inhalt > :not(.zug) {
+  margin-right: var(--rand);
+  margin-left: var(--rand);
+}
+
+.lese .zug {
+  --wagen-breite: clamp(17rem, 24vw, 23rem);
+  --luecke: 2.75rem;
+  --gleis: rgba(255, 255, 255, 0.55);
+  position: relative;
+}
+
+/* Sprungverweis: nur bei Tastaturfokus sichtbar. */
+.lese .zug__sprung {
+  margin: 0;
+  padding: 0 var(--rand);
+}
+
+.lese .sprung-im-inhalt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lese .sprung-im-inhalt:focus {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  height: auto;
+  min-height: 2.75rem;
+  margin-bottom: 0.75rem;
+  overflow: visible;
+  clip-path: none;
+  color: var(--weiss);
+  font-weight: 600;
+}
+
+/* Ohne Fahrt: gewöhnlicher Seitwärts-Scroller (kein JavaScript, reduzierte Bewegung). */
+.lese .zug__buehne {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0.5rem 0 1.5rem;
+  scrollbar-color: var(--magenta) transparent;
+}
+
+.lese .zug__kette {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--luecke);
+  width: max-content;
+  /* Auch ein kurzer Zug steht auf einem Gleis über die ganze Breite. */
+  min-width: 100%;
+  margin: 0;
+  padding: 1.5rem var(--rand) 1.75rem;
+  list-style: none;
+}
+
+/* Gleis: Schienenkante mit Schwellen darunter; fährt mit dem Zug. */
+.lese .zug__kette::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: calc(1.1rem - 3px);
+  left: 0;
+  height: calc(0.65rem + 3px);
+  border-top: 3px solid var(--gleis);
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0 0.5rem, transparent 0.5rem 2rem);
+  pointer-events: none;
+}
+
+/* ---------- Stellwerk: Verweise auf die Gruppen ---------- */
+
+.lese .stellwerk {
+  position: sticky;
+  left: 0;
+  width: 100%;
+  padding: 0 var(--rand);
+}
+
+.lese .stellwerk__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--linie);
+  list-style: none;
+}
+
+.lese .stellwerk__liste li {
+  max-width: none;
+  margin: 0;
+}
+
+.lese .stellwerk__ziel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  color: var(--text-leise);
+  font-family: var(--schrift-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 160ms var(--weich);
+}
+
+.lese .stellwerk__ziel::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  background: var(--magenta);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms var(--weich);
+}
+
+.lese .stellwerk__ziel:hover,
+.lese .stellwerk__ziel[aria-current] {
+  color: var(--weiss);
+}
+
+.lese .stellwerk__ziel:hover::after,
+.lese .stellwerk__ziel[aria-current]::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Weiche vor jeder Gruppe ---------- */
+
+.lese .weiche {
+  flex: none;
+  width: 17rem;
+  max-width: none;
+  margin: 0 0 0.75rem;
+}
+
+.lese .weiche__zeichen {
+  display: block;
+  width: 6rem;
+  height: 2.5rem;
+  overflow: visible;
+}
+
+.lese .weiche__gleis,
+.lese .weiche__zunge {
+  fill: none;
+  stroke: var(--gleis);
+  stroke-width: 3;
+  stroke-linecap: square;
+}
+
+.lese .weiche__zunge {
+  stroke: var(--magenta);
+  stroke-width: 5;
+  transform-box: view-box;
+  transform-origin: 34px 30px;
+  transition: transform 520ms var(--weich);
+}
+
+/* Gestellt: Die Zunge legt sich an das abzweigende Gleis. */
+.lese .weiche.ist-gestellt .weiche__zunge {
+  transform: rotate(-31.4deg);
+}
+
+.lese .weiche__name {
+  margin: 0.75rem 0 0;
+  font-family: var(--schrift-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.lese .weiche__name a,
+.lese :where(.zug) .wagen__name a {
+  /* Als Block: Der Fokusring umschließt auch zweizeilige Namen sauber. */
+  display: inline-block;
+  color: var(--weiss);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 160ms var(--weich);
+}
+
+.lese .weiche__name a:hover,
+.lese :where(.zug) .wagen__name a:hover {
+  text-decoration-color: var(--magenta);
+}
+
+.lese .weiche__zahl {
+  margin: 0.35rem 0 0;
+  color: var(--text-leise);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Wagen ---------- */
+
+.lese :where(.zug) .wagen {
+  position: relative;
+  flex: none;
+  width: var(--wagen-breite);
+  max-width: none;
+}
+
+/* Kupplung zum Fahrzeug davor: zwei Pufferteller und der Haken dazwischen. */
+.lese :where(.zug) .wagen + .wagen::before {
+  content: "";
+  position: absolute;
+  bottom: 1.6rem;
+  left: calc(var(--luecke) * -1);
+  width: var(--luecke);
+  height: 1.5rem;
+  background:
+    linear-gradient(var(--text-leise), var(--text-leise)) left center / 5px 100% no-repeat,
+    linear-gradient(var(--text-leise), var(--text-leise)) right center / 5px 100% no-repeat,
+    linear-gradient(var(--magenta), var(--magenta)) center / 100% 5px no-repeat;
+  pointer-events: none;
+}
+
+.lese .wagen__kasten {
+  position: relative;
+  overflow: hidden;
+  background: var(--anthrazit-hell);
+}
+
+.lese .wagen__foto,
+.lese .wagen__einsatz {
+  display: block;
+  margin: 0;
+}
+
+.lese .wagen__foto img,
+.lese .wagen__einsatz img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.lese .wagen__foto--leer,
+.lese .wagen__einsatz--leer {
+  display: grid;
+  place-items: center;
+  max-width: none;
+  padding: 1.25rem;
+  color: var(--text-leise);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Fehlendes Einsatzfoto: sichtbar als offen markiert. */
+.lese .wagen__einsatz--leer {
+  border: 1px dashed var(--text-leise);
+}
+
+.lese .wagen__werte {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: rgba(17, 19, 21, 0.94);
+}
+
+.lese .wagen__werte > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.lese .wagen__werte dt {
+  color: var(--text-leise);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+}
+
+.lese .wagen__werte dd {
+  margin: 0;
+  color: var(--weiss);
+  font-family: var(--schrift-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.lese .wagen__ohne {
+  max-width: none;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: rgba(17, 19, 21, 0.94);
+  color: var(--text-leise);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.lese .wagen__raster {
+  display: none;
+}
+
+.lese .wagen__schild {
+  padding: 0.9rem 1rem 1rem;
+  border-top: 4px solid var(--magenta);
+  background: var(--nacht);
+}
+
+.lese :where(.zug) .wagen__name {
+  margin: 0;
+  font-family: var(--schrift-display);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.lese .wagen__bauart {
+  max-width: none;
+  margin: 0.4rem 0 0;
+  color: var(--text-leise);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.lese .wagen__aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  max-width: none;
+  margin: 0.6rem 0 0;
+}
+
+.lese .wagen__aktionen:empty {
+  display: none;
+}
+
+.lese .wagen__schalter {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--ecke);
+  background: transparent;
+  color: var(--weiss);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 160ms var(--weich),
+    border-color 160ms var(--weich),
+    color 160ms var(--weich);
+}
+
+.lese .wagen__schalter[hidden] {
+  display: none;
+}
+
+/* Nur mit echtem Zeiger: Am Handy bliebe der Zustand nach dem Tippen sonst hängen. */
+@media (hover: hover) {
+  .lese .wagen__schalter:hover {
+    background: var(--weiss);
+    color: var(--nacht);
+  }
+}
+
+.lese .wagen__schalter:active {
+  transform: scale(0.98);
+}
+
+.lese .wagen__datei {
+  font-size: 0.9375rem;
+}
+
+/* Drehgestelle: je zwei Räder vorn und hinten, sie stehen auf der Schienenkante. */
+.lese .wagen__fahrwerk {
+  position: relative;
+  display: block;
+  height: 1.15rem;
+  margin-top: 0.3rem;
+}
+
+.lese .wagen__fahrwerk::before,
+.lese .wagen__fahrwerk::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: var(--text-leise);
+  box-shadow: 1.6rem 0 0 var(--text-leise);
+}
+
+.lese .wagen__fahrwerk::after {
+  right: calc(12% + 1.6rem);
+  left: auto;
+}
+
+/* ---------- Maske im Schwellenraster (mit JavaScript) ---------- */
+
+.lese .zug-bereit .wagen__kasten {
+  aspect-ratio: 4 / 3;
+}
+
+.lese .zug-bereit .wagen__foto,
+.lese .zug-bereit .wagen__maske {
+  position: absolute;
+  inset: 0;
+}
+
+.lese .zug-bereit .wagen__foto img,
+.lese .zug-bereit .wagen__einsatz img {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.lese .zug-bereit .wagen__maske {
+  display: flex;
+  flex-direction: column;
+  background: var(--anthrazit-hell);
+  opacity: 0;
+  visibility: hidden;
+  /* Schließen: kurz und schlicht ausblenden. */
+  transition:
+    opacity 160ms linear,
+    visibility 0s linear 160ms;
+}
+
+.lese .zug-bereit .wagen__einsatz {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.lese .zug-bereit .wagen.ist-offen .wagen__maske {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+.lese .zug-bereit .wagen__raster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+
+.lese .wagen__raster i {
+  flex: 1 1 0;
+  background: var(--magenta);
+  transform: translateY(101%);
+}
+
+.lese .wagen__raster i:nth-child(even) {
+  background: var(--magenta-dunkel);
+}
+
+/* Festgestellt: gefüllter Schalter. */
+.lese .wagen__schalter[data-fest] {
+  border-color: var(--weiss);
+  background: var(--weiss);
+  color: var(--nacht);
+}
+
+.lese .zug-bereit .wagen__kasten {
+  cursor: pointer;
+}
+
+/* Scheitert der Zug, bleiben Foto und Kennwerte offen stehen. */
+.lese .zug[data-hubert-fehler] .wagen__kasten {
+  aspect-ratio: auto;
+}
+
+.lese .zug[data-hubert-fehler] .wagen__foto,
+.lese .zug[data-hubert-fehler] .wagen__maske {
+  position: static;
+  opacity: 1;
+  visibility: visible;
+}
+
+.lese .zug[data-hubert-fehler] .wagen__raster {
+  display: none;
+}
+
+.lese .zug[data-hubert-fehler] .zug__kette > li {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ---------- Angeheftete Fahrt (großer Bildschirm, mit Bewegung) ---------- */
+
+.lese .zug.ist-fahrt {
+  --wagen-breite: clamp(18rem, min(30vw, 46vh), 30rem);
+}
+
+.lese .zug.ist-fahrt .zug__strecke {
+  height: calc(100vh - var(--kopf-hoehe) + var(--zug-weg, 0px));
+  height: calc(100svh - var(--kopf-hoehe) + var(--zug-weg, 0px));
+}
+
+.lese .zug.ist-fahrt .zug__buehne {
+  position: sticky;
+  top: var(--kopf-hoehe);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: calc(100vh - var(--kopf-hoehe));
+  height: calc(100svh - var(--kopf-hoehe));
+  padding: 0.75rem 0 1.5rem;
+  overflow: clip;
+}
+
+.lese .zug.ist-fahrt .zug__kette {
+  align-self: center;
+}
+
+.lese .zug.ist-fahrt .stellwerk {
+  position: static;
+}
+
+/* ---------- Handy: senkrechte Liste am Gleis ---------- */
+
+@media (max-width: 767px) {
+  .lese .zug {
+    --luecke: 2.25rem;
+  }
+
+  .lese .zug__buehne {
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .lese .zug__kette {
+    flex-direction: column;
+    align-items: stretch;
+    width: auto;
+    padding: 1.5rem var(--rand) 0 calc(var(--rand) + 1.5rem);
+  }
+
+  /* Das Gleis läuft links senkrecht mit. */
+  .lese .zug__kette::after {
+    top: 1.5rem;
+    right: auto;
+    bottom: 0;
+    left: calc(var(--rand) - 0.25rem);
+    width: calc(0.65rem + 3px);
+    height: auto;
+    border-top: 0;
+    border-left: 3px solid var(--gleis);
+    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0 0.5rem, transparent 0.5rem 2rem);
+  }
+
+  .lese .weiche,
+  .lese :where(.zug) .wagen {
+    width: auto;
+  }
+
+  .lese .weiche {
+    margin: 1rem 0 0;
+  }
+
+  .lese :where(.zug) .wagen + .wagen::before {
+    top: calc(var(--luecke) * -1);
+    bottom: auto;
+    left: 1.5rem;
+    width: 1.5rem;
+    height: var(--luecke);
+    background:
+      linear-gradient(var(--text-leise), var(--text-leise)) center top / 100% 5px no-repeat,
+      linear-gradient(var(--text-leise), var(--text-leise)) center bottom / 100% 5px no-repeat,
+      linear-gradient(var(--magenta), var(--magenta)) center / 5px 100% no-repeat;
+  }
+
+  .lese .wagen__fahrwerk {
+    display: none;
+  }
+
+  .lese .stellwerk {
+    position: static;
+  }
+
+  .lese .stellwerk__liste {
+    gap: 0 1.25rem;
+  }
+}
+
+/* ---------- Maschinenseite: Kennwerte und Maßstabsleiste ---------- */
+
+.lese .kennwerte__liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 2rem 2.5rem;
+  margin: 0;
+}
+
+.lese .kennwert dt {
+  padding-top: 0.75rem;
+  border-top: 3px solid var(--magenta);
+  color: var(--text-leise);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.lese .kennwert dd {
+  margin: 0.35rem 0 0;
+  font-family: var(--schrift-display);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.lese .kennwert__zahl {
+  display: inline-block;
+  font-size: clamp(3rem, 5.6vw, 4.75rem);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lese .kennwert__rest {
+  font-size: 1.5rem;
+  white-space: pre-wrap;
+}
+
+.lese .kennwert--text dd {
+  font-size: 1.625rem;
+  line-height: 1.2;
+}
+
+.lese .kennwert__zeile {
+  display: block;
+}
+
+.lese .kennwert__zusatz {
+  color: var(--text-leise);
+  font-family: var(--schrift-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.lese .kennwerte__quelle {
+  margin-top: 1.5rem;
+  color: var(--text-leise);
+  font-size: 0.875rem;
+}
+
+.lese .massstab {
+  margin: 3rem 0 0;
+}
+
+.lese .massstab__titel {
+  color: var(--text-leise);
+  font-size: 0.9375rem;
+}
+
+.lese .massstab__titel strong {
+  color: var(--weiss);
+}
+
+.lese .massstab__feld {
+  position: relative;
+  height: 4.25rem;
+  margin: 0.75rem 1.75rem 0 0.5rem;
+}
+
+.lese .massstab__schiene {
+  position: absolute;
+  top: 1.25rem;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--text-leise);
+}
+
+.lese .massstab__laenge {
+  position: absolute;
+  top: calc(1.25rem - 3px);
+  left: 0;
+  height: 7px;
+}
+
+.lese .massstab__strich {
+  position: absolute;
+  inset: 0;
+  background: var(--magenta);
+  transform-origin: left center;
+}
+
+.lese .massstab__ende {
+  position: absolute;
+  top: -0.6rem;
+  right: -1px;
+  width: 2px;
+  height: calc(100% + 1.2rem);
+  background: var(--weiss);
+}
+
+.lese .massstab__marke {
+  position: absolute;
+  top: 1.25rem;
+  width: 0;
+  height: 0.75rem;
+  border-left: 1px solid var(--text-leise);
+}
+
+.lese .massstab__zahl {
+  position: absolute;
+  top: 1rem;
+  left: 0;
+  color: var(--text-leise);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* ---------- Bewegung (nur ohne „Bewegung reduzieren“) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Maske: Die Schwellen fahren von unten zu, halten kurz und geben nach oben
+     das Einsatzfoto frei. Hinter den geschlossenen Schwellen wechselt das Bild. */
+  .lese .zug-bereit .wagen.ist-offen .wagen__maske {
+    animation: maske-wechsel 620ms step-end both;
+  }
+
+  .lese .zug-bereit .wagen.ist-offen .wagen__raster i {
+    animation: schwelle 620ms var(--weich) both;
+    animation-delay: calc(var(--i, 0) * 7ms);
+  }
+
+  /* Handy: Die Wagen kuppeln einzeln an. */
+  .lese .zug-kuppelt .zug__kette > li:not(.ist-an) {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  .lese .zug-kuppelt .zug__kette > li.ist-an {
+    animation: wagen-an 520ms var(--weich) both;
+  }
+
+  .lese .zug-kuppelt .zug__kette > .wagen.ist-an::before {
+    animation: kupplung-zu 360ms var(--weich) 220ms both;
+    transform-origin: center top;
+  }
+
+  /* Maßstabsleiste: Die Länge zeichnet sich von links, die Marken folgen. */
+  .lese .kennwerte-bereit:not(.ist-an) .massstab__strich {
+    transform: scaleX(0);
+  }
+
+  .lese .kennwerte-bereit:not(.ist-an) .massstab__ende,
+  .lese .kennwerte-bereit:not(.ist-an) .massstab__marke {
+    opacity: 0;
+  }
+
+  .lese .kennwerte-bereit.ist-an:not(.ist-sofort) .massstab__strich {
+    animation: massstab-zeichnen 1100ms var(--weich) 200ms both;
+  }
+
+  .lese .kennwerte-bereit.ist-an:not(.ist-sofort) .massstab__marke {
+    animation: marke-da 260ms linear both;
+    animation-delay: calc(200ms + var(--i, 0) * 70ms);
+  }
+
+  .lese .kennwerte-bereit.ist-an:not(.ist-sofort) .massstab__ende {
+    animation: marke-da 200ms linear 1150ms both;
+  }
+
+  /* Anzeigetafel: Zeile für Zeile klappt auf. */
+  .lese .maschinentafel.tafel-bereit table:not(.ist-an) caption,
+  .lese .maschinentafel.tafel-bereit table:not(.ist-an) tr > * {
+    opacity: 0;
+  }
+
+  .lese .maschinentafel.tafel-bereit table.ist-an:not(.ist-sofort) caption {
+    animation: marke-da 300ms linear both;
+  }
+
+  .lese .maschinentafel.tafel-bereit table.ist-an:not(.ist-sofort) tr > * {
+    transform-origin: center top;
+    animation: tafel-zeile 420ms var(--weich) both;
+    animation-delay: calc(120ms + var(--i, 0) * 55ms);
+  }
+}
+
+@keyframes schwelle {
+  0% {
+    transform: translateY(101%);
+  }
+
+  38%,
+  62% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-101%);
+  }
+}
+
+@keyframes maske-wechsel {
+  0% {
+    opacity: 0;
+  }
+
+  52%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes wagen-an {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kupplung-zu {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes massstab-zeichnen {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes marke-da {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tafel-zeile {
+  from {
+    opacity: 0;
+    transform: perspective(40rem) rotateX(-78deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: perspective(40rem) rotateX(0deg);
+  }
+}
+
+/* Scheitert ein Baustein, bleibt sein Inhalt sichtbar. */
+.lese [data-hubert-fehler] .massstab__strich,
+.lese [data-hubert-fehler] .massstab__ende,
+.lese [data-hubert-fehler] .massstab__marke,
+.lese [data-hubert-fehler] caption,
+.lese [data-hubert-fehler] tr > * {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Papier kennt kein Scrollen: Anzeigetafel, Maßstabsleiste und angekuppelte Wagen,
+   die auf dem Bildschirm noch auf ihren Auftritt warten, stehen im Druck da. */
+@media print {
+  .lese .maschinentafel.tafel-bereit table caption,
+  .lese .maschinentafel.tafel-bereit table tr > *,
+  .lese .kennwerte-bereit .massstab__ende,
+  .lese .kennwerte-bereit .massstab__marke {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .lese .kennwerte-bereit .massstab__strich,
+  .lese .zug-kuppelt .zug__kette > li {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* ====================================================================
+   T-017: Ausbau der Maschinen-Seiten (Regel E16)
+   Schrittfolge, Einfahrt des Fotos, Anzeige im Arbeitszug, Gruppen im
+   Maschinenpark, Maschinenprofile der Gruppenseiten, Vergleich, Belege.
+   Die Klassennamen tragen die Familie, damit sie nirgends sonst treffen.
+   ==================================================================== */
+
+/* Verweise in Überschriften und Tabellen dieser Bausteine. */
+.lese .parkgruppe__name a,
+.lese .maschinenprofil__name a,
+.lese .leistungsbezug__name a,
+.lese .parkgruppe__liste a,
+.lese .gruppenvergleich a,
+.lese .belege__liste a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--magenta);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.lese .parkgruppe__name a:hover,
+.lese .maschinenprofil__name a:hover,
+.lese .leistungsbezug__name a:hover,
+.lese .parkgruppe__liste a:hover,
+.lese .gruppenvergleich a:hover,
+.lese .belege__liste a:hover {
+  color: var(--magenta-dunkel);
+  text-decoration-thickness: 3px;
+}
+
+/* ---------- Schrittfolge: Schritte am Gleis ---------- */
+
+.lese .schrittfolge {
+  margin-top: 2rem;
+}
+
+/* Die Anzeige ist Schmuck und erscheint nur angeheftet am großen Bildschirm. */
+.lese .schrittfolge__anzeige {
+  display: none;
+}
+
+.lese .schrittfolge__strecke {
+  position: relative;
+  padding-left: 2.5rem;
+}
+
+.lese .schrittfolge__gleis {
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  left: 0.6875rem;
+  width: 2px;
+  background: var(--linie-hell);
+}
+
+.lese .schrittfolge__linie {
+  position: absolute;
+  inset: 0;
+  background: var(--magenta);
+  transform-origin: center top;
+}
+
+.lese .schrittfolge__liste {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 2.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: schritt;
+}
+
+.lese .schrittfolge__schritt {
+  position: relative;
+  max-width: 38rem;
+  margin: 0;
+  counter-increment: schritt;
+}
+
+/* Schwelle am Gleis: ein Querbalken je Schritt. */
+.lese .schrittfolge__schritt::before {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: -2.5rem;
+  width: 1.5rem;
+  height: 5px;
+  background: var(--tinte);
+  transform-origin: left center;
+}
+
+.lese .abschnitt__inhalt .schrittfolge__name {
+  margin: 0;
+  text-wrap: balance;
+  font-family: var(--schrift-display);
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.lese .schrittfolge__name::before {
+  content: counter(schritt, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--magenta-dunkel);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.lese .schrittfolge__schritt p {
+  margin-top: 0.5rem;
+}
+
+/* ---------- Einfahrt: Foto am Gleis ---------- */
+
+.lese .einfahrt {
+  overflow: hidden;
+}
+
+.lese .einfahrt__bild {
+  margin: 0;
+}
+
+.lese .einfahrt__gleis {
+  display: block;
+  height: 0.875rem;
+  margin-top: 0.5rem;
+  background: repeating-linear-gradient(90deg, var(--linie-hell) 0 3px, transparent 3px 1.125rem);
+}
+
+.lese .einfahrt__linie {
+  display: block;
+  height: 3px;
+  background: var(--tinte);
+  transform-origin: left center;
+}
+
+.lese .einfahrt + .bilder {
+  margin-top: 1rem;
+}
+
+/* ---------- Arbeitszug: Anzeige „Wagen 07 / 24“ ---------- */
+
+.lese .zug__stand {
+  position: absolute;
+  right: var(--rand);
+  bottom: 1rem;
+  z-index: 2;
+  margin: 0;
+  color: var(--text-leise);
+  font-family: var(--schrift-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: right;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.lese .zug__stand[hidden] {
+  display: none;
+}
+
+.lese .zug__stand-nr {
+  color: var(--weiss);
+  font-size: 2.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lese .zug__fortschritt {
+  display: block;
+  width: 11rem;
+  height: 3px;
+  margin-top: 0.5rem;
+  margin-left: auto;
+  background: var(--linie);
+}
+
+.lese .zug__fortschritt-linie {
+  display: block;
+  height: 100%;
+  background: var(--magenta);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* ---------- Maschinenpark: fünf Gruppen ---------- */
+
+.lese .parkgruppen {
+  display: grid;
+  gap: 2.75rem 3rem;
+}
+
+@media (min-width: 720px) {
+  .lese .parkgruppen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Die größte Gruppe bekommt die ganze Breite, ihre Liste läuft zweispaltig. */
+  .lese .parkgruppe:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .lese .parkgruppe:first-child .parkgruppe__liste {
+    columns: 2;
+    column-gap: 3rem;
+  }
+}
+
+.lese .parkgruppe {
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--tinte);
+}
+
+.lese .abschnitt__inhalt .parkgruppe__name,
+.lese .abschnitt__inhalt .maschinenprofil__name {
+  margin: 0;
+  text-wrap: balance;
+  font-family: var(--schrift-display);
+  font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.lese .parkgruppe p {
+  margin-top: 0.75rem;
+}
+
+.lese .parkgruppe__liste {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lese .parkgruppe__liste li {
+  max-width: none;
+  margin: 0;
+  padding: 0.4rem 0;
+  break-inside: avoid;
+}
+
+.lese .parkgruppe__liste a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+.lese .parkgruppe__bauart {
+  display: block;
+  color: var(--tinte-leise);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+/* ---------- Maschinenpark: Begriffe und Datenblätter ---------- */
+
+.lese .blattbegriffe {
+  display: grid;
+  gap: 2rem 3rem;
+  margin: 0;
+}
+
+@media (min-width: 720px) {
+  .lese .blattbegriffe {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lese .blattbegriffe dt {
+  padding-top: 0.75rem;
+  border-top: 3px solid var(--magenta);
+  font-family: var(--schrift-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.lese .blattbegriffe dd {
+  margin: 0.5rem 0 0;
+}
+
+.lese .blattliste {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lese .blattliste li {
+  max-width: none;
+  margin: 0;
+  break-inside: avoid;
+}
+
+@media (min-width: 720px) {
+  .lese .blattliste {
+    columns: 2;
+    column-gap: 3rem;
+  }
+}
+
+/* ---------- Gruppenseite: Maschinen im Einzelnen ---------- */
+
+.lese .maschinenprofil {
+  padding-top: 1.5rem;
+  border-top: 3px solid var(--tinte);
+  scroll-margin-top: calc(var(--kopf-hoehe) + 1rem);
+}
+
+.lese .maschinenprofil + .maschinenprofil {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.lese .maschinenprofil__bauart {
+  margin-top: 0.5rem;
+  color: var(--tinte-leise);
+  font-family: var(--schrift-akzent);
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.lese .maschinenprofil__text {
+  margin-top: 1rem;
+}
+
+.lese .maschinenprofil__text > * + * {
+  margin-top: 0.875rem;
+}
+
+.lese .maschinenprofil__text h4 {
+  margin-top: 1.5rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.lese .maschinenprofil__daten,
+.lese .belege {
+  margin-top: 1.25rem;
+}
+
+.lese .maschinenprofil__daten-kopf,
+.lese .belege__kopf {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--magenta);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.lese .maschinenprofil__daten-kopf:hover,
+.lese .belege__kopf:hover {
+  color: var(--magenta-dunkel);
+}
+
+.lese .maschinenprofil__daten[open] .daten {
+  margin-top: 0.75rem;
+}
+
+.lese .maschinenprofil .aktionen {
+  gap: 0.25rem 2rem;
+}
+
+/* ---------- Einsatz in Leistungen ---------- */
+
+.lese .leistungsbezug {
+  display: grid;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lese .leistungsbezug__eintrag {
+  max-width: 40rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--magenta);
+}
+
+.lese .abschnitt__inhalt .leistungsbezug__name {
+  margin: 0;
+  font-family: var(--schrift-display);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.lese .leistungsbezug__name a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.lese .leistungsbezug__eintrag p {
+  margin-top: 0.25rem;
+}
+
+/* ---------- Vergleich der Gruppe ---------- */
+
+.lese .gruppenvergleich {
+  overflow-x: auto;
+}
+
+.lese .gruppenvergleich__tabelle {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.lese .gruppenvergleich__tabelle caption {
+  padding-bottom: 0.75rem;
+  color: var(--tinte-leise);
+  font-size: 0.9375rem;
+  text-align: left;
+}
+
+.lese .gruppenvergleich__tabelle th,
+.lese .gruppenvergleich__tabelle td {
+  padding: 0.7rem 1rem 0.7rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.lese .gruppenvergleich__tabelle thead th {
+  border-bottom: 2px solid var(--tinte);
+  font-family: var(--schrift-display);
+  font-size: 1.125rem;
+  text-transform: uppercase;
+}
+
+.lese .gruppenvergleich__tabelle tbody tr + tr {
+  border-top: 1px solid var(--linie-hell);
+}
+
+.lese .gruppenvergleich__tabelle tbody th {
+  font-weight: 600;
+}
+
+.lese .gruppenvergleich__tabelle tbody th a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.lese .gruppenvergleich__selbst {
+  background: var(--papier);
+  box-shadow: inset 4px 0 0 var(--magenta);
+}
+
+.lese .gruppenvergleich__selbst th {
+  padding-left: 1rem;
+}
+
+.lese .gruppenvergleich__name,
+.lese .gruppenvergleich__hier {
+  display: block;
+  color: var(--tinte-leise);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* ---------- Belege und Vorwort der Tafel ---------- */
+
+.lese .belege__liste {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.lese .belege__liste li + li {
+  margin-top: 0.5rem;
+}
+
+.lese .belege__liste a {
+  overflow-wrap: anywhere;
+}
+
+.lese .tafel__vorwort {
+  color: var(--text-leise);
+}
+
+/* ---------- T-017: Bewegung ---------- */
+
+/* Angeheftete Anzeige des aktuellen Schritts: großer Bildschirm, mit JavaScript. */
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .lese .schrittfolge.ablauf-bereit {
+    display: grid;
+    grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .lese .ablauf-bereit .schrittfolge__anzeige {
+    position: sticky;
+    top: calc(var(--kopf-hoehe) + 7.5rem);
+    display: block;
+    margin: 0;
+    font-family: var(--schrift-display);
+    font-weight: 700;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  .lese .schrittfolge__zahl {
+    display: block;
+    color: var(--magenta-dunkel);
+    font-size: clamp(5rem, 8.5vw, 8rem);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lese .schrittfolge__von {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--tinte-leise);
+    font-size: 1.125rem;
+  }
+
+  .lese .schrittfolge__aktuell {
+    display: block;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 3px solid var(--tinte);
+    font-size: 1.25rem;
+    line-height: 1.1;
+  }
+
+  /* Mehr Weg je Schritt: die Anzeige bleibt stehen, die Schritte ziehen vorbei. */
+  .lese .ablauf-bereit .schrittfolge__liste {
+    gap: clamp(3.5rem, 16vh, 8rem);
+    padding-bottom: clamp(2rem, 10vh, 5rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 0,8: Tinte und die Schrittnummer in Magenta dunkel bleiben über 4,5 : 1 auf Weiß und Papier. */
+  .lese .ablauf-bereit .schrittfolge__schritt {
+    opacity: 0.8;
+    transition: opacity 320ms var(--weich);
+  }
+
+  .lese .ablauf-bereit .schrittfolge__schritt.ist-aktiv {
+    opacity: 1;
+  }
+
+  .lese .ablauf-bereit .schrittfolge__schritt::before {
+    transform: scaleX(0.45);
+    transition: transform 360ms var(--weich), background-color 200ms linear;
+  }
+
+  .lese .ablauf-bereit .schrittfolge__schritt.ist-aktiv::before,
+  .lese .ablauf-bereit .schrittfolge__schritt.ist-durch::before {
+    background: var(--magenta);
+    transform: none;
+  }
+}
+
+/* Papier kennt kein Scrollen: Schritte, Linie und Foto stehen im Druck vollständig da. */
+@media print {
+  .lese .ablauf-bereit .schrittfolge__schritt {
+    opacity: 1 !important;
+  }
+
+  .lese .schrittfolge__linie,
+  .lese .einfahrt__linie,
+  .lese .einfahrt__bild {
+    clip-path: none !important;
+    transform: none !important;
+  }
+
+  .lese .schrittfolge__anzeige,
+  .lese .zug__stand {
+    display: none !important;
+  }
+
+  .lese .maschinenprofil__daten::details-content,
+  .lese .belege::details-content {
+    content-visibility: visible;
+  }
+}

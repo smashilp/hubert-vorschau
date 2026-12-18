@@ -1,0 +1,17 @@
+{
+  "name": "hubert-theme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Block-Theme Hubert: Bewegungsmodul und Scrollfilm",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^25.19.0"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "seite": "/leistungen/gleisbau/",
+  "ueberblick": [
+    { "text": "Unser wichtigstes Gut sind unsere qualifizierten und motivierten Mitarbeiter. Zusammen mit unserem modernen Maschinenpark können wir alle Aufgaben im Gleisbau aus einer Hand, zuverlässig und effektiv erledigen.", "quelle": ["jh-leistungen"] },
+    { "text": "Seit über 100 Jahren ist das familiengeführte Unternehmen Joseph Hubert GmbH & Co. KG untrennbar mit dem Gleisbau verbunden. Die Instandsetzung und Erneuerung von Gleisen und Weichen sowie die Erhaltung der Schieneninfrastruktur sind unsere Leidenschaft und Motivation.", "quelle": ["jh-unternehmen"] },
+    { "text": "Ein Gleis besteht aus den zwei Schienen, den Schwellen, die sie tragen und miteinander verbinden, und den Befestigungsmitteln. Zusammen mit der Bettung, heute in der Regel Schotter, bildet es den Oberbau. Der Oberbau nimmt die Kräfte der Fahrzeuge auf und verteilt sie in den Unterbau.", "quelle": ["wp-gleis", "wp-oberbau"] }
+  ],
+  "umfang": { "text": "Das Leistungsspektrum auf dem Gebiet Gleisbau umfasst vor allem:", "quelle": ["jh-leistungen"] },
+  "ablauf": {
+    "titel": "Ablauf einer Bettungsreinigung",
+    "einleitung": { "text": "Die Schritte zeigen das allgemeine Arbeitsprinzip einer maschinellen Bettungsreinigung mit anschließender Durcharbeitung des Gleises. Der genaue Ablauf hängt vom Bauvorhaben ab.", "quelle": ["wp-bettung"] },
+    "schritte": [
+      { "titel": "Gleis sperren und vormessen", "text": "Kontinuierlich arbeitende Maschinen brauchen eine durchgehende Gleissperrung. Vor dem Stopfen wird das bestehende Gleis in Lage und Höhe aufgenommen. Das [GEDO CE System](/maschinen/gedo-ce-system/) stellt dafür die Korrekturdaten bereit.", "quelle": ["wp-gleisbaumaschine", "jh-stopf"] },
+      { "titel": "Gleis anheben, Schotter ausheben", "text": "Die Bettungsreinigungsmaschine hebt das Gleisjoch an und hebt den Schotter darunter aus, zum Beispiel mit einer Schrapperkette. Bei der [RM 800 SUPER-3S](/maschinen/rm-800-super-3s/) ist die Aushubkette in der Räumbreite hydraulisch verstellbar.", "quelle": ["wp-bettung", "jh-br-plv"] },
+      { "titel": "Sieben und trennen", "text": "Der ausgehobene Schotter läuft über mehrere Sieblagen, die ihn vom Abraum trennen. Die RM 800 SUPER-3S arbeitet mit drei Siebanlagen, die [RM 800](/maschinen/rm-800/) mit zwei.", "quelle": ["wp-bettung", "jh-br-plv"] },
+      { "titel": "Abraum abfahren, Schotter zuführen", "text": "Den Abraum nehmen in der Regel Material-Förder- und Siloeinheiten auf, etwa die [MFS 100 bzw. MFS 38](/maschinen/mfs-100-bzw-mfs-38/). Über sie kommt auch neuer Schotter zur Maschine.", "quelle": ["wp-bettung", "jh-br-plv"] },
+      { "titel": "Schotter einbringen, Gleis absenken", "text": "Der gereinigte Schotter wird verteilt und planiert, wenn nötig gemischt mit Neuschotter. Danach senkt die Maschine das Gleisjoch wieder ab.", "quelle": ["wp-bettung"] },
+      { "titel": "Stopfen und richten", "text": "Die Stopfmaschine verdichtet den Schotter unter den Schwellen und richtet den Gleisrost. Der [Dynamic Stopfexpress 09-3X](/maschinen/dynamic-stopfexpress-09-3x/) arbeitet kontinuierlich und unterstopft drei Schwellen gleichzeitig.", "quelle": ["wp-stopfmaschine", "jh-stopf"] },
+      { "titel": "Bettung profilieren", "text": "Die Schotterplaniermaschine folgt der Stopfmaschine und stellt den Bettungsquerschnitt her. Die [SSP 110 bzw. SSP 110 H](/maschinen/ssp-110-bzw-ssp-110-h/) nutzt dafür Mittelpflug und Flankenpflüge.", "quelle": ["wp-planier", "jh-stopf"] },
+      { "titel": "Schienen verschweißen", "text": "Für ein lückenloses Gleis werden die Schienenenden ohne Verlegelücke miteinander verschweißt. Mehr dazu steht bei der [Schweißtechnik](/leistungen/schweisstechnik/).", "quelle": ["wp-schienenstoss"] }
+    ]
+  },
+  "verfahren": {
+    "titel": "Verfahren kurz erklärt",
+    "begriffe": [
+      { "name": "Bettungsreinigung", "text": "Nach Jahrzehnten ist ein Gleisbett durch Schotterabrieb, Bremsstaub und Pflanzen so verschmutzt, dass Oberflächenwasser nicht mehr abfließt. Die Bettungsreinigung befreit den Schotter von diesen Verunreinigungen. Sie wird in der Regel zusammen mit einem Umbau von Gleisen oder Weichen ausgeführt.", "quelle": ["wp-bettung"] },
+      { "name": "Fließverfahren und konventionelles Verfahren", "text": "Kontinuierlich arbeitende Gleisbaumaschinen arbeiten im Fließverfahren: Der Umbau ist in einzelne Schritte unterteilt, die nacheinander ausgeführt werden, während sich die Arbeitsstelle fortbewegt. Im konventionellen Verfahren, auch Taktverfahren genannt, wird dagegen Abschnitt für Abschnitt umgebaut und die Baustelle danach verschoben.", "quelle": ["wp-gleisbaumaschine"] },
+      { "name": "Planumsverbesserung", "text": "Unter dem Schotter wird eine Planumsschutzschicht eingebaut. Sie verteilt Lasten, leitet Oberflächenwasser seitlich ab und verhindert, dass sich Schotter und Erdplanum durchmischen. Wie das im Einzelnen abläuft, zeigt die Seite [Gleistiefbau](/leistungen/gleistiefbau/).", "quelle": ["wp-pss"] },
+      { "name": "Stopfen und Durcharbeitung", "text": "Beim Stopfen wird das Gleis geringfügig angehoben. Vibrierende Stopfpickel tauchen in das Schotterbett ein und verdichten den Schotter unter den Schwellen. So werden Fehler in Höhe und Richtung der Gleislage beseitigt. Nach einer Bettungsreinigung wird das Gleisbett mit Gleisstopfmaschine und Schotterplaniermaschine durchgearbeitet.", "quelle": ["wp-stopfen", "wp-bettung"] },
+      { "name": "Weichenerneuerung", "text": "Weichen ermöglichen den Wechsel von einem Gleis auf ein anderes, ohne die Fahrt zu unterbrechen. Wegen ihrer beweglichen Bauteile sind sie relativ aufwändige Anlagen. Für das Stopfen in Weichen gibt es eigene Maschinen mit einzeln beweglichen Stopfaggregaten und ausschwenkbaren Stopfpickeln, bei Hubert zum Beispiel die [Unimat 08-475 4S](/maschinen/unimat-08-475-4s/).", "quelle": ["wp-weiche", "wp-stopfmaschine", "jh-stopf"] }
+    ]
+  },
+  "maschinen": {
+    "einleitung": { "text": "Unser Unternehmen ist stets bestrebt den modernsten Stand der Technik anzuwenden und verfügt somit über die komplette Bandbreite an Gleisbaumaschinentechnik.", "quelle": ["jh-maschinenpark"] },
+    "liste": [
+      { "route": "/maschinen/rm-800-super-3s/", "text": "Hochleistungsbettungsreinigungsmaschine für Gleise mit drei Siebanlagen.", "quelle": ["jh-br-plv"] },
+      { "route": "/maschinen/dynamic-stopfexpress-09-3x/", "text": "Kontinuierlich arbeitende Dreischwellen-Stopfmaschine mit dynamischer Gleisstabilisation.", "quelle": ["jh-stopf"] },
+      { "route": "/maschinen/unimat-09-4x4-4s/", "text": "Kontinuierlich arbeitende Einschwellenstopfmaschine für Gleise und Weichen.", "quelle": ["jh-stopf"] },
+      { "route": "/maschinen/unimat-08-475-4s/", "text": "Weichen- und Gleisstopfmaschine, in erster Linie zum Stopfen von Weichen.", "quelle": ["jh-stopf"] },
+      { "route": "/maschinen/ssp-110-bzw-ssp-110-h/", "text": "Universalschotterverteil- und Planiermaschine für Gleise und Weichen.", "quelle": ["jh-stopf"] },
+      { "route": "/maschinen/krupp-32t/", "text": "Weichenbaukran für den Einbau von Weichen und Gleisjochen.", "quelle": ["jh-kran"] },
+      { "route": "/br-u-plv-technik/", "text": "Alle Maschinen für Bettungsreinigung und Planumsverbesserung.", "quelle": ["jh-br-plv"] },
+      { "route": "/stopf-und-messtechnik/", "text": "Alle Stopf-, Planier- und Messmaschinen.", "quelle": ["jh-stopf"] }
+    ]
+  },
+  "einsatz": {
+    "titel": "Einsatzgebiete",
+    "absaetze": [
+      { "text": "Wir legen Wert auf partnerschaftliche Geschäftsbeziehungen und sind anerkannter Lieferant der Deutschen Bahn AG, der Industrie, privater und kommunaler Verkehrsbetriebe sowie ausländischer Staats- u. Privatbahnen.", "quelle": ["jh-start"] }
+    ],
+    "punkte": [
+      { "name": "Strecken und Bahnhöfe", "text": "Die Referenzen reichen von der Schnellfahrstrecke SFS 1733 Hannover-Göttingen bis zu Bahnhofsgleisen und Weichen in Hannover und im Abstellbahnhof Düsseldorf.", "quelle": ["jh-referenzen"] },
+      { "name": "U-Bahn, S-Bahn, Straßenbahn", "text": "Für kommunale Verkehrsbetriebe gehören Erneuerung und Durcharbeitung von Gleisen und Weichen zum Leistungsspektrum. Bei der U-Bahn Nürnberg entstand das Gleis auf fester Fahrbahn; dort ersetzt ein fester Fahrbahnstrang aus Beton oder Asphalt Schotter und Schwellen.", "quelle": ["jh-leistungen", "jh-referenzen", "wp-ff"] },
+      { "name": "Bahnübergänge", "text": "Bahnübergänge werden saniert, Überwegskonstruktionen aller Art ein- und ausgebaut.", "quelle": ["jh-leistungen"] },
+      { "name": "Rangieranlagen", "text": "Montiert werden rangiertechnische Anlagen wie Gleisbremsen, Prellböcke und Retarder. Gleisbremsen verringern auf Rangierbahnhöfen die Bewegungsenergie ablaufender Wagen. Ein Prellbock verhindert, dass ein Fahrzeug über das Ende eines Stumpfgleises hinausrollt.", "quelle": ["jh-leistungen", "wp-gleisbremse", "wp-prellbock"] },
+      { "name": "Gleisanlagen und Gleisanschlüsse", "text": "Zum Leistungsspektrum gehört auch die Planung. Ein Gleisanschluss erschließt ein Gelände oder Gebäude, das selbst nicht zur Eisenbahninfrastruktur gehört, für den Gütertransport auf der Schiene.", "quelle": ["jh-leistungen", "wp-gleisanschluss"] }
+    ],
+    "schluss": { "text": "Mit unseren Standorten in Nürnberg, Fürth und Bochum sind wir in der Lage zeit- und ortsnah personelle wie technische Kapazitäten bundesweit zur Verfügung zu stellen.", "quelle": ["jh-unternehmen"] }
+  },
+  "projekte": {
+    "einleitung": { "text": "Gleiserneuerung, Bettungsreinigung und Weichenerneuerung prägen die Referenzliste. Alle Mengen stammen aus den Projektangaben von Joseph Hubert.", "quelle": ["jh-referenzen"] },
+    "routen": ["/projekte/sfs-1733-fulda-wuerzburg/", "/projekte/sfs-1733-hannover-goettingen/", "/projekte/ge-we-hannover/", "/projekte/schwarzwaldbahn-los/", "/projekte/u-bahn-nuernberg/", "/projekte/grafrath-geltendorf/"]
+  },
+  "qualitaet": {
+    "titel": "Qualität und Sicherheit",
+    "absaetze": [
+      { "text": "Höchster Qualitätsanspruch sowie die Anforderungen und Erwartungen unserer Kunden sind dabei traditionell der Maßstab für unser Handeln.", "quelle": ["jh-unternehmen"] },
+      { "text": "Vor dem Heben und nach dem Stopfen erfassen Messgeräte die Gleislage. Abweichungen von der Solllage der Gleisgeometrie heißen Gleislagefehler.", "quelle": ["wp-stopfmaschine", "wp-gleisgeometrie"] },
+      { "text": "Eine Rottenwarnanlage warnt das Baustellenpersonal mit Signalleuchten und akustischen Warnmeldern vor einem herannahenden Zug. Solange sie aktiviert ist, muss das Personal dem betreffenden Gleis fernbleiben.", "quelle": ["wp-rottenwarn"] }
+    ],
+    "folgt": ["Nachweise zum Gleisbau, falls vorhanden, folgen"]
+  },
+  "fragen": [
+    { "frage": "Wie läuft eine Gleiserneuerung im Fließbandverfahren ab?", "antwort": { "text": "Kontinuierlich arbeitende Gleisbaumaschinen teilen den Umbau in einzelne Arbeitsschritte, die nacheinander ausgeführt werden, während sich die Arbeitsstelle fortbewegt. Die spezialisierten Fahrzeuge werden dafür zu kompletten Gleisbauzügen zusammengestellt. Nötig sind durchgehende Gleissperrungen und möglichst lange Arbeitsabschnitte.", "quelle": ["wp-gleisbaumaschine"] } },
+    { "frage": "Was ist eine Bettungsreinigung?", "antwort": { "text": "Eine Bettungsreinigung befreit den Schotter im Gleisbett von Verunreinigungen und Grus. Die Maschine hebt das Gleisjoch an, hebt den Schotter aus, trennt ihn auf Sieben vom Abraum und bringt den gereinigten Schotter wieder ein. So bleiben Tragfähigkeit und Festigkeit des Oberbaus erhalten.", "quelle": ["wp-bettung"] } },
+    { "frage": "Wer erneuert Weichen bei U-Bahn und Straßenbahn?", "antwort": { "text": "Joseph Hubert erneuert und durcharbeitet Gleise und Weichen kommunaler Verkehrsbetriebe im Bereich U-Bahn, S-Bahn und Straßenbahn. Für die U-Bahn Nürnberg hat das Unternehmen ca. 2,1 km Gleis und 4 Weichen auf fester Fahrbahn gebaut.", "quelle": ["jh-leistungen", "jh-referenzen"] } }
+  ]
+}

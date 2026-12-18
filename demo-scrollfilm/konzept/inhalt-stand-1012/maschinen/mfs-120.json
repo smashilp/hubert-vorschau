@@ -1,0 +1,32 @@
+{
+  "route": "/maschinen/mfs-120/",
+  "kurz": { "satz": "Der MFS 120 ist eine Materialförder- und Siloeinheit mit Bodenförderband und drehbarem Übergabeförderband vorn. Das Datenblatt nennt 129 kW Leistung, 62 t Gesamtgewicht und 22,9 m Länge über Puffer.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Materialförder- und Siloeinheit"], "quelle": ["jhubert"] },
+  "besonderheiten": {
+    "beschreibung": "Fördern, speichern, entladen: Die MFS-Wagen bestehen aus Materialförder- und Siloeinheit zum kontinuierlichen Be- und Entladen, Bodenförderband und drehbarem Übergabeförderband vorn.",
+    "punkte": [],
+    "quelle": ["jhubert"]
+  },
+  "einsatz": [
+    { "text": "Der MFS 120 ist eine Materialförder- und Siloeinheit: ein Gleisbauwagen mit Förderband im Boden und drehbarem Übergabeförderband an der Stirnseite. Joseph Hubert fasst die Aufgabe in drei Worte: fördern, speichern, entladen.", "quelle": ["jhubert", "wiki-mfs"] },
+    { "text": "Solche Wagen arbeiten selten allein. Mehrere Einheiten bilden eine Kette, die den Abraum von der Maschine übernimmt oder neues Material zuführt. Der Hersteller beschreibt die MFS-Kette als das Glied, das bei Bettungsreinigung und Unterbausanierung für den termingerechten Ablauf der Baumaßnahme sorgt.", "quelle": ["pt-mfs", "wiki-mfs"] },
+    { "text": "Das Datenblatt nennt 68 m³ Fassungsvermögen, acht Achsen in vier Drehgestellen, 22,9 m Länge über Puffer und einen Deutz-Motor mit SCR-System und 129 kW.", "quelle": ["datenblatt"] }
+  ],
+  "arbeitsweise": {
+    "titel": "So arbeitet eine MFS-Kette",
+    "schritte": [
+      { "titel": "Kette bilden", "text": "Die Wagen stehen hintereinander. Das Übergabeband jedes Wagens gibt das Material an den nächsten Wagen weiter.", "quelle": ["wiki-mfs"] },
+      { "titel": "Von hinten füllen", "text": "Das Material läuft über die Bodenbänder durch alle Wagen bis in den letzten. Er füllt sich zuerst.", "quelle": ["wiki-mfs"] },
+      { "titel": "Wagen für Wagen", "text": "Laden, Fördern und Entladen laufen vollständig mechanisch. Erreicht der letzte Wagen seine Füllgrenze, rückt sein Bodenband weiter und schafft Platz.", "quelle": ["db-maschinentechnik", "wiki-mfs"] },
+      { "titel": "Abfahren", "text": "Gefüllte Einheiten fahren zur Entladestelle. Der MFS 120 ist leer in Streckenklasse A eingestuft, voll beladen in D4, und in Schleppfahrt für 100 km/h zugelassen.", "quelle": ["wiki-mfs", "datenblatt"] },
+      { "titel": "Entladen", "text": "Übergabeband und Bodenband laufen an und leeren den Wagen vollständig.", "quelle": ["wiki-mfs"] }
+    ]
+  },
+  "leistungen": [
+    { "route": "/leistungen/baustellenlogistik/", "text": "Auf der Leistungsseite Baustellenlogistik stehen die Materialförder- und Silowagen MFS 38, MFS 100 und MFS 120 in der Liste der eigenen Bahnwagen.", "quelle": ["jhubert-leistungen"] }
+  ],
+  "fragen": [
+    { "frage": "Was unterscheidet MFS 120 und MFS 100?", "antwort": "Beide fassen laut Datenblatt 68 m³, sind 22,9 m lang und haben acht Achsen. Der MFS 120 wiegt 62 t und hat einen Deutz-Motor mit SCR-System und 129 kW. Für den [MFS 100](/maschinen/mfs-100-bzw-mfs-38/) nennt das Datenblatt 57 t und etwa 150 kW.", "quelle": ["datenblatt", "jhubert-maschinenpark"] },
+    { "frage": "Wie werden MFS-Wagen beladen?", "antwort": "Das Material fällt von der Arbeitsmaschine auf das Förderband im Boden des ersten Wagens und wird von Wagen zu Wagen weitergegeben. Neues Material kommt über eine Beladestation in die Kette, zum Beispiel die [BLS 2000 R](/maschinen/bls-2000-r/).", "quelle": ["wiki-mfs", "jhubert-maschinenpark"] }
+  ]
+}

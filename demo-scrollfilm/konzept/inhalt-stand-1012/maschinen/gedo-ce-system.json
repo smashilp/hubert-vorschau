@@ -1,0 +1,46 @@
+{
+  "route": "/maschinen/gedo-ce-system/",
+  "kurz": { "satz": "Das GEDO CE System ist ein Gleismesssystem von Trimble: Es misst die Lage von Gleisen und Weichen und liefert Stopfmaschinen die Korrekturdaten. Laut Datenblatt schafft es bis zu 1400 m/h, im Kinematikmodus bis zu 2500 m/h.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["System zum Messen, Erfassen und Analysieren der Gleis- und Weichenlage, auch für Bau- und Instandhaltungsanwendungen"], "quelle": ["jhubert"] },
+  "besonderheiten": {
+    "beschreibung": "Das Trimble GEDO CE System liefert Gleis- und Weichenstopfmaschinen schnell genaue Korrekturdaten und vermeidet so teure Stillstandzeiten.",
+    "punkte": [
+      "Vormessen für Gleis- und Weichenstopfmaschinen",
+      "Elektronische Aufnahme eines bestehenden Gleises in Lage und Höhe im Langsehnenverfahren",
+      "Anzeige der Gleishauptpunkte",
+      "Übergabe der Hebe- und Richtwerte sowie der Trassendaten für den jeweiligen Stopfgang auf einer Diskette",
+      "Universell einsetzbar",
+      "Keine Betra oder Betriebsruhe nötig",
+      "Kompakt und kabelfrei",
+      "Hochpräzises Gleismesssystem",
+      "Protokollierung sämtlicher Messdaten",
+      "Geometrische Berechnung nach den Richtlinien der Deutschen Bahn AG"
+    ],
+    "quelle": ["jhubert"]
+  },
+  "einsatz": [
+    { "text": "Das GEDO CE System ist keine Baumaschine, sondern ein Gleismesssystem von Trimble. Es nimmt ein bestehendes Gleis elektronisch in Lage und Höhe auf.", "quelle": ["jhubert", "datenblatt"] },
+    { "text": "Gleise verschleißen und verändern mit der Zeit ihre Lage. Stopfarbeiten bringen sie in die geplante Geometrie zurück. Damit die Stopfmaschine weiß, wie weit sie heben und richten muss, wird das Gleis vorher vermessen.", "quelle": ["trimble-ei2023", "db-maschinentechnik"] },
+    { "text": "Aus der Messung entstehen Hebe- und Richtwerte sowie Trassendaten für den jeweiligen Stopfgang. Joseph Hubert hebt hervor, dass für die Messung keine Betra und keine Betriebsruhe nötig sind und dass nach den Richtlinien der Deutschen Bahn AG gerechnet wird.", "quelle": ["jhubert"] }
+  ],
+  "arbeitsweise": {
+    "titel": "So wird ein Gleis vor dem Stopfen vermessen",
+    "einleitung": [
+      { "text": "Das Datenblatt nennt eine Messleistung von bis zu 1400 m/h, im Kinematikmodus bis zu 2500 m/h, bei einer Systemgenauigkeit von ±0,3 mm.", "quelle": ["datenblatt"] }
+    ],
+    "schritte": [
+      { "titel": "System einrichten", "text": "Das System ist kompakt, kabelfrei und universell einsetzbar. Es misst die Lage von Gleisen und Weichen.", "quelle": ["jhubert"] },
+      { "titel": "Gleis aufnehmen", "text": "Gemessen wird im Langsehnenverfahren: Das System nimmt Lage und Höhe des Gleises auf und zeigt die Gleishauptpunkte an.", "quelle": ["jhubert"] },
+      { "titel": "Ist und Soll vergleichen", "text": "Aus dem Vergleich der gemessenen Lage mit der geplanten Geometrie ergeben sich die Korrekturen. Die geometrische Berechnung folgt den Richtlinien der Deutschen Bahn AG.", "quelle": ["jhubert", "trimble-ei2023"] },
+      { "titel": "Werte an die Stopfmaschine übergeben", "text": "Die Hebe- und Richtwerte und die Trassendaten gehen an die Stopfmaschine, zum Beispiel an den [Dynamic Stopfexpress 09-3X](/maschinen/dynamic-stopfexpress-09-3x/) oder die [Unimat 09-4X4/4S](/maschinen/unimat-09-4x4-4s/).", "quelle": ["jhubert", "jhubert-maschinenpark"] },
+      { "titel": "Protokollieren", "text": "Sämtliche Messdaten werden protokolliert.", "quelle": ["jhubert"] }
+    ]
+  },
+  "leistungen": [
+    { "route": "/leistungen/gleisbau/", "text": "Durcharbeitungen in Gleisen und Weichen gehören zum Gleisbau von Joseph Hubert. Vor jedem Stopfgang werden die Hebe- und Richtwerte ermittelt.", "quelle": ["jhubert-leistungen", "db-maschinentechnik"] }
+  ],
+  "fragen": [
+    { "frage": "Wie wird ein Gleis vor dem Stopfen vermessen?", "antwort": "Ein Messsystem nimmt das bestehende Gleis in Lage und Höhe auf. Aus dem Vergleich mit der geplanten Geometrie entstehen Hebe- und Richtwerte, die an die Stopfmaschine übergeben werden.", "quelle": ["jhubert", "db-maschinentechnik"] },
+    { "frage": "Was ist das Langsehnenverfahren?", "antwort": "Bei der Vermessung gekrümmter Trassen dient die Pfeilhöhe als Kontrollmaß: An drei aufeinander folgenden Punkten wird gemessen, wie weit der mittlere Punkt seitlich von der geraden Verbindung der beiden äußeren entfernt liegt. Joseph Hubert nennt für das GEDO CE System die Aufnahme von Lage und Höhe im Langsehnenverfahren.", "quelle": ["wiki-pfeilhoehe", "jhubert"] }
+  ]
+}

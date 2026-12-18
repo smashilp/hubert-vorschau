@@ -1,0 +1,26 @@
+{
+ "name": "fuehrerstand",
+ "format": "4:5",
+ "anzahl": 6,
+ "breiten": [
+  1200,
+  600
+ ],
+ "hoehen": [
+  1500,
+  750
+ ],
+ "muster": "<breite>/bild-%02d.avif",
+ "quelle": [
+  "DSC01657.ARW",
+  "DSC01658.ARW",
+  "DSC01659.ARW",
+  "DSC01660.ARW",
+  "DSC01661.ARW",
+  "DSC01662.ARW"
+ ],
+ "bytes": {
+  "gross": 294795,
+  "klein": 122326
+ }
+}

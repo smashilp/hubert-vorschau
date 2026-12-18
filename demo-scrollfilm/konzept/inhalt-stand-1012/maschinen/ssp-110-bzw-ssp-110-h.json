@@ -1,0 +1,94 @@
+{
+  "route": "/maschinen/ssp-110-bzw-ssp-110-h/",
+  "kurz": { "satz": "SSP 110 und SSP 110 H sind Universalschotterverteil- und Planiermaschinen für Gleise und Weichen: Mittelpflug und Flankenpflüge stellen den Bettungsquerschnitt her. Das Datenblatt nennt 370 KW Leistung, 38 t Eigengewicht und 17,5 m Länge über Puffer.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Universalschotterverteil- und Planiermaschine für Gleise und Weichen"], "quelle": ["jhubert"] },
+  "besonderheiten": {
+    "beschreibung": "",
+    "punkte": [
+      "Mittelpflug und Flankenpflüge für die Herstellung des Bettungsquerschnitts",
+      "Kehrbürsten für alle gängigen Oberbauformen",
+      "Fahr- und Arbeitskabine mit sämtlichen Bedienelementen",
+      "Schotter lässt sich mit dem Mittelpflug in verschiedene Richtungen bewegen"
+    ],
+    "quelle": ["jhubert"]
+  },
+  "einsatz": [
+    {
+      "text": "Eine Schotterplaniermaschine stellt den Querschnitt der Bettung her oder wieder her. Sie arbeitet in der Regel zusammen mit einer Stopfmaschine: Die Stopfmaschine verdichtet den Schotter, die Planiermaschine folgt und formt das Schotterbett.",
+      "quelle": [
+        "wiki-schotterplanier"
+      ]
+    },
+    {
+      "text": "Die SSP 110 verteilt und planiert den Schotter in Gleisen und Weichen. Mittelpflug und Flankenpflüge formen den Querschnitt, Kehrbürsten räumen die Schwellen ab.",
+      "quelle": [
+        "jhubert"
+      ]
+    },
+    {
+      "text": "Das Datenblatt führt drei Maschinen: eine am Standort Nürnberg und zwei am Standort Bochum, gebaut 2000, 1991 und 1993 von Plasser & Theurer. Mit zwei Achsen und 38 t Eigengewicht ist die Maschine ab Streckenklasse B1 einsetzbar.",
+      "quelle": [
+        "datenblatt"
+      ]
+    }
+  ],
+  "arbeitsweise": {
+    "titel": "So entsteht der Bettungsquerschnitt",
+    "schritte": [
+      {
+        "titel": "Schotter verteilen",
+        "text": "Der Mittelpflug bewegt den Schotter quer zum Gleis: von dort, wo zu viel liegt, dorthin, wo er fehlt.",
+        "quelle": [
+          "jhubert",
+          "wiki-schotterplanier"
+        ]
+      },
+      {
+        "titel": "Flanken formen",
+        "text": "Die Flankenpflüge ziehen die Böschungskante des Schotterbetts nach den Vorgaben des Infrastrukturbetreibers.",
+        "quelle": [
+          "wiki-schotterplanier"
+        ]
+      },
+      {
+        "titel": "Schwellen kehren",
+        "text": "Die Kehrbürsten räumen den Schotter von den Schwellen. Auf Strecken, die mit 140 km/h oder schneller befahren werden, ist das Abkehren nötig, damit kein Schotter aufgewirbelt wird.",
+        "quelle": [
+          "jhubert",
+          "wiki-schotterplanier"
+        ]
+      },
+      {
+        "titel": "Zweiter Durchgang",
+        "text": "Klassische Schotterplanier- und Verteilmaschinen brauchen mindestens zwei Durchgänge, um die Bettung zu profilieren und die Schwellen abzukehren.",
+        "quelle": [
+          "wiki-schotterplanier"
+        ]
+      }
+    ]
+  },
+  "leistungen": [
+    {
+      "route": "/leistungen/gleisbau/",
+      "text": "Die Leistungsseite Gleisbau nennt Bettungsreinigung und -erneuerung sowie Durcharbeitungen in Gleisen und Weichen. Nach einer Bettungsreinigung arbeiten Stopfmaschine und Schotterplaniermaschine das Gleisbett gemeinsam durch.",
+      "quelle": [
+        "jhubert-leistungen",
+        "wiki-bettungsreinigung"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Was macht ein Schotterpflug?",
+      "antwort": "Er verteilt den Schotter und stellt den Querschnitt der Bettung her: Der Mittelpflug bewegt den Schotter quer zum Gleis, die Flankenpflüge formen die Böschung, Kehrbürsten räumen die Schwellen ab.",
+      "quelle": [
+        "jhubert",
+        "wiki-schotterplanier"
+      ]
+    },
+    {
+      "frage": "Was unterscheidet SSP 110 und SSP 110 H?",
+      "folgt": true
+    }
+  ]
+}

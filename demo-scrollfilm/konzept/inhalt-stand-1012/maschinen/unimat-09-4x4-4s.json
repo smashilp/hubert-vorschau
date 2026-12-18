@@ -1,0 +1,47 @@
+{
+  "route": "/maschinen/unimat-09-4x4-4s/",
+  "kurz": { "satz": "Die Unimat 09-4X4/4S ist eine kontinuierlich arbeitende Einschwellenstopfmaschine für Gleise und Weichen. Das Datenblatt nennt 597 KW Leistung, 134 t Eigengewicht und 33,440 m Länge über Puffer.", "quelle": ["jhubert", "datenblatt"] },
+  "bauart": { "zeilen": ["Kontinuierlich arbeitende Einschwellenstopfmaschine für Gleise und Weichen"], "quelle": ["jhubert"] },
+  "besonderheiten": {
+    "beschreibung": "Kontinuierlich arbeitende Einschwellenstopfmaschine für Gleise und Weichen, ausgelegt für alle Aufgaben der Stopftechnik.",
+    "punkte": [
+      "Wegen niedriger Achslasten auch für Streckenklasse C zugelassen, ausgerüstet für Steilstrecken",
+      "Partikelminderungssystem für den Einsatz im innerstädtischen Bereich und in Umweltzonen",
+      "DRP10-Kanalschreiber",
+      "Bogenlaser",
+      "Hebe- und Richtaggregat mit Rollhebeteller für die Gleisdurcharbeitung",
+      "Hebehaken für sicheres Heben in der Weiche",
+      "3-Strang-Hebeeinrichtung für eine gleichmäßige Verteilung der Hebekräfte",
+      "Universal-Stopfaggregate für die 4-Strang-Stopfung",
+      "Asynchrones Gleichdruck-Stopfprinzip, Stopffrequenz 35 Hz",
+      "Schwenkbare Stopfpickel für die vollständige Bearbeitung einer Weiche"
+    ],
+    "quelle": ["jhubert"]
+  },
+  "einsatz": [
+    { "text": "Die Unimat 09-4X4/4S ist eine Universalstopfmaschine: Sie stopft Gleise und Weichen. In einer Weiche liegen Zungen, Herzstück und Radlenker im Weg, und neben dem durchgehenden Gleis läuft ein zweiter Schienenstrang. Deshalb lassen sich bei Weichenstopfmaschinen die Stopfaggregate und Stopfpickel einzeln verschieben und in Stellung bringen.", "quelle": ["jhubert", "wiki-gleisstopfmaschine"] },
+    { "text": "Die Maschine arbeitet kontinuierlich und ist eine Einschwellenstopfmaschine. Joseph Hubert nennt Universal-Stopfaggregate für die 4-Strang-Stopfung und eine 3-Strang-Hebeeinrichtung, die die Hebekräfte gleichmäßig verteilt.", "quelle": ["jhubert"] },
+    { "text": "Wegen ihrer niedrigen Achslasten ist die Maschine auch für Strecken der Streckenklasse C zugelassen und für Steilstrecken ausgerüstet. Die Streckenklasse legt fest, welche Radsatzlast und welche Last je Meter eine Strecke trägt.", "quelle": ["jhubert", "wiki-streckenklasse"] },
+    { "text": "Das Datenblatt nennt eine Maschine am Standort Nürnberg, gebaut 2014 von Plasser & Theurer, mit einer größten Achslast von 19 t.", "quelle": ["datenblatt"] }
+  ],
+  "arbeitsweise": {
+    "titel": "So wird eine Weiche gestopft",
+    "einleitung": [
+      { "text": "Das Datenblatt nennt 400 m/h im Verdichtgang, 500 m/h bei der ersten und 700 m/h bei der zweiten Stabilisierung.", "quelle": ["datenblatt"] }
+    ],
+    "schritte": [
+      { "titel": "Hebe- und Richtwerte übernehmen", "text": "Die Werte für Höhe und Richtung werden vorab ermittelt. Bei überhöhten Bogenweichen gehört ein Weichenhöhenplan dazu.", "quelle": ["db-maschinentechnik"] },
+      { "titel": "Weiche fassen", "text": "Im Gleis hebt das Hebe- und Richtaggregat mit Rollhebetellern. In der Weiche greifen Hebehaken unter die Schiene, denn Rollen, die den Schienenkopf umfassen, haben dort keinen Platz.", "quelle": ["jhubert", "wiki-gleisstopfmaschine"] },
+      { "titel": "Drei Stränge heben", "text": "Die 3-Strang-Hebeeinrichtung hebt einen dritten Schienenstrang mit an und verteilt so die Hebekräfte gleichmäßig.", "quelle": ["jhubert"] },
+      { "titel": "Vier Stränge stopfen", "text": "Die Stopfpickel sind schwenkbar angeordnet und erreichen so jede Stelle der Weiche. Gestopft wird nach dem asynchronen Gleichdruck-Stopfprinzip mit 35 Hz.", "quelle": ["jhubert"] },
+      { "titel": "Aufzeichnen", "text": "Die Maschine ist mit einem DRP10-Kanalschreiber ausgerüstet. Das Datenblatt nennt dazu die DAS-Aufzeichnung und den Bogenlaser.", "quelle": ["jhubert", "datenblatt"] }
+    ]
+  },
+  "leistungen": [
+    { "route": "/leistungen/gleisbau/", "text": "Zum Gleisbau von Joseph Hubert gehören die Weichenerneuerung und -instandsetzung sowie Durcharbeitungen in Gleisen und Weichen. Für beides braucht es eine Stopfmaschine, die auch in der Weiche arbeitet.", "quelle": ["jhubert-leistungen", "wiki-gleisstopfmaschine"] }
+  ],
+  "fragen": [
+    { "frage": "Was ist eine 4-Strang-Stopfung?", "antwort": "In einer Weiche liegen neben den Schienen des durchgehenden Gleises auch die Schienen des abzweigenden Strangs. Bei der 4-Strang-Stopfung werden die Schwellen an allen vier Schienen gestopft. Joseph Hubert nennt dafür Universal-Stopfaggregate mit schwenkbar angeordneten Stopfpickeln.", "quelle": ["jhubert", "wiki-gleisstopfmaschine"] },
+    { "frage": "Wo darf die Unimat 09-4X4/4S eingesetzt werden?", "antwort": "Das Datenblatt nennt die Streckenklasse C2 und höher. Nach Angaben von Joseph Hubert ist die Maschine wegen ihrer niedrigen Achslasten auch für Streckenklasse C zugelassen, für Steilstrecken ausgerüstet und mit einem Partikelminderungssystem für den innerstädtischen Bereich und Umweltzonen versehen.", "quelle": ["datenblatt", "jhubert"] }
+  ]
+}

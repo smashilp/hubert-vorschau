@@ -1,0 +1,132 @@
+{
+  "route": "/schweisstechnik/",
+  "kurz": { "satz": "Die Schweißtechnik im Maschinenpark von Joseph Hubert ist die AMS-100: ein Zweiwegeschweißfahrzeug, das Schienen im Gleis durch Abbrennstumpfschweißen verbindet.", "quelle": ["jhubert"] },
+  "fachgebiet": {
+    "titel": "Warum Schienen verschweißt werden",
+    "absaetze": [
+      {
+        "text": "Schienen werden in Längen von 30 bis 180 m gewalzt. Im Gleis müssen sie miteinander verbunden werden: entweder mit Laschen, dann bleibt ein Stoß mit Lücke, oder durch Schweißen. Das verschweißte, lückenlose Gleis ist heute der Regelfall; Gleise mit Stoßlücken gibt es nach den Vorschriften der Deutschen Bahn nur noch auf rutschgefährdetem oder ungleichmäßig nachgiebigem Untergrund.",
+        "quelle": [
+          "wiki-schienenstoss"
+        ]
+      },
+      {
+        "text": "Geschweißte Stöße tragen mehr und halten länger als verlaschte. Sie machen die Fahrt ruhiger und leiser.",
+        "quelle": [
+          "wiki-schienenstoss"
+        ]
+      },
+      {
+        "text": "Im lückenlosen Gleis können sich die Schienen nicht mehr in der Länge ausdehnen. Die Kräfte nimmt die Bettung auf und leitet sie in den Untergrund. Bei der Deutschen Bahn werden Schienen deshalb in einem Temperaturbereich von 20 bis 26 °C verschweißt; dann sind die Spannungen nahezu ausgeglichen.",
+        "quelle": [
+          "wiki-schienenstoss"
+        ]
+      },
+      {
+        "text": "Am häufigsten wird weltweit das Thermitschweißen angewendet. Weil die Anforderungen an Festigkeit und Haltbarkeit gestiegen sind, wird es heute oft durch das Abbrennstumpfschweißen ersetzt.",
+        "quelle": [
+          "wiki-schienenstoss"
+        ]
+      },
+      {
+        "text": "In der Maschinengruppe Schweißtechnik steht eine Maschine: die AMS-100, ein Zweiwegeschweißfahrzeug für Abbrennstumpfschweißungen.",
+        "quelle": [
+          "jhubert"
+        ]
+      },
+      {
+        "text": "Die Leistungsseite Schweißtechnik nennt mehrere Verfahren: das aluminothermische Verbindungsschweißen, Lichtbogenverbindungsschweißungen, das Abbrennstumpfschweißen von Vignol- und Rillenschienen mit vollautomatisierten Schweißmaschinen, dazu Auftragsschweißen, Schleifen, Richten und Biegen sowie den Schienenwärmewagen für die Herstellung lückenloser Gleise.",
+        "quelle": [
+          "jhubert-leistungen"
+        ]
+      },
+      {
+        "text": "Dort steht auch ein Hinweis, der zur Einordnung gehört: Joseph Hubert ist kein Oberbauschweißbetrieb im Sinne der Richtlinie 826 der DB Netz AG. Die entsprechenden Leistungen werden an zugelassene Nachunternehmer vergeben.",
+        "quelle": [
+          "jhubert-leistungen"
+        ]
+      },
+      {
+        "text": "Wie groß die Kräfte sind, zeigt ein Beispiel: Bei Schienentemperaturen von 60 °C, die auch in Mitteleuropa im Sommer möglich sind, treten in einem Gleis mit UIC-60-Schienen Druckkräfte von etwa 1500 kN auf.",
+        "quelle": [
+          "wiki-schienenstoss"
+        ]
+      }
+    ]
+  },
+  "ablauf": {
+    "titel": "Ablauf einer Abbrennstumpfschweißung",
+    "einleitung": [
+      {
+        "text": "Das Abbrennstumpfschweißen ist ein Pressschweißverfahren: Die Schienenenden werden durch Strom erhitzt und dann zusammengepresst.",
+        "quelle": [
+          "wiki-widerstandsschweissen"
+        ]
+      }
+    ],
+    "schritte": [
+      {
+        "titel": "Schiene lösen",
+        "text": "Weil beim Schweißen Länge verbraucht wird, muss eine der beiden Schienen auf ganzer Länge gelöst werden.",
+        "quelle": [
+          "wiki-schienenstoss"
+        ]
+      },
+      {
+        "titel": "Strom einschalten",
+        "text": "Die Schienenenden berühren sich zunächst nur an einzelnen Punkten. Dort ist die Stromdichte hoch, das Metall wird flüssig, verdampft und spritzt weg.",
+        "quelle": [
+          "wiki-widerstandsschweissen"
+        ]
+      },
+      {
+        "titel": "Abbrennen",
+        "text": "Die Enden brennen an der Schweißstelle teilweise ab. Das beseitigt Verunreinigungen, und das verdampfende Metall bildet eine Schutzgasatmosphäre um die Schweißstelle.",
+        "quelle": [
+          "wiki-widerstandsschweissen"
+        ]
+      },
+      {
+        "titel": "Stauchen",
+        "text": "Ist die Temperatur erreicht, wird der Strom unterbrochen. Die Enden werden schlagartig aufeinandergepresst.",
+        "quelle": [
+          "wiki-widerstandsschweissen"
+        ]
+      },
+      {
+        "titel": "Entgraten und verspannen",
+        "text": "Der Grat an der Stauchstelle wird entfernt. Die gelöste Schiene wird wieder verspannt.",
+        "quelle": [
+          "wiki-widerstandsschweissen",
+          "wiki-schienenstoss"
+        ]
+      }
+    ]
+  },
+  "leistungen": [
+    {
+      "route": "/leistungen/schweisstechnik/",
+      "text": "Die Leistungsseite beschreibt das Abbrennstumpfschweißen so: Schienenverbindungen mit vollautomatisierten Schweißmaschinen, ohne Fremdmaterial im Schweißstoß.",
+      "quelle": [
+        "jhubert-leistungen"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Was ist Abbrennstumpfschweißen?",
+      "antwort": "Ein elektrisches Pressschweißverfahren. Strom erhitzt die Schienenenden, die sich in der Aufheizphase nur punktuell berühren und dabei teilweise abbrennen. Dann werden sie schlagartig aufeinandergepresst. Zusatzwerkstoff braucht das Verfahren nicht.",
+      "quelle": [
+        "wiki-widerstandsschweissen",
+        "jhubert-leistungen"
+      ]
+    },
+    {
+      "frage": "Wie unterscheidet sich Abbrennstumpfschweißen vom Thermitschweißen?",
+      "antwort": "Das Thermitschweißen ist weltweit das häufigste Verfahren. Das Abbrennstumpfschweißen dauert wenige Minuten statt etwa 40 Minuten, lässt sich automatisieren und erreicht etwa die doppelte Dauerhaltbarkeit. Sein Nachteil ist der Längenverbrauch: In Weichen und Kreuzungen und für Schlussschweißungen ist es deshalb nicht anwendbar.",
+      "quelle": [
+        "wiki-schienenstoss"
+      ]
+    }
+  ]
+}
