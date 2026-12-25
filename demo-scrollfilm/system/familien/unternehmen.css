@@ -19,7 +19,7 @@
 .firma-film { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 .firma-kurz .faktenblock { margin-top: clamp(2rem, 4vw, 3.5rem); }
 .faktenblock__liste dd a { display: inline-block; padding-block: var(--a-1); text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-.faktenblock__liste dd a:hover { color: var(--magenta); }
+.faktenblock__liste dd a:hover { color: var(--magenta-schrift); }
 @media (min-width: 900px) { .firma-kurz .duo { align-items: start; } .firma-kurz .duo__bilder { position: sticky; top: calc(var(--kopf) + 2rem); } }
 
 /* ---------- Grundsätze: Runde 9 am echten Schriftzug, Stil des Bausteins schriftzugBuehne in hubert.css (.sz) ---------- */
@@ -58,7 +58,7 @@
 .chronik__text > * + * { margin-top: 0.75em; }
 .chronik__notiz { padding-left: var(--a-4); border-left: 3px solid var(--magenta); color: var(--text-leise); }
 .chronik__notiz a { color: var(--text); text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-.chronik__notiz a:hover { color: var(--magenta); }
+.chronik__notiz a:hover { color: var(--magenta-schrift); }
 .chronik__bild { max-width: 36rem; }
 @media (min-width: 900px) {
   /* Mit Foto: Jahr über die ganze Breite, darunter Text und Foto; jedes zweite Foto links (E24) */
@@ -121,7 +121,7 @@
 .station__adresse { font-style: normal; font-size: 1rem; }
 .station__wege { font-size: 1rem; line-height: 1.6; }
 .station__wege a { display: inline-block; padding-block: var(--a-1); text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
-.station__wege a:hover { color: var(--magenta); }
+.station__wege a:hover { color: var(--magenta-schrift); }
 @media (min-width: 600px) and (max-width: 999px) { .station { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; } }
 @media (min-width: 1000px) { .station { padding: 0 0 var(--a-6); } .station__text { padding-inline: var(--a-5); } }
 
@@ -207,7 +207,7 @@
 .kodex__feldtext { font-size: 1rem; line-height: 1.5; color: var(--text-leise); text-wrap: pretty; }
 .kodex__mehr { display: inline-flex; align-items: center; gap: var(--a-2); margin-top: var(--a-2); min-height: 2.75rem; font: 600 0.9375rem/1.1 var(--lauf); text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
 .kodex__mehr .kodex__pfeil { color: var(--magenta); }
-.kodex__verweis:hover .kodex__titel, .kodex__verweis:focus-visible .kodex__titel { color: var(--magenta); }
+.kodex__verweis:hover .kodex__titel, .kodex__verweis:focus-visible .kodex__titel { color: var(--magenta-schrift); }
 .kodex__verweis:hover::before, .kodex__verweis:focus-visible::before { transform: scaleX(1); }
 .kodex__verweis:hover .kodex__pfeil { translate: 0.35rem 0; }
 @media (min-width: 700px) and (max-width: 1099px) {
@@ -254,7 +254,7 @@
 .ablage { margin-top: clamp(2.5rem, 5vw, 4.5rem); scroll-margin-top: calc(var(--kopf) + 1rem); }
 .ablage__gruppe { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--a-2) var(--a-4); padding-bottom: var(--a-4); border-bottom: 2px solid currentColor; font: 700 clamp(1.6rem, 3vw, 2.8rem)/1 var(--display); text-transform: uppercase; }
 .ablage__gruppe a { text-decoration: none; }
-.ablage__gruppe a:hover { color: var(--magenta); }
+.ablage__gruppe a:hover { color: var(--magenta-schrift); }
 .ablage__zahl { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.06em; text-transform: none; color: var(--text-leise); }
 .ablage__kopf { display: none; }
 .ablage__zeile { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--a-1) var(--a-6); padding: var(--a-4) var(--a-2); border-bottom: 1px solid var(--linie); transition: background-color 180ms var(--weich); }
@@ -262,7 +262,7 @@
 .ablage__name { justify-self: start; display: inline-flex; align-items: center; min-height: 2.5rem; font: 700 clamp(1.25rem, 1.8vw, 1.6rem)/1.05 var(--display); text-transform: uppercase; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .ablage__herkunft { font-size: 1rem; color: var(--text-leise); }
 .ablage__datei { justify-self: start; display: inline-flex; align-items: center; gap: var(--a-2); min-height: 2.75rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-.ablage__datei:hover { color: var(--magenta); }
+.ablage__datei:hover { color: var(--magenta-schrift); }
 .ablage__angabe { font-weight: 400; color: var(--text-leise); font-variant-numeric: tabular-nums; }
 @media (min-width: 760px) {
   .ablage__kopf { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(12rem, 3fr); gap: var(--a-6); padding: var(--a-3) var(--a-2) var(--a-1); font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
@@ -349,3 +349,31 @@
 @media (pointer: coarse) {
   .station__wege a, .ablage__gruppe a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }
+
+/* ---------- Google Maps auf /kontakt/ (E34, 25.12.2026) ----------
+   Oben die drei Standorte zum Wählen, darunter die Karte; vor der Einwilligung steht dort die Anschrift groß auf dunklem
+   Grund. Ohne Skript verborgen. */
+.wegkarte { display: none; }
+.js .wegkarte { display: grid; margin-top: var(--a-fl); }
+.wegkarte__ziele { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; border: 0; min-width: 0; }
+.wegkarte__ziele legend { padding: 0; margin-bottom: var(--a-3); font: 600 1rem/1.3 var(--lauf); }
+.wegkarte__ziel { position: relative; display: grid; }
+.wegkarte__ziel + .wegkarte__ziel { margin-left: -2px; }
+.wegkarte__ziel input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wegkarte__ziel span { display: grid; place-items: center; min-height: 3.5rem; padding: var(--a-2); border: 2px solid var(--text); font: 700 clamp(1.25rem, 2vw, 1.75rem)/1 var(--display); text-transform: uppercase; }
+.wegkarte__ziel:hover span { text-decoration: underline 2px var(--magenta); text-underline-offset: 0.25em; }
+.wegkarte__ziel input:checked + span { background: var(--vorn); color: var(--vorn-gegen); text-decoration: none; }
+.wegkarte__ziel input:focus-visible + span { position: relative; z-index: 1; outline: 3px solid var(--grund); outline-offset: 3px; box-shadow: 0 0 0 6px var(--magenta); }
+.wegkarte__flaeche { display: grid; min-width: 0; border: 2px solid var(--text); border-top: 0; }
+.wegkarte__vorhang { display: grid; align-content: end; justify-items: start; gap: var(--a-5); padding: var(--a-fm); background: var(--nacht); color: var(--weiss); --text-leise: var(--hell-leise); }
+.wegkarte__vorhang[hidden] { display: none; }
+[data-thema="dunkel"] .wegkarte__vorhang { background: var(--nacht-3); }
+.wegkarte__hinweis { max-width: 68ch; font-size: 1rem; line-height: 1.5; color: var(--text-leise); }
+.wegkarte__hinweis a { color: var(--weiss); text-decoration: underline 2px var(--magenta); text-underline-offset: 0.25em; }
+.wegkarte__adresse span { display: block; }
+.wegkarte__adresse { font: 700 clamp(2.25rem, 5vw, 5rem)/0.95 var(--display); text-transform: uppercase; }
+.wegkarte__karte { display: block; width: 100%; height: clamp(22rem, 64svh, 40rem); border: 0; background: var(--grund-3); }
+.wegkarte__weg { justify-self: start; margin: var(--a-3) var(--a-fm); }
+.wegkarte__weg[hidden] { display: none; }
+@media (min-width: 900px) { .wegkarte__vorhang { min-height: clamp(22rem, 52svh, 32rem); } }
+@media print { .js .wegkarte { display: none; } }

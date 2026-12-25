@@ -21,7 +21,7 @@ h3.rechtstext__kopf { margin-top: var(--a-8); font: 600 clamp(1.125rem, 1.4vw, 1
 .rechtstext > .rechtstext__kopf:first-child { margin-top: 0; }
 .rechtstext__titel { font-weight: 600; font-size: 1.15em; }
 .rechtstext a { text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; overflow-wrap: anywhere; padding-block: var(--a-1); }
-.rechtstext a:hover { color: var(--magenta); }
+.rechtstext a:hover { color: var(--magenta-schrift); }
 @media (min-width: 1000px) {
   .recht__raster { grid-template-columns: minmax(15rem, 4fr) minmax(0, 8fr); align-items: start; }
   .recht__raster--ohne { grid-template-columns: minmax(0, 1fr); }

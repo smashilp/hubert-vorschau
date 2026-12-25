@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="../assets/hubert-logo-144.png">
   <link rel="stylesheet" href="../system/hubert.css">
-  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(min-height: 600px)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('film')</script>
+  <script>try{if(sessionStorage.getItem('hubert-thema')==='dunkel'||/^1\|ja\|/.test(localStorage.getItem('hubert-einwilligung'))&&localStorage.getItem('hubert-thema')==='dunkel')document.documentElement.dataset.thema='dunkel'}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(min-height: 600px)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('film')</script>
   <script type="module" src="../system/hubert.js"></script>
 </head>
 <body>

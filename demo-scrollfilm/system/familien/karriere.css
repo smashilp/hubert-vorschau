@@ -45,8 +45,10 @@
 .jobkacheln { display: grid; gap: clamp(0.75rem, 1.4vw, 1.25rem); margin: 0; padding: 0; list-style: none; }
 @media (min-width: 700px) { .jobkacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .jobkacheln { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.jobkachel { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--a-4); min-height: clamp(19rem, 72vw, 26rem); padding: clamp(1.25rem, 2.2vw, 1.75rem); overflow: hidden; background: var(--nacht); color: var(--weiss); }
-@media (min-width: 700px) { .jobkachel { min-height: 0; aspect-ratio: 4 / 5; } }
+.jobkachel { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--a-4); min-height: clamp(15.5rem, 59vw, 21.5rem); padding: clamp(1.25rem, 2.2vw, 1.75rem); overflow: hidden; background: var(--nacht); color: var(--weiss); }
+@media (min-width: 700px) { .jobkachel { min-height: 0; aspect-ratio: 40 / 41; } }
+/* iPad (zwei Spalten): die letzte Kachel einer ungeraden Zahl füllt die Reihe, gleiche Höhe */
+@media (min-width: 700px) and (max-width: 1099px) { .jobkachel:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 80 / 41; } }
 .jobkachel__bild { z-index: -2; }
 /* Abdunkeln: unten kräftig für die Schrift, oben leicht, damit das Foto wirkt */
 .jobkachel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in srgb, var(--nacht) 92%, transparent) 0%, color-mix(in srgb, var(--nacht) 62%, transparent) 42%, color-mix(in srgb, var(--nacht) 12%, transparent) 78%); pointer-events: none; }
@@ -89,7 +91,7 @@
 .ktreffer__knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a-3) var(--a-6); margin: 0; }
 .ktreffer__knoepfe[hidden] { display: none; }
 .ktreffer__link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--a-1); border: 0; background: none; color: var(--text); font: 600 1rem/1.2 var(--lauf); text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.25em; cursor: pointer; touch-action: manipulation; }
-.ktreffer__link:hover { color: var(--magenta); }
+.ktreffer__link:hover { color: var(--magenta-schrift); }
 .ktreffer__link:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
 .jobkachel.ist-passend { outline: 4px solid var(--magenta); outline-offset: -4px; }
 .jobkachel__treffer { position: absolute; top: clamp(1.25rem, 2.2vw, 1.75rem); left: clamp(1.25rem, 2.2vw, 1.75rem); margin: 0; padding: var(--a-1) var(--a-3); background: var(--magenta); color: var(--weiss); font: 700 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; }
@@ -154,7 +156,7 @@
 .kcheck__antwort:focus-visible, .kcheck__link:focus-visible { outline: 3px solid var(--weiss); outline-offset: 3px; }
 .kcheck__zurueck { margin: var(--a-4) 0 0; }
 .kcheck__link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--a-1); border: 0; background: none; color: var(--weiss); font: 600 1rem/1.2 var(--lauf); text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.25em; cursor: pointer; }
-.kcheck__link:hover { color: var(--magenta); }
+.kcheck__link:hover { color: var(--magenta-schrift); }
 .kcheck__ergebnistitel { margin: 0; font: 700 clamp(1.6rem, 2.6vw, 2.4rem)/1 var(--display); text-transform: uppercase; color: var(--weiss); }
 .kcheck__ergebnistitel:focus { outline: none; }
 .kcheck__ergebnistitel:focus-visible { outline: 3px solid var(--weiss); outline-offset: 4px; }
@@ -251,7 +253,7 @@
 }
 .kanz__bild .medium { box-shadow: none; }
 @media (max-width: 899px) { .kanz__bild { max-width: 36rem; } .kanz__bild .medium { aspect-ratio: 4 / 3; } }
-.kanz__marke { margin-bottom: var(--a-3); color: var(--magenta); }
+.kanz__marke { margin-bottom: var(--a-3); color: var(--magenta-schrift); }
 .kanz .kapitel__titel { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .kanz__absatz { max-width: 60ch; font-size: clamp(1.125rem, 1.5vw, 1.45rem); line-height: 1.5; text-wrap: pretty; }
 .kanz__absatz + .kanz__absatz, .kanz__absatz + .kanz__liste { margin-top: var(--a-5); }
@@ -350,6 +352,8 @@ main .knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(-
    und Bewerben-Knopf in Weiß; rechts die Gruppen, die Fragen als weiße Karten (.klapp--fragen in hubert.css). */
 .kfragen__kopftext { display: grid; gap: var(--a-4); }
 .kfragen__satz { max-width: 36ch; font-size: 1.0625rem; line-height: 1.5; color: var(--hell); }
+/* 25.12.2026: ohne Foto steht der Satz auf dem Seitengrund, dort war er weiß auf weiß */
+.fragen__kopf:has(.fragen__foto:empty) .kfragen__satz { color: var(--text-leise); }
 .kfragen__knopf { margin-top: var(--a-2); }
 .kfragen__gruppe + .kfragen__gruppe { margin-top: clamp(2rem, 4vw, 3rem); }
 .kfragen__titel { display: flex; align-items: center; gap: var(--a-3); margin-bottom: var(--a-4); font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }

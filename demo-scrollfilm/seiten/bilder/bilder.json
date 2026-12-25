@@ -1512,6 +1512,13 @@
     "avifGuete": 38,
     "avif": "ssp-110-schotterplaniermaschine-halle-1600.avif",
     "avifBytes": 108867
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1800,
+    "avifGuete": 38,
+    "avif": "ssp-110-schotterplaniermaschine-halle-2400.avif",
+    "avifBytes": 199569
    }
   ]
  },
@@ -1594,6 +1601,13 @@
     "avifGuete": 44,
     "avif": "rm-800-super-3s-bettungsreinigung-im-gleis-1600.avif",
     "avifBytes": 114255
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 44,
+    "avif": "rm-800-super-3s-bettungsreinigung-im-gleis-2400.avif",
+    "avifBytes": 210765
    }
   ]
  },
@@ -1669,6 +1683,13 @@
     "avifGuete": 44,
     "avif": "unimat-08-475-4s-stopfmaschine-bahnsteig-1600.avif",
     "avifBytes": 107333
+   },
+   {
+    "breite": 2016,
+    "hoehe": 1512,
+    "avifGuete": 50,
+    "avif": "unimat-08-475-4s-stopfmaschine-bahnsteig-2016.avif",
+    "avifBytes": 228067
    }
   ]
  },
@@ -1744,6 +1765,13 @@
     "avifGuete": 44,
     "avif": "matisa-r21-schotterplaniermaschine-steinbogenbruecke-1600.avif",
     "avifBytes": 101164
+   },
+   {
+    "breite": 2264,
+    "hoehe": 1698,
+    "avifGuete": 44,
+    "avif": "matisa-r21-schotterplaniermaschine-steinbogenbruecke-2264.avif",
+    "avifBytes": 175226
    }
   ]
  },
@@ -1785,6 +1813,13 @@
     "avifGuete": 44,
     "avif": "eisenbahnkran-hebt-gleisjoch-1600.avif",
     "avifBytes": 110492
+   },
+   {
+    "breite": 2072,
+    "hoehe": 1554,
+    "avifGuete": 50,
+    "avif": "eisenbahnkran-hebt-gleisjoch-2072.avif",
+    "avifBytes": 213509
    }
   ]
  },
@@ -1826,6 +1861,13 @@
     "avifGuete": 50,
     "avif": "gleisbauer-unter-drehgestell-gleisbaumaschine-1600.avif",
     "avifBytes": 91903
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 50,
+    "avif": "gleisbauer-unter-drehgestell-gleisbaumaschine-2400.avif",
+    "avifBytes": 158897
    }
   ]
  },
@@ -1935,6 +1977,13 @@
     "avifGuete": 38,
     "avif": "br-213-dieselloks-betonschwellen-1600.avif",
     "avifBytes": 96915
+   },
+   {
+    "breite": 2016,
+    "hoehe": 1512,
+    "avifGuete": 44,
+    "avif": "br-213-dieselloks-betonschwellen-2016.avif",
+    "avifBytes": 197297
    }
   ]
  },
@@ -1976,6 +2025,13 @@
     "avifGuete": 44,
     "avif": "zweiwegebagger-liebherr-922-lkw-strecke-1600.avif",
     "avifBytes": 108986
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 44,
+    "avif": "zweiwegebagger-liebherr-922-lkw-strecke-2400.avif",
+    "avifBytes": 203224
    }
   ]
  },
@@ -2017,6 +2073,13 @@
     "avifGuete": 44,
     "avif": "querverladeband-flachwagen-zwischen-containern-1600.avif",
     "avifBytes": 102050
+   },
+   {
+    "breite": 2016,
+    "hoehe": 1512,
+    "avifGuete": 50,
+    "avif": "querverladeband-flachwagen-zwischen-containern-2016.avif",
+    "avifBytes": 210838
    }
   ]
  },
@@ -2195,6 +2258,13 @@
     "avifGuete": 38,
     "avif": "br-225-diesellok-bahnsteig-1600.avif",
     "avifBytes": 102624
+   },
+   {
+    "breite": 2048,
+    "hoehe": 1536,
+    "avifGuete": 44,
+    "avif": "br-225-diesellok-bahnsteig-2048.avif",
+    "avifBytes": 209251
    }
   ]
  },
@@ -2236,6 +2306,13 @@
     "avifGuete": 38,
     "avif": "br-225-diesellok-schuettgutwagen-1600.avif",
     "avifBytes": 116535
+   },
+   {
+    "breite": 2016,
+    "hoehe": 1512,
+    "avifGuete": 44,
+    "avif": "br-225-diesellok-schuettgutwagen-2016.avif",
+    "avifBytes": 227978
    }
   ]
  },
@@ -2277,6 +2354,13 @@
     "avifGuete": 50,
     "avif": "baggerfahrer-zweiwegebagger-fahrerhaus-1600.avif",
     "avifBytes": 100948
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 50,
+    "avif": "baggerfahrer-zweiwegebagger-fahrerhaus-2400.avif",
+    "avifBytes": 182806
    }
   ]
  },
@@ -2318,6 +2402,13 @@
     "avifGuete": 44,
     "avif": "bls-2000-r-beladestation-mfs-wagen-1600.avif",
     "avifBytes": 111932
+   },
+   {
+    "breite": 2256,
+    "hoehe": 1501,
+    "avifGuete": 44,
+    "avif": "bls-2000-r-beladestation-mfs-wagen-2256.avif",
+    "avifBytes": 224420
    }
   ]
  },
@@ -2359,6 +2450,13 @@
     "avifGuete": 50,
     "avif": "holzschwellen-schiene-schotter-nah-1600.avif",
     "avifBytes": 104942
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 50,
+    "avif": "holzschwellen-schiene-schotter-nah-2400.avif",
+    "avifBytes": 190319
    }
   ]
  },
@@ -2400,6 +2498,13 @@
     "avifGuete": 38,
     "avif": "raupenlader-bagger-bahndamm-wald-1600.avif",
     "avifBytes": 109625
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 38,
+    "avif": "raupenlader-bagger-bahndamm-wald-2400.avif",
+    "avifBytes": 220311
    }
   ]
  },
@@ -2441,6 +2546,13 @@
     "avifGuete": 50,
     "avif": "gleisbauer-vorschlaghammer-schienenlasche-1600.avif",
     "avifBytes": 77864
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 50,
+    "avif": "gleisbauer-vorschlaghammer-schienenlasche-2400.avif",
+    "avifBytes": 139049
    }
   ]
  },
@@ -2584,6 +2696,13 @@
     "avifGuete": 50,
     "avif": "firmenschild-joseph-hubert-bauunternehmung-1600.avif",
     "avifBytes": 38718
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1598,
+    "avifGuete": 50,
+    "avif": "firmenschild-joseph-hubert-bauunternehmung-2400.avif",
+    "avifBytes": 89237
    }
   ]
  },
@@ -2625,6 +2744,13 @@
     "avifGuete": 44,
     "avif": "matisa-r21-schotterplaniermaschine-einsatz-1600.avif",
     "avifBytes": 94756
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1800,
+    "avifGuete": 44,
+    "avif": "matisa-r21-schotterplaniermaschine-einsatz-2400.avif",
+    "avifBytes": 175663
    }
   ]
  },
@@ -2666,6 +2792,13 @@
     "avifGuete": 44,
     "avif": "drei-mitarbeiter-gehoerschutz-gleisbaumaschine-1600.avif",
     "avifBytes": 100026
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 50,
+    "avif": "drei-mitarbeiter-gehoerschutz-gleisbaumaschine-2400.avif",
+    "avifBytes": 228752
    }
   ]
  },
@@ -2766,6 +2899,13 @@
     "avifGuete": 50,
     "avif": "firmensitz-nuernberg-fassade-schriftzug-1600.avif",
     "avifBytes": 119541
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1597,
+    "avifGuete": 44,
+    "avif": "firmensitz-nuernberg-fassade-schriftzug-2400.avif",
+    "avifBytes": 171084
    }
   ]
  },
@@ -2807,6 +2947,13 @@
     "avifGuete": 50,
     "avif": "schriftzug-j-hubert-gleisbaumaschine-1600.avif",
     "avifBytes": 93483
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 50,
+    "avif": "schriftzug-j-hubert-gleisbaumaschine-2400.avif",
+    "avifBytes": 170139
    }
   ]
  },
@@ -2882,6 +3029,13 @@
     "avifGuete": 50,
     "avif": "radlader-bagger-erdarbeiten-gleisbett-1600.avif",
     "avifBytes": 112560
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 50,
+    "avif": "radlader-bagger-erdarbeiten-gleisbett-2400.avif",
+    "avifBytes": 223017
    }
   ]
  },
@@ -2923,6 +3077,13 @@
     "avifGuete": 50,
     "avif": "ulw-umladewagen-foerderbaender-bagger-1600.avif",
     "avifBytes": 83419
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1598,
+    "avifGuete": 50,
+    "avif": "ulw-umladewagen-foerderbaender-bagger-2400.avif",
+    "avifBytes": 150775
    }
   ]
  },
@@ -2964,6 +3125,13 @@
     "avifGuete": 32,
     "avif": "gedo-ce-messwagen-bruecke-1600.avif",
     "avifBytes": 110057
+   },
+   {
+    "breite": 1920,
+    "hoehe": 2560,
+    "avifGuete": 44,
+    "avif": "gedo-ce-messwagen-bruecke-1920.avif",
+    "avifBytes": 234121
    }
   ]
  },
@@ -3021,6 +3189,13 @@
     "avifGuete": 44,
     "avif": "br-213-diesellok-bauzug-schnee-1600.avif",
     "avifBytes": 117784
+   },
+   {
+    "breite": 2016,
+    "hoehe": 1512,
+    "avifGuete": 44,
+    "avif": "br-213-diesellok-bauzug-schnee-2016.avif",
+    "avifBytes": 175743
    }
   ]
  },
@@ -3062,6 +3237,13 @@
     "avifGuete": 44,
     "avif": "radlader-bagger-bauzug-gleisunterbau-1600.avif",
     "avifBytes": 100025
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 44,
+    "avif": "radlader-bagger-bauzug-gleisunterbau-2400.avif",
+    "avifBytes": 200327
    }
   ]
  },
@@ -3137,6 +3319,13 @@
     "avifGuete": 38,
     "avif": "gleisbauer-gehoerschutz-unter-gleisbaumaschine-1600.avif",
     "avifBytes": 107166
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 38,
+    "avif": "gleisbauer-gehoerschutz-unter-gleisbaumaschine-2400.avif",
+    "avifBytes": 201354
    }
   ]
  },
@@ -3394,6 +3583,13 @@
     "avifGuete": 50,
     "avif": "foerderband-gleisbauzug-aushub-schotterhaufen-1600.avif",
     "avifBytes": 100345
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 50,
+    "avif": "foerderband-gleisbauzug-aushub-schotterhaufen-2400.avif",
+    "avifBytes": 179355
    }
   ]
  },
@@ -3435,6 +3631,13 @@
     "avifGuete": 50,
     "avif": "schienenstoss-frisch-geschweisst-nacht-1600.avif",
     "avifBytes": 95662
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1597,
+    "avifGuete": 50,
+    "avif": "schienenstoss-frisch-geschweisst-nacht-2400.avif",
+    "avifBytes": 204282
    }
   ]
  },
@@ -3476,6 +3679,13 @@
     "avifGuete": 50,
     "avif": "svv-100-planumsverbesserung-arbeiter-auf-maschine-1600.avif",
     "avifBytes": 116851
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1594,
+    "avifGuete": 50,
+    "avif": "svv-100-planumsverbesserung-arbeiter-auf-maschine-2400.avif",
+    "avifBytes": 216860
    }
   ]
  },
@@ -3626,6 +3836,13 @@
     "avifGuete": 38,
     "avif": "matisa-r21-schotterplaniermaschine-bahnhofsgelaende-1600.avif",
     "avifBytes": 98340
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1800,
+    "avifGuete": 38,
+    "avif": "matisa-r21-schotterplaniermaschine-bahnhofsgelaende-2400.avif",
+    "avifBytes": 183953
    }
   ]
  },
@@ -3667,6 +3884,13 @@
     "avifGuete": 44,
     "avif": "foerderband-aushub-bagger-gleis-1600.avif",
     "avifBytes": 103525
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 44,
+    "avif": "foerderband-aushub-bagger-gleis-2400.avif",
+    "avifBytes": 201803
    }
   ]
  },
@@ -3708,6 +3932,13 @@
     "avifGuete": 44,
     "avif": "ssp-110-schotterplaniermaschine-bediener-1600.avif",
     "avifBytes": 98341
+   },
+   {
+    "breite": 2264,
+    "hoehe": 1698,
+    "avifGuete": 50,
+    "avif": "ssp-110-schotterplaniermaschine-bediener-2264.avif",
+    "avifBytes": 227545
    }
   ]
  },
@@ -3749,6 +3980,13 @@
     "avifGuete": 50,
     "avif": "zwei-gleisbauer-werkzeug-schiene-radsatz-1600.avif",
     "avifBytes": 95581
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 50,
+    "avif": "zwei-gleisbauer-werkzeug-schiene-radsatz-2400.avif",
+    "avifBytes": 168346
    }
   ]
  },
@@ -3790,6 +4028,13 @@
     "avifGuete": 50,
     "avif": "neues-gleis-bagger-baustelle-1600.avif",
     "avifBytes": 91164
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 50,
+    "avif": "neues-gleis-bagger-baustelle-2400.avif",
+    "avifBytes": 170271
    }
   ]
  },
@@ -3831,6 +4076,13 @@
     "avifGuete": 50,
     "avif": "tunnel-feste-fahrbahn-zweigleisig-1600.avif",
     "avifBytes": 86478
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 50,
+    "avif": "tunnel-feste-fahrbahn-zweigleisig-2400.avif",
+    "avifBytes": 203665
    }
   ]
  },
@@ -3872,6 +4124,13 @@
     "avifGuete": 50,
     "avif": "ulw-umladewagen-schotter-abwurf-1600.avif",
     "avifBytes": 92045
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1598,
+    "avifGuete": 50,
+    "avif": "ulw-umladewagen-schotter-abwurf-2400.avif",
+    "avifBytes": 160623
    }
   ]
  },
@@ -3981,6 +4240,13 @@
     "avifGuete": 50,
     "avif": "mitarbeiter-hydraulik-gleisbaumaschine-1600.avif",
     "avifBytes": 101764
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 50,
+    "avif": "mitarbeiter-hydraulik-gleisbaumaschine-2400.avif",
+    "avifBytes": 176623
    }
   ]
  },
@@ -4090,6 +4356,13 @@
     "avifGuete": 44,
     "avif": "rm-800-super-3s-arbeiter-prueft-maschine-1600.avif",
     "avifBytes": 113516
+   },
+   {
+    "breite": 2016,
+    "hoehe": 1346,
+    "avifGuete": 50,
+    "avif": "rm-800-super-3s-arbeiter-prueft-maschine-2016.avif",
+    "avifBytes": 227867
    }
   ]
  },
@@ -4131,6 +4404,13 @@
     "avifGuete": 38,
     "avif": "unimat-08-475-4s-weichenstopfmaschine-seitenansicht-1600.avif",
     "avifBytes": 119589
+   },
+   {
+    "breite": 1984,
+    "hoehe": 1488,
+    "avifGuete": 38,
+    "avif": "unimat-08-475-4s-weichenstopfmaschine-seitenansicht-1984.avif",
+    "avifBytes": 183039
    }
   ]
  },
@@ -4172,6 +4452,13 @@
     "avifGuete": 50,
     "avif": "lkw-daf-auflieger-halle-1600.avif",
     "avifBytes": 63387
+   },
+   {
+    "breite": 2400,
+    "hoehe": 881,
+    "avifGuete": 50,
+    "avif": "lkw-daf-auflieger-halle-2400.avif",
+    "avifBytes": 122401
    }
   ]
  },
@@ -4433,6 +4720,13 @@
     "avifGuete": 50,
     "avif": "querverladeband-flachwagen-rote-container-1600.avif",
     "avifBytes": 119452
+   },
+   {
+    "breite": 2016,
+    "hoehe": 1512,
+    "avifGuete": 50,
+    "avif": "querverladeband-flachwagen-rote-container-2016.avif",
+    "avifBytes": 182780
    }
   ]
  },
@@ -4508,6 +4802,13 @@
     "avifGuete": 32,
     "avif": "skl-26-gleiskraftwagen-ladekran-1600.avif",
     "avifBytes": 104924
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1800,
+    "avifGuete": 32,
+    "avif": "skl-26-gleiskraftwagen-ladekran-2400.avif",
+    "avifBytes": 217099
    }
   ]
  },
@@ -4549,6 +4850,13 @@
     "avifGuete": 38,
     "avif": "br-213-diesellok-gleisbaumaschinen-landschaft-1600.avif",
     "avifBytes": 113205
+   },
+   {
+    "breite": 2016,
+    "hoehe": 1512,
+    "avifGuete": 44,
+    "avif": "br-213-diesellok-gleisbaumaschinen-landschaft-2016.avif",
+    "avifBytes": 232814
    }
   ]
  },
@@ -4606,6 +4914,13 @@
     "avifGuete": 50,
     "avif": "maschinenfuehrer-fahrstand-gleisbaumaschine-1600.avif",
     "avifBytes": 104559
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 50,
+    "avif": "maschinenfuehrer-fahrstand-gleisbaumaschine-2400.avif",
+    "avifBytes": 186133
    }
   ]
  },
@@ -4647,6 +4962,13 @@
     "avifGuete": 44,
     "avif": "vermessungsgeraet-gleisbett-bagger-1600.avif",
     "avifBytes": 114409
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1602,
+    "avifGuete": 44,
+    "avif": "vermessungsgeraet-gleisbett-bagger-2400.avif",
+    "avifBytes": 221008
    }
   ]
  },
@@ -4688,6 +5010,13 @@
     "avifGuete": 44,
     "avif": "mfs-120-materialfoerder-siloeinheit-abdeckplane-1600.avif",
     "avifBytes": 113016
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1800,
+    "avifGuete": 44,
+    "avif": "mfs-120-materialfoerder-siloeinheit-abdeckplane-2400.avif",
+    "avifBytes": 219104
    }
   ]
  },
@@ -4729,6 +5058,13 @@
     "avifGuete": 44,
     "avif": "mfs-120-materialfoerder-siloeinheit-seitenansicht-1600.avif",
     "avifBytes": 122061
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1800,
+    "avifGuete": 38,
+    "avif": "mfs-120-materialfoerder-siloeinheit-seitenansicht-2400.avif",
+    "avifBytes": 187723
    }
   ]
  },
@@ -4804,6 +5140,13 @@
     "avifGuete": 32,
     "avif": "muldenkippwagen-abstellgleis-1600.avif",
     "avifBytes": 101316
+   },
+   {
+    "breite": 2032,
+    "hoehe": 1524,
+    "avifGuete": 44,
+    "avif": "muldenkippwagen-abstellgleis-2032.avif",
+    "avifBytes": 231233
    }
   ]
  },
@@ -4845,6 +5188,13 @@
     "avifGuete": 50,
     "avif": "aufkleber-joseph-hubert-bauunternehmung-geraet-1600.avif",
     "avifBytes": 30031
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "aufkleber-joseph-hubert-bauunternehmung-geraet-2400.avif",
+    "avifBytes": 62628
    }
   ]
  },
@@ -4886,6 +5236,13 @@
     "avifGuete": 38,
     "avif": "bauzug-kesselwagen-drohne-feldweg-1600.avif",
     "avifBytes": 101531
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 38,
+    "avif": "bauzug-kesselwagen-drohne-feldweg-2400.avif",
+    "avifBytes": 227557
    }
   ]
  },
@@ -4927,6 +5284,13 @@
     "avifGuete": 44,
     "avif": "bauzug-materialwagen-drohne-schnee-1600.avif",
     "avifBytes": 99181
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 44,
+    "avif": "bauzug-materialwagen-drohne-schnee-2400.avif",
+    "avifBytes": 189813
    }
   ]
  },
@@ -4968,6 +5332,13 @@
     "avifGuete": 50,
     "avif": "besprechung-am-bildschirm-buero-1600.avif",
     "avifBytes": 33101
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "besprechung-am-bildschirm-buero-2400.avif",
+    "avifBytes": 60248
    }
   ]
  },
@@ -5009,6 +5380,13 @@
     "avifGuete": 50,
     "avif": "gleis-angehoben-betonschwellen-maschine-1600.avif",
     "avifBytes": 68576
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "gleis-angehoben-betonschwellen-maschine-2400.avif",
+    "avifBytes": 116395
    }
   ]
  },
@@ -5050,6 +5428,13 @@
     "avifGuete": 50,
     "avif": "gleisbauer-gebueckt-kollegen-schauen-zu-1600.avif",
     "avifBytes": 73532
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "gleisbauer-gebueckt-kollegen-schauen-zu-2400.avif",
+    "avifBytes": 129446
    }
   ]
  },
@@ -5091,6 +5476,13 @@
     "avifGuete": 50,
     "avif": "gleisbauer-helm-gehoerschutz-an-der-maschine-1600.avif",
     "avifBytes": 34784
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "gleisbauer-helm-gehoerschutz-an-der-maschine-2400.avif",
+    "avifBytes": 71299
    }
   ]
  },
@@ -5132,6 +5524,13 @@
     "avifGuete": 44,
     "avif": "gleisbaumaschine-drohne-schnee-gleisbogen-1600.avif",
     "avifBytes": 97012
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 44,
+    "avif": "gleisbaumaschine-drohne-schnee-gleisbogen-2400.avif",
+    "avifBytes": 190586
    }
   ]
  },
@@ -5173,6 +5572,13 @@
     "avifGuete": 50,
     "avif": "gleisumbau-nacht-schwellen-scheinwerfer-1600.avif",
     "avifBytes": 60327
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "gleisumbau-nacht-schwellen-scheinwerfer-2400.avif",
+    "avifBytes": 105969
    }
   ]
  },
@@ -5214,6 +5620,13 @@
     "avifGuete": 50,
     "avif": "kies-einbau-unter-angehobenem-gleis-1600.avif",
     "avifBytes": 71673
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "kies-einbau-unter-angehobenem-gleis-2400.avif",
+    "avifBytes": 120608
    }
   ]
  },
@@ -5255,6 +5668,13 @@
     "avifGuete": 50,
     "avif": "kollegen-schulterklopfen-an-der-maschine-1600.avif",
     "avifBytes": 70823
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "kollegen-schulterklopfen-an-der-maschine-2400.avif",
+    "avifBytes": 126022
    }
   ]
  },
@@ -5296,6 +5716,13 @@
     "avifGuete": 50,
     "avif": "kolonne-kette-an-der-maschine-schnee-1600.avif",
     "avifBytes": 94333
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "kolonne-kette-an-der-maschine-schnee-2400.avif",
+    "avifBytes": 168763
    }
   ]
  },
@@ -5337,6 +5764,13 @@
     "avifGuete": 50,
     "avif": "kranhaken-zwei-gleisbauer-im-schnee-1600.avif",
     "avifBytes": 60991
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "kranhaken-zwei-gleisbauer-im-schnee-2400.avif",
+    "avifBytes": 111185
    }
   ]
  },
@@ -5378,6 +5812,13 @@
     "avifGuete": 50,
     "avif": "magazinwagen-regale-mitarbeiter-warnjacke-1600.avif",
     "avifBytes": 34655
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "magazinwagen-regale-mitarbeiter-warnjacke-2400.avif",
+    "avifBytes": 63085
    }
   ]
  },
@@ -5419,6 +5860,13 @@
     "avifGuete": 50,
     "avif": "maschinist-fuehrerstand-bedienhebel-1600.avif",
     "avifBytes": 56034
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "maschinist-fuehrerstand-bedienhebel-2400.avif",
+    "avifBytes": 105790
    }
   ]
  },
@@ -5460,6 +5908,13 @@
     "avifGuete": 50,
     "avif": "mitarbeiter-gehoerschutz-blick-auf-aggregate-1600.avif",
     "avifBytes": 55152
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "mitarbeiter-gehoerschutz-blick-auf-aggregate-2400.avif",
+    "avifBytes": 101140
    }
   ]
  },
@@ -5501,6 +5956,13 @@
     "avifGuete": 50,
     "avif": "mitarbeiter-warnweste-unter-angehobenem-gleis-1600.avif",
     "avifBytes": 72879
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "mitarbeiter-warnweste-unter-angehobenem-gleis-2400.avif",
+    "avifBytes": 120375
    }
   ]
  },
@@ -5542,6 +6004,13 @@
     "avifGuete": 50,
     "avif": "mitarbeiterin-am-schreibtisch-buero-1600.avif",
     "avifBytes": 38370
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "mitarbeiterin-am-schreibtisch-buero-2400.avif",
+    "avifBytes": 71300
    }
   ]
  },
@@ -5583,6 +6052,13 @@
     "avifGuete": 50,
     "avif": "mitarbeiterwohnung-bad-waschtisch-spiegel-1600.avif",
     "avifBytes": 44836
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "mitarbeiterwohnung-bad-waschtisch-spiegel-2400.avif",
+    "avifBytes": 107680
    }
   ]
  },
@@ -5624,6 +6100,13 @@
     "avifGuete": 50,
     "avif": "mitarbeiterwohnung-kueche-tresen-1600.avif",
     "avifBytes": 37671
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "mitarbeiterwohnung-kueche-tresen-2400.avif",
+    "avifBytes": 71191
    }
   ]
  },
@@ -5665,6 +6148,13 @@
     "avifGuete": 50,
     "avif": "mitarbeiterwohnung-zimmer-betten-1600.avif",
     "avifBytes": 30761
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "mitarbeiterwohnung-zimmer-betten-2400.avif",
+    "avifBytes": 72677
    }
   ]
  },
@@ -5706,6 +6196,13 @@
     "avifGuete": 50,
     "avif": "raeumkette-schwellen-schotter-nahaufnahme-1600.avif",
     "avifBytes": 65655
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "raeumkette-schwellen-schotter-nahaufnahme-2400.avif",
+    "avifBytes": 116316
    }
   ]
  },
@@ -5747,6 +6244,13 @@
     "avifGuete": 50,
     "avif": "raeumschaufel-schotter-schnee-nah-1600.avif",
     "avifBytes": 73515
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "raeumschaufel-schotter-schnee-nah-2400.avif",
+    "avifBytes": 135730
    }
   ]
  },
@@ -5788,6 +6292,13 @@
     "avifGuete": 50,
     "avif": "rm800-super-3s-seitenwand-mit-mitarbeiter-1600.avif",
     "avifBytes": 61034
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "rm800-super-3s-seitenwand-mit-mitarbeiter-2400.avif",
+    "avifBytes": 111088
    }
   ]
  },
@@ -5829,6 +6340,13 @@
     "avifGuete": 50,
     "avif": "schiene-im-schnee-bodennah-gleisbaumaschine-1600.avif",
     "avifBytes": 59924
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "schiene-im-schnee-bodennah-gleisbaumaschine-2400.avif",
+    "avifBytes": 112079
    }
   ]
  },
@@ -5870,6 +6388,13 @@
     "avifGuete": 50,
     "avif": "schiene-schwellen-schotter-nahaufnahme-1600.avif",
     "avifBytes": 82353
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "schiene-schwellen-schotter-nahaufnahme-2400.avif",
+    "avifBytes": 145633
    }
   ]
  },
@@ -5911,6 +6436,13 @@
     "avifGuete": 50,
     "avif": "schotterpflug-im-schnee-gleisbaumaschine-1600.avif",
     "avifBytes": 97567
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "schotterpflug-im-schnee-gleisbaumaschine-2400.avif",
+    "avifBytes": 175651
    }
   ]
  },
@@ -5952,6 +6484,13 @@
     "avifGuete": 50,
     "avif": "schotterzug-drohne-huegellandschaft-1600.avif",
     "avifBytes": 81523
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "schotterzug-drohne-huegellandschaft-2400.avif",
+    "avifBytes": 136566
    }
   ]
  },
@@ -5993,6 +6532,13 @@
     "avifGuete": 50,
     "avif": "schriftzug-j-hubert-gelbe-gleisbaumaschine-1600.avif",
     "avifBytes": 36265
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "schriftzug-j-hubert-gelbe-gleisbaumaschine-2400.avif",
+    "avifBytes": 75326
    }
   ]
  },
@@ -6034,6 +6580,13 @@
     "avifGuete": 50,
     "avif": "umbauzug-betonschwellen-bodennah-1600.avif",
     "avifBytes": 71566
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "umbauzug-betonschwellen-bodennah-2400.avif",
+    "avifBytes": 121979
    }
   ]
  },
@@ -6075,6 +6628,13 @@
     "avifGuete": 50,
     "avif": "werkbank-haende-lager-einpassen-1600.avif",
     "avifBytes": 38858
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "werkbank-haende-lager-einpassen-2400.avif",
+    "avifBytes": 76073
    }
   ]
  },
@@ -6116,6 +6676,13 @@
     "avifGuete": 50,
     "avif": "werkstatt-mitarbeiter-blaues-arbeitshemd-1600.avif",
     "avifBytes": 37808
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "werkstatt-mitarbeiter-blaues-arbeitshemd-2400.avif",
+    "avifBytes": 69529
    }
   ]
  },
@@ -6157,6 +6724,13 @@
     "avifGuete": 50,
     "avif": "werkstattwagen-mitarbeiter-an-der-werkbank-1600.avif",
     "avifBytes": 44067
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1038,
+    "avifGuete": 50,
+    "avif": "werkstattwagen-mitarbeiter-an-der-werkbank-2400.avif",
+    "avifBytes": 84673
    }
   ]
  },
@@ -6198,6 +6772,13 @@
     "avifGuete": 50,
     "avif": "zweischalengreifer-im-schotter-1600.avif",
     "avifBytes": 78334
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "zweischalengreifer-im-schotter-2400.avif",
+    "avifBytes": 146225
    }
   ]
  },
@@ -6239,6 +6820,13 @@
     "avifGuete": 50,
     "avif": "zweiwegebagger-auf-dem-gleis-greifer-1600.avif",
     "avifBytes": 73153
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "zweiwegebagger-auf-dem-gleis-greifer-2400.avif",
+    "avifBytes": 125487
    }
   ]
  },
@@ -6280,6 +6868,13 @@
     "avifGuete": 44,
     "avif": "zweiwegebagger-gleis-draufsicht-drohne-1600.avif",
     "avifBytes": 110592
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 44,
+    "avif": "zweiwegebagger-gleis-draufsicht-drohne-2400.avif",
+    "avifBytes": 228194
    }
   ]
  },
@@ -6321,6 +6916,13 @@
     "avifGuete": 50,
     "avif": "arbeitsrichtung-pfeil-gleisbaumaschine-1600.avif",
     "avifBytes": 60914
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "arbeitsrichtung-pfeil-gleisbaumaschine-2400.avif",
+    "avifBytes": 108349
    }
   ]
  },
@@ -6362,6 +6964,13 @@
     "avifGuete": 44,
     "avif": "bauzug-gleisbogen-schnee-drohne-mitarbeiter-1600.avif",
     "avifBytes": 108972
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 44,
+    "avif": "bauzug-gleisbogen-schnee-drohne-mitarbeiter-2400.avif",
+    "avifBytes": 196416
    }
   ]
  },
@@ -6403,6 +7012,13 @@
     "avifGuete": 44,
     "avif": "bauzug-verschneite-strecke-drohne-signal-1600.avif",
     "avifBytes": 115548
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 44,
+    "avif": "bauzug-verschneite-strecke-drohne-signal-2400.avif",
+    "avifBytes": 214551
    }
   ]
  },
@@ -6444,6 +7060,13 @@
     "avifGuete": 50,
     "avif": "brenner-flamme-drei-gleisbauer-schnee-1600.avif",
     "avifBytes": 90391
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "brenner-flamme-drei-gleisbauer-schnee-2400.avif",
+    "avifBytes": 156409
    }
   ]
  },
@@ -6485,6 +7108,13 @@
     "avifGuete": 50,
     "avif": "drehbank-futter-werkstueck-nahaufnahme-1600.avif",
     "avifBytes": 25518
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "drehbank-futter-werkstueck-nahaufnahme-2400.avif",
+    "avifBytes": 45751
    }
   ]
  },
@@ -6526,6 +7156,13 @@
     "avifGuete": 50,
     "avif": "drehbank-reitstock-haende-handschuhe-1600.avif",
     "avifBytes": 32715
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "drehbank-reitstock-haende-handschuhe-2400.avif",
+    "avifBytes": 56659
    }
   ]
  },
@@ -6567,6 +7204,13 @@
     "avifGuete": 50,
     "avif": "dreher-an-der-drehbank-schutzhaube-1600.avif",
     "avifBytes": 65060
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "dreher-an-der-drehbank-schutzhaube-2400.avif",
+    "avifBytes": 114908
    }
   ]
  },
@@ -6608,6 +7252,13 @@
     "avifGuete": 50,
     "avif": "firmengebaeude-drohne-werkstatthalle-hof-1600.avif",
     "avifBytes": 87829
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "firmengebaeude-drohne-werkstatthalle-hof-2400.avif",
+    "avifBytes": 170848
    }
   ]
  },
@@ -6649,6 +7300,13 @@
     "avifGuete": 50,
     "avif": "foerderband-schotter-mitarbeiter-von-oben-1600.avif",
     "avifBytes": 109090
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "foerderband-schotter-mitarbeiter-von-oben-2400.avif",
+    "avifBytes": 191042
    }
   ]
  },
@@ -6690,6 +7348,13 @@
     "avifGuete": 50,
     "avif": "gleisbauer-gebueckt-an-der-raeumkette-1600.avif",
     "avifBytes": 74742
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "gleisbauer-gebueckt-an-der-raeumkette-2400.avif",
+    "avifBytes": 126514
    }
   ]
  },
@@ -6731,6 +7396,13 @@
     "avifGuete": 44,
     "avif": "gleisbauer-neben-maschine-schnee-von-oben-1600.avif",
     "avifBytes": 96569
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "gleisbauer-neben-maschine-schnee-von-oben-2400.avif",
+    "avifBytes": 228671
    }
   ]
  },
@@ -6772,6 +7444,13 @@
     "avifGuete": 50,
     "avif": "gleisbauer-rueckansicht-jh-logo-besprechung-1600.avif",
     "avifBytes": 63469
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "gleisbauer-rueckansicht-jh-logo-besprechung-2400.avif",
+    "avifBytes": 105874
    }
   ]
  },
@@ -6813,6 +7492,13 @@
     "avifGuete": 44,
     "avif": "gleisbaumaschine-draufsicht-schnee-drohne-1600.avif",
     "avifBytes": 96424
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 44,
+    "avif": "gleisbaumaschine-draufsicht-schnee-drohne-2400.avif",
+    "avifBytes": 185396
    }
   ]
  },
@@ -6854,6 +7540,13 @@
     "avifGuete": 44,
     "avif": "gleisbaumaschine-seitenansicht-schnee-jh-logo-1600.avif",
     "avifBytes": 97698
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 44,
+    "avif": "gleisbaumaschine-seitenansicht-schnee-jh-logo-2400.avif",
+    "avifBytes": 182266
    }
   ]
  },
@@ -6895,6 +7588,13 @@
     "avifGuete": 50,
     "avif": "gleisbaumaschine-unterseite-daemmerung-kabine-1600.avif",
     "avifBytes": 79604
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "gleisbaumaschine-unterseite-daemmerung-kabine-2400.avif",
+    "avifBytes": 145770
    }
   ]
  },
@@ -6936,6 +7636,13 @@
     "avifGuete": 50,
     "avif": "kolonne-am-gleis-wald-schnee-1600.avif",
     "avifBytes": 115666
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "kolonne-am-gleis-wald-schnee-2400.avif",
+    "avifBytes": 216888
    }
   ]
  },
@@ -6977,6 +7684,13 @@
     "avifGuete": 44,
     "avif": "materialwagen-foerderband-draufsicht-schnee-1600.avif",
     "avifBytes": 111863
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 44,
+    "avif": "materialwagen-foerderband-draufsicht-schnee-2400.avif",
+    "avifBytes": 217674
    }
   ]
  },
@@ -7018,6 +7732,13 @@
     "avifGuete": 50,
     "avif": "mitarbeiter-in-der-maschine-hydraulikschlaeuche-1600.avif",
     "avifBytes": 76842
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "mitarbeiter-in-der-maschine-hydraulikschlaeuche-2400.avif",
+    "avifBytes": 131273
    }
   ]
  },
@@ -7059,6 +7780,13 @@
     "avifGuete": 50,
     "avif": "mitarbeiter-vor-der-werkstatthalle-1600.avif",
     "avifBytes": 48142
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "mitarbeiter-vor-der-werkstatthalle-2400.avif",
+    "avifBytes": 82225
    }
   ]
  },
@@ -7100,6 +7828,13 @@
     "avifGuete": 50,
     "avif": "raeumkette-daemmerung-arbeitslicht-bauzug-1600.avif",
     "avifBytes": 72274
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "raeumkette-daemmerung-arbeitslicht-bauzug-2400.avif",
+    "avifBytes": 132810
    }
   ]
  },
@@ -7141,6 +7876,13 @@
     "avifGuete": 50,
     "avif": "raeumkette-schotter-vordergrund-daemmerung-1600.avif",
     "avifBytes": 97332
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "raeumkette-schotter-vordergrund-daemmerung-2400.avif",
+    "avifBytes": 181234
    }
   ]
  },
@@ -7182,6 +7924,13 @@
     "avifGuete": 38,
     "avif": "rm800-super-3s-drohne-gruenes-feld-1600.avif",
     "avifBytes": 122064
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 32,
+    "avif": "rm800-super-3s-drohne-gruenes-feld-2400.avif",
+    "avifBytes": 195700
    }
   ]
  },
@@ -7223,6 +7972,13 @@
     "avifGuete": 50,
     "avif": "rm800-super-3s-schriftzug-schnee-bodennah-1600.avif",
     "avifBytes": 56312
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "rm800-super-3s-schriftzug-schnee-bodennah-2400.avif",
+    "avifBytes": 94522
    }
   ]
  },
@@ -7264,6 +8020,13 @@
     "avifGuete": 50,
     "avif": "schienenrad-zweiwegebagger-auf-der-schiene-1600.avif",
     "avifBytes": 58084
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "schienenrad-zweiwegebagger-auf-der-schiene-2400.avif",
+    "avifBytes": 98749
    }
   ]
  },
@@ -7305,6 +8068,13 @@
     "avifGuete": 50,
     "avif": "schienenrad-zweiwegebagger-seitenansicht-1600.avif",
     "avifBytes": 73966
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "schienenrad-zweiwegebagger-seitenansicht-2400.avif",
+    "avifBytes": 135409
    }
   ]
  },
@@ -7346,6 +8116,13 @@
     "avifGuete": 50,
     "avif": "schotter-einbau-daemmerung-arbeitslicht-1600.avif",
     "avifBytes": 58647
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "schotter-einbau-daemmerung-arbeitslicht-2400.avif",
+    "avifBytes": 114983
    }
   ]
  },
@@ -7387,6 +8164,13 @@
     "avifGuete": 50,
     "avif": "schotterkegel-hinter-der-maschine-daemmerung-1600.avif",
     "avifBytes": 97438
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "schotterkegel-hinter-der-maschine-daemmerung-2400.avif",
+    "avifBytes": 174326
    }
   ]
  },
@@ -7428,6 +8212,13 @@
     "avifGuete": 50,
     "avif": "schweissen-funken-an-der-gleisbaumaschine-1600.avif",
     "avifBytes": 76144
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "schweissen-funken-an-der-gleisbaumaschine-2400.avif",
+    "avifBytes": 134512
    }
   ]
  },
@@ -7469,6 +8260,13 @@
     "avifGuete": 50,
     "avif": "werkstatthalle-aussen-offenes-tor-1600.avif",
     "avifBytes": 50611
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "werkstatthalle-aussen-offenes-tor-2400.avif",
+    "avifBytes": 98137
    }
   ]
  },
@@ -7510,6 +8308,13 @@
     "avifGuete": 50,
     "avif": "werkstatthalle-mitarbeiter-brille-gelbe-maschine-1600.avif",
     "avifBytes": 38137
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "werkstatthalle-mitarbeiter-brille-gelbe-maschine-2400.avif",
+    "avifBytes": 70867
    }
   ]
  },
@@ -7551,6 +8356,13 @@
     "avifGuete": 50,
     "avif": "zweiwegebagger-kabine-lenkrad-steuerhebel-1600.avif",
     "avifBytes": 38579
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "zweiwegebagger-kabine-lenkrad-steuerhebel-2400.avif",
+    "avifBytes": 63863
    }
   ]
  },
@@ -7592,6 +8404,13 @@
     "avifGuete": 50,
     "avif": "zweiwegebagger-liebherr-heck-jh-logo-1600.avif",
     "avifBytes": 44704
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "zweiwegebagger-liebherr-heck-jh-logo-2400.avif",
+    "avifBytes": 81149
    }
   ]
  },
@@ -7633,6 +8452,13 @@
     "avifGuete": 50,
     "avif": "zweiwegebagger-liebherr-heck-werkstatthalle-1600.avif",
     "avifBytes": 57479
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "zweiwegebagger-liebherr-heck-werkstatthalle-2400.avif",
+    "avifBytes": 107116
    }
   ]
  },
@@ -7674,6 +8500,13 @@
     "avifGuete": 50,
     "avif": "zweiwegebagger-liebherr-kabine-fahrer-1600.avif",
     "avifBytes": 46832
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "zweiwegebagger-liebherr-kabine-fahrer-2400.avif",
+    "avifBytes": 76870
    }
   ]
  },
@@ -7715,6 +8548,13 @@
     "avifGuete": 50,
     "avif": "zweiwegebagger-rad-abstuetzung-werkstatthalle-1600.avif",
     "avifBytes": 37153
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "zweiwegebagger-rad-abstuetzung-werkstatthalle-2400.avif",
+    "avifBytes": 72224
    }
   ]
  },

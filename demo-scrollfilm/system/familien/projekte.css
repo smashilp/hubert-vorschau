@@ -32,7 +32,7 @@
 }
 
 /* ---------- Strecke: Kilometerfahrt ---------- */
-.pstrecke__name { margin-top: var(--a-3); color: var(--magenta); }
+.pstrecke__name { margin-top: var(--a-3); color: var(--magenta-schrift); }
 .pstrecke__legende { margin-top: var(--a-4); }
 /* Dicht beieinander liegende Betriebsstellen: jede zweite steht tiefer, damit die Namen frei bleiben */
 .film .km__halt--versetzt { padding-top: 4.5rem; }
@@ -77,7 +77,7 @@
 .pmkarte__pfeil { display: block; width: clamp(1.75rem, 2.4vw, 2.25rem); color: var(--magenta); transition: translate 260ms var(--weich); }
 .pmkarte__pfeil svg { display: block; width: 100%; height: auto; }
 .pmkarte:hover { border-color: var(--vorn); border-left-color: var(--magenta); }
-.pmkarte:hover .streifen__name, .pmkarte .streifen__name:focus-visible { color: var(--magenta); }
+.pmkarte:hover .streifen__name, .pmkarte .streifen__name:focus-visible { color: var(--magenta-schrift); }
 .pmkarte:hover .pmkarte__pfeil { translate: 0.35rem 0; }
 .pmkarte:hover .zeile__bild img { scale: 1.06; }
 .pmkarte:has(.streifen__name:focus-visible) { outline: 3px solid var(--magenta); outline-offset: 3px; }
@@ -138,7 +138,7 @@
 .pkarte__jahr { font: 700 1.15rem/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: var(--text-leise); }
 .pkarte__titel { font: 700 clamp(1.25rem, 1.55vw, 1.6rem)/1.05 var(--display); text-transform: uppercase; overflow-wrap: anywhere; text-wrap: balance; text-decoration: underline 2px transparent; text-underline-offset: 0.18em; transition: text-decoration-color 200ms var(--weich); }
 .pkarte__kopf:hover .pkarte__titel, .pkarte__eintrag.ist-nah .pkarte__titel { text-decoration-color: var(--magenta); }
-.pkarte__eintrag[open] .pkarte__titel { color: var(--magenta); }
+.pkarte__eintrag[open] .pkarte__titel { color: var(--magenta-schrift); }
 .pkarte__zeichen { justify-self: center; width: 0.7rem; height: 0.7rem; margin-top: -0.25rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; rotate: 45deg; transition: rotate 260ms var(--weich); }
 .pkarte__eintrag[open] .pkarte__zeichen { rotate: -135deg; margin-top: var(--a-1); }
 .pkarte__mehr { display: grid; gap: var(--a-4); padding: 0 var(--a-1) var(--a-6) calc(var(--a-4) + 6.5rem + var(--a-4)); }
@@ -174,7 +174,7 @@
 .plage__zeile { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--a-1) var(--a-4); align-items: center; margin-top: var(--a-3); }
 .plage__zeile > span { display: inline-flex; align-items: center; gap: var(--a-2); }
 .plage .pkarte__zeichen-projekt { background: var(--magenta); }
-.plage__strecke { color: var(--magenta); }
+.plage__strecke { color: var(--magenta-schrift); }
 .plage__weg { margin-top: var(--a-3); font: 700 clamp(2.2rem, 4.6vw, 4.6rem)/0.95 var(--display); text-transform: uppercase; letter-spacing: 0.01em; overflow-wrap: anywhere; hyphens: auto; text-wrap: balance; }
 .plage__weg > span { display: block; }
 .plage__weg > .plage__bis { margin-block: var(--a-2); font: 600 var(--t-klein)/1.4 var(--lauf); letter-spacing: 0.08em; color: var(--text-leise); }
@@ -183,7 +183,7 @@
 .plage__arbeiten { margin-top: var(--a-3); }
 .plage__mehr { margin-top: clamp(var(--a-6), 3vw, var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); }
 .plage__mehr a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; color: var(--text); text-decoration: underline 2px var(--magenta); text-underline-offset: 0.25em; }
-.plage__mehr a:hover { color: var(--magenta); }
+.plage__mehr a:hover { color: var(--magenta-schrift); }
 .plage__mehr a:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
 /* Ab 700 px (iPad hoch) nebeneinander, damit die Karte nicht unter einer langen Textspalte verschwindet */
 @media (min-width: 700px) {
@@ -220,7 +220,7 @@
 .rzeile__name { font: 700 clamp(1.7rem, 3.6vw, 3.6rem)/0.95 var(--display); text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; }
 .rzeile__name a { display: inline-block; padding-block: var(--a-1); text-decoration: none; }
 .rzeile__name a::after { content: ""; position: absolute; inset: 0; }
-.rzeile__name a:hover { color: var(--magenta); }
+.rzeile__name a:hover { color: var(--magenta-schrift); }
 .rzeile__wo { margin-top: var(--a-2); font-weight: 600; }
 .rzeile__ag { margin-top: var(--a-1); font-size: 1rem; color: var(--text-leise); }
 .rzeile__zahlen { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--a-3) var(--a-10); }
@@ -263,9 +263,10 @@
 .rtafel tbody th, .rtafel td { padding: var(--a-4) var(--a-4) var(--a-4) 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linie); }
 .rtafel tbody th { font: 700 clamp(1.3rem, 2.2vw, 2rem)/1 var(--display); text-transform: uppercase; white-space: nowrap; }
 .rtafel tbody th a { display: inline-block; padding-block: var(--a-1); text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-.rtafel__bauart { color: var(--text-leise); max-width: 34ch; }
+.rtafel__bauart { color: var(--text-leise); max-width: 34ch; hyphens: auto; overflow-wrap: break-word; }
+@media (min-width: 760px) { .rtafel__bauart { width: 32%; } }
 .rtafel td:last-child { display: flex; gap: var(--a-4); align-items: start; }
-.rtafel__zahl { flex: none; min-width: 2.2rem; font: 700 2rem/1 var(--display); color: var(--magenta); }
+.rtafel__zahl { flex: none; min-width: 2.2rem; font: 700 2rem/1 var(--display); color: var(--magenta-schrift); }
 .rtafel__projekte { display: flex; flex-wrap: wrap; gap: 0 var(--a-4); }
 .rtafel__projekte a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 @media (max-width: 759px) {

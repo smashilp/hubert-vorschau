@@ -89,7 +89,7 @@
 .mkatalog--gross .mkachel__name { font-size: var(--t-gross); }
 .mkachel__name a { display: inline-block; padding-block: var(--a-1); color: inherit; text-decoration: none; }
 .mkachel__name a::after { content: ""; position: absolute; inset: 0; }
-.mkachel:hover .mkachel__name a, .mkachel__name a:focus-visible { color: var(--magenta); }
+.mkachel:hover .mkachel__name a, .mkachel__name a:focus-visible { color: var(--magenta-schrift); }
 .mkachel__name a:focus-visible { outline: none; }
 .mkachel:has(.mkachel__name a:focus-visible) { outline: 3px solid var(--magenta); outline-offset: 6px; }
 .mkachel__art { margin-top: var(--a-1); font-size: 0.9375rem; line-height: 1.4; color: var(--text-leise); overflow-wrap: anywhere; hyphens: auto; }
@@ -111,13 +111,13 @@
 .mpark .mgruppe:first-of-type { margin-top: clamp(var(--a-6), 3vw, var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); }
 .mgruppe__name { font: 700 var(--t-gross)/0.95 var(--display); text-transform: uppercase; }
 .mgruppe__name a { color: inherit; text-decoration: none; }
-.mgruppe__name a:hover { color: var(--magenta); }
+.mgruppe__name a:hover { color: var(--magenta-schrift); }
 .mgruppe__kopf .lies { margin-top: var(--a-4); }
 .mgruppe__kopf .lies__kern { font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.35; }
 .mgruppe__mehr { display: inline-flex; align-items: center; gap: var(--a-3); min-height: 2.75rem; margin-top: var(--a-4); color: inherit; font: 700 1rem/1 var(--display); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
 .mgruppe__mehr svg { width: 2.5rem; height: 1rem; color: var(--magenta); transition: transform 300ms var(--weich); }
 .film .mgruppe__mehr:hover svg { transform: translateX(0.4rem); }
-.mgruppe__mehr:hover { color: var(--magenta); }
+.mgruppe__mehr:hover { color: var(--magenta-schrift); }
 @media (min-width: 1000px) {
   .mpark .mgruppe { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; }
   .mgruppe__kopf { position: sticky; top: calc(var(--kopf) + 1.5rem); }
@@ -196,7 +196,7 @@
 .mlaenge__wert { grid-area: gleis; z-index: 1; justify-self: start; margin-left: calc(var(--anteil) * var(--voll) * 100% + var(--a-2)); font: 600 clamp(0.8125rem, 0.95vw, 1rem)/1.2 var(--lauf); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mlaenge__wert small { font-size: 0.85em; font-weight: 400; color: var(--text-leise); }
 .mlaenge__hinweis { margin-top: var(--a-4); }
-.mlaenge__zeile--selbst .mlaenge__name { color: var(--magenta); }
+.mlaenge__zeile--selbst .mlaenge__name { color: var(--magenta-schrift); }
 
 .mumriss { position: absolute; left: 0; bottom: 2px; display: flex; flex-direction: column; width: calc(var(--anteil) * var(--voll) * 100%); height: 84%; color: var(--text); }
 .mumriss svg { display: block; flex: none; width: 100%; height: 72%; overflow: visible; fill: var(--grund-3); stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
@@ -238,7 +238,7 @@
 .mdreh__vorn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--nacht) 86%, transparent), color-mix(in srgb, var(--nacht) 40%, transparent) 34%, transparent 58%); pointer-events: none; }
 .mdreh__titel { position: absolute; z-index: 1; left: clamp(1rem, 2vw, 1.6rem); right: 4.25rem; bottom: clamp(0.9rem, 2vw, 1.4rem); margin: 0; color: var(--weiss); font: 700 clamp(1.9rem, 3vw, 3rem)/0.92 var(--display); text-transform: uppercase; text-wrap: balance; }
 .mdreh__hinten { display: flex; flex-direction: column; justify-content: center; gap: var(--a-3); padding: clamp(var(--a-5), 2.4vw, 2.25rem); padding: round(nearest, clamp(var(--a-5), 2.4vw, 2.25rem), 4px); background: var(--nacht); color: var(--hell); }
-.mdreh__titel--hinten { display: none; position: static; color: var(--magenta); font-size: clamp(1.75rem, 2.6vw, 2.6rem); }
+.mdreh__titel--hinten { display: none; position: static; color: var(--magenta-schrift); font-size: clamp(1.75rem, 2.6vw, 2.6rem); }
 .mdreh__text { margin: 0; font-size: clamp(1.0625rem, 1.4vw, 1.4rem); line-height: 1.45; text-wrap: pretty; }
 .mdreh__text a { white-space: nowrap; color: var(--weiss); text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .mdreh__text a:is(:hover, :active) { background: var(--magenta); color: var(--weiss); }
@@ -292,7 +292,7 @@
 .mfilter__knoepfe { display: flex; flex-wrap: wrap; gap: var(--a-2); }
 .mfilter__knopf { display: inline-flex; align-items: baseline; gap: var(--a-2); min-height: 2.75rem; padding: var(--a-2) var(--a-4) var(--a-2); border: 2px solid var(--text); border-radius: 0; background: transparent; color: var(--text); font: 700 clamp(1rem, 1.25vw, 1.1875rem)/1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; cursor: pointer; touch-action: manipulation; transition: color 160ms var(--weich), border-color 160ms var(--weich); }
 .mfilter__zahl { font: 600 0.8125rem/1 var(--lauf); letter-spacing: 0; color: var(--text-leise); }
-.mfilter__knopf:hover { border-color: var(--magenta); color: var(--magenta); }
+.mfilter__knopf:hover { border-color: var(--magenta); color: var(--magenta-schrift); }
 .mfilter__knopf:hover .mfilter__zahl { color: inherit; }
 .mfilter__knopf[aria-pressed="true"] { border-color: var(--magenta); background: var(--magenta); color: var(--weiss); transition: none; }
 .mfilter__knopf[aria-pressed="true"] .mfilter__zahl { color: var(--weiss); }
@@ -303,7 +303,7 @@
 .mfilter:not([hidden]) + .mgruppen { margin-top: var(--a-2); }
 .mfilter:not([hidden]) + .mgruppen ul { gap: 0 var(--a-5); }
 .mfilter:not([hidden]) + .mgruppen a { min-height: 2.75rem; padding: 0; border: 0; border-radius: 0; font-size: 0.9375rem; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
-.mfilter:not([hidden]) + .mgruppen a:is(:hover, :active) { background: transparent; color: var(--magenta); }
+.mfilter:not([hidden]) + .mgruppen a:is(:hover, :active) { background: transparent; color: var(--magenta-schrift); }
 /* Neu erscheinende Kacheln gleiten kurz hoch (nur mit Bewegung) */
 @keyframes mkachel-neu { from { opacity: 0; translate: 0 0.9rem; } }
 .film .mkachel.ist-neu { animation: mkachel-neu 380ms var(--weich) both; }
@@ -319,14 +319,14 @@
 .mwahl__auswahl { position: relative; display: block; margin-top: var(--a-1); }
 .mwahl__auswahl select { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-height: 3.5rem; margin: 0; padding: var(--a-1) var(--a-10) var(--a-2) 0; border: 0; border-bottom: 3px solid var(--text); border-radius: 0; background-color: var(--grund); color: var(--text); font: 700 clamp(1.6rem, 3.1vw, 3rem)/1.05 var(--display); touch-action: manipulation; text-transform: uppercase; text-overflow: ellipsis; cursor: pointer; }
 .mwahl__feld--a select { border-bottom-color: var(--magenta); }
-.mwahl__auswahl select:hover { color: var(--magenta); }
+.mwahl__auswahl select:hover { color: var(--magenta-schrift); }
 .mwahl__auswahl select:focus-visible { outline: 3px solid var(--magenta); outline-offset: 4px; }
 .mwahl__auswahl select:disabled { opacity: 1; color: var(--text); cursor: default; }
 .mwahl__auswahl :is(option, optgroup) { font: 400 1rem/1.4 var(--lauf); text-transform: none; color: var(--tinte); background: var(--weiss); }
 .mwahl__auswahl :is(optgroup) { font-weight: 600; }
 .mwahl__auswahl svg { position: absolute; right: 0.25rem; top: 50%; width: 1.25rem; height: 1.25rem; translate: 0 -50%; color: var(--magenta); pointer-events: none; }
 .mwahl:not(.mwahl--bereit) .mwahl__auswahl svg { display: none; }
-.mwahl__gegen { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: var(--a-1); border: 2px solid var(--linie); border-radius: 50%; color: var(--magenta); }
+.mwahl__gegen { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: var(--a-1); border: 2px solid var(--linie); border-radius: 50%; color: var(--magenta-schrift); }
 .mwahl__gegen svg { width: 1.5rem; height: 1.5rem; }
 @media (max-width: 699px) {
   .mwahl__felder { grid-template-columns: minmax(0, 1fr); }
@@ -336,7 +336,7 @@
 .mwahl__umrisse { display: grid; gap: clamp(var(--a-4), 2vw, var(--a-6)); gap: round(nearest, clamp(var(--a-4), 2vw, var(--a-6)), 4px); margin: clamp(var(--a-8), 4vw, var(--a-12)) 0 0; margin: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px) 0 0; }
 .mwahl__bahn { display: grid; grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr); grid-template-areas: "name gleis" "wert gleis"; align-items: end; column-gap: clamp(var(--a-3), 2vw, var(--a-6)); column-gap: round(nearest, clamp(var(--a-3), 2vw, var(--a-6)), 4px); }
 .mwahl__bahnname { grid-area: name; font: 700 clamp(1.15rem, 1.6vw, 1.5rem)/1.05 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
-.mwahl__bahn--a .mwahl__bahnname { color: var(--magenta); }
+.mwahl__bahn--a .mwahl__bahnname { color: var(--magenta-schrift); }
 .mwahl__bahnwert { grid-area: wert; margin-top: var(--a-1); font: 600 0.9375rem/1.25 var(--lauf); font-variant-numeric: tabular-nums; }
 .mwahl__bahn--ohne .mwahl__bahnwert { font-weight: 400; color: var(--text-leise); }
 .mwahl__gleis { grid-area: gleis; position: relative; display: block; height: clamp(3rem, 5.5vw, 4.5rem); overflow: clip; border-bottom: 2px solid var(--text-leise); background: repeating-linear-gradient(90deg, var(--linie) 0 2px, transparent 2px 0.85rem) 0 100% / 100% 0.3rem no-repeat; }
@@ -357,7 +357,7 @@
 .mwahl__tafel :is(th, td) { padding: var(--a-3) var(--a-4) var(--a-3) 0; border-bottom: 1px solid var(--linie); text-align: left; vertical-align: top; overflow-wrap: anywhere; hyphens: auto; }
 .mwahl__tafel thead th { width: 33.3%; border-bottom: 4px solid var(--text); font: 700 clamp(1.1rem, 1.5vw, 1.4rem)/1.05 var(--display); text-transform: uppercase; }
 .mwahl__tafel thead th:first-child { width: 33.4%; border-bottom-color: var(--linie); color: var(--text-leise); font-size: 1rem; letter-spacing: 0.04em; }
-.mwahl__tafel thead .mwahl__kopf--a { border-bottom-color: var(--magenta); color: var(--magenta); }
+.mwahl__tafel thead .mwahl__kopf--a { border-bottom-color: var(--magenta); color: var(--magenta-schrift); }
 .mwahl__tafel .mwahl__gruppe th { padding-top: var(--a-6); border-bottom: 2px solid var(--text); font: 700 1rem/1.2 var(--display); letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-leise); }
 .mwahl__tafel tbody th[scope="row"] { font-weight: 400; color: var(--text-leise); }
 .mwahl__tafel td { font-weight: 600; }
@@ -398,7 +398,7 @@
 .meinsatz__karte > .zeile__bild { grid-area: bild; align-self: start; width: clamp(4.5rem, 7vw, 6rem); }
 .meinsatz__art, .meinsatz__jahr { grid-area: art; align-self: start; }
 .meinsatz__art { margin: 0; font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
-.meinsatz__jahr { margin: 0; font: 700 clamp(1.5rem, 2.2vw, 2.1rem)/1 var(--display); font-variant-numeric: tabular-nums; color: var(--magenta); }
+.meinsatz__jahr { margin: 0; font: 700 clamp(1.5rem, 2.2vw, 2.1rem)/1 var(--display); font-variant-numeric: tabular-nums; color: var(--magenta-schrift); }
 .meinsatz__name { grid-area: name; margin: 0; font: 700 clamp(1.3rem, 1.9vw, 1.8rem)/1 var(--display); text-transform: uppercase; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
 .meinsatz__name a { color: inherit; text-decoration: none; }
 .meinsatz__name a::after { content: ""; position: absolute; inset: 0; }
@@ -409,7 +409,7 @@
 .meinsatz__pfeil { grid-area: pfeil; display: block; color: var(--magenta); line-height: 0; }
 .meinsatz__pfeil svg { width: 2.5rem; height: 1rem; transition: transform 300ms var(--weich); }
 .meinsatz__karte:hover { border-color: var(--magenta); }
-.meinsatz__karte:hover .meinsatz__name { color: var(--magenta); }
+.meinsatz__karte:hover .meinsatz__name { color: var(--magenta-schrift); }
 .film .meinsatz__karte:hover .meinsatz__pfeil svg { transform: translateX(0.4rem); }
 .meinsatz__hinweis { margin: -0.5rem 0 var(--a-5); font-size: 0.9375rem; color: var(--text-leise); }
 @media (prefers-reduced-motion: reduce) { .meinsatz__pfeil svg, .meinsatz__karte { transition: none; } }
@@ -444,7 +444,8 @@
 @media (pointer: coarse) {
   .mlaenge__name a { position: relative; }
   .mlaenge__name a::before { content: ""; position: absolute; inset: -0.625rem -0.25rem; }
-  .mvergleich tbody th a, .mgruppe__name a, .mkachel__name a, .mfakten a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-block: 0; }
+  /* 25.12.2026: inline-block statt inline-flex; als Flexbox verlor „Unimat 09-4X4/4S“ die Leerzeichen um die geschützten Teile */
+  .mvergleich tbody th a, .mgruppe__name a, .mkachel__name a, .mfakten a { display: inline-block; min-height: 2.75rem; padding-block: max(0px, calc((2.75rem - 1lh) / 2)); }
   .mgruppen a { min-height: 2.75rem; }
 }
 

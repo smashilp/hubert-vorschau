@@ -146,7 +146,7 @@
 .startseite .kapitel .innen { padding-block: clamp(4rem, 8vw, 8rem); }
 .smehr { display: inline-flex; align-items: center; gap: var(--a-3); min-height: 2.75rem; font: 600 1rem/1.2 var(--lauf); text-decoration: none; color: var(--text); }
 .smehr svg { flex: none; width: 2rem; height: auto; color: var(--magenta); transition: translate 220ms var(--weich); }
-.smehr:hover { color: var(--magenta); }
+.smehr:hover { color: var(--magenta-schrift); }
 .smehr:hover svg { translate: 0.3rem 0; }
 
 /* Auftakt A: Drohnenvideo, Titel groß unten links, zwei Wege */
@@ -170,7 +170,7 @@
 .szahlen__liste li + li a { border-top: 1px solid var(--linie); }
 .szahlen__zahl { font: 700 clamp(5.5rem, 17vw, 13rem)/0.8 var(--display); color: var(--weiss); font-variant-numeric: tabular-nums; }
 .szahlen__liste span { font: 600 clamp(1.05rem, 1.5vw, 1.35rem)/1.35 var(--lauf); color: var(--text-leise); padding-top: var(--a-3); border-top: 3px solid var(--magenta); max-width: 22ch; }
-.szahlen__liste a:hover .szahlen__zahl { color: var(--magenta); }
+.szahlen__liste a:hover .szahlen__zahl { color: var(--magenta-schrift); }
 .szahlen__liste a:hover span { color: var(--text); }
 @media (min-width: 700px) {
   .szahlen__liste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -224,8 +224,10 @@
 .jobkacheln { display: grid; gap: clamp(0.75rem, 1.4vw, 1.25rem); margin: 0; padding: 0; list-style: none; }
 @media (min-width: 700px) { .jobkacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .jobkacheln { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.jobkachel { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--a-4); min-height: clamp(19rem, 72vw, 26rem); padding: clamp(1.25rem, 2.2vw, 1.75rem); overflow: hidden; background: var(--nacht); color: var(--weiss); }
-@media (min-width: 700px) { .jobkachel { min-height: 0; aspect-ratio: 4 / 5; } }
+.jobkachel { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--a-4); min-height: clamp(15.5rem, 59vw, 21.5rem); padding: clamp(1.25rem, 2.2vw, 1.75rem); overflow: hidden; background: var(--nacht); color: var(--weiss); }
+@media (min-width: 700px) { .jobkachel { min-height: 0; aspect-ratio: 40 / 41; } }
+/* iPad (zwei Spalten): die letzte Kachel einer ungeraden Zahl füllt die Reihe, gleiche Höhe */
+@media (min-width: 700px) and (max-width: 1099px) { .jobkachel:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 80 / 41; } }
 .jobkachel__bild { z-index: -2; }
 /* Abdunkeln: unten kräftig für die Schrift, oben leicht, damit das Foto wirkt */
 .jobkachel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in srgb, var(--nacht) 92%, transparent) 0%, color-mix(in srgb, var(--nacht) 62%, transparent) 42%, color-mix(in srgb, var(--nacht) 12%, transparent) 78%); pointer-events: none; }
@@ -271,13 +273,13 @@
 .film .sfahrplan li { position: relative; padding-top: var(--a-3); font: 700 clamp(0.75rem, 1.1vw, 1rem)/1.1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 300ms var(--weich); }
 .film .sfahrplan li::before, .film .sfahrplan li::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--linie); }
 .film .sfahrplan li::after { background: var(--magenta); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--zieh); }
-.film .sleistungen .szene__buehne:has(.stufe:nth-child(1).ist-aktiv) .sfahrplan li:nth-child(1) { color: var(--magenta); }
+.film .sleistungen .szene__buehne:has(.stufe:nth-child(1).ist-aktiv) .sfahrplan li:nth-child(1) { color: var(--magenta-schrift); }
 .film .sleistungen .szene__buehne:has(.stufe:nth-child(1):is(.ist-aktiv, .war)) .sfahrplan li:nth-child(1)::after { transform: scaleX(1); }
-.film .sleistungen .szene__buehne:has(.stufe:nth-child(2).ist-aktiv) .sfahrplan li:nth-child(2) { color: var(--magenta); }
+.film .sleistungen .szene__buehne:has(.stufe:nth-child(2).ist-aktiv) .sfahrplan li:nth-child(2) { color: var(--magenta-schrift); }
 .film .sleistungen .szene__buehne:has(.stufe:nth-child(2):is(.ist-aktiv, .war)) .sfahrplan li:nth-child(2)::after { transform: scaleX(1); }
-.film .sleistungen .szene__buehne:has(.stufe:nth-child(3).ist-aktiv) .sfahrplan li:nth-child(3) { color: var(--magenta); }
+.film .sleistungen .szene__buehne:has(.stufe:nth-child(3).ist-aktiv) .sfahrplan li:nth-child(3) { color: var(--magenta-schrift); }
 .film .sleistungen .szene__buehne:has(.stufe:nth-child(3):is(.ist-aktiv, .war)) .sfahrplan li:nth-child(3)::after { transform: scaleX(1); }
-.film .sleistungen .szene__buehne:has(.stufe:nth-child(4).ist-aktiv) .sfahrplan li:nth-child(4) { color: var(--magenta); }
+.film .sleistungen .szene__buehne:has(.stufe:nth-child(4).ist-aktiv) .sfahrplan li:nth-child(4) { color: var(--magenta-schrift); }
 .film .sleistungen .szene__buehne:has(.stufe:nth-child(4):is(.ist-aktiv, .war)) .sfahrplan li:nth-child(4)::after { transform: scaleX(1); }
 .film .sleistungen .szene__buehne:has(.stufe:nth-child(2):is(.ist-aktiv, .war)) .sfahrplan li:nth-child(1)::after,
 .film .sleistungen .szene__buehne:has(.stufe:nth-child(3):is(.ist-aktiv, .war)) .sfahrplan li:nth-child(-n+2)::after,
@@ -330,12 +332,12 @@
 .sprojekte__satz { max-width: 44ch; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); font: 500 clamp(1.1rem, 1.5vw, 1.35rem)/1.4 var(--lauf); }
 .sprojekte__liste { border-top: 2px solid currentColor; margin-bottom: var(--a-6); }
 .sprojekt { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--a-4); padding: var(--a-4) 0; border-bottom: 1px solid var(--linie); text-decoration: none; color: var(--text); }
-.sprojekt__jahr { font: 700 1.05rem/1.1 var(--display); color: var(--magenta); }
+.sprojekt__jahr { font: 700 1.05rem/1.1 var(--display); color: var(--magenta-schrift); }
 .sprojekt__name { display: grid; gap: var(--a-1); min-width: 0; }
 .sprojekt__name b { font: 700 clamp(1.2rem, 1.8vw, 1.6rem)/1 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
 .sprojekt__name span { font-size: var(--t-klein); color: var(--text-leise); }
 .sprojekt svg { width: 1.75rem; height: auto; color: var(--magenta); transition: translate 220ms var(--weich); }
-.sprojekt:hover b { color: var(--magenta); }
+.sprojekt:hover b { color: var(--magenta-schrift); }
 .sprojekt:hover svg { translate: 0.3rem 0; }
 @media (min-width: 900px) { .sprojekte__raster { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; } }
 
@@ -348,7 +350,7 @@
 .sort__bild { margin-bottom: var(--a-2); }
 .sort__name { font: 700 clamp(1.3rem, 2vw, 1.8rem)/1 var(--display); text-transform: uppercase; }
 .sort__adresse { color: var(--text-leise); }
-.sort:hover .sort__name { color: var(--magenta); }
+.sort:hover .sort__name { color: var(--magenta-schrift); }
 @media (min-width: 900px) {
   .sseit__kopf { grid-template-columns: auto minmax(0, 1fr); }
   .sorte { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -366,4 +368,14 @@ body.startseite { --kopf: var(--kopf-schmal); }
 @media (orientation: landscape) and (max-height: 500px) {
   .zugfilm__flaeche { aspect-ratio: auto; height: calc(100svh - var(--kopf)); }
   .schilder { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+}
+
+/* Handy quer und flache Fenster (E32, 25.12.2026): der Titel stand auf Weiß, der Zug erst darunter. Jetzt liegt er wie im
+   Film über dem Bild; die Schilder folgen darunter auf demselben Bild. Die gleichmäßige Abdunklung hält die Schrift lesbar. */
+@media (orientation: landscape) and (max-height: 599px) {
+  html:not(.film) .zugfilm__buehne { position: relative; }
+  html:not(.film) .zugfilm__flaeche { aspect-ratio: auto; height: calc(100svh + 9rem); }
+  html:not(.film) .zugfilm__bild::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--nacht) 52%, transparent); }
+  html:not(.film) .zugfilm__kopf { position: absolute; z-index: 4; inset: 0 0 auto; max-width: none; padding: calc(var(--kopf) + clamp(1.5rem, 9svh, 3.5rem)) max(var(--rand), env(safe-area-inset-right)) 0 max(var(--rand), env(safe-area-inset-left)); color: var(--weiss); pointer-events: none; }
+  html:not(.film) .ki-marke { top: calc(var(--kopf) + 0.75rem); bottom: auto; }
 }

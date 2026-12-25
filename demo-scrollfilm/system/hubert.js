@@ -11,6 +11,100 @@ const hoch = window.matchMedia('(min-height: 600px)');
 // Die Klasse setzt schon ein kleines Skript im Kopf der Seite (kein Umspringen); hier dieselbe Bedingung.
 // „js“: Bausteine, die ein Skript brauchen (Vorher/Nachher-Regler), wechseln von der ruhigen Grundform in die bediente.
 html.classList.add('js');
+// Helle und dunkle Ansicht (E32) und Cookie-Banner (E33). Ohne Einwilligung gilt die dunkle Ansicht bis zum Schließen des
+// Tabs (sessionStorage), mit Einwilligung höchstens sechs Monate (localStorage). Die Entscheidung selbst steht als
+// „Fassung|ja oder nein|Datum“ ohne Kennung in localStorage. Nichts wird übertragen. FRUEH im Seitenkopf setzt die Ansicht
+// vor dem ersten Malen. Gedruckt wird immer hell. Ohne Speicher (gesperrt) wird nicht gefragt.
+{
+  const FASSUNG = '1';
+  const TAGE = 182;
+  const speicher = (art) => { try { const s = window[art]; s.getItem('hubert-einwilligung'); return s; } catch { return null; } };
+  const dauer = speicher('localStorage');
+  const sitzung = speicher('sessionStorage');
+  const schreibe = (s, name, wert) => { try { if (wert === null) s?.removeItem(name); else s?.setItem(name, wert); } catch { /* voll oder gesperrt */ } };
+  const lies = () => {
+    const [fassung, wahl, tag] = (dauer?.getItem('hubert-einwilligung') ?? '').split('|');
+    const alter = (Date.now() - Date.parse(tag)) / 864e5;
+    if (fassung === FASSUNG && (wahl === 'ja' || wahl === 'nein') && alter > -2 && alter <= TAGE) return { ja: wahl === 'ja', tag };
+    // abgelaufen, alte Fassung oder unlesbar: alles Dauerhafte weg, neu fragen
+    schreibe(dauer, 'hubert-einwilligung', null);
+    schreibe(dauer, 'hubert-thema', null);
+    return null;
+  };
+  let stand = lies();
+  const dunkel = () => html.dataset.thema === 'dunkel';
+  // Einwilligung gerade abgelaufen: die gezeigte dunkle Ansicht gilt noch bis zum Schließen des Tabs
+  if (!stand && dunkel()) schreibe(sitzung, 'hubert-thema', 'dunkel');
+  const merke = () => {
+    schreibe(sitzung, 'hubert-thema', dunkel() ? 'dunkel' : null);
+    schreibe(dauer, 'hubert-thema', dunkel() && stand?.ja ? 'dunkel' : null);
+  };
+
+  const schalterThema = [...document.querySelectorAll('[data-thema-schalter]')];
+  const farbe = document.querySelector('meta[name="theme-color"]');
+  const zeige = (an) => {
+    if (an) html.dataset.thema = 'dunkel'; else delete html.dataset.thema;
+    for (const s of schalterThema) s.setAttribute('aria-pressed', String(an));
+    farbe?.setAttribute('content', an ? '#0d0e11' : '#ffffff');
+  };
+  if (schalterThema.length) {
+    zeige(dunkel());
+    for (const s of schalterThema) s.addEventListener('click', () => { zeige(!dunkel()); merke(); });
+    let vorDruck = false;
+    addEventListener('beforeprint', () => { vorDruck = dunkel(); if (vorDruck) zeige(false); });
+    addEventListener('afterprint', () => { if (vorDruck) zeige(true); });
+  }
+
+  const banner = document.querySelector('[data-einwilligung]');
+  if (banner && dauer) {
+    const zeile = banner.querySelector('[data-einwilligung-stand]');
+    let zurueck = null;
+    const oeffne = () => {
+      zeile.hidden = !stand;
+      if (stand) zeile.textContent = `${stand.ja ? zeile.dataset.ja : zeile.dataset.nein} ${new Date(stand.tag).toLocaleDateString(html.lang === 'en' ? 'en-GB' : 'de-DE')}`;
+      banner.hidden = false;
+      html.classList.add('fragt');
+    };
+    for (const k of banner.querySelectorAll('[data-einwilligung-wahl]')) k.addEventListener('click', () => {
+      stand = { ja: k.dataset.einwilligungWahl === 'ja', tag: new Date().toISOString().slice(0, 10) };
+      schreibe(dauer, 'hubert-einwilligung', `${FASSUNG}|${stand.ja ? 'ja' : 'nein'}|${stand.tag}`);
+      merke();
+      banner.hidden = true;
+      html.classList.remove('fragt');
+      zurueck?.focus();
+      zurueck = null;
+    });
+    for (const k of document.querySelectorAll('[data-einwilligung-auf]')) k.addEventListener('click', () => { zurueck = k; oeffne(); banner.focus(); });
+    if (!stand) oeffne();
+  }
+}
+// Kontaktseite (E34): Google Maps lädt erst nach Klick auf „Karte laden“. „Karte ausblenden“ entfernt sie wieder
+// (Widerruf); gemerkt wird nichts. Ein anderer Standort tauscht Anschrift und, falls geladen, die Karte.
+for (const teil of document.querySelectorAll('[data-wegkarte]')) {
+  const flaeche = teil.querySelector('[data-karte-flaeche]');
+  const vorhang = teil.querySelector('[data-karte-vorhang]');
+  const laden = teil.querySelector('[data-karte-laden]');
+  const weg = teil.querySelector('[data-karte-weg]');
+  const ziel = () => teil.querySelector('input[name="karte-standort"]:checked');
+  let karte = null;
+  const zeige = () => {
+    karte?.remove();
+    karte = document.createElement('iframe');
+    karte.className = 'wegkarte__karte';
+    karte.title = `Google Maps: ${ziel().dataset.ort}`;
+    karte.referrerPolicy = 'strict-origin-when-cross-origin';
+    karte.allowFullscreen = true;
+    karte.src = ziel().dataset.karte;
+    flaeche.prepend(karte);
+  };
+  laden.addEventListener('click', () => { zeige(); vorhang.hidden = true; weg.hidden = false; weg.focus({ preventScroll: true }); });
+  weg.addEventListener('click', () => { karte?.remove(); karte = null; vorhang.hidden = false; weg.hidden = true; laden.focus({ preventScroll: true }); });
+  for (const z of teil.querySelectorAll('input[name="karte-standort"]')) z.addEventListener('change', () => {
+    const zeilen = ziel().value.split(', ');
+    teil.querySelectorAll('[data-karte-adresse] span').forEach((feld, i) => { feld.textContent = zeilen[i] ?? ''; });
+    if (karte) zeige();
+  });
+}
 // Plätze ohne Material sind ausgeblendet; ?platzhalter in der Adresse zeigt sie (für die Materialplanung)
 if (new URLSearchParams(location.search).has('platzhalter')) html.classList.add('mit-platzhalter');
 // Prüfansicht (E20): ?pruefen zeigt die internen Notizen (<template class="pruefnotiz">) als Kasten direkt hinter ihrer Stelle.
@@ -36,6 +130,32 @@ const netz = navigator.connection;
 // Wim 17.12.: Schleifen laufen immer von selbst. Nur ausdrückliches „Datensparen“ hält sie an; die Netz-Schätzung
 // (effectiveType) nicht mehr, sie meldet z. B. am Handy-Hotspot „slow-2g“ und hielt dann jedes Video an.
 const sparen = Boolean(netz && netz.saveData);
+
+// ---------- Bildschärfe (Wim 25.12.2026: unscharfe Fotos am Handy) ----------
+// Ein Foto, das seine Fläche füllt (object-fit: cover), ist oft viel breiter als sein Platz: Querformat im Hochformat
+// wird nach der Höhe skaliert. „sizes“ im Markup kennt nur den Platz, der Browser nimmt dann eine zu kleine Stufe.
+// Deshalb je Foto die wirklich gezeigte Breite messen, bevor es in die Nähe kommt, und als sizes eintragen, wenn das
+// Markup zu wenig nennt. Höchstens zwei Bildpunkte je CSS-Punkt (mehr sieht man nicht, kostet am Handy nur Daten).
+// Ohne Skript und bei Datensparen bleibt es beim Markup.
+if (!sparen && 'IntersectionObserver' in window) {
+  const dichte = window.devicePixelRatio || 1;
+  const schaerfe = (img) => {
+    const [b, h] = [img.offsetWidth, img.offsetHeight];
+    const format = Number(img.getAttribute('width')) / Number(img.getAttribute('height'));
+    if (!b || !h || !(format > 0)) return;
+    const fit = getComputedStyle(img).objectFit;
+    const gezeigt = fit === 'cover' ? Math.max(b, h * format) : fit === 'contain' ? Math.min(b, h * format) : b;
+    const px = Math.ceil(gezeigt * Math.min(1, 2 / dichte));
+    if (Number(img.dataset.px || 0) >= px) return;
+    img.dataset.px = px;
+    for (const q of img.parentElement.tagName === 'PICTURE' ? img.parentElement.querySelectorAll('source, img') : [img]) if (q.srcset.includes('w')) q.sizes = `${px}px`;
+  };
+  const fotos = [...document.querySelectorAll('main img[srcset], .weiter img[srcset]')].filter((img) => !img.closest('.zugfilm'));
+  // Wächst ein Foto erst später (Rad, Bühnen, Kacheln), meldet es sich über seine Größe noch einmal
+  const wuchs = 'ResizeObserver' in window ? new ResizeObserver((e) => { for (const x of e) schaerfe(x.target); }) : null;
+  const nah = new IntersectionObserver((e) => { for (const x of e) if (x.isIntersecting) { nah.unobserve(x.target); schaerfe(x.target); wuchs?.observe(x.target); } }, { rootMargin: '250% 100%' });
+  for (const img of fotos) nah.observe(img);
+}
 ruhig.addEventListener('change', () => window.location.reload());
 // Punkt 35: Wird das Fenster flacher als 600 px (z. B. Zoom auf 400 %, WCAG 1.4.10), lädt die Seite nicht neu, sondern
 // wechselt in den ruhigen Aufbau (Klasse „film“ weg); Lage, Fokus und Eingaben bleiben. Wird es wieder hoch genug,
@@ -285,10 +405,15 @@ function fassung(video) {
   const d = video.dataset;
   const breite = video.clientWidth;
   const hoehe = video.clientHeight;
-  if (schmal.matches) {
-    if (d.srcHoch && hoehe > 0 && breite / hoehe <= 0.75) return { mp4: d.srcHoch, webm: d.webmHoch };
+  // Handy quer und iPad hochkant (Platz ab 600 px breit) ist die 960er Fassung zu klein: dort gilt die Auswahl nach Punkten unten
+  if (schmal.matches && breite < 600) {
+    if (d.srcHoch && hoehe > 0 && breite / hoehe <= 0.95) return { mp4: d.srcHoch, webm: d.webmHoch };
     if (d.srcMobil) return { mp4: d.srcMobil, webm: d.webmMobil };
   }
+  // Handy quer: die 1280er reicht, die 1920er wäre für unterwegs zu schwer
+  if (schmal.matches && breite >= 600 && hoehe < 600) return { mp4: d.src, webm: d.webm };
+  // Schmale, hohe Kachel (iPad, Rechner): die Hochfassung (1080 hoch) ist dort schärfer als die beschnittene 1280er
+  if (d.srcHoch && breite < 600 && hoehe > 500 && breite / hoehe <= 0.75) return { mp4: d.srcHoch, webm: d.webmHoch };
   const punkte = breite * Math.min(2, window.devicePixelRatio || 1);
   // data-src-2560 heißt im dataset „src-2560“ (nach einem Bindestrich folgt eine Ziffer, kein Buchstabe)
   if (punkte > 2000 && d['src-2560']) return { mp4: d['src-2560'], webm: d['webm-2560'], gross: [2560, 1440, 3200000] };
