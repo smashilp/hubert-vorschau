@@ -1131,7 +1131,7 @@ html:not(.film) .mit-leiste .auftakt__inhalt { padding-bottom: 6rem; }
 .auftakt--ohne-bild { min-height: auto; color: var(--text); border-bottom: 1px solid var(--linie); }
 .auftakt--ohne-bild .auftakt__inhalt { padding-top: calc(var(--kopf) + var(--a-f2xl)); }
 .auftakt--ohne-bild .auftakt__unter { color: var(--text); }
-.auftakt__lede + .auftakt__knoepfe { margin-top: var(--a-6); }
+.auftakt__lede ~ .auftakt__knoepfe { margin-top: var(--a-6); }
 
 /* Rumpf der ersten Fassung (Übergang): deckt den haftenden Auftakt ab wie jedes Kapitel */
 .alt-rumpf { position: relative; z-index: 1; background: var(--weiss); }

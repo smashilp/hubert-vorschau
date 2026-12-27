@@ -324,32 +324,9 @@ html:not(.film) .peinfahrt .einfahrt__inhalt { padding-block: var(--a-4) 0; }
 
 /* Runde 8: Hinweise in Lesegröße stehen jetzt zentral in hubert.css (Punkt 28, Helfer M) */
 
-/* ---------- /referenzen/: Aufträge im Ausland (Runde 9, Punkt 20) ----------
-   Dieselbe Europakarte wie auf /unternehmen/ (europakarteSvg, Regeln gleich unternehmen.css, dort nur auf /unternehmen/
-   geladen): Länder weiß mit feiner Grenze, Deutschland mit Punktraster, die Länder der Liste werden beim Scrollen
-   nacheinander pink (--p der Szene „durch“, --ab je Land; Liste daneben im gleichen Takt). Ohne Bewegung sofort pink. */
+/* ---------- /referenzen/: Aufträge im Ausland: links Text, rechts die Länderkarte mit Namen (E51, .lkarte in hubert.css) ---------- */
 .ekarte { display: grid; gap: var(--a-fl); align-items: center; }
 .ekarte__text { display: grid; gap: var(--a-6); align-content: start; }
-.ekarte__liste { display: flex; flex-wrap: wrap; gap: var(--a-2) var(--a-5); }
-.ekarte__liste li { display: inline-flex; align-items: center; gap: var(--a-2); font: 700 clamp(max(1rem, calc(1.15 * var(--vs))), calc(1.6 * var(--vb)), 1.5rem)/1.2 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
-.ekarte__liste li::before { content: ""; flex: none; width: 0.7em; height: 0.7em; background: var(--magenta); opacity: var(--an, 1); transition: opacity 240ms var(--weich); }
-.ekarte__bild { margin: 0; min-width: 0; }
-.ekarte__svg { display: block; width: 100%; height: auto; max-height: calc(100svh - var(--kopf-schmal) - 6rem); margin-inline: auto; }
-.ekarte__land { fill: var(--weiss); stroke: var(--hell-leise); stroke-width: 1.2; stroke-linejoin: round; }
-.ekarte__land--heimat { stroke: var(--tinte); stroke-width: 2.2; }
-.ekarte__raster { stroke: none; pointer-events: none; }
-.ekarte__korn { fill: var(--tinte-leise); }
-.ekarte__land--ziel { fill: var(--magenta); stroke: var(--weiss); opacity: var(--an, 1); }
-.ekarte__punkt { fill: var(--tinte); stroke: var(--weiss); stroke-width: 3; }
-.ekarte__ort, .ekarte__pfeilname { font: 600 24px/1 var(--lauf); letter-spacing: 0.04em; text-transform: uppercase; fill: var(--tinte); paint-order: stroke; stroke: var(--grund); stroke-width: 7px; stroke-linejoin: round; }
-.ekarte__pfeilname { font: 700 32px/1 var(--display); }
-.ekarte__pfeil path { fill: none; stroke: var(--magenta); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: calc(0.25 + 0.75 * var(--an, 1)); }
-.ekarte__legende { display: flex; flex-wrap: wrap; gap: var(--a-2) var(--a-6); align-items: center; margin-top: var(--a-4); }
-.ekarte__legende > span { display: inline-flex; align-items: center; gap: var(--a-2); }
-.ekarte__zeichen-land { display: inline-block; width: 0.9rem; height: 0.9rem; background: var(--magenta); }
-.ekarte__zeichen-ort { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--tinte); }
-.film .ekarte :is(.ekarte__land--ziel, .ekarte__pfeil, .ekarte__liste li) { --an: clamp(0, calc((var(--p, 1) - var(--ab, 0)) * 14), 1); }
-@media (max-width: 599px) { .ekarte__ort, .ekarte__pfeilname { font-size: 40px; stroke-width: 10px; } .ekarte__pfeilname { font-size: 48px; } }
 @media (min-width: 900px) { .ekarte { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 .rausland__kern { max-width: 40ch; }
 
