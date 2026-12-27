@@ -11,6 +11,8 @@ const hoch = window.matchMedia('(min-height: 600px)');
 // Die Klasse setzt schon ein kleines Skript im Kopf der Seite (kein Umspringen); hier dieselbe Bedingung.
 // „js“: Bausteine, die ein Skript brauchen (Vorher/Nachher-Regler), wechseln von der ruhigen Grundform in die bediente.
 html.classList.add('js');
+const englisch = html.lang === 'en'; // englische Fassung (E52): Texte und Zahlen, die das Skript selbst schreibt
+const KOMMA = englisch ? '.' : ',';
 // Cookie-Banner (E33, seit E37 fragt er nach Google Maps; die dunkle Ansicht gibt es nicht mehr). Die Entscheidung steht
 // als „Fassung|ja oder nein|Datum“ ohne Kennung in localStorage, höchstens sechs Monate. Nichts wird übertragen.
 // Ohne Speicher (gesperrt) wird nicht gefragt. kartenErlaubt() liest die Kontaktseite unten.
@@ -36,7 +38,7 @@ let kartenErlaubt = () => false;
     let zurueck = null;
     const oeffne = () => {
       zeile.hidden = !stand;
-      if (stand) zeile.textContent = `${stand.ja ? zeile.dataset.ja : zeile.dataset.nein} ${new Date(stand.tag).toLocaleDateString(html.lang === 'en' ? 'en-GB' : 'de-DE')}`;
+      if (stand) zeile.textContent = `${stand.ja ? zeile.dataset.ja : zeile.dataset.nein} ${new Date(stand.tag).toLocaleDateString(englisch ? 'en-US' : 'de-DE')}`;
       banner.hidden = false;
       html.classList.add('fragt');
     };
@@ -353,7 +355,7 @@ function pausiere(platz, pause) {
   const knopf = platz.querySelector('[data-pause]');
   platz.classList.toggle('ist-pause', pause);
   if (knopf) {
-    knopf.querySelector('[data-pause-text]').textContent = pause ? 'Abspielen' : 'Pause';
+    knopf.querySelector('[data-pause-text]').textContent = pause ? (englisch ? 'Play' : 'Abspielen') : 'Pause';
   }
   const video = platz.querySelector('video');
   if (!video) return;
@@ -793,7 +795,7 @@ function starteFilm() {
       name: null,
     };
     const k = s.km;
-    const text = (k.von + (k.bis - k.von) * p).toFixed(1).replace('.', ',');
+    const text = (k.von + (k.bis - k.von) * p).toFixed(1).replace('.', KOMMA);
     if (text !== k.text) { k.text = text; k.zahl.textContent = text; }
     const nah = k.halte.find((h) => Math.abs(h.lage - p) < 0.035);
     const name = nah ? nah.name : '';
@@ -810,7 +812,7 @@ function starteFilm() {
     const schritt = (jetzt) => {
       const t = grenze((jetzt - beginn) / dauer);
       if (t >= 1) { el.textContent = ende; return; }
-      el.textContent = (ziel * (1 - (1 - t) ** 3)).toFixed(stellen).replace('.', ',');
+      el.textContent = (ziel * (1 - (1 - t) ** 3)).toFixed(stellen).replace('.', KOMMA);
       requestAnimationFrame(schritt);
     };
     requestAnimationFrame(schritt);

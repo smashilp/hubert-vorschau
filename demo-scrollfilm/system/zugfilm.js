@@ -257,7 +257,7 @@ function starte(abschnitt) {
   knopf?.addEventListener('click', () => {
     angehalten = !angehalten;
     setze('ist-pause', angehalten);
-    knopf.querySelector('[data-pause-text]').textContent = angehalten ? 'Weiterfahren' : 'Pause';
+    knopf.querySelector('[data-pause-text]').textContent = angehalten ? (document.documentElement.lang === 'en' ? 'Resume' : 'Weiterfahren') : 'Pause';
     player?.halte(angehalten);
   });
 

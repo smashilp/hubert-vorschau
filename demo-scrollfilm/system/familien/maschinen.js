@@ -21,6 +21,7 @@
 // hier nichts an.
 
 const html = typeof document === 'undefined' ? null : document.documentElement;
+const englisch = html?.lang === 'en'; // englische Fassung (E52)
 const film = () => Boolean(html && html.classList.contains('film'));
 
 // ---------- Vergleich: Zeilen zweier Datenblätter ----------
@@ -196,7 +197,7 @@ function filter(wurzel) {
     for (const a of sprung) a.parentElement.hidden = Boolean(document.getElementById(decodeURIComponent(a.hash.slice(1)))?.hidden);
     for (const knopf of knoepfe) knopf.setAttribute('aria-pressed', String(knopf.dataset.filterWert === wert));
     if (wert !== aktiv || stand.textContent === '') {
-      stand.textContent = wert === 'alle' ? `Alle ${sichtbar} Maschinen` : `${sichtbar} ${sichtbar === 1 ? 'Maschine' : 'Maschinen'}: ${namen.get(wert)}`;
+      stand.textContent = wert === 'alle' ? (englisch ? `All ${sichtbar} machines` : `Alle ${sichtbar} Maschinen`) : `${sichtbar} ${englisch ? (sichtbar === 1 ? 'machine' : 'machines') : (sichtbar === 1 ? 'Maschine' : 'Maschinen')}: ${namen.get(wert)}`;
     }
     aktiv = wert;
     if (adresse) history.replaceState(history.state, '', wert === 'alle' ? `${location.pathname}${location.search}` : `#filter=${wert}`);
@@ -223,7 +224,7 @@ function wertZelle(zelle, wert) {
   if (wert === null) {
     const leer = document.createElement('span');
     leer.className = 'mwahl__leer';
-    leer.textContent = 'keine Angabe';
+    leer.textContent = englisch ? 'not specified' : 'keine Angabe';
     zelle.append(leer);
     return;
   }
@@ -251,7 +252,7 @@ function vergleich(wurzel) {
       for (const option of feld.options) option.disabled = option.value === wahl[1 - i].value;
     });
     koepfe.forEach((kopf, i) => { kopf.textContent = paar[i].n; });
-    if (titel) titel.textContent = `${paar[0].n} und ${paar[1].n}`;
+    if (titel) titel.textContent = `${paar[0].n} ${englisch ? 'and' : 'und'} ${paar[1].n}`;
 
     const neu = document.createDocumentFragment();
     for (const gruppe of vergleichsZeilen(paar[0], paar[1])) {
@@ -284,7 +285,7 @@ function vergleich(wurzel) {
     bahnen.forEach((bahn, i) => {
       const m = paar[i];
       bahn.querySelector('.mwahl__bahnname').textContent = m.n;
-      bahn.querySelector('.mwahl__bahnwert').textContent = m.l ?? 'keine Längenangabe im Datenblatt';
+      bahn.querySelector('.mwahl__bahnwert').textContent = m.l ?? (englisch ? 'no length given in the data sheet' : 'keine Längenangabe im Datenblatt');
       bahn.style.setProperty('--anteil', m.m && laengste ? (m.m / laengste).toFixed(4) : '0');
       const gleis = bahn.querySelector('.mwahl__gleis');
       const vorlage = wurzel.querySelector(`template[data-umriss="${CSS.escape(m.r)}"]`);
@@ -296,7 +297,7 @@ function vergleich(wurzel) {
         bahn.classList.add('ist-neu');
       }
     });
-    stand.textContent = `Vergleich: ${paar[0].n} und ${paar[1].n}`;
+    stand.textContent = `${englisch ? 'Comparison' : 'Vergleich'}: ${paar[0].n} ${englisch ? 'and' : 'und'} ${paar[1].n}`;
   };
 
   for (const feld of wahl) {
