@@ -10,7 +10,7 @@
 /* ---------- Bildhinweis: Bild oder Film aus dem Arbeitsalltag, ohne Projektzuordnung ---------- */
 .pbildhinweis { font: 600 var(--t-klein)/1.4 var(--lauf); letter-spacing: 0.04em; color: var(--text-leise); }
 .pbildhinweis--auftakt { margin-top: var(--a-4); max-width: 40ch; }
-.pzahlen .pbildhinweis { margin-top: clamp(var(--a-6), 3vw, var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); }
+.pzahlen .pbildhinweis { margin-top: clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)), 4px); }
 .peinfahrt .pbildhinweis { color: var(--text-leise); }
 
 /* ---------- Überblick: Kurzfassung links, Angaben der Referenzliste rechts ---------- */
@@ -23,12 +23,12 @@
 
 /* Erster Satz groß, der Rest als Lauftext (alles sichtbar) */
 .pfolge { max-width: 62rem; }
-.pfolge__lauf { display: grid; gap: var(--a-4); margin-top: clamp(var(--a-5), 2.5vw, var(--a-8)); margin-top: round(nearest, clamp(var(--a-5), 2.5vw, var(--a-8)), 4px); max-width: 62ch; color: var(--text); }
+.pfolge__lauf { display: grid; gap: var(--a-4); margin-top: clamp(var(--a-5), calc(2.5 * var(--vb)), var(--a-8)); margin-top: round(nearest, clamp(var(--a-5), calc(2.5 * var(--vb)), var(--a-8)), 4px); max-width: 62ch; color: var(--text); }
 .pfolge__lauf:empty { display: none; }
 @media (min-width: 1000px) {
   .pfolge--spalten { max-width: none; }
   .pfolge--spalten .lies__kern { max-width: 52rem; }
-  .pfolge--spalten .pfolge__lauf { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(var(--a-8), 4vw, var(--a-16)); column-gap: round(nearest, clamp(var(--a-8), 4vw, var(--a-16)), 4px); }
+  .pfolge--spalten .pfolge__lauf { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(var(--a-8), calc(4 * var(--vb)), var(--a-16)); column-gap: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-16)), 4px); }
 }
 
 /* ---------- Strecke: Kilometerfahrt ---------- */
@@ -42,7 +42,7 @@
 /* ---------- Ort ohne Kilometer: Bahnhofsschilder ---------- */
 .schilder { display: grid; gap: var(--a-5); justify-items: start; }
 .schild { display: grid; gap: var(--a-1); min-width: min(100%, 18rem); max-width: 100%; padding: var(--a-4) var(--a-6) var(--a-4); background: var(--grund); border: 4px solid var(--vorn); }
-.schild__name { font: 700 clamp(1.9rem, 4vw, 3.6rem)/0.95 var(--display); text-transform: uppercase; letter-spacing: 0.01em; overflow-wrap: anywhere; hyphens: auto; }
+.schild__name { font: 700 clamp(max(1rem, calc(1.9 * var(--vs))), calc(4 * var(--vb)), 3.6rem)/0.95 var(--display); text-transform: uppercase; letter-spacing: 0.01em; overflow-wrap: anywhere; hyphens: auto; }
 .schild__notiz { font: 600 var(--t-klein)/1.4 var(--lauf); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-leise); }
 /* Zwei Bahnhöfe: eine Linie verbindet die Schilder */
 .schilder--linie { position: relative; gap: 2.75rem; padding-left: var(--a-6); }
@@ -54,27 +54,27 @@
 
 /* ---------- Zahlenbühne: viele Mengen kleiner, drei je Reihe ---------- */
 @media (min-width: 900px) {
-  .mengen--viele { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3vw, 2.75rem) clamp(var(--a-6), 3vw, var(--a-12)); gap: round(nearest, clamp(1.75rem, 3vw, 2.75rem), 4px) round(nearest, clamp(var(--a-6), 3vw, var(--a-12)), 4px); }
-  .mengen--viele .menge dd { font-size: clamp(3.4rem, 6.6vw, 7.5rem); }
+  .mengen--viele { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, calc(3 * var(--vb)), 2.75rem) clamp(var(--a-6), calc(3 * var(--vb)), var(--a-12)); gap: round(nearest, clamp(1.75rem, calc(3 * var(--vb)), 2.75rem), 4px) round(nearest, clamp(var(--a-6), calc(3 * var(--vb)), var(--a-12)), 4px); }
+  .mengen--viele .menge dd { font-size: clamp(max(1rem, calc(3.4 * var(--vs))), calc(6.6 * var(--vb)), 7.5rem); }
 }
-.mengen--viele .menge dd { font-size: clamp(3.2rem, 14vw, 7.5rem); }
+.mengen--viele .menge dd { font-size: clamp(max(1rem, calc(3.2 * var(--vs))), calc(14 * var(--vb)), 7.5rem); }
 .menge dd small.menge__vorsatz { margin: 0 0.15em 0 0; font-size: 0.28em; }
 .menge dt { overflow-wrap: anywhere; hyphens: auto; }
 
 /* ---------- Arbeitsschritte ---------- */
-.pablauf__vorweg { margin-bottom: clamp(var(--a-8), 4vw, var(--a-12)); margin-bottom: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); color: var(--text-leise); }
+.pablauf__vorweg { margin-bottom: clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)); margin-bottom: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)), 4px); color: var(--text-leise); }
 .tafel .medium__rahmen { min-width: 0; }
 
 /* ---------- Großmaschinen (Runde 7, Punkt 29): Karten mit kleinem Vorschaubild statt grauer Schilder ---------- */
-.pmkarten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: clamp(var(--a-3), 1.5vw, var(--a-5)); gap: round(nearest, clamp(var(--a-3), 1.5vw, var(--a-5)), 4px); }
-.pmkarte { position: relative; display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; column-gap: clamp(var(--a-4), 1.5vw, var(--a-5)); column-gap: round(nearest, clamp(var(--a-4), 1.5vw, var(--a-5)), 4px); align-items: center; padding: var(--a-4) var(--a-4) var(--a-4) var(--a-4); background: var(--grund); border: 1px solid var(--linie); border-left: 4px solid var(--magenta); }
+.pmkarten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: clamp(var(--a-3), calc(1.5 * var(--vb)), var(--a-5)); gap: round(nearest, clamp(var(--a-3), calc(1.5 * var(--vb)), var(--a-5)), 4px); }
+.pmkarte { position: relative; display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; column-gap: clamp(var(--a-4), calc(1.5 * var(--vb)), var(--a-5)); column-gap: round(nearest, clamp(var(--a-4), calc(1.5 * var(--vb)), var(--a-5)), 4px); align-items: center; padding: var(--a-4) var(--a-4) var(--a-4) var(--a-4); background: var(--grund); border: 1px solid var(--linie); border-left: 4px solid var(--magenta); }
 .pmkarte:not(:has(> .zeile__bild)) { grid-template-columns: minmax(0, 1fr) auto; }
 .pmkarte > .zeile__bild { width: 6rem; aspect-ratio: 1; }
-.pmkarte .streifen__name { margin-top: 0; padding-block: var(--a-1); font-size: clamp(1.3rem, 1.8vw, 1.75rem); color: var(--text); overflow-wrap: anywhere; }
+.pmkarte .streifen__name { margin-top: 0; padding-block: var(--a-1); font-size: clamp(max(1rem, calc(1.3 * var(--vs))), calc(1.8 * var(--vb)), 1.75rem); color: var(--text); overflow-wrap: anywhere; }
 .pmkarte .streifen__name:focus-visible { outline: none; }
 .pmkarte__bauart { margin-top: var(--a-1); font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; hyphens: auto; }
 .pmkarte__kurz { margin-top: var(--a-1); font: 600 var(--t-klein)/1.35 var(--lauf); letter-spacing: 0.04em; color: var(--text-leise); }
-.pmkarte__pfeil { display: block; width: clamp(1.75rem, 2.4vw, 2.25rem); color: var(--magenta); transition: translate 260ms var(--weich); }
+.pmkarte__pfeil { display: block; width: clamp(1.75rem, calc(2.4 * var(--vb)), 2.25rem); color: var(--magenta); transition: translate 260ms var(--weich); }
 .pmkarte__pfeil svg { display: block; width: 100%; height: auto; }
 .pmkarte:hover { border-color: var(--vorn); border-left-color: var(--magenta); }
 .pmkarte:hover .streifen__name, .pmkarte .streifen__name:focus-visible { color: var(--magenta-schrift); }
@@ -87,8 +87,8 @@
 }
 
 /* ---------- Projektkarte (Runde 7, Punkt 32): eigene Deutschlandkarte als SVG, Liste daneben ---------- */
-.pkarte__vorweg { max-width: 62ch; margin-bottom: clamp(var(--a-8), 4vw, var(--a-12)); margin-bottom: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); }
-.pkarte { display: grid; gap: clamp(var(--a-8), 4vw, 4.5rem); gap: round(nearest, clamp(var(--a-8), 4vw, 4.5rem), 4px); align-items: start; }
+.pkarte__vorweg { max-width: 62ch; margin-bottom: clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)); margin-bottom: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)), 4px); }
+.pkarte { display: grid; gap: clamp(var(--a-8), calc(4 * var(--vb)), 4.5rem); gap: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), 4.5rem), 4px); align-items: start; }
 .pkarte__bild { margin: 0; min-width: 0; }
 .pkarte__svg { display: block; width: 100%; height: auto; max-height: calc(100svh - var(--kopf-schmal) - 7rem); margin-inline: auto; overflow: visible; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 @media (min-width: 900px) {
@@ -96,7 +96,7 @@
   .pkarte__bild { position: sticky; top: calc(var(--kopf-schmal) + 1.5rem); }
 }
 @media (min-width: 900px) and (max-width: 1199px) {
-  .pkarte { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(var(--a-6), 3vw, var(--a-10)); gap: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); }
+  .pkarte { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)); gap: round(nearest, clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)), 4px); }
   .pkarte__kopf { grid-template-columns: 4.8rem minmax(0, 1fr) 1.5rem; }
   .pkarte__mehr { padding-left: calc(var(--a-4) + 4.75rem + var(--a-4)); }
 }
@@ -136,7 +136,7 @@
 .pkarte__kopf::-webkit-details-marker { display: none; }
 .pkarte__kopf:focus-visible { outline: 3px solid var(--magenta); outline-offset: -3px; }
 .pkarte__jahr { font: 700 1.15rem/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: var(--text-leise); }
-.pkarte__titel { font: 700 clamp(1.25rem, 1.55vw, 1.6rem)/1.05 var(--display); text-transform: uppercase; overflow-wrap: anywhere; text-wrap: balance; text-decoration: underline 2px transparent; text-underline-offset: 0.18em; transition: text-decoration-color 200ms var(--weich); }
+.pkarte__titel { font: 700 clamp(max(1rem, calc(1.25 * var(--vs))), calc(1.55 * var(--vb)), 1.6rem)/1.05 var(--display); text-transform: uppercase; overflow-wrap: anywhere; text-wrap: balance; text-decoration: underline 2px transparent; text-underline-offset: 0.18em; transition: text-decoration-color 200ms var(--weich); }
 .pkarte__kopf:hover .pkarte__titel, .pkarte__eintrag.ist-nah .pkarte__titel { text-decoration-color: var(--magenta); }
 .pkarte__eintrag[open] .pkarte__titel { color: var(--magenta-schrift); }
 .pkarte__zeichen { justify-self: center; width: 0.7rem; height: 0.7rem; margin-top: -0.25rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; rotate: 45deg; transition: rotate 260ms var(--weich); }
@@ -175,13 +175,13 @@
 .plage__zeile > span { display: inline-flex; align-items: center; gap: var(--a-2); }
 .plage .pkarte__zeichen-projekt { background: var(--magenta); }
 .plage__strecke { color: var(--magenta-schrift); }
-.plage__weg { margin-top: var(--a-3); font: 700 clamp(2.2rem, 4.6vw, 4.6rem)/0.95 var(--display); text-transform: uppercase; letter-spacing: 0.01em; overflow-wrap: anywhere; hyphens: auto; text-wrap: balance; }
+.plage__weg { margin-top: var(--a-3); font: 700 clamp(max(1rem, calc(2.2 * var(--vs))), calc(4.6 * var(--vb)), 4.6rem)/0.95 var(--display); text-transform: uppercase; letter-spacing: 0.01em; overflow-wrap: anywhere; hyphens: auto; text-wrap: balance; }
 .plage__weg > span { display: block; }
 .plage__weg > .plage__bis { margin-block: var(--a-2); font: 600 var(--t-klein)/1.4 var(--lauf); letter-spacing: 0.08em; color: var(--text-leise); }
-.plage__satz { margin-top: clamp(var(--a-5), 2.5vw, var(--a-8)); margin-top: round(nearest, clamp(var(--a-5), 2.5vw, var(--a-8)), 4px); max-width: 44ch; }
-.plage__titel { margin-top: clamp(var(--a-6), 3vw, var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); font: 600 var(--t-klein)/1.4 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
+.plage__satz { margin-top: clamp(var(--a-5), calc(2.5 * var(--vb)), var(--a-8)); margin-top: round(nearest, clamp(var(--a-5), calc(2.5 * var(--vb)), var(--a-8)), 4px); max-width: 44ch; }
+.plage__titel { margin-top: clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)), 4px); font: 600 var(--t-klein)/1.4 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
 .plage__arbeiten { margin-top: var(--a-3); }
-.plage__mehr { margin-top: clamp(var(--a-6), 3vw, var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); }
+.plage__mehr { margin-top: clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)), 4px); }
 .plage__mehr a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; color: var(--text); text-decoration: underline 2px var(--magenta); text-underline-offset: 0.25em; }
 .plage__mehr a:hover { color: var(--magenta-schrift); }
 .plage__mehr a:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
@@ -203,21 +203,21 @@
 .film .plage .pkarte__ort.ist-aktiv .pkarte__ring { animation: none; }
 
 /* ---------- Verwandte Projekte, Leistungen, Quellen ---------- */
-.pverweise__titel { margin: clamp(var(--a-12), 6vw, var(--a-20)) 0 var(--a-4); margin: round(nearest, clamp(var(--a-12), 6vw, var(--a-20)), 4px) 0 var(--a-4); font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
+.pverweise__titel { margin: clamp(var(--a-12), calc(6 * var(--vb)), var(--a-20)) 0 var(--a-4); margin: round(nearest, clamp(var(--a-12), calc(6 * var(--vb)), var(--a-20)), 4px) 0 var(--a-4); font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
 .zeilen--klein .zeile { padding-block: var(--a-4); }
-.zeilen--klein .zeile__name { font-size: clamp(1.25rem, 2.2vw, 2rem); }
+.zeilen--klein .zeile__name { font-size: clamp(max(1rem, calc(1.25 * var(--vs))), calc(2.2 * var(--vb)), 2rem); }
 .zeilen--klein .zeile__pfeil { width: 2rem; height: 2rem; }
 
 /* ---------- /referenzen/: Zeiträume als Fahrplan ---------- */
 .rzeitraum__zahl { color: var(--text-leise); }
-.rzeilen { margin-top: clamp(var(--a-6), 3vw, var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); border-top: 2px solid currentColor; }
-.rzeile { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--a-2) var(--a-6); padding: clamp(var(--a-5), 2.5vw, var(--a-8)) 0; padding: round(nearest, clamp(var(--a-5), 2.5vw, var(--a-8)), 4px) 0; border-bottom: 1px solid var(--linie); }
+.rzeilen { margin-top: clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)), 4px); border-top: 2px solid currentColor; }
+.rzeile { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--a-2) var(--a-6); padding: clamp(var(--a-5), calc(2.5 * var(--vb)), var(--a-8)) 0; padding: round(nearest, clamp(var(--a-5), calc(2.5 * var(--vb)), var(--a-8)), 4px) 0; border-bottom: 1px solid var(--linie); }
 .rzeile::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--magenta); transform: scaleX(0); transform-origin: 0 50%; transition: transform 420ms var(--zieh); }
 .rzeile:focus-within::before { transform: scaleX(1); }
 @media (hover: hover) { .rzeile:hover::before { transform: scaleX(1); } .rzeile:hover .rzeile__pfeil { translate: 0.4rem 0; } }
 .rzeile__zeit { grid-column: 1 / -1; font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
 .rzeile__kopf { grid-column: 1; min-width: 0; }
-.rzeile__name { font: 700 clamp(1.7rem, 3.6vw, 3.6rem)/0.95 var(--display); text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; }
+.rzeile__name { font: 700 clamp(max(1rem, calc(1.7 * var(--vs))), calc(3.6 * var(--vb)), 3.6rem)/0.95 var(--display); text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; }
 .rzeile__name a { display: inline-block; padding-block: var(--a-1); text-decoration: none; }
 .rzeile__name a::after { content: ""; position: absolute; inset: 0; }
 .rzeile__name a:hover { color: var(--magenta-schrift); }
@@ -225,10 +225,10 @@
 .rzeile__ag { margin-top: var(--a-1); font-size: 1rem; color: var(--text-leise); }
 .rzeile__zahlen { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--a-3) var(--a-10); }
 .rzeile__zahlen dt { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
-.rzeile__zahlen dd { font: 700 clamp(2.2rem, 4vw, 3.75rem)/0.9 var(--display); white-space: nowrap; }
+.rzeile__zahlen dd { font: 700 clamp(max(1rem, calc(2.2 * var(--vs))), calc(4 * var(--vb)), 3.75rem)/0.9 var(--display); white-space: nowrap; }
 .rzeile__zahlen dd small { margin-left: 0.12em; font-size: 0.42em; }
 .rzeile__menge { grid-column: 1 / -1; max-width: 40ch; font-weight: 600; }
-.rzeile__pfeil { grid-column: 2; grid-row: 2; align-self: start; width: clamp(2rem, 3.4vw, 3.25rem); height: clamp(2rem, 3.4vw, 3.25rem); color: var(--magenta); transition: translate 260ms var(--weich); }
+.rzeile__pfeil { grid-column: 2; grid-row: 2; align-self: start; width: clamp(2rem, calc(3.4 * var(--vb)), 3.25rem); height: clamp(2rem, calc(3.4 * var(--vb)), 3.25rem); color: var(--magenta); transition: translate 260ms var(--weich); }
 .rzeile__pfeil svg { width: 100%; height: 100%; }
 /* Aufklappen liegt über dem großen Verweis der Zeile, damit es bedienbar bleibt */
 .rzeile__mehr { position: relative; z-index: 1; grid-column: 1 / -1; }
@@ -242,26 +242,26 @@
 .rzeile__liste dt { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
 .rzeile__liste dd { margin-top: var(--a-1); }
 @media (min-width: 900px) {
-  .rzeitraum { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(var(--a-8), 4vw, var(--a-16)); column-gap: round(nearest, clamp(var(--a-8), 4vw, var(--a-16)), 4px); align-items: start; }
+  .rzeitraum { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(var(--a-8), calc(4 * var(--vb)), var(--a-16)); column-gap: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-16)), 4px); align-items: start; }
   .rzeitraum > .kapitel__titel { grid-column: 1; grid-row: 1; margin-bottom: var(--a-4); }
   .rzeitraum > .rzeitraum__zahl { grid-column: 1; grid-row: 2; }
   .rzeitraum > .rzeilen { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
-  .rzeile { grid-template-columns: minmax(9rem, 2fr) minmax(0, 6fr) auto; column-gap: clamp(var(--a-5), 2.5vw, var(--a-10)); column-gap: round(nearest, clamp(var(--a-5), 2.5vw, var(--a-10)), 4px); }
+  .rzeile { grid-template-columns: minmax(9rem, 2fr) minmax(0, 6fr) auto; column-gap: clamp(var(--a-5), calc(2.5 * var(--vb)), var(--a-10)); column-gap: round(nearest, clamp(var(--a-5), calc(2.5 * var(--vb)), var(--a-10)), 4px); }
   .rzeile__zeit { grid-column: 1; grid-row: 1 / span 2; padding-top: var(--a-2); }
   .rzeile__kopf { grid-column: 2; grid-row: 1; }
   .rzeile__zahlen, .rzeile__menge { grid-column: 2; grid-row: 2; }
   .rzeile__pfeil { grid-column: 3; grid-row: 1; }
   .rzeile__mehr { grid-column: 2 / -1; grid-row: 3; }
 }
-@media (min-width: 900px) and (min-height: 700px) { .film .rzeitraum > .kapitel__titel { position: sticky; top: calc(var(--kopf) + 2rem); } }
+@media (min-width: 900px) and (min-height: 700px) and ((max-width: 1470px) or (max-aspect-ratio: 1470/700)) { .film .rzeitraum > .kapitel__titel { position: sticky; top: calc(var(--kopf) + 2rem); } }
 
 /* ---------- /referenzen/: Maschinentafel ---------- */
-.rtafel__rahmen { margin-top: clamp(var(--a-10), 5vw, var(--a-16)); margin-top: round(nearest, clamp(var(--a-10), 5vw, var(--a-16)), 4px); }
+.rtafel__rahmen { margin-top: clamp(var(--a-10), calc(5 * var(--vb)), var(--a-16)); margin-top: round(nearest, clamp(var(--a-10), calc(5 * var(--vb)), var(--a-16)), 4px); }
 .rtafel { width: 100%; border-collapse: collapse; border-top: 2px solid currentColor; font-size: 1rem; }
 .rtafel caption { caption-side: top; padding-bottom: var(--a-4); text-align: left; font: 600 var(--t-klein)/1.4 var(--lauf); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-leise); }
 .rtafel thead th { padding: var(--a-4) var(--a-4) var(--a-4) 0; text-align: left; font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); border-bottom: 1px solid var(--linie); }
 .rtafel tbody th, .rtafel td { padding: var(--a-4) var(--a-4) var(--a-4) 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linie); }
-.rtafel tbody th { font: 700 clamp(1.3rem, 2.2vw, 2rem)/1 var(--display); text-transform: uppercase; white-space: nowrap; }
+.rtafel tbody th { font: 700 clamp(max(1rem, calc(1.3 * var(--vs))), calc(2.2 * var(--vb)), 2rem)/1 var(--display); text-transform: uppercase; white-space: nowrap; }
 .rtafel tbody th a { display: inline-block; padding-block: var(--a-1); text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .rtafel__bauart { color: var(--text-leise); max-width: 34ch; hyphens: auto; overflow-wrap: break-word; }
 @media (min-width: 760px) { .rtafel__bauart { width: 32%; } }
@@ -282,7 +282,7 @@
 
 /* Ein Ort allein: das Schild groß */
 .schilder:not(.schilder--linie) .schild { padding: var(--a-6) var(--a-8) var(--a-6); }
-.schilder:not(.schilder--linie) .schild__name { font-size: clamp(2.6rem, 7vw, 6.5rem); }
+.schilder:not(.schilder--linie) .schild__name { font-size: clamp(max(1rem, calc(2.6 * var(--vs))), calc(7 * var(--vb)), 6.5rem); }
 
 /* Hineinscrollen ohne Bewegung: der Bildhinweis steht dicht unter dem Bild */
 html:not(.film) .peinfahrt .einfahrt__inhalt { padding-block: var(--a-4) 0; }
@@ -294,9 +294,9 @@ html:not(.film) .peinfahrt .einfahrt__inhalt { padding-block: var(--a-4) 0; }
 
 /* Auftakt der Projekte: passt auch in ein niedriges Fenster (1280 × 720), damit Brotkrumen im Fokus nicht unter
    der Kopfleiste liegen (design-beweis, WCAG 2.4.11) */
-.pauftakt .auftakt__lede { max-width: 46ch; font-size: clamp(1.1rem, 1.55vw, 1.5rem); }
-.pauftakt .auftakt__fuss { margin-top: clamp(var(--a-4), 2.2vw, var(--a-8)); margin-top: round(nearest, clamp(var(--a-4), 2.2vw, var(--a-8)), 4px); }
-@media (max-height: 760px) and (min-width: 900px) { .pauftakt .auftakt__titel--zeilen { font-size: clamp(2.6rem, 6vw, 6rem); } .pauftakt .auftakt__inhalt { padding-bottom: var(--a-6); } }
+.pauftakt .auftakt__lede { max-width: 46ch; font-size: clamp(max(1rem, calc(1.1 * var(--vs))), calc(1.55 * var(--vb)), 1.5rem); }
+.pauftakt .auftakt__fuss { margin-top: clamp(var(--a-4), calc(2.2 * var(--vb)), var(--a-8)); margin-top: round(nearest, clamp(var(--a-4), calc(2.2 * var(--vb)), var(--a-8)), 4px); }
+@media (max-height: 760px) and (min-width: 900px), (min-width: 1471px) and (min-aspect-ratio: 1470/760) and (min-width: 900px) { .pauftakt .auftakt__titel--zeilen { font-size: clamp(max(1rem, calc(2.6 * var(--vs))), calc(6 * var(--vb)), 6rem); } .pauftakt .auftakt__inhalt { padding-bottom: var(--a-6); } }
 /* Fokus nie unter der festen Kopfleiste: Sprungziele und Bedienelemente halten Abstand */
 .pauftakt .krumen a, .rauftakt .krumen a, .pzahlen .pause, .peinfahrt .pause, .rzeile__mehr summary { scroll-margin-block: calc(var(--kopf) + 1rem) 1rem; }
 /* web-design-guidelines: Überschriften ohne Witwen, Sprungziele der Projektzeilen unter der Kopfleiste frei */
@@ -309,7 +309,7 @@ html:not(.film) .peinfahrt .einfahrt__inhalt { padding-block: var(--a-4) 0; }
 .rzeile:has(> .rzeile__bild) { grid-template-columns: auto minmax(0, 1fr) auto; }
 .rzeile:has(> .rzeile__bild) > .rzeile__kopf { grid-column: 2; }
 .rzeile:has(> .rzeile__bild) > .rzeile__pfeil { grid-column: 3; }
-.rzeile__bild { grid-column: 1; grid-row: 2; align-self: start; width: clamp(5rem, 11vw, 9.5rem); }
+.rzeile__bild { grid-column: 1; grid-row: 2; align-self: start; width: clamp(5rem, calc(11 * var(--vb)), 9.5rem); }
 @media (hover: hover) { .rzeile:hover .rzeile__bild img { scale: 1.06; } }
 
 /* ---------- Runde 8 (Punkt 28, Wim 16.12.2026): Handy und iPad ----------
@@ -331,7 +331,7 @@ html:not(.film) .peinfahrt .einfahrt__inhalt { padding-block: var(--a-4) 0; }
 .ekarte { display: grid; gap: var(--a-fl); align-items: center; }
 .ekarte__text { display: grid; gap: var(--a-6); align-content: start; }
 .ekarte__liste { display: flex; flex-wrap: wrap; gap: var(--a-2) var(--a-5); }
-.ekarte__liste li { display: inline-flex; align-items: center; gap: var(--a-2); font: 700 clamp(1.15rem, 1.6vw, 1.5rem)/1.2 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+.ekarte__liste li { display: inline-flex; align-items: center; gap: var(--a-2); font: 700 clamp(max(1rem, calc(1.15 * var(--vs))), calc(1.6 * var(--vb)), 1.5rem)/1.2 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
 .ekarte__liste li::before { content: ""; flex: none; width: 0.7em; height: 0.7em; background: var(--magenta); opacity: var(--an, 1); transition: opacity 240ms var(--weich); }
 .ekarte__bild { margin: 0; min-width: 0; }
 .ekarte__svg { display: block; width: 100%; height: auto; max-height: calc(100svh - var(--kopf-schmal) - 6rem); margin-inline: auto; }
@@ -372,8 +372,8 @@ html:not(.film) .peinfahrt .einfahrt__inhalt { padding-block: var(--a-4) 0; }
    (--zeichen Buchstaben, je etwa 0,56 em breit) passt mit Rand und Rahmen in eine Zeile. */
 .portsteil > .lese__spalte-l { container-type: inline-size; }
 .schild__name { overflow-wrap: normal; word-break: normal; hyphens: manual; }
-.schilder--linie .schild__name { font-size: min(clamp(1.9rem, 4vw, 3.6rem), calc((100cqi - 5.5rem) / (var(--zeichen, 10) * 0.56))); }
-.schilder:not(.schilder--linie) .schild__name { font-size: min(clamp(2.6rem, 7vw, 6.5rem), calc((100cqi - 5rem) / (var(--zeichen, 10) * 0.56))); }
+.schilder--linie .schild__name { font-size: min(clamp(max(1rem, calc(1.9 * var(--vs))), calc(4 * var(--vb)), 3.6rem), calc((100cqi - 5.5rem) / (var(--zeichen, 10) * 0.56))); }
+.schilder:not(.schilder--linie) .schild__name { font-size: min(clamp(max(1rem, calc(2.6 * var(--vs))), calc(7 * var(--vb)), 6.5rem), calc((100cqi - 5rem) / (var(--zeichen, 10) * 0.56))); }
 .schilder:not(.schilder--linie) .schild { max-width: 100%; }
 
 /* Fund 10: Streckenband. Der Positionsstrich in der Mitte lief durch den ersten Buchstaben des Namens: Name und
@@ -381,13 +381,13 @@ html:not(.film) .peinfahrt .einfahrt__inhalt { padding-block: var(--a-4) 0; }
 .film .pstrecke .km__halt > b, .film .pstrecke .km__halt > span { padding-left: 1rem; }
 @media (max-width: 999px) {
   .film .pstrecke .km__halt { white-space: normal; width: max-content; max-width: min(44vw, 18rem); }
-  .film .pstrecke .km__halt > b { font-size: clamp(1.05rem, 3.4vw, 1.6rem); line-height: 1.05; }
+  .film .pstrecke .km__halt > b { font-size: clamp(max(1rem, calc(1.05 * var(--vs))), calc(3.4 * var(--vb)), 1.6rem); line-height: 1.05; }
 }
 
 /* Fund 12: Arbeitsschritt-Karten (Einflug und Stapeln bleiben). Am Rechner hatte jede Karte eine feste Höhe (bei kurzem
    Text 200 px leer) und einen schweren Schatten. Jetzt sind alle Karten so hoch wie die höchste (gleiche Zeilen, damit
    die gestapelten Karten einander ganz verdecken), der Schatten ist leicht. */
-@media (min-width: 900px) and (min-height: 700px) {
+@media (min-width: 900px) and (min-height: 700px) and ((max-width: 1470px) or (max-aspect-ratio: 1470/700)) {
   .film .stapel { grid-auto-rows: 1fr; }
   .film .stapel > .tafel { min-height: 0; align-items: stretch; box-shadow: 0 -0.75rem 1.75rem color-mix(in srgb, var(--nacht) 20%, transparent); }
   /* Das Bild füllt die rechte Spalte der Karte ganz aus, so bleibt unter kurzem Text keine leere Fläche */

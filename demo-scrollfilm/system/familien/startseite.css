@@ -6,9 +6,9 @@
  * Zug-Auftakt (.zugfilm), zwei Fassungen:
  *   ruhig (ohne JavaScript, „Bewegung reduzieren“, flache Fenster): heller Kopf mit Überschrift, darunter das Standbild
  *          des Zugs in voller Breite mit den sechs Schildern, danach der Auslauf ins Helle.
- *   film  (html.film): die Bühne haftet 100svh hoch, die Strecke ist 170svh lang, dazu 26svh Auslauf. Ganzer Abschnitt
- *          196svh, also unter 2 Bildschirmhöhen. zugfilm.js setzt am Abschnitt ist-an, ist-bereit (erstes Filmbild
- *          gemalt), ist-nah (Standbild darf laden), ist-titel-weg und ist-halt (Zug steht, Schilder da).
+ *   film  (html.film): die Bühne haftet 100svh hoch, die Strecke ist 360svh lang (Runde 10). zugfilm.js setzt am
+ *          Abschnitt ist-an, ist-bereit (erstes Filmbild gemalt), ist-ohne-folge (Bildfolge nicht ladbar),
+ *          ist-titel-weg und ist-halt (Zug steht, Schilder da).
  * Das Bild liegt in .zugfilm__bild, einem Kasten im Seitenverhältnis der Bildfolge (quer 16:9, hoch 606:1078), der die
  * Fläche deckt wie object-fit: cover. Linien und Schilder sitzen in denselben Prozentlagen auf dem Bild, deshalb treffen
  * sie den Zug bei jeder Fenstergröße. Linien nur im Querformat ab 900 px und bei einem Seitenverhältnis, bei dem der
@@ -17,10 +17,10 @@
 
 /* ---------- Grundform (ruhig) ---------- */
 .zugfilm { position: relative; --zug-grund: color-mix(in srgb, var(--nacht) 86%, var(--weiss)); }
-.zugfilm__kopf { max-width: 100rem; margin-inline: auto; padding: calc(var(--kopf) + clamp(2.5rem, 7vw, 6rem)) var(--rand) clamp(2rem, 4vw, 3.5rem); }
-.zugfilm__titel { font: 700 clamp(3.2rem, 9.4vw, 9.5rem)/0.86 var(--display); text-transform: uppercase; letter-spacing: -0.005em; text-wrap: balance; }
+.zugfilm__kopf { max-width: 100rem; margin-inline: auto; padding: calc(var(--kopf) + clamp(2.5rem, calc(7 * var(--vb)), 6rem)) var(--rand) clamp(2rem, calc(4 * var(--vb)), 3.5rem); }
+.zugfilm__titel { font: 700 clamp(max(1rem, calc(3.2 * var(--vs))), calc(9.4 * var(--vb)), 9.5rem)/0.86 var(--display); text-transform: uppercase; letter-spacing: -0.005em; text-wrap: balance; }
 .zugfilm__titel span { display: block; }
-.zugfilm__unter { max-width: 44ch; margin-top: clamp(1rem, 2vw, 1.75rem); font: italic 400 clamp(1.15rem, 1.7vw, 1.6rem)/1.3 var(--akzent); text-wrap: balance; }
+.zugfilm__unter { max-width: 44ch; margin-top: clamp(1rem, calc(2 * var(--vb)), 1.75rem); font: italic 400 clamp(max(1rem, calc(1.15 * var(--vs))), calc(1.7 * var(--vb)), 1.6rem)/1.3 var(--akzent); text-wrap: balance; }
 
 /* Bildfläche: immer dunkel, wie die Bühnen der Unterseiten */
 .zugfilm__flaeche {
@@ -41,16 +41,18 @@
 .zugfilm__linien path { fill: none; stroke: var(--weiss); stroke-opacity: 0.85; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .zugfilm__linien circle { fill: var(--magenta); stroke: var(--weiss); stroke-width: 2; vector-effect: non-scaling-stroke; }
 
-/* Schilder: Raster unten (Handy, sehr breite oder sehr hohe Fenster) */
-.schilder { position: absolute; z-index: 3; inset: auto max(var(--rand), env(safe-area-inset-right)) max(1.25rem, env(safe-area-inset-bottom)) max(var(--rand), env(safe-area-inset-left)); }
-.schilder__liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--a-2); }
-@media (min-width: 600px) { .schilder__liste { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .schilder__liste { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+/* Schilder (Runde 10, Wim: „im Kreis verteilt“, nicht alle unten oder oben): in jedem Fenster ein Ring um den Zug.
+   Grundlage sind Lagen in der Bühne (--rx, --ry); im passenden Querformat gelten statt dessen die Lagen auf dem Bild
+   samt Linien. Oben hält der Ring Abstand zur Kopfleiste, unten zur Bewerben-Leiste. */
+.schilder { position: absolute; z-index: 3; inset: 0.75rem max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left)); pointer-events: none; }
+.film .schilder { top: calc(var(--kopf) + 3.25rem); bottom: calc(5rem + env(safe-area-inset-bottom)); }
+.schilder__liste { position: absolute; inset: 0; }
+.schilder__eintrag { position: absolute; left: var(--rx); top: var(--ry); translate: calc(var(--rx) * -1) calc(var(--ry) * -1); pointer-events: auto; }
 
 .schild {
   display: flex; align-items: center; justify-content: space-between; gap: var(--a-4); min-height: 3rem; padding: var(--a-2) var(--a-3) var(--a-2) var(--a-4);
   background: var(--weiss); color: var(--tinte); border-left: 4px solid var(--magenta);
-  font: 700 clamp(1.15rem, 1.45vw, 1.55rem)/1 var(--display); text-transform: uppercase; letter-spacing: 0.03em; text-decoration: none; white-space: nowrap;
+  font: 700 clamp(max(1rem, calc(1.15 * var(--vs))), calc(1.45 * var(--vb)), 1.55rem)/1 var(--display); text-transform: uppercase; letter-spacing: 0.03em; text-decoration: none; white-space: nowrap;
   box-shadow: 0 0.75rem 2rem rgba(13, 14, 17, 0.45);
   /* Grund und Schrift tauschen sofort (wie der Knopf der Kontakt-Fläche): kein Zwischenstand mit zu wenig Kontrast */
   transition: scale 120ms var(--weich);
@@ -66,7 +68,7 @@
    (Schrift 18 px, Pfeil 24 px); „Maschinenpark“ lief deshalb bis 599 px in den Pfeil. Jetzt nach der Grundregel und mit
    einer Schrift, die bei 360 bis 599 px samt Pfeil in die halbe Breite passt. */
 @media (max-width: 599px) {
-  .schild { gap: var(--a-2); padding-inline: var(--a-3) var(--a-2); font-size: clamp(0.9rem, 3.6vw, 1.2rem); letter-spacing: 0.015em; }
+  .schild { gap: var(--a-2); padding-inline: var(--a-3) var(--a-2); font-size: clamp(0.9rem, calc(3.6 * var(--vb)), 1.2rem); letter-spacing: 0.015em; }
   .schild svg { width: 1.15rem; }
 }
 @media (max-width: 359px) { .schild svg { display: none; } }
@@ -75,10 +77,9 @@
 .ki-marke { position: absolute; z-index: 3; top: 0.75rem; right: max(var(--rand), env(safe-area-inset-right)); margin: 0; padding: var(--a-1) var(--a-2); font: 600 0.8125rem/1.3 var(--lauf); letter-spacing: 0.02em; color: var(--weiss); background: rgba(13, 14, 17, 0.78); border: 1px solid var(--strich-dunkel); }
 
 /* Fassung mit Linien: Schilder in den Lagen auf dem Bild */
-@media (min-width: 900px) and (min-aspect-ratio: 71/50) and (max-aspect-ratio: 37/20) {
+@media (min-width: 900px) and (min-aspect-ratio: 71/50) and (max-aspect-ratio: 43/20) {
   .zugfilm__linien { display: block; }
-  .schilder { inset: auto; left: 50%; top: 50%; width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); translate: -50% -50%; pointer-events: none; }
-  .schilder__liste { display: block; position: absolute; inset: 0; }
+  .schilder, .film .schilder { inset: auto; left: 50%; top: 50%; width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); translate: -50% -50%; pointer-events: none; }
   .schilder__eintrag { position: absolute; left: var(--x); top: var(--y); translate: -50% -100%; pointer-events: auto; }
   .schilder__eintrag--unten { translate: -50% 0; }
   .ki-marke { top: auto; bottom: 1.25rem; }
@@ -91,9 +92,9 @@
 }
 
 /* ---------- Film (html.film): haftende Bühne, kurze Strecke ---------- */
-.film .zugfilm__strecke { height: 170svh; }
-/* Einrasten am stehenden Zug (Runde 7, Wim 16.12.2026) macht zugfilm.js (RAST): Auftakt und Zug sind die beiden
-   Ruhelagen der Strecke. Kein CSS-Scroll-Snap: am Rollbalken und per Sprungmarke bleibt die Seite frei. */
+.film .zugfilm__strecke { height: 360svh; }
+/* Runde 10 (Wim, 25.12.2026): länger hineinfahren, kein Einrasten; gescrollt wird überall ganz normal. Die Fahrt braucht
+   rund 2,2 Bildschirmhöhen, danach steht der Zug noch ein gutes Drittel lang. */
 .film .zugfilm__buehne {
   position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--zug-grund);
   color-scheme: dark; --grund: var(--nacht); --text: var(--hell); --text-leise: var(--hell-leise); --linie: var(--strich-dunkel); --vorn: var(--weiss); --vorn-gegen: var(--tinte);
@@ -102,8 +103,9 @@
 .film .zugfilm__poster { display: block; }
 .film .zugfilm__leinwand { display: block; opacity: 0; }
 .film .zugfilm.ist-bereit .zugfilm__leinwand { opacity: 1; }
-/* Das Standbild des Zugs lädt erst, wenn der Film läuft, und liegt am Ende scharf über dem letzten Filmbild */
-.film .zugfilm:not(.ist-nah) .zugfilm__zug { display: none; }
+/* Runde 10: Das letzte Filmbild ist der stehende Zug, darüber kommt kein zweites Bild mehr. Das Standbild dient nur
+   noch der ruhigen Fassung und springt ein, wenn die Bildfolge nicht geladen werden kann (ist-ohne-folge). */
+.film .zugfilm:not(.ist-ohne-folge) .zugfilm__zug { display: none; }
 .film .zugfilm__zug { opacity: 0; transition: opacity 400ms linear; }
 .film .zugfilm.ist-halt .zugfilm__zug { opacity: 1; }
 
@@ -122,12 +124,15 @@
 .film .zugfilm__unter { position: relative; isolation: isolate; padding: var(--a-2) var(--a-4); text-shadow: 0 1px 2px color-mix(in srgb, var(--nacht) 85%, transparent), 0 0 1em color-mix(in srgb, var(--nacht) 70%, transparent); }
 .film .zugfilm__unter::before { content: ""; position: absolute; inset: -0.75em -2.5em; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--nacht) 62%, transparent) 0%, color-mix(in srgb, var(--nacht) 46%, transparent) 55%, transparent 100%); pointer-events: none; }
 .film .zugfilm.ist-titel-weg .zugfilm__kopf { opacity: 0; visibility: hidden; transition: opacity 320ms var(--weich), visibility 0s 320ms; }
-.film .ki-marke { top: calc(var(--kopf) + 0.75rem); }
-@media (min-width: 900px) and (min-aspect-ratio: 71/50) and (max-aspect-ratio: 37/20) {
-  .film .ki-marke { top: auto; }
-}
+.film .ki-marke { top: calc(var(--kopf) + 0.75rem); bottom: auto; }
+/* E37: Die Fahrt läuft schon beim Öffnen; der Knopf hält sie an und geht mit der Überschrift */
+.zugfilm__pause { display: none; right: max(var(--rand), env(safe-area-inset-right)); bottom: calc(5.5rem + env(safe-area-inset-bottom)); transition: opacity 320ms var(--weich); }
+.film .zugfilm.ist-bereit .zugfilm__pause { display: inline-flex; }
+.film .zugfilm.ist-titel-weg .zugfilm__pause { opacity: 0; visibility: hidden; }
+.zugfilm.ist-pause .zugfilm__pause .pause__zeichen { width: 0; height: 0; border: 0.4375rem solid transparent; border-left: 0.75rem solid currentColor; border-right: 0; }
+@media (min-aspect-ratio: 43/20) and (min-width: 1400px) { .schilder { inset-inline: calc((100% - 150svh) / 2); } }
 @media (orientation: portrait) {
-  .film .zugfilm__titel { font-size: clamp(3rem, 15vw, 6rem); }
+  .film .zugfilm__titel { font-size: clamp(max(1rem, calc(3 * var(--vs))), calc(15 * var(--vb)), 6rem); }
 }
 
 /* Schilder erst am stehenden Zug: Linie zieht sich vom Zug zum Schild, das Schild folgt. Zurück geht alles zugleich und schnell.
@@ -143,7 +148,7 @@
 /* ---------- Runde 5 (E24, Wim 14.12.2026): Blöcke im Stil der Unternehmensseite ----------
    Wenige große Bühnen, je Block ein kurzer Satz, große scharfe Bilder. Reihenfolge: Auftakt, Zahlenband, Karriere,
    Leistungen (Bühne mit Stufen), Maschinenpark (Vollbild), Imagefilm, Projekte, Seit 1905. */
-.startseite .kapitel .innen { padding-block: clamp(4rem, 8vw, 8rem); }
+.startseite .kapitel .innen { padding-block: clamp(4rem, calc(8 * var(--vb)), 8rem); }
 .smehr { display: inline-flex; align-items: center; gap: var(--a-3); min-height: 2.75rem; font: 600 1rem/1.2 var(--lauf); text-decoration: none; color: var(--text); }
 .smehr svg { flex: none; width: 2rem; height: auto; color: var(--magenta); transition: translate 220ms var(--weich); }
 .smehr:hover { color: var(--magenta-schrift); }
@@ -154,29 +159,29 @@
 .sauftakt .auftakt__bild::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, color-mix(in srgb, var(--nacht) 92%, transparent), color-mix(in srgb, var(--nacht) 62%, transparent) 38%, transparent 72%), linear-gradient(to right, color-mix(in srgb, var(--nacht) 45%, transparent), transparent 60%); pointer-events: none; }
 .sauftakt__titel, .sauftakt__unter { text-shadow: 0 2px 18px color-mix(in srgb, var(--nacht) 70%, transparent); }
 .sauftakt__inhalt { z-index: 2; }
-.sauftakt__titel { font-size: clamp(3.4rem, 11vw, 11rem); }
-.sauftakt__unter { max-width: 40ch; margin-top: clamp(1rem, 2vw, 1.5rem); font: 500 clamp(1.1rem, 1.6vw, 1.45rem)/1.4 var(--lauf); }
-.sauftakt .auftakt__knoepfe { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.sauftakt__titel { font-size: clamp(max(1rem, calc(3.4 * var(--vs))), calc(11 * var(--vb)), 11rem); }
+.sauftakt__unter { max-width: 40ch; margin-top: clamp(1rem, calc(2 * var(--vb)), 1.5rem); font: 500 clamp(max(1rem, calc(1.1 * var(--vs))), calc(1.6 * var(--vb)), 1.45rem)/1.4 var(--lauf); }
+.sauftakt .auftakt__knoepfe { margin-top: clamp(1.5rem, calc(3 * var(--vb)), 2.25rem); }
 
 /* Zahlenband (E26, Wim 15.12.): vor „Seit 1905“, über einem dunklen Foto (Bauzug mit Hubert-Logo in der Dämmerung),
    sehr große weiße Zahlen; das Foto liegt unter einem Schleier aus --nacht, damit Weiß sicher lesbar bleibt. */
-.szahlen { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(5rem, 14vw, 11rem); background: var(--nacht);
+.szahlen { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(5rem, calc(14 * var(--vb)), 11rem); background: var(--nacht);
   color-scheme: dark; --grund: var(--nacht); --text: var(--weiss); --text-leise: var(--hell); --linie: var(--strich-dunkel); color: var(--text); }
 .szahlen__bild { position: absolute; inset: 0; z-index: -1; }
 .szahlen__bild .medium { position: absolute; inset: 0; height: 100%; }
 .szahlen__bild::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, color-mix(in srgb, var(--nacht) 88%, transparent), color-mix(in srgb, var(--nacht) 55%, transparent) 60%, color-mix(in srgb, var(--nacht) 35%, transparent)); }
 .szahlen__liste { display: grid; max-width: 100rem; margin-inline: auto; padding: 0 var(--rand); }
-.szahlen__liste a { display: grid; gap: clamp(0.5rem, 1.2vw, 1rem); padding: clamp(1.5rem, 3vw, 2.5rem) 0; text-decoration: none; color: var(--text); }
+.szahlen__liste a { display: grid; gap: clamp(0.5rem, calc(1.2 * var(--vb)), 1rem); padding: clamp(1.5rem, calc(3 * var(--vb)), 2.5rem) 0; text-decoration: none; color: var(--text); }
 .szahlen__liste li + li a { border-top: 1px solid var(--linie); }
-.szahlen__zahl { font: 700 clamp(5.5rem, 17vw, 13rem)/0.8 var(--display); color: var(--weiss); font-variant-numeric: tabular-nums; }
-.szahlen__liste span { font: 600 clamp(1.05rem, 1.5vw, 1.35rem)/1.35 var(--lauf); color: var(--text-leise); padding-top: var(--a-3); border-top: 3px solid var(--magenta); max-width: 22ch; }
+.szahlen__zahl { font: 700 clamp(max(1rem, calc(5.5 * var(--vs))), calc(17 * var(--vb)), 13rem)/0.8 var(--display); color: var(--weiss); font-variant-numeric: tabular-nums; }
+.szahlen__liste span { font: 600 clamp(max(1rem, calc(1.05 * var(--vs))), calc(1.5 * var(--vb)), 1.35rem)/1.35 var(--lauf); color: var(--text-leise); padding-top: var(--a-3); border-top: 3px solid var(--magenta); max-width: 22ch; }
 .szahlen__liste a:hover .szahlen__zahl { color: var(--magenta-schrift); }
 .szahlen__liste a:hover span { color: var(--text); }
 @media (min-width: 700px) {
   .szahlen__liste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* Prüffund 1 (17.12.): bei drei Spalten lief „1905“ (17vw) bei 820 bis 1000 px in die Nachbarspalte */
-  .szahlen__zahl { font-size: clamp(4.5rem, 10.5vw, 13rem); }
-  .szahlen__liste li + li a { border-top: 0; border-left: 1px solid var(--linie); padding-left: clamp(1.25rem, 3vw, 2.5rem); }
+  .szahlen__zahl { font-size: clamp(max(1rem, calc(4.5 * var(--vs))), calc(10.5 * var(--vb)), 13rem); }
+  .szahlen__liste li + li a { border-top: 0; border-left: 1px solid var(--linie); padding-left: clamp(1.25rem, calc(3 * var(--vb)), 2.5rem); }
 }
 
 /* Klick-Filme */
@@ -187,25 +192,25 @@
 .sfilm__weiter { margin-top: var(--a-6); }
 
 /* Karriere zuerst */
-.skarriere__kopf { display: grid; gap: var(--a-4) var(--a-16); align-items: end; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.skarriere__kopf { display: grid; gap: var(--a-4) var(--a-16); align-items: end; margin-bottom: clamp(2rem, calc(4 * var(--vb)), 3.5rem); }
 .skarriere__kopf .kapitel__titel { margin: 0; }
-.skarriere__satz { max-width: 46ch; font: 500 clamp(1.15rem, 1.6vw, 1.45rem)/1.4 var(--lauf); }
+.skarriere__satz { max-width: 46ch; font: 500 clamp(max(1rem, calc(1.15 * var(--vs))), calc(1.6 * var(--vb)), 1.45rem)/1.4 var(--lauf); }
 .skarriere__stimmen { margin-bottom: var(--a-5); font: 700 var(--t-gross)/1 var(--display); text-transform: uppercase; }
-.skarriere__filme { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+.skarriere__filme { display: grid; gap: clamp(1.5rem, calc(3 * var(--vb)), 2.5rem); }
 .skarriere__filme .sfilm__rahmen { aspect-ratio: 16 / 9; }
-.skarriere__vorteile { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-.skarriere__stellen { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.skarriere__vorteile { margin-top: clamp(2.5rem, calc(5 * var(--vb)), 4.5rem); }
+.skarriere__stellen { margin-top: clamp(2.5rem, calc(5 * var(--vb)), 4.5rem); }
 @media (min-width: 800px) { .skarriere__filme { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Vorteile (Runde 9, Punkt 21): drei dunkle Kacheln, der Wert sehr groß in Weiß, darunter der Begriff mit Magenta-Strich.
    Eine führende Zahl zählt beim Hereinscrollen hoch; die Kacheln steigen nacheinander auf, der Strich oben läuft ein. */
-.svorteil { display: grid; gap: clamp(0.75rem, 1.4vw, 1.25rem); margin: clamp(1.75rem, 3vw, 2.5rem) 0 0; padding: 0; list-style: none; }
+.svorteil { display: grid; gap: clamp(0.75rem, calc(1.4 * var(--vb)), 1.25rem); margin: clamp(1.75rem, calc(3 * var(--vb)), 2.5rem) 0 0; padding: 0; list-style: none; }
 @media (min-width: 700px) { .svorteil { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.svorteil li { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: var(--a-6); min-height: clamp(11rem, 22vw, 17rem); padding: clamp(1.25rem, 2.4vw, 2rem); overflow: hidden; background: var(--nacht); color: var(--weiss); }
+.svorteil li { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: var(--a-6); min-height: clamp(11rem, calc(22 * var(--vb)), 17rem); padding: clamp(1.25rem, calc(2.4 * var(--vb)), 2rem); overflow: hidden; background: var(--nacht); color: var(--weiss); }
 .svorteil li::before { content: ""; position: absolute; inset: 0 auto auto 0; width: 100%; height: 4px; background: var(--magenta); transform-origin: left; }
-.svorteil__wert { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--a-3); margin: 0; font: 700 clamp(1.9rem, 3.2vw, 3rem)/0.95 var(--display); text-transform: uppercase; letter-spacing: 0.005em; }
-.svorteil__zahl { font: 700 clamp(5rem, 11vw, 9.5rem)/0.8 var(--display); color: var(--weiss); font-variant-numeric: tabular-nums; }
+.svorteil__wert { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--a-3); margin: 0; font: 700 clamp(max(1rem, calc(1.9 * var(--vs))), calc(3.2 * var(--vb)), 3rem)/0.95 var(--display); text-transform: uppercase; letter-spacing: 0.005em; }
+.svorteil__zahl { font: 700 clamp(max(1rem, calc(5 * var(--vs))), calc(11 * var(--vb)), 9.5rem)/0.8 var(--display); color: var(--weiss); font-variant-numeric: tabular-nums; }
 .svorteil__rest { color: var(--weiss); }
-.svorteil__wort { font-size: clamp(2.2rem, 3.6vw, 3.4rem); line-height: 0.95; text-wrap: balance; hyphens: manual; overflow-wrap: normal; }
+.svorteil__wort { font-size: clamp(max(1rem, calc(2.2 * var(--vs))), calc(3.6 * var(--vb)), 3.4rem); line-height: 0.95; text-wrap: balance; hyphens: manual; overflow-wrap: normal; }
 .svorteil__begriff { margin: 0; font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.1em; text-transform: uppercase; color: var(--hell); }
 .svorteil__begriff::before { content: ""; display: inline-block; width: 1.25rem; height: 3px; margin: 0 var(--a-2) 0.2em 0; vertical-align: middle; background: var(--magenta); }
 .svorteil__geltung { margin-top: var(--a-4); }
@@ -221,17 +226,17 @@
 /* Stellenkacheln (stellenKacheln() in scripts/seiten/familien/karriere.mjs; die Startseite übernimmt diesen Block):
    je Beruf ein Foto, darüber Titel und Ort auf einer dunklen Fläche; der Titel deckt als Verweis die ganze Kachel ab,
    „Bewerben“ liegt darüber. Mit Maus erscheint „Bewerben“ beim Drüberfahren und beim Fokus, ohne Maus immer. */
-.jobkacheln { display: grid; gap: clamp(0.75rem, 1.4vw, 1.25rem); margin: 0; padding: 0; list-style: none; }
+.jobkacheln { display: grid; gap: clamp(0.75rem, calc(1.4 * var(--vb)), 1.25rem); margin: 0; padding: 0; list-style: none; }
 @media (min-width: 700px) { .jobkacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .jobkacheln { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.jobkachel { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--a-4); min-height: clamp(15.5rem, 59vw, 21.5rem); padding: clamp(1.25rem, 2.2vw, 1.75rem); overflow: hidden; background: var(--nacht); color: var(--weiss); }
+.jobkachel { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--a-4); min-height: clamp(15.5rem, calc(59 * var(--vb)), 21.5rem); padding: clamp(1.25rem, calc(2.2 * var(--vb)), 1.75rem); overflow: hidden; background: var(--nacht); color: var(--weiss); }
 @media (min-width: 700px) { .jobkachel { min-height: 0; aspect-ratio: 40 / 41; } }
 /* iPad (zwei Spalten): die letzte Kachel einer ungeraden Zahl füllt die Reihe, gleiche Höhe */
 @media (min-width: 700px) and (max-width: 1099px) { .jobkachel:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 80 / 41; } }
 .jobkachel__bild { z-index: -2; }
 /* Abdunkeln: unten kräftig für die Schrift, oben leicht, damit das Foto wirkt */
 .jobkachel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in srgb, var(--nacht) 92%, transparent) 0%, color-mix(in srgb, var(--nacht) 62%, transparent) 42%, color-mix(in srgb, var(--nacht) 12%, transparent) 78%); pointer-events: none; }
-.jobkachel__titel { margin: 0; font: 700 clamp(1.75rem, 2.6vw, 2.6rem)/0.95 var(--display); text-transform: uppercase; letter-spacing: 0.005em; hyphens: auto; overflow-wrap: break-word; text-wrap: balance; }
+.jobkachel__titel { margin: 0; font: 700 clamp(max(1rem, calc(1.75 * var(--vs))), calc(2.6 * var(--vb)), 2.6rem)/0.95 var(--display); text-transform: uppercase; letter-spacing: 0.005em; hyphens: auto; overflow-wrap: break-word; text-wrap: balance; }
 .jobkachel__link { color: inherit; text-decoration: none; }
 .jobkachel__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 /* Fokus: der Ring liegt auf der Fläche, die der Verweis abdeckt (die ganze Kachel) */
@@ -262,7 +267,7 @@
 /* Leistungen als Bühne mit Stufen; ruhig stehen die vier Sparten untereinander */
 .sleistungen { background: var(--grund); }
 /* Runde 9 (Punkt 22): Überschrift näher heran, weniger Weiß vor und nach dem Kopf */
-.sleistungen .szene__vor { padding-top: clamp(3rem, 6vw, 5.5rem); }
+.sleistungen .szene__vor { padding-top: clamp(3rem, calc(6 * var(--vb)), 5.5rem); }
 .film .sleistungen .szene__vor { padding-bottom: 0; }
 .film .sleistungen .szene__buehne { padding-top: calc(var(--kopf) + var(--a-6)); }
 /* statt „01 von 04“ ein Fahrplan mit den vier Namen: der aktuelle in Magenta mit vollem Strich, die schon gesehenen grau
@@ -270,7 +275,7 @@
 .sleistungen .szene__stand { display: none; }
 .sfahrplan { display: none; }
 .film .sfahrplan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--a-2); margin: 0 0 var(--a-6); padding: 0; list-style: none; counter-reset: none; }
-.film .sfahrplan li { position: relative; padding-top: var(--a-3); font: 700 clamp(0.75rem, 1.1vw, 1rem)/1.1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 300ms var(--weich); }
+.film .sfahrplan li { position: relative; padding-top: var(--a-3); font: 700 clamp(0.75rem, calc(1.1 * var(--vb)), 1rem)/1.1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 300ms var(--weich); }
 .film .sfahrplan li::before, .film .sfahrplan li::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--linie); }
 .film .sfahrplan li::after { background: var(--magenta); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--zieh); }
 .film .sleistungen .szene__buehne:has(.stufe:nth-child(1).ist-aktiv) .sfahrplan li:nth-child(1) { color: var(--magenta-schrift); }
@@ -285,19 +290,14 @@
 .film .sleistungen .szene__buehne:has(.stufe:nth-child(3):is(.ist-aktiv, .war)) .sfahrplan li:nth-child(-n+2)::after,
 .film .sleistungen .szene__buehne:has(.stufe:nth-child(4):is(.ist-aktiv, .war)) .sfahrplan li:nth-child(-n+3)::after { background: var(--text-leise); transform: scaleX(1); }
 @media (max-width: 599px) { .film .sfahrplan li { font-size: 0; padding-top: var(--a-2); } }
-/* Wechsel zwischen den Sparten (Runde 9, Punkt 22, „mehr Special“): das Bild öffnet sich schräg von der Seite und zoomt
-   dabei langsam aus, ein Magenta-Balken fährt einmal über das Bild; der Titel steigt aus einer Maske, Satz und Verweis
+/* Wechsel zwischen den Sparten (Runde 9, Punkt 22; Runde 10 ruhiger: ohne den Magenta-Balken über dem Foto): das Bild öffnet sich schräg von der Seite und zoomt
+   dabei langsam aus; der Titel steigt aus einer Maske, Satz und Verweis
    folgen kurz danach. Bei „Bewegung reduzieren“ gibt es keine html.film, dann stehen die Sparten ruhig untereinander. */
 .film .sleistungen .stufe__bild { position: relative; clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transition: clip-path 650ms var(--zieh); }
 .film .sleistungen .sleistung--rechts .stufe__bild { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); }
 .film .sleistungen .stufe.ist-aktiv .stufe__bild { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
 .film .sleistungen .stufe__bild img { scale: 1.14; transition: scale 1600ms var(--weich); }
 .film .sleistungen .stufe.ist-aktiv .stufe__bild img { scale: 1; }
-.film .sleistungen .stufe__bild::after { content: ""; position: absolute; inset: 0; z-index: 2; background: var(--magenta); transform: scaleX(0); transform-origin: right; pointer-events: none; }
-.film .sleistungen .stufe.ist-aktiv .stufe__bild::after { animation: sleistung-balken 900ms var(--zieh) both; }
-.film .sleistungen .sleistung--rechts .stufe.ist-aktiv .stufe__bild::after, .film .sleistungen .stufe.sleistung--rechts.ist-aktiv .stufe__bild::after { animation-name: sleistung-balken-rechts; }
-@keyframes sleistung-balken { 0% { transform: scaleX(0); transform-origin: left; } 45% { transform: scaleX(1); transform-origin: left; } 46% { transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
-@keyframes sleistung-balken-rechts { 0% { transform: scaleX(0); transform-origin: right; } 45% { transform: scaleX(1); transform-origin: right; } 46% { transform-origin: left; } 100% { transform: scaleX(0); transform-origin: left; } }
 .film .sleistungen .stufe__titel { clip-path: inset(0 0 100% 0); transform: translate3d(0, 0.6em, 0); transition: clip-path 500ms var(--zieh) 220ms, transform 600ms var(--weich) 220ms; }
 .film .sleistungen .stufe.ist-aktiv .stufe__titel { clip-path: inset(-0.1em -0.1em -0.2em -0.1em); transform: none; }
 .film .sleistungen :is(.stufe__text, .sleistung__mehr) { opacity: 0; transform: translate3d(0, 1rem, 0); transition: opacity 400ms var(--weich) 380ms, transform 500ms var(--weich) 380ms; }
@@ -306,7 +306,7 @@
 .sleistung__bild { max-width: none; }
 .sleistung__mehr { margin-top: var(--a-4); }
 @media (min-width: 900px) {
-  .sleistung { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(2rem, 4vw, 4rem); }
+  .sleistung { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(2rem, calc(4 * var(--vb)), 4rem); }
   .sleistung--rechts { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .sleistung--rechts .sleistung__bild { order: 2; }
   .film .stufen--bild .sleistung { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
@@ -315,26 +315,26 @@
 
 /* Maschinenpark als Vollbild: kurzer Satz in Lesegröße, Gruppen als Knöpfe */
 /* Runde 9 (Punkt 19, Prüffund 11): ruhiger Block, Bild neben dem Text; der Ausschnitt zeigt die Wagen statt Himmel */
-.smaschinen__raster { display: grid; gap: clamp(2rem, 4vw, 4rem); }
+.smaschinen__raster { display: grid; gap: clamp(2rem, calc(4 * var(--vb)), 4rem); }
 @media (min-width: 900px) { .smaschinen__raster { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; } }
 /* Das Foto hat viel Himmel: vergrößert auf die gelben Wagen und den Schotter (transform, damit die Einblendung über
    „scale“ aus hubert.css unberührt bleibt); sizes in startseite.mjs rechnet die Vergrößerung ein */
 .smaschinen__bild .medium { overflow: hidden; }
 .smaschinen__bild img { transform: scale(1.45); transform-origin: 30% 88%; }
 .smaschinen__text .kapitel__titel { margin: 0; }
-.smaschinen__satz { max-width: 42ch; margin-top: var(--a-4); font: 500 clamp(1.15rem, 1.6vw, 1.45rem)/1.4 var(--lauf); }
-.smaschinen__gruppen { display: flex; flex-wrap: wrap; gap: var(--a-2); margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.smaschinen__satz { max-width: 42ch; margin-top: var(--a-4); font: 500 clamp(max(1rem, calc(1.15 * var(--vs))), calc(1.6 * var(--vb)), 1.45rem)/1.4 var(--lauf); }
+.smaschinen__gruppen { display: flex; flex-wrap: wrap; gap: var(--a-2); margin-top: clamp(1.5rem, calc(3 * var(--vb)), 2.25rem); }
 
 /* Projekte: ein großes Bild, die Auswahl als Liste */
-.sprojekte__raster { display: grid; gap: clamp(2.5rem, 5vw, 5rem); }
+.sprojekte__raster { display: grid; gap: clamp(2.5rem, calc(5 * var(--vb)), 5rem); }
 .sprojekte__bild { position: relative; }
 .sprojekte__marke { position: absolute; left: 0.75rem; bottom: 0.75rem; padding: var(--a-1) var(--a-2); background: color-mix(in srgb, var(--nacht) 78%, transparent); color: var(--weiss); font: 600 var(--t-klein)/1.2 var(--lauf); }
-.sprojekte__satz { max-width: 44ch; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); font: 500 clamp(1.1rem, 1.5vw, 1.35rem)/1.4 var(--lauf); }
+.sprojekte__satz { max-width: 44ch; margin-bottom: clamp(1.5rem, calc(3 * var(--vb)), 2.25rem); font: 500 clamp(max(1rem, calc(1.1 * var(--vs))), calc(1.5 * var(--vb)), 1.35rem)/1.4 var(--lauf); }
 .sprojekte__liste { border-top: 2px solid currentColor; margin-bottom: var(--a-6); }
 .sprojekt { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--a-4); padding: var(--a-4) 0; border-bottom: 1px solid var(--linie); text-decoration: none; color: var(--text); }
 .sprojekt__jahr { font: 700 1.05rem/1.1 var(--display); color: var(--magenta-schrift); }
 .sprojekt__name { display: grid; gap: var(--a-1); min-width: 0; }
-.sprojekt__name b { font: 700 clamp(1.2rem, 1.8vw, 1.6rem)/1 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
+.sprojekt__name b { font: 700 clamp(max(1rem, calc(1.2 * var(--vs))), calc(1.8 * var(--vb)), 1.6rem)/1 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
 .sprojekt__name span { font-size: var(--t-klein); color: var(--text-leise); }
 .sprojekt svg { width: 1.75rem; height: auto; color: var(--magenta); transition: translate 220ms var(--weich); }
 .sprojekt:hover b { color: var(--magenta-schrift); }
@@ -343,12 +343,12 @@
 
 /* Seit 1905: die Jahreszahl groß, die drei Standorte mit Foto */
 .sseit__kopf { display: grid; gap: var(--a-6) var(--a-16); align-items: end; }
-.sseit__jahr { display: block; font: 700 clamp(6rem, 20vw, 18rem)/0.78 var(--display); color: var(--magenta); letter-spacing: -0.01em; }
-.sseit__satz { max-width: 40ch; margin-bottom: var(--a-4); font: 500 clamp(1.15rem, 1.6vw, 1.45rem)/1.4 var(--lauf); }
-.sorte { display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.sseit__jahr { display: block; font: 700 clamp(max(1rem, calc(6 * var(--vs))), calc(20 * var(--vb)), 18rem)/0.78 var(--display); color: var(--magenta); letter-spacing: -0.01em; }
+.sseit__satz { max-width: 40ch; margin-bottom: var(--a-4); font: 500 clamp(max(1rem, calc(1.15 * var(--vs))), calc(1.6 * var(--vb)), 1.45rem)/1.4 var(--lauf); }
+.sorte { display: grid; gap: clamp(1.25rem, calc(2.5 * var(--vb)), 2rem); margin-top: clamp(2.5rem, calc(5 * var(--vb)), 4rem); }
 .sort { display: grid; gap: var(--a-1); text-decoration: none; color: var(--text); }
 .sort__bild { margin-bottom: var(--a-2); }
-.sort__name { font: 700 clamp(1.3rem, 2vw, 1.8rem)/1 var(--display); text-transform: uppercase; }
+.sort__name { font: 700 clamp(max(1rem, calc(1.3 * var(--vs))), calc(2 * var(--vb)), 1.8rem)/1 var(--display); text-transform: uppercase; }
 .sort__adresse { color: var(--text-leise); }
 .sort:hover .sort__name { color: var(--magenta-schrift); }
 @media (min-width: 900px) {
@@ -379,3 +379,90 @@ body.startseite { --kopf: var(--kopf-schmal); }
   html:not(.film) .zugfilm__kopf { position: absolute; z-index: 4; inset: 0 0 auto; max-width: none; padding: calc(var(--kopf) + clamp(1.5rem, 9svh, 3.5rem)) max(var(--rand), env(safe-area-inset-right)) 0 max(var(--rand), env(safe-area-inset-left)); color: var(--weiss); pointer-events: none; }
   html:not(.film) .ki-marke { top: calc(var(--kopf) + 0.75rem); bottom: auto; }
 }
+
+/* ---------- Runde 10 (Wim, 25.12.2026): mehr Bilder, längere Abschnitte ---------- */
+/* Einstieg: Text links, drei Fotos versetzt; am Handy Text, großes Foto, zwei kleine nebeneinander */
+.seinstieg__raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, calc(1.6 * var(--vb)), 1.5rem); }
+.seinstieg__text, .seinstieg__foto--1 { grid-column: 1 / -1; }
+.seinstieg__text { padding-bottom: clamp(1rem, calc(2 * var(--vb)), 2rem); }
+.seinstieg__text .kapitel__titel { max-width: 16ch; margin: 0; }
+.seinstieg__satz { max-width: 34ch; margin-top: clamp(1.25rem, calc(2.4 * var(--vb)), 2.25rem); font: 500 var(--t-satz)/1.28 var(--lauf); text-wrap: pretty; }
+.seinstieg__lauf { max-width: 56ch; margin-block: var(--a-5); font-size: var(--t-lauf); line-height: 1.6; color: var(--text-leise); }
+.seinstieg__foto--2, .seinstieg__foto--3 { align-self: start; }
+@media (min-width: 900px) {
+  .seinstieg__raster { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; align-items: start; }
+  .seinstieg__text { grid-column: 1 / span 6; grid-row: 1; padding: 0 clamp(1rem, calc(3 * var(--vb)), 3rem) clamp(2rem, calc(4 * var(--vb)), 4rem) 0; }
+  .seinstieg__foto--2 { grid-column: 8 / -1; grid-row: 1; }
+  .seinstieg__foto--1 { grid-column: 1 / span 8; grid-row: 2; }
+  .seinstieg__foto--3 { grid-column: 9 / -1; grid-row: 2; }
+}
+
+.skarriere__bild { margin-bottom: clamp(2.5rem, calc(5 * var(--vb)), 4.5rem); }
+@media (max-width: 699px) { .skarriere__bild .medium { aspect-ratio: 3 / 2; } }
+
+/* Leistungen: zweites Foto unter dem Text, in der bewegten Bühne nur, wo Platz dafür ist */
+.sleistung__zweit { max-width: 24rem; margin-top: var(--a-6); }
+.film .sleistungen .sleistung__zweit { opacity: 0; transform: translate3d(0, 1rem, 0); transition: opacity 400ms var(--weich) 480ms, transform 500ms var(--weich) 480ms; }
+.film .sleistungen .stufe.ist-aktiv .sleistung__zweit { opacity: 1; transform: none; }
+@media (max-width: 899px), (max-height: 779px), (min-width: 1471px) and (min-aspect-ratio: 1470/779) { .film .sleistungen .sleistung__zweit { display: none; } }
+
+/* Maschinenpark: zweites Foto über der Ecke des großen, darunter drei Zahlen */
+.smaschinen__bild { position: relative; }
+.smaschinen__zweit { position: absolute; right: 0; bottom: clamp(-3rem, calc(-4 * var(--vb)), -1.5rem); width: clamp(7rem, 32%, 15rem); border: solid var(--grund-2, var(--grund)); border-width: clamp(6px, calc(0.8 * var(--vb)), 12px) 0 0 clamp(6px, calc(0.8 * var(--vb)), 12px); }
+.smaschinen__zweit img { transform: none; }
+.smaschinen__fakten { display: grid; gap: var(--a-6); margin-top: clamp(1.5rem, calc(3 * var(--vb)), 3rem); }
+.smaschinen__fakten li { display: grid; gap: var(--a-2); align-content: start; }
+.smaschinen__fakten b { font: 700 clamp(max(1rem, calc(3.5 * var(--vs))), calc(7 * var(--vb)), 6.5rem)/0.85 var(--display); }
+.smaschinen__fakten span { max-width: 26ch; color: var(--text-leise); }
+@media (min-width: 700px) { .smaschinen__fakten { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .smaschinen__fakten { grid-column: 1 / -1; } }
+
+/* Projekte: unter dem Stimmungsbild der längste Abschnitt und ein zweites Foto */
+.sprojekte__bild { align-self: start; }
+.sprojekte__marke { bottom: auto; top: 0.75rem; }
+.sprojekte__spitze { display: grid; gap: var(--a-2); margin-block: var(--a-8); }
+.sprojekte__spitze b { font: 700 clamp(max(1rem, calc(3.5 * var(--vs))), calc(7 * var(--vb)), 6.5rem)/0.85 var(--display); color: var(--magenta-schrift); }
+.sprojekte__spitze span { max-width: 40ch; }
+@media (min-width: 900px) { .sprojekte__raster { align-items: start; } }
+
+/* Bildstreifen: seitlich zu schieben, gleiche Höhe, verschiedene Breiten */
+.sstreifen__kopf.innen { padding-bottom: clamp(1.5rem, calc(3 * var(--vb)), 2.5rem); }
+.sstreifen__kopf .kapitel__titel { margin: 0; }
+.sstreifen__satz { max-width: 46ch; margin-top: var(--a-4); font: 500 clamp(max(1rem, calc(1.15 * var(--vs))), calc(1.6 * var(--vb)), 1.45rem)/1.4 var(--lauf); }
+.sstreifen__liste { display: flex; gap: clamp(0.75rem, calc(1.4 * var(--vb)), 1.25rem); margin: 0; padding: 0 max(var(--rand), (100vw - 100rem) / 2 + var(--rand)) clamp(4rem, calc(8 * var(--vb)), 8rem); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--rand); scrollbar-width: thin; scrollbar-color: var(--magenta) var(--linie); }
+.sstreifen__liste li { flex: none; scroll-snap-align: start; }
+.sstreifen__liste .medium { width: auto; height: clamp(16rem, calc(34 * var(--vb)), 32rem); }
+.sstreifen__liste:focus-visible { outline: 3px solid var(--magenta); outline-offset: -3px; }
+/* Handy und iPad hoch: erst Überschrift und Text, dann Bilder und Zahl */
+@media (max-width: 899px) { .sprojekte__text { order: -1; } }
+/* Handy quer und flache Fenster: der Titel liegt auf dem Bild, die Schilder stehen in zwei Reihen darunter */
+@media (orientation: landscape) and (max-height: 599px) {
+  html:not(.film) .schilder { inset: auto max(var(--rand), env(safe-area-inset-right)) calc(4.5rem + env(safe-area-inset-bottom)) max(var(--rand), env(safe-area-inset-left)); left: max(var(--rand), env(safe-area-inset-left)); top: auto; width: auto; height: auto; translate: none; }
+  html:not(.film) .schilder__liste { position: static; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--a-2); }
+  html:not(.film) .schilder__eintrag { position: static; translate: none; }
+  html:not(.film) .zugfilm__linien { display: none; }
+}
+/* „Baustellenlogistik“ passt in die Textspalte der Bühne */
+@media (min-width: 900px) {
+  .sleistungen .stufe__titel, .film .sleistungen .stufe__titel { font-size: clamp(max(1rem, calc(2 * var(--vs))), calc(3.9 * var(--vb)), 4.25rem); }
+  .smaschinen__text .kapitel__titel { font-size: clamp(max(1rem, calc(2.4 * var(--vs))), calc(5 * var(--vb)), 5.25rem); }
+}
+
+/* ---------- E39: dichter am Rechner ---------- */
+@media (min-width: 900px) and (orientation: landscape) {
+  .skarriere__bild .medium { aspect-ratio: 3 / 1; }
+  .seinstieg__text { grid-column: 1 / span 7; }
+  .seinstieg__foto--2 { grid-column: 9 / -1; }
+  .seinstieg__foto--2 .medium { aspect-ratio: 1; }
+  .seinstieg__foto:is(.seinstieg__foto--1, .seinstieg__foto--3) .medium { aspect-ratio: auto; height: clamp(20rem, 52svh, 34rem); }
+}
+@media (min-width: 1100px) and (orientation: landscape) {
+  .jobkacheln:has(> :nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .jobkacheln:has(> :nth-child(5)) .jobkachel { aspect-ratio: 6 / 5; }
+  .jobkacheln:has(> :nth-child(5)) .jobkachel__titel { font-size: clamp(1.45rem, calc(2.8 * var(--vb)), 2.4rem); }
+}
+
+/* ---------- E42: Vorteile hell statt schwarz ---------- */
+.svorteil li { background: var(--grund-2); color: var(--tinte); }
+.svorteil :is(.svorteil__zahl, .svorteil__rest, .svorteil__wort) { color: var(--tinte); }
+.svorteil .svorteil__begriff { color: var(--tinte-leise); }

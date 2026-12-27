@@ -147,8 +147,7 @@ function schnellcheck(box) {
   box.hidden = false;
   box.addEventListener('click', klick);
   leiste.addEventListener('click', klick);
-  const verweis = document.querySelector('[data-zumcheck]');
-  if (verweis) verweis.hidden = false;
+  for (const verweis of document.querySelectorAll('[data-zumcheck]')) verweis.hidden = false;
   zeige(0, { fokus: false });
 }
 

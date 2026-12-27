@@ -4,58 +4,68 @@
 // Läuft nur mit html.film (das kleine Skript im Kopf und hubert.js setzen die Klasse; ohne Skript, bei „Bewegung
 // reduzieren“ und in flachen Fenstern steht der ruhige Aufbau: Überschrift, Standbild des Zugs, sechs Schilder).
 //
-// Ablauf über die Strecke (p = 0 bis 1, die Bühne haftet dabei):
-//   0 bis PLAN.filmEnde      die Bildfolge läuft vom Gleisfeld bis zum stehenden Zug
+// Vor dem Scrollen (E37, 26.12.2026): Die Seite öffnet schon in Fahrt. Bis PLAN.titelWeg rollt die Kamera dauerhaft über
+// die Schienen (FAHRT): der Anfang der Bildfolge mit gleichbleibendem Tempo, am Ende weich in den Anfang überblendet; weil
+// die Schienen in jedem Bild an derselben Stelle liegen, ziehen Masten vorbei und die nächsten tauchen auf. Wer
+// weiterscrollt, fährt von genau dieser Stelle zum Zug. Ein Knopf hält die Fahrt an (WCAG 2.2.2).
+//
+// Ablauf über die Strecke (p = 0 bis 1, die Bühne haftet dabei; Runde 10, Wim 25.12.2026: länger, durchgehend, ohne Einrasten):
+//   0 bis PLAN.filmEnde      die Bildfolge läuft vom Gleisfeld bis zum stehenden Zug; das letzte Filmbild IST der stehende Zug
 //   ab PLAN.titelWeg         Überschrift und Satz darunter blenden als Ganzes aus (Klasse ist-titel-weg, CSS-Übergang)
-//   ab PLAN.halt             der Zug steht: scharfes Standbild darüber, Linien und Schilder kommen (Klasse ist-halt)
+//   ab PLAN.halt             Linien und Schilder kommen (Klasse ist-halt), aber erst, wenn auch der nachlaufende Film
+//                            angekommen ist. Es wird kein zweites Bild darübergeblendet.
+// Gescrollt wird ganz normal: Rad, Finger und Tasten gehören dem Browser, die Seite greift nirgends ein.
 // Geschrieben werden je Bild nur Klassen am Abschnitt und die Zeichenfläche; gelesen wird einmal die Lage der Strecke.
 
-/** Anteile der Strecke. Die Überschrift ist weg, lange bevor der Zug steht. */
-export const PLAN = Object.freeze({ titelWeg: 0.16, filmEnde: 0.72, halt: 0.78 });
+/** Anteile der Strecke. Die Überschrift ist weg, lange bevor der Zug steht; danach bleibt ein kurzes Stück zum Lesen. */
+export const PLAN = Object.freeze({ titelWeg: 0.1, filmEnde: 0.84, halt: 0.85 });
 export const SCHEMA = 'hubert-bildfolge/1';
 export const LADESCHRITT = 4;
-/** Höchster Schritt je Auffrischung in Bildern: ein Ruck am Mausrad wird zu einem kurzen, gleichmäßigen Nachlauf. */
-export const MAX_SCHRITT = 1.9;
-/** Weit entferntes Ziel (Taste „Ende“): in rund so vielen Auffrischungen aufholen statt sekundenlang hinterherzulaufen. */
-export const NACHHOL_BILDER = 24;
-/**
- * Einrasten (Runde 7, Wim 16.12.2026): Die Strecke kennt zwei Ruhelagen, den Auftakt (oben) und den stehenden Zug
- * (unten, die Bühne füllt dort gerade noch das Fenster). Wer mit Mausrad, Finger oder Taste in die Strecke hinein
- * scrollt, wird genau in die nächste Ruhelage gefahren und bleibt dort; erst die nächste Eingabe geht weiter. Auch
- * Schwung (Trackpad, Wischen) fährt nicht über den Zug hinweg. Wer am Rollbalken zieht oder per Skript scrollt
- * (Sprungmarken), wird nicht geführt. Ohne html.film (auch bei „Bewegung reduzieren“) gibt es kein Einrasten.
- *   ab/bis      Anteil der Strecke, der als „dazwischen“ gilt
- *   eingabeMs   so lange nach einer Eingabe darf die Seite noch nachgeführt werden
- *   ruheMs      Ersatz für „scrollend“ in Browsern, die das Ereignis nicht kennen
- *   pauseMs     Lücke im Mausrad-Strom, nach der eine neue Geste beginnen kann (Nachlauf des Trackpads wird geschluckt)
- *   langePauseMs  nach so langer Lücke beginnt immer eine neue Geste
- *   radSchritt  ab dieser Schrittgröße in px gilt ein Schritt als ganzer Rad-Schritt (nicht als Nachlauf)
- *   haltMs      so lange nach der Ankunft in einer Ruhelage bleibt das Mausrad noch stehen (der Zug „hält“)
- *   sperreMs    längste Zeit, in der Nachlauf geschluckt wird: danach ist jede Eingabe wieder frei (kein Festhängen)
- *   wisch       Fingerweg in px, ab dem eine Wischgeste gilt
- */
-export const RAST = Object.freeze({ ab: 0.03, bis: 0.985, eingabeMs: 1500, ruheMs: 140, pauseMs: 130, langePauseMs: 450, radSchritt: 40, haltMs: 320, sperreMs: 3000, wisch: 10 });
+/** Weicher Nachlauf: in dieser Zeit (ms) holt der Film rund zwei Drittel des Abstands zum Scrollstand auf, bei jeder Bildrate gleich. */
+export const NACHLAUF_MS = 120;
+/** Ab diesem Anteil der Bildfolge gilt der Zug als angekommen (Schilder dürfen kommen). */
+export const ANGEKOMMEN = 0.975;
 
-/** Wohin, wenn die Seite nach einer Eingabe zwischen den Ruhelagen stehen bleibt: 'zug', 'auftakt' oder null. richtung > 0 = nach unten. */
-export function rastziel(p, richtung, rast = RAST) {
-  if (!Number.isFinite(p) || !richtung) return null;
-  if (p <= rast.ab || p >= rast.bis) return null;
-  return richtung > 0 ? 'zug' : 'auftakt';
+/**
+ * Dauerfahrt am Anfang. bis: Anteil der Bildfolge, den sie nutzt; runde und naht in ms. weg: zurückgelegter Weg an gleich
+ * verteilten Stellen dieses Anteils, gemessen am Abstand des vorderen Lichtmasts (die Kamera beschleunigt in der Vorlage).
+ */
+export const FAHRT = Object.freeze({ bis: 0.385, runde: 5200, naht: 1500, weg: Object.freeze([0, 0.17, 0.44, 0.79, 1.22, 1.7, 2.3]) });
+
+/** Lage in der Bildfolge (0 bis bis) nach dem Anteil s des Wegs, damit das Tempo gleich bleibt. */
+export function fahrtLage(s, { bis, weg } = FAHRT) {
+  const ziel = grenze(s) * weg[weg.length - 1];
+  let i = 1;
+  while (i < weg.length - 1 && weg[i] < ziel) i += 1;
+  return (bis * (i - 1 + (ziel - weg[i - 1]) / (weg[i] - weg[i - 1]))) / (weg.length - 1);
 }
 
 /**
- * Wohin eine Eingabe in Richtung `richtung` (1 = nach unten, -1 = nach oben) führt, bevor der Browser scrollt:
- * y = Scrollstand, lagen = { auftakt, zug }. Rückgabe 'zug', 'auftakt' oder null (Browser scrollt normal).
- *   oberhalb des Zugs nach unten        → zum Zug
- *   am Zug oder dazwischen nach oben    → zum Auftakt
- *   unterhalb des Zugs nach oben, wenn der Schritt `weite` über den Zug hinausginge → zum Zug
+ * Was die Dauerfahrt nach zeit ms zeigt: lage ist das stärkere Bild, andere das schwächere mit seinem Anteil (höchstens
+ * 0,5; 0 außerhalb der Naht). In der Naht läuft die alte Runde weiter, während die neue schon fährt.
  */
-export function eingabeziel(y, richtung, lagen, weite = 0) {
-  if (![y, lagen?.auftakt, lagen?.zug].every(Number.isFinite) || !richtung || lagen.zug <= lagen.auftakt) return null;
-  if (richtung > 0) return y >= lagen.auftakt - 1 && y < lagen.zug - 1 ? 'zug' : null;
-  if (y > lagen.auftakt + 1 && y <= lagen.zug + 1) return 'auftakt';
-  if (y > lagen.zug + 1 && y - Math.abs(weite) < lagen.zug) return 'zug';
-  return null;
+export function fahrtStand(zeit, plan = FAHRT) {
+  const { runde, naht } = plan;
+  const lauf = Math.max(0, Number.isFinite(zeit) ? zeit : 0);
+  const phase = lauf % runde;
+  const neu = fahrtLage(phase / (runde + naht), plan);
+  if (lauf < runde || phase >= naht) return { lage: neu, andere: neu, anteil: 0 };
+  const alt = fahrtLage((phase + runde) / (runde + naht), plan);
+  const x = phase / naht;
+  const w = x * x * (3 - 2 * x);
+  return w >= 0.5 ? { lage: neu, andere: alt, anteil: 1 - w } : { lage: alt, andere: neu, anteil: w };
+}
+
+/** Lage beim Scrollen: von der Stelle der Dauerfahrt (von) bis zum stehenden Zug (1). bild: Anteil aus stand(). */
+export function weiterfahrt(bild, von, plan = PLAN) {
+  const ab = plan.titelWeg / plan.filmEnde;
+  return von + (1 - von) * grenze((bild - ab) / (1 - ab));
+}
+
+/** Nächste Lage des Films: nähert sich dem Wunsch weich an (exponentiell), ohne je darüber hinauszulaufen. */
+export function nachlauf(ist, wunsch, ms, zeit = NACHLAUF_MS) {
+  const neu = ist + (wunsch - ist) * (1 - Math.exp(-Math.max(0, ms) / zeit));
+  return Math.abs(wunsch - neu) < 0.0004 ? wunsch : neu;
 }
 
 const grenze = (wert, min = 0, max = 1) => Math.min(max, Math.max(min, wert));
@@ -83,6 +93,18 @@ export function ladeplan(anzahl, erstes = 1, { sparmodus = false } = {}) {
     zuerst.push(letztes);
   }
   return sparmodus ? zuerst : zuerst.concat(danach);
+}
+
+/** Wie ladeplan, aber zuerst alle Bilder der Dauerfahrt (grob, dann fein). anfang: so viele braucht es vor dem Scrollen. */
+export function ladefolge(anzahl, erstes = 1, { sparmodus = false, bis = FAHRT.bis } = {}) {
+  const grob = ladeplan(anzahl, erstes, { sparmodus: true });
+  if (sparmodus) return { nummern: grob, anfang: grob.length };
+  const letztes = erstes + Math.ceil(bis * (anzahl - 1));
+  const alle = ladeplan(anzahl, erstes);
+  const fahrt = alle.filter((n) => n <= letztes);
+  const danachGrob = grob.filter((n) => n > letztes);
+  const rest = alle.filter((n) => n > letztes && !danachGrob.includes(n));
+  return { nummern: [...fahrt, ...danachGrob, ...rest], anfang: fahrt.length + danachGrob.length };
 }
 
 /** Lage in der Bildfolge mit Nachkommastelle: unteres und oberes Bild und Anteil des oberen (auf 1/32 gerundet). */
@@ -158,6 +180,7 @@ function starte(abschnitt) {
   let p = -1;
   let geplant = false;
   let zuletzt = { titelWeg: null, halt: null };
+  let filmLage = null; // Lage des nachlaufenden Films; null = kein Film da, dann zählt nur der Scrollstand
 
   const setze = (klasse, an) => abschnitt.classList.toggle(klasse, an);
   function bild() {
@@ -167,10 +190,17 @@ function starte(abschnitt) {
     if (neu === p) return;
     p = neu;
     const s = stand(p);
-    if (player) player.zeige(s.bild);
+    if (player) player.zeige(s.bild, !s.titelWeg);
     if (s.titelWeg !== zuletzt.titelWeg) setze('ist-titel-weg', s.titelWeg);
-    if (s.halt !== zuletzt.halt) setze('ist-halt', s.halt);
-    zuletzt = s;
+    zuletzt = { ...s, halt: zuletzt.halt };
+    pruefeHalt();
+  }
+  // Die Schilder kommen erst, wenn der Zug auch im Bild steht (der Film läuft dem Scrollen kurz nach)
+  function pruefeHalt() {
+    const halt = stand(p).halt && (filmLage === null || filmLage >= ANGEKOMMEN);
+    if (halt === zuletzt.halt) return;
+    zuletzt.halt = halt;
+    setze('ist-halt', halt);
   }
   const plane = () => {
     if (geplant) return;
@@ -181,139 +211,21 @@ function starte(abschnitt) {
   window.addEventListener('resize', () => { p = -1; plane(); });
   bild();
 
-  // Ruhelagen der Strecke: oben der Auftakt, unten der stehende Zug (die Bühne füllt dort gerade noch das Fenster).
-  const lagen = () => {
+  /** Scrollstand, an dem der Zug steht und die Bühne gerade noch das Fenster füllt. */
+  const zugLage = () => {
     const r = strecke.getBoundingClientRect();
-    const oben = window.scrollY + r.top;
-    return { auftakt: Math.max(0, Math.round(oben)), zug: Math.round(oben + r.height - (buehne?.offsetHeight || window.innerHeight)) };
+    return Math.round(window.scrollY + r.top + r.height - (buehne?.offsetHeight || window.innerHeight));
   };
 
   // Tastatur: Wer per Tab auf ein Schild kommt, bevor der Zug steht, wird zum stehenden Zug gefahren.
   schilder?.addEventListener('focusin', () => {
     if (abschnitt.classList.contains('ist-halt')) return;
-    window.scrollTo({ top: lagen().zug, behavior: 'instant' });
+    window.scrollTo({ top: zugLage(), behavior: 'instant' });
   });
-
-  // ---------- Einrasten (siehe RAST) ----------
-  let eingabe = -Infinity;   // Zeitpunkt der letzten Eingabe
-  let richtung = 0;          // Richtung des letzten Scrollens
-  let letztesY = window.scrollY;
-  let ruhe = 0;
-  let fahrt = null;          // laufende Fahrt in eine Ruhelage: { y, seit }
-  let angekommen = -Infinity; // Zeitpunkt der letzten Ankunft in einer Ruhelage
-  let schlucken = 0;         // bis dahin wird Nachlauf des Mausrads geschluckt
-  let letztesRad = -Infinity;
-  let letzteStaerke = 0;
-  let radZiel = NaN;         // Scrollstand, auf den die laufende Rad-Geste den Browser schon geschickt hat
-  let finger = null;         // laufende Berührung: { x0, y0, ziel, gefahren }
-  const jetzt = () => performance.now();
-  const fahre = (name) => {
-    const y = lagen()[name];
-    fahrt = { y, seit: jetzt() };
-    schlucken = jetzt() + RAST.sperreMs;
-    eingabe = -Infinity; // die Fahrt selbst löst kein Nachführen aus
-    if (Math.abs(y - window.scrollY) < 2) { fahrt = null; return; }
-    window.scrollTo({ top: y, behavior: 'smooth' });
-  };
-  const faehrt = () => {
-    if (!fahrt) return false;
-    if (Math.abs(window.scrollY - fahrt.y) < 2 || jetzt() - fahrt.seit > 1600) { fahrt = null; angekommen = jetzt(); return false; }
-    return true;
-  };
-
-  // Mausrad und Trackpad: in der Strecke übernimmt die Seite den Schritt; Nachlauf derselben Geste wird geschluckt.
-  window.addEventListener('wheel', (e) => {
-    if (e.ctrlKey || e.defaultPrevented || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    if (document.querySelector('dialog[open]') || e.target.closest?.('.mega, .menue')) return;
-    const t = jetzt();
-    const staerke = Math.abs(e.deltaY);
-    // Neue Geste: nach einer langen Pause; nach einer kurzen Pause nur, wenn der Schritt ein ganzer Rad-Schritt ist oder
-    // wieder wächst (ausrollender Nachlauf wird nur kleiner, auch wenn er stockend ankommt); oder wenn die Schritte
-    // ohne Pause wieder deutlich größer werden
-    const pause = t - letztesRad;
-    const neueGeste = pause > RAST.langePauseMs || (pause > RAST.pauseMs && (staerke >= RAST.radSchritt || staerke > letzteStaerke)) || (staerke > 3 && staerke > letzteStaerke * 1.6);
-    letztesRad = t;
-    letzteStaerke = staerke;
-    if (faehrt() || t - angekommen < RAST.haltMs || (!neueGeste && t < schlucken)) { e.preventDefault(); return; }
-    const weite = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
-    // Der Browser scrollt weich und hinkt seinem Ziel hinterher: gerechnet wird mit dem Ziel, das die Geste schon erreicht hat
-    const von = neueGeste || !Number.isFinite(radZiel) ? window.scrollY : (e.deltaY < 0 ? Math.min(window.scrollY, radZiel) : Math.max(window.scrollY, radZiel));
-    const ziel = eingabeziel(von, Math.sign(e.deltaY), lagen(), weite);
-    if (!ziel) { eingabe = t; radZiel = von + weite; return; }
-    e.preventDefault();
-    radZiel = NaN;
-    fahre(ziel);
-  }, { passive: false });
-
-  // Tasten, die die Seite scrollen (nicht in Feldern, Filmen oder offenen Menüs; Pos1 und Ende bleiben, wie sie sind)
-  const TASTEN = { ArrowDown: [1, 40], PageDown: [1, 0.875], ' ': [1, 0.875], ArrowUp: [-1, 40], PageUp: [-1, 0.875] };
-  window.addEventListener('keydown', (e) => {
-    eingabe = jetzt();
-    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-    const taste = TASTEN[e.key];
-    if (!taste) return;
-    const el = e.target;
-    if (el instanceof Element && el.closest('input, textarea, select, video, audio, dialog, [contenteditable], [role="slider"], .mega, .menue')) return;
-    if (e.key === ' ' && el instanceof Element && el.closest('a, button, summary, [role="button"]')) return;
-    const r = e.key === ' ' && e.shiftKey ? -1 : taste[0];
-    const weite = taste[1] <= 1 ? taste[1] * window.innerHeight : taste[1];
-    const ziel = eingabeziel(window.scrollY, r, lagen(), weite);
-    if (!ziel) return;
-    e.preventDefault();
-    if (!faehrt()) fahre(ziel);
-  });
-
-  // Finger: eine senkrechte Wischgeste in der Strecke fährt in die Ruhelage, statt frei (mit Schwung) zu scrollen.
-  window.addEventListener('touchstart', (e) => {
-    eingabe = jetzt();
-    finger = e.touches.length === 1 && !document.querySelector('dialog[open]') && !e.target.closest?.('.mega, .menue') ? { x0: e.touches[0].clientX, y0: e.touches[0].clientY, ziel: undefined, gefahren: false } : null;
-  }, { passive: true });
-  window.addEventListener('touchmove', (e) => {
-    if (!finger || e.touches.length !== 1) { finger = null; return; }
-    const dx = e.touches[0].clientX - finger.x0;
-    const dy = e.touches[0].clientY - finger.y0;
-    if (finger.ziel === undefined) {
-      if (Math.abs(dy) < 2 && Math.abs(dx) < 2) return;
-      // Richtung der Geste: Finger nach oben = Seite nach unten
-      finger.ziel = Math.abs(dy) > Math.abs(dx) ? eingabeziel(window.scrollY, dy < 0 ? 1 : -1, lagen(), window.innerHeight) : null;
-      if (finger.ziel && window.scrollY > lagen().zug + 1) finger.ziel = null; // von unten kommend frei scrollen, das Nachführen fängt auf
-    }
-    if (!finger.ziel) return;
-    // Hat der Browser das Scrollen schon selbst übernommen, wird nicht dagegen gearbeitet: frei scrollen, danach nachführen
-    if (!e.cancelable) { if (!finger.gefahren) finger.ziel = null; return; }
-    e.preventDefault();
-    if (!finger.gefahren && Math.abs(dy) >= RAST.wisch) { finger.gefahren = true; fahre(finger.ziel); }
-  }, { passive: false });
-  for (const name of ['touchend', 'touchcancel']) {
-    window.addEventListener(name, (e) => {
-      eingabe = jetzt();
-      if (e.touches.length === 0) { finger = null; if (!mitScrollende) { clearTimeout(ruhe); ruhe = setTimeout(fuehreNach, RAST.ruheMs); } }
-    }, { passive: true });
-  }
-
-  // Nachführen: bleibt die Seite nach einer Eingabe doch zwischen den Ruhelagen stehen (Schwung von unten, alter Browser),
-  // fährt sie in Scrollrichtung in die nächste Ruhelage.
-  const mitScrollende = 'onscrollend' in window;
-  function fuehreNach() {
-    ruhe = 0;
-    if (finger || faehrt() || jetzt() - eingabe > RAST.eingabeMs) return;
-    const ziel = rastziel(p, richtung);
-    if (ziel) fahre(ziel);
-  }
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    if (y !== letztesY) richtung = y > letztesY ? 1 : -1;
-    letztesY = y;
-    faehrt(); // Ankunft sofort festhalten, nicht erst bei der nächsten Eingabe
-    if (mitScrollende) return;
-    clearTimeout(ruhe);
-    ruhe = setTimeout(fuehreNach, RAST.ruheMs);
-  }, { passive: true });
-  if (mitScrollende) window.addEventListener('scrollend', () => { clearTimeout(ruhe); fuehreNach(); });
 
   // Bildfolge erst nach dem Laden der Seite: das Poster ist das größte Element im ersten Bildschirm und lädt zuerst.
   const adresse = gleicheHerkunft(abschnitt.dataset.manifest || '', document.baseURI, location.origin);
-  if (!adresse) return; // ohne Manifest bleibt das Poster stehen, am Ende kommt das Standbild
+  if (!adresse) { setze('ist-ohne-folge', true); return; } // ohne Manifest bleibt das Poster stehen, am Ende kommt das Standbild
   const netz = navigator.connection || {};
   const sparmodus = sparmodusAktiv({ saveData: netz.saveData, effectiveType: netz.effectiveType, deviceMemory: navigator.deviceMemory });
   let manifest = null;
@@ -325,21 +237,30 @@ function starte(abschnitt) {
     bewegt = true;
     for (const art of ['scroll', 'wheel', 'touchstart', 'keydown', 'pointerdown']) window.removeEventListener(art, bewegung);
     player?.ladeAlles();
-    setze('ist-nah', true);
   };
-  // Das Standbild des stehenden Zugs (am Ende der Strecke) lädt ebenfalls erst mit der ersten Bewegung, nicht im ersten Bildschirm
-  if (bewegt) setze('ist-nah', true);
-  else for (const art of ['scroll', 'wheel', 'touchstart', 'keydown', 'pointerdown']) window.addEventListener(art, bewegung, { passive: true });
+  if (!bewegt) for (const art of ['scroll', 'wheel', 'touchstart', 'keydown', 'pointerdown']) window.addEventListener(art, bewegung, { passive: true });
 
   const baue = () => {
     if (player) player.beende();
     player = null;
     abschnitt.classList.remove('ist-bereit');
     const variante = waehleVariante(manifest, { hoch: hoch.matches });
-    player = erstellePlayer({ leinwand, variante, basis: adresse, sparmodus, alles: bewegt, beiErstemBild: () => setze('ist-bereit', true) });
-    player.zeige(stand(p).bild);
+    player = erstellePlayer({ leinwand, variante, basis: adresse, sparmodus, alles: bewegt, beiErstemBild: () => setze('ist-bereit', true), beiLage: (lage) => { filmLage = lage; pruefeHalt(); } });
+    const s = stand(p);
+    player.halte(angehalten);
+    player.zeige(s.bild, !s.titelWeg);
     beobachter.observe(abschnitt);
   };
+  // Knopf „Pause“: hält nur die Dauerfahrt an, gescrollt werden kann weiter
+  let angehalten = false;
+  const knopf = abschnitt.querySelector('[data-fahrt-pause]');
+  knopf?.addEventListener('click', () => {
+    angehalten = !angehalten;
+    setze('ist-pause', angehalten);
+    knopf.querySelector('[data-pause-text]').textContent = angehalten ? 'Weiterfahren' : 'Pause';
+    player?.halte(angehalten);
+  });
+
   // Laden ruht, solange der Abschnitt weit außer Sicht ist
   const beobachter = new IntersectionObserver((treffer) => {
     if (!player) return;
@@ -356,6 +277,9 @@ function starte(abschnitt) {
       hoch.addEventListener('change', baue);
     } catch (fehler) {
       // Kein Film möglich: Poster, Überschrift und am Ende das Standbild mit den Schildern bleiben
+      filmLage = null;
+      setze('ist-ohne-folge', true);
+      pruefeHalt();
       console.warn(fehler);
     }
   };
@@ -364,17 +288,17 @@ function starte(abschnitt) {
 }
 
 /** Lädt die Bilder der Folge (wenige zugleich) und zeichnet die Stelle, gebremst nachlaufend, mit Überblenden. */
-function erstellePlayer({ leinwand, variante, basis, sparmodus, beiErstemBild, alles = true }) {
+function erstellePlayer({ leinwand, variante, basis, sparmodus, beiErstemBild, beiLage = () => {}, alles = true }) {
   const { anzahl, breite, hoehe, erstes, muster } = variante;
   leinwand.width = breite;
   leinwand.height = hoehe;
   const stift = leinwand.getContext('2d', { alpha: false });
   const bilder = new Array(anzahl);
   const geladen = new Array(anzahl).fill(false);
-  const nummern = ladeplan(anzahl, erstes, { sparmodus });
-  // Punkt 36: Ohne alles lädt zunächst nur die erste Runde (jedes vierte Bild und der stehende Zug); den Rest holt
-  // ladeAlles(), sobald jemand die Seite bewegt. Wer nicht scrollt, lädt rund ein Viertel der Folge.
-  let bis = alles ? nummern.length : ladeplan(anzahl, erstes, { sparmodus: true }).length;
+  const { nummern, anfang } = ladefolge(anzahl, erstes, { sparmodus });
+  // Punkt 36, E37: Ohne alles laden zunächst die Bilder der Dauerfahrt und vom Rest jedes vierte samt dem stehenden Zug;
+  // den Rest holt ladeAlles(), sobald jemand die Seite bewegt.
+  let bis = alles ? nummern.length : anfang;
   const laufend = new Set();
   let zeiger = 0;
   let pausiert = false;
@@ -384,6 +308,21 @@ function erstellePlayer({ leinwand, variante, basis, sparmodus, beiErstemBild, a
   let wunsch = 0;
   let ist = 0;
   let takt = false;
+  let vorher = 0;
+  // Dauerfahrt: zeit läuft nur, solange sie fährt; von = Stelle, an der sie zuletzt war; geist = das schwächere Bild der
+  // Naht, das beim Losscrollen ausläuft und beim Zurückkommen wieder einblendet (staerke 0 bis 1)
+  let fahrend = false;
+  let gehalten = false;
+  let fahrzeit = 0;
+  let von = 0;
+  let filmAnteil = 0;
+  let geist = { lage: 0, anteil: 0 };
+  let staerke = 1;
+  const fahrtBilder = Math.ceil(FAHRT.bis * (anzahl - 1)) + 1;
+  const fahrtBereit = () => {
+    for (let i = 0; i < fahrtBilder; i += 1) if (!geladen[i]) return false;
+    return true;
+  };
 
   const naechstesGeladenes = (index) => {
     for (let abstand = 0; abstand < anzahl; abstand += 1) {
@@ -393,21 +332,33 @@ function erstellePlayer({ leinwand, variante, basis, sparmodus, beiErstemBild, a
     return -1;
   };
 
-  function zeichne() {
-    if (beendet) return;
-    const lage = bildlage(ist, anzahl);
+  /** Ein oder zwei geladene Nachbarbilder für eine Lage der Folge, oder null. */
+  function schicht(stelle) {
+    const lage = bildlage(stelle, anzahl);
     const beide = lage.mischung > 0 && geladen[lage.unten] && geladen[lage.oben];
     const index = beide ? lage.unten : naechstesGeladenes(lage.mischung >= 0.5 ? lage.oben : lage.unten);
-    if (index < 0) return;
-    const schluessel = beide ? `${lage.unten}:${lage.oben}:${lage.mischung}` : `${index}`;
-    if (schluessel === gemalt) return;
-    stift.globalAlpha = 1;
+    if (index < 0) return null;
+    return { index, oben: beide ? lage.oben : -1, mischung: lage.mischung, schluessel: beide ? `${lage.unten}:${lage.oben}:${lage.mischung}` : `${index}` };
+  }
+  function male({ index, oben, mischung }, deckung) {
+    stift.globalAlpha = deckung;
     stift.drawImage(bilder[index], 0, 0, breite, hoehe);
-    if (beide) {
-      stift.globalAlpha = lage.mischung;
-      stift.drawImage(bilder[lage.oben], 0, 0, breite, hoehe);
-      stift.globalAlpha = 1;
-    }
+    if (oben < 0) return;
+    stift.globalAlpha = deckung * mischung;
+    stift.drawImage(bilder[oben], 0, 0, breite, hoehe);
+  }
+
+  function zeichne() {
+    if (beendet) return;
+    const lage = schicht(ist);
+    if (!lage) return;
+    const deckung = Math.round(geist.anteil * staerke * 64) / 64;
+    const hinten = deckung > 0 ? schicht(geist.lage) : null;
+    const schluessel = `${lage.schluessel}${hinten ? `|${hinten.schluessel}:${deckung}` : ''}`;
+    if (schluessel === gemalt) return;
+    male(lage, 1);
+    if (hinten) male(hinten, deckung);
+    stift.globalAlpha = 1;
     gemalt = schluessel;
     if (nochLeer) {
       nochLeer = false;
@@ -415,17 +366,32 @@ function erstellePlayer({ leinwand, variante, basis, sparmodus, beiErstemBild, a
     }
   }
 
-  function folge() {
+  function folge(zeit) {
     takt = false;
     if (beendet) return;
-    const abstand = (wunsch - ist) * (anzahl - 1);
-    const max = Math.max(MAX_SCHRITT, Math.abs(abstand) / NACHHOL_BILDER);
-    ist = Math.abs(abstand) <= max ? wunsch : ist + (Math.sign(abstand) * max) / (anzahl - 1);
-    zeichne();
-    if (ist !== wunsch && !takt) {
-      takt = true;
-      requestAnimationFrame(folge);
+    // nach einer Pause zählt das erste Bild wie eine Auffrischung, ein Ruck höchstens wie drei
+    const ms = vorher && zeit ? Math.min(50, zeit - vorher) : 16;
+    vorher = zeit || 0;
+    const faehrt = fahrend && !gehalten && ist === von && fahrtBereit();
+    if (faehrt) {
+      fahrzeit += ms;
+      const s = fahrtStand(fahrzeit);
+      von = s.lage;
+      ist = von;
+      wunsch = von;
+      geist = { lage: s.andere, anteil: s.anteil };
+      staerke = Math.min(1, staerke + ms / 400);
+    } else {
+      wunsch = fahrend ? von : weiterfahrt(filmAnteil, von);
+      ist = nachlauf(ist, wunsch, ms);
+      if (!fahrend) staerke = Math.max(0, staerke - ms / 400);
     }
+    zeichne();
+    beiLage(ist);
+    // steht: nichts mehr zu tun (angehaltene Fahrt, angekommener Film); sonst weiter mit dem nächsten Bild
+    if (!faehrt && ist === wunsch && !(fahrend && !gehalten && fahrtBereit()) && (fahrend || staerke === 0 || geist.anteil === 0)) { vorher = 0; return; }
+    takt = true;
+    requestAnimationFrame(folge);
   }
 
   function lade() {
@@ -444,6 +410,7 @@ function erstellePlayer({ leinwand, variante, basis, sparmodus, beiErstemBild, a
           geladen[nummer - erstes] = true;
           gemalt = '';
           zeichne();
+          if (fahrend && !gehalten && fahrtBereit()) weck();
         }
         lade();
       };
@@ -453,13 +420,21 @@ function erstellePlayer({ leinwand, variante, basis, sparmodus, beiErstemBild, a
       bild.src = ziel;
     }
   }
+  function weck() {
+    if (takt || beendet) return;
+    takt = true;
+    requestAnimationFrame(folge);
+  }
   lade();
 
   return {
-    zeige(anteil) {
-      wunsch = grenze(Number.isFinite(anteil) ? anteil : 0);
-      if (!takt) folge();
+    /** anteil: Stand der Bildfolge beim Scrollen; anfangs: noch ganz oben, die Dauerfahrt läuft. */
+    zeige(anteil, anfangs = false) {
+      filmAnteil = grenze(Number.isFinite(anteil) ? anteil : 0);
+      fahrend = anfangs && !sparmodus;
+      weck();
     },
+    halte(an) { gehalten = an; weck(); },
     pausiere() { pausiert = true; },
     ladeAlles() {
       if (bis >= nummern.length) return;

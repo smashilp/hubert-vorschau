@@ -11,49 +11,24 @@ const hoch = window.matchMedia('(min-height: 600px)');
 // Die Klasse setzt schon ein kleines Skript im Kopf der Seite (kein Umspringen); hier dieselbe Bedingung.
 // „js“: Bausteine, die ein Skript brauchen (Vorher/Nachher-Regler), wechseln von der ruhigen Grundform in die bediente.
 html.classList.add('js');
-// Helle und dunkle Ansicht (E32) und Cookie-Banner (E33). Ohne Einwilligung gilt die dunkle Ansicht bis zum Schließen des
-// Tabs (sessionStorage), mit Einwilligung höchstens sechs Monate (localStorage). Die Entscheidung selbst steht als
-// „Fassung|ja oder nein|Datum“ ohne Kennung in localStorage. Nichts wird übertragen. FRUEH im Seitenkopf setzt die Ansicht
-// vor dem ersten Malen. Gedruckt wird immer hell. Ohne Speicher (gesperrt) wird nicht gefragt.
+// Cookie-Banner (E33, seit E37 fragt er nach Google Maps; die dunkle Ansicht gibt es nicht mehr). Die Entscheidung steht
+// als „Fassung|ja oder nein|Datum“ ohne Kennung in localStorage, höchstens sechs Monate. Nichts wird übertragen.
+// Ohne Speicher (gesperrt) wird nicht gefragt. kartenErlaubt() liest die Kontaktseite unten.
+let kartenErlaubt = () => false;
 {
-  const FASSUNG = '1';
+  const FASSUNG = '2';
   const TAGE = 182;
-  const speicher = (art) => { try { const s = window[art]; s.getItem('hubert-einwilligung'); return s; } catch { return null; } };
-  const dauer = speicher('localStorage');
-  const sitzung = speicher('sessionStorage');
-  const schreibe = (s, name, wert) => { try { if (wert === null) s?.removeItem(name); else s?.setItem(name, wert); } catch { /* voll oder gesperrt */ } };
+  const dauer = (() => { try { const s = window.localStorage; s.getItem('hubert-einwilligung'); return s; } catch { return null; } })();
+  const schreibe = (wert) => { try { if (wert === null) dauer?.removeItem('hubert-einwilligung'); else dauer?.setItem('hubert-einwilligung', wert); } catch { /* voll oder gesperrt */ } };
   const lies = () => {
     const [fassung, wahl, tag] = (dauer?.getItem('hubert-einwilligung') ?? '').split('|');
     const alter = (Date.now() - Date.parse(tag)) / 864e5;
     if (fassung === FASSUNG && (wahl === 'ja' || wahl === 'nein') && alter > -2 && alter <= TAGE) return { ja: wahl === 'ja', tag };
-    // abgelaufen, alte Fassung oder unlesbar: alles Dauerhafte weg, neu fragen
-    schreibe(dauer, 'hubert-einwilligung', null);
-    schreibe(dauer, 'hubert-thema', null);
+    schreibe(null); // abgelaufen, alte Fassung oder unlesbar: weg damit, neu fragen
     return null;
   };
   let stand = lies();
-  const dunkel = () => html.dataset.thema === 'dunkel';
-  // Einwilligung gerade abgelaufen: die gezeigte dunkle Ansicht gilt noch bis zum Schließen des Tabs
-  if (!stand && dunkel()) schreibe(sitzung, 'hubert-thema', 'dunkel');
-  const merke = () => {
-    schreibe(sitzung, 'hubert-thema', dunkel() ? 'dunkel' : null);
-    schreibe(dauer, 'hubert-thema', dunkel() && stand?.ja ? 'dunkel' : null);
-  };
-
-  const schalterThema = [...document.querySelectorAll('[data-thema-schalter]')];
-  const farbe = document.querySelector('meta[name="theme-color"]');
-  const zeige = (an) => {
-    if (an) html.dataset.thema = 'dunkel'; else delete html.dataset.thema;
-    for (const s of schalterThema) s.setAttribute('aria-pressed', String(an));
-    farbe?.setAttribute('content', an ? '#0d0e11' : '#ffffff');
-  };
-  if (schalterThema.length) {
-    zeige(dunkel());
-    for (const s of schalterThema) s.addEventListener('click', () => { zeige(!dunkel()); merke(); });
-    let vorDruck = false;
-    addEventListener('beforeprint', () => { vorDruck = dunkel(); if (vorDruck) zeige(false); });
-    addEventListener('afterprint', () => { if (vorDruck) zeige(true); });
-  }
+  kartenErlaubt = () => stand?.ja === true;
 
   const banner = document.querySelector('[data-einwilligung]');
   if (banner && dauer) {
@@ -67,8 +42,8 @@ html.classList.add('js');
     };
     for (const k of banner.querySelectorAll('[data-einwilligung-wahl]')) k.addEventListener('click', () => {
       stand = { ja: k.dataset.einwilligungWahl === 'ja', tag: new Date().toISOString().slice(0, 10) };
-      schreibe(dauer, 'hubert-einwilligung', `${FASSUNG}|${stand.ja ? 'ja' : 'nein'}|${stand.tag}`);
-      merke();
+      schreibe(`${FASSUNG}|${stand.ja ? 'ja' : 'nein'}|${stand.tag}`);
+      document.dispatchEvent(new CustomEvent('hubert:einwilligung'));
       banner.hidden = true;
       html.classList.remove('fragt');
       zurueck?.focus();
@@ -78,8 +53,8 @@ html.classList.add('js');
     if (!stand) oeffne();
   }
 }
-// Kontaktseite (E34): Google Maps lädt erst nach Klick auf „Karte laden“. „Karte ausblenden“ entfernt sie wieder
-// (Widerruf); gemerkt wird nichts. Ein anderer Standort tauscht Anschrift und, falls geladen, die Karte.
+// Kontaktseite (E34, E37): Google Maps lädt nach Klick auf „Karte laden“ oder von selbst, wenn im Cookie-Banner
+// eingewilligt wurde. „Karte ausblenden“ oder ein Widerruf im Banner entfernt sie wieder. Ein anderer Standort tauscht Anschrift und, falls geladen, die Karte.
 for (const teil of document.querySelectorAll('[data-wegkarte]')) {
   const flaeche = teil.querySelector('[data-karte-flaeche]');
   const vorhang = teil.querySelector('[data-karte-vorhang]');
@@ -97,8 +72,12 @@ for (const teil of document.querySelectorAll('[data-wegkarte]')) {
     karte.src = ziel().dataset.karte;
     flaeche.prepend(karte);
   };
-  laden.addEventListener('click', () => { zeige(); vorhang.hidden = true; weg.hidden = false; weg.focus({ preventScroll: true }); });
-  weg.addEventListener('click', () => { karte?.remove(); karte = null; vorhang.hidden = false; weg.hidden = true; laden.focus({ preventScroll: true }); });
+  const an = () => { zeige(); vorhang.hidden = true; weg.hidden = false; };
+  const aus = () => { karte?.remove(); karte = null; vorhang.hidden = false; weg.hidden = true; };
+  laden.addEventListener('click', () => { an(); weg.focus({ preventScroll: true }); });
+  weg.addEventListener('click', () => { aus(); laden.focus({ preventScroll: true }); });
+  if (kartenErlaubt()) an();
+  document.addEventListener('hubert:einwilligung', () => { if (kartenErlaubt()) { if (!karte) an(); } else if (karte) aus(); });
   for (const z of teil.querySelectorAll('input[name="karte-standort"]')) z.addEventListener('change', () => {
     const zeilen = ziel().value.split(', ');
     teil.querySelectorAll('[data-karte-adresse] span').forEach((feld, i) => { feld.textContent = zeilen[i] ?? ''; });
@@ -303,6 +282,12 @@ if (kopfRahmen) {
   };
   window.addEventListener('scroll', () => { if (!kopfGeplant) { kopfGeplant = true; requestAnimationFrame(kopfMalen); } }, { passive: true });
   kopfMalen();
+}
+
+// ---------- E42 (Wim, 26.12.2026): in jeder Aufklappliste ist immer nur ein Punkt offen ----------
+// Gemeinsamer Name je Liste: der Browser schließt die übrigen von selbst (ohne Skript lassen sich alle öffnen)
+for (const [nr, liste] of [...document.querySelectorAll('.klapp:not(details), .bereiche__liste')].entries()) {
+  for (const punkt of liste.querySelectorAll('details')) punkt.name = `klapp-${nr}`;
 }
 
 // ---------- Kapitelleiste für lange Texte (Runde 7, Punkt 8): aktuelles Kapitel markieren, am Handy aufklappen ----------
@@ -830,6 +815,15 @@ function starteFilm() {
     };
     requestAnimationFrame(schritt);
   }
+
+  // E46: Klick auf einen Schritt der Liste „Alles aus einer Hand“ fährt weich dorthin (Verweise im Text bleiben Verweise)
+  document.addEventListener('click', (e) => {
+    const schritt = e.target.closest?.('.hand__schritt');
+    const s = schritt && !e.target.closest('a') && szenen.find((x) => x.el.contains(schritt));
+    if (!s?.haftet) return;
+    const r = s.el.getBoundingClientRect();
+    window.scrollTo({ top: window.scrollY + r.top + ((s.schritte.indexOf(schritt) + 0.6) / s.schritte.length) * Math.max(0, r.height - window.innerHeight), behavior: 'smooth' });
+  });
 
   // Tastatur: Liegt der Fokus in einem Schritt, der gerade nicht im Bild ist, fährt die Seite dorthin.
   function zeigeSchritt(ziel) {

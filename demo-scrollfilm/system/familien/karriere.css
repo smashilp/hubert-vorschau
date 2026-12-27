@@ -13,7 +13,7 @@
 /* ---------- Auftakt der Stellen ---------- */
 .kauftakt__marke { margin-bottom: var(--a-2); color: var(--text-leise); }
 /* Lange Berufsnamen: ganze Wörter umbrechen statt trennen, etwas kleiner als der Seitentitel der Übersicht */
-.unterseite--job .auftakt__titel { font-size: clamp(2.1rem, 6vw, 6.25rem); hyphens: manual; text-wrap: balance; }
+.unterseite--job .auftakt__titel { font-size: clamp(max(1rem, calc(2.1 * var(--vs))), calc(6 * var(--vb)), 6.25rem); hyphens: manual; text-wrap: balance; }
 
 /* Kopfbild /karriere/ (Runde 9, Prüfer 4): Das Video der Kolonne zeigt links die orange Jacke mit weißem Logo; Leitsatz,
    Kurzfakten und Umriss-Knopf waren darüber kaum lesbar. Gezielt links und unten stärker abgedunkelt (oben bleibt das
@@ -33,26 +33,26 @@
 .unterseite--job h2.display, .unterseite--career h2.display { hyphens: auto; overflow-wrap: break-word; }
 
 /* ---------- Offene Stellen (Runde 7, Punkt 15): Kopf oben, darunter große Bildkacheln ---------- */
-.kstellen__kopf { max-width: 60rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.kstellen__kopf { max-width: 60rem; margin-bottom: clamp(2rem, calc(4 * var(--vb)), 3.5rem); }
 .kstellen__kopf .kapitel__titel { margin-bottom: 0; }
 .kstellen__satz { max-width: 44ch; margin: var(--a-5) 0 0; color: var(--text-leise); }
-.kstellen__hinweis { margin-top: clamp(1.5rem, 3vw, 2.5rem); color: var(--text-leise); }
+.kstellen__hinweis { margin-top: clamp(1.5rem, calc(3 * var(--vb)), 2.5rem); color: var(--text-leise); }
 .kstellen__hinweis > span { display: inline; }
 
 /* Stellenkacheln (stellenKacheln() in scripts/seiten/familien/karriere.mjs; die Startseite übernimmt diesen Block):
    je Beruf ein Foto, darüber Titel und Ort auf einer dunklen Fläche; der Titel deckt als Verweis die ganze Kachel ab,
    „Bewerben“ liegt darüber. Mit Maus erscheint „Bewerben“ beim Drüberfahren und beim Fokus, ohne Maus immer. */
-.jobkacheln { display: grid; gap: clamp(0.75rem, 1.4vw, 1.25rem); margin: 0; padding: 0; list-style: none; }
+.jobkacheln { display: grid; gap: clamp(0.75rem, calc(1.4 * var(--vb)), 1.25rem); margin: 0; padding: 0; list-style: none; }
 @media (min-width: 700px) { .jobkacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .jobkacheln { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.jobkachel { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--a-4); min-height: clamp(15.5rem, 59vw, 21.5rem); padding: clamp(1.25rem, 2.2vw, 1.75rem); overflow: hidden; background: var(--nacht); color: var(--weiss); }
+.jobkachel { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--a-4); min-height: clamp(15.5rem, calc(59 * var(--vb)), 21.5rem); padding: clamp(1.25rem, calc(2.2 * var(--vb)), 1.75rem); overflow: hidden; background: var(--nacht); color: var(--weiss); }
 @media (min-width: 700px) { .jobkachel { min-height: 0; aspect-ratio: 40 / 41; } }
 /* iPad (zwei Spalten): die letzte Kachel einer ungeraden Zahl füllt die Reihe, gleiche Höhe */
 @media (min-width: 700px) and (max-width: 1099px) { .jobkachel:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 80 / 41; } }
 .jobkachel__bild { z-index: -2; }
 /* Abdunkeln: unten kräftig für die Schrift, oben leicht, damit das Foto wirkt */
 .jobkachel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in srgb, var(--nacht) 92%, transparent) 0%, color-mix(in srgb, var(--nacht) 62%, transparent) 42%, color-mix(in srgb, var(--nacht) 12%, transparent) 78%); pointer-events: none; }
-.jobkachel__titel { margin: 0; font: 700 clamp(1.75rem, 2.6vw, 2.6rem)/0.95 var(--display); text-transform: uppercase; letter-spacing: 0.005em; hyphens: auto; overflow-wrap: break-word; text-wrap: balance; }
+.jobkachel__titel { margin: 0; font: 700 clamp(max(1rem, calc(1.75 * var(--vs))), calc(2.6 * var(--vb)), 2.6rem)/0.95 var(--display); text-transform: uppercase; letter-spacing: 0.005em; hyphens: auto; overflow-wrap: break-word; text-wrap: balance; }
 .jobkachel__link { color: inherit; text-decoration: none; }
 .jobkachel__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 /* Fokus: der Ring liegt auf der Fläche, die der Verweis abdeckt (die ganze Kachel) */
@@ -86,15 +86,15 @@
    Die Dimmung wechselt ohne Übergang (filter wird nicht animiert, die Seite springt in dem Moment ohnehin). */
 /* Sprungziel: html hat scroll-padding-top für die Kopfleiste (hubert.css), deshalb kein eigenes scroll-margin */
 .ktreffer:not(.ist-aktiv) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.ktreffer.ist-aktiv { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--a-4) var(--a-8); margin: 0 0 clamp(1rem, 2vw, 1.5rem); padding: var(--a-4) 0 var(--a-4) var(--a-5); border-left: 4px solid var(--magenta); }
-.ktreffer__satz { margin: 0; font: 700 clamp(1.5rem, 2.4vw, 2.2rem)/1.05 var(--display); text-transform: uppercase; color: var(--text); text-wrap: balance; }
+.ktreffer.ist-aktiv { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--a-4) var(--a-8); margin: 0 0 clamp(1rem, calc(2 * var(--vb)), 1.5rem); padding: var(--a-4) 0 var(--a-4) var(--a-5); border-left: 4px solid var(--magenta); }
+.ktreffer__satz { margin: 0; font: 700 clamp(max(1rem, calc(1.5 * var(--vs))), calc(2.4 * var(--vb)), 2.2rem)/1.05 var(--display); text-transform: uppercase; color: var(--text); text-wrap: balance; }
 .ktreffer__knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a-3) var(--a-6); margin: 0; }
 .ktreffer__knoepfe[hidden] { display: none; }
 .ktreffer__link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--a-1); border: 0; background: none; color: var(--text); font: 600 1rem/1.2 var(--lauf); text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.25em; cursor: pointer; touch-action: manipulation; }
 .ktreffer__link:hover { color: var(--magenta-schrift); }
 .ktreffer__link:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
 .jobkachel.ist-passend { outline: 4px solid var(--magenta); outline-offset: -4px; }
-.jobkachel__treffer { position: absolute; top: clamp(1.25rem, 2.2vw, 1.75rem); left: clamp(1.25rem, 2.2vw, 1.75rem); margin: 0; padding: var(--a-1) var(--a-3); background: var(--magenta); color: var(--weiss); font: 700 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; }
+.jobkachel__treffer { position: absolute; top: clamp(1.25rem, calc(2.2 * var(--vb)), 1.75rem); left: clamp(1.25rem, calc(2.2 * var(--vb)), 1.75rem); margin: 0; padding: var(--a-1) var(--a-3); background: var(--magenta); color: var(--weiss); font: 700 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; }
 .jobkachel.ist-gedimmt .jobkachel__bild img { filter: grayscale(1) brightness(0.5); }
 .jobkachel.ist-gedimmt:is(:hover, :focus-within) .jobkachel__bild img { filter: none; }
 .film .jobkachel__treffer { animation: ein 320ms var(--weich) both; }
@@ -119,9 +119,9 @@
   --vorn-gegen: var(--tinte);
   position: relative;
   display: grid;
-  gap: clamp(1.75rem, 4vw, 3rem);
-  margin-top: clamp(3rem, 6vw, 5rem);
-  padding: clamp(1.5rem, 4vw, 3.5rem);
+  gap: clamp(1.75rem, calc(4 * var(--vb)), 3rem);
+  margin-top: clamp(3rem, calc(6 * var(--vb)), 5rem);
+  padding: clamp(1.5rem, calc(4 * var(--vb)), 3.5rem);
   background: var(--nacht);
   color: var(--hell);
 }
@@ -130,49 +130,49 @@
    verborgen, dann fällt auch der leere Abschnitt weg */
 .kstellencheck .kcheck { margin-top: 0; }
 .kstellencheck:not(:has(.kcheck:not([hidden]))) { display: none; }
-.kcheck::before { content: ""; position: absolute; top: 0; left: 0; width: clamp(4rem, 9vw, 7.5rem); height: 4px; background: var(--magenta); }
-@media (min-width: 1000px) { .kcheck { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: start; } }
-.kcheck__marke { margin-bottom: var(--a-3); color: var(--hell-leise); }
-.kcheck__titel { margin: 0; font: 700 clamp(2rem, 3.6vw, 3.4rem)/0.95 var(--display); text-transform: uppercase; color: var(--weiss); text-wrap: balance; }
-.kcheck__satz { max-width: 36ch; margin: var(--a-4) 0 0; font-size: 1.0625rem; line-height: 1.5; color: var(--hell-leise); }
-.kcheck__stand { display: flex; gap: var(--a-2); max-width: 18rem; margin: clamp(1.25rem, 2.5vw, 2rem) 0 0; padding: 0; list-style: none; }
-.kcheck__stand li { flex: 1; height: 4px; background: var(--strich-dunkel); }
+.kcheck::before { content: ""; position: absolute; top: 0; left: 0; width: clamp(4rem, calc(9 * var(--vb)), 7.5rem); height: 4px; background: var(--magenta); }
+@media (min-width: 1000px) { .kcheck { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(2.5rem, calc(5 * var(--vb)), 5rem); align-items: start; } }
+.kcheck__marke { margin-bottom: var(--a-3); color: var(--tinte-leise); }
+.kcheck__titel { margin: 0; font: 700 clamp(max(1rem, calc(2 * var(--vs))), calc(3.6 * var(--vb)), 3.4rem)/0.95 var(--display); text-transform: uppercase; color: var(--tinte); text-wrap: balance; }
+.kcheck__satz { max-width: 36ch; margin: var(--a-4) 0 0; font-size: var(--t-text); line-height: 1.5; color: var(--tinte-leise); }
+.kcheck__stand { display: flex; gap: var(--a-2); max-width: 18rem; margin: clamp(1.25rem, calc(2.5 * var(--vb)), 2rem) 0 0; padding: 0; list-style: none; }
+.kcheck__stand li { flex: 1; height: 4px; background: var(--strich-hell); }
 .kcheck__stand li.ist-fertig, .kcheck__stand li.ist-dran { background: var(--magenta); }
 .kcheck.ist-fertig .kcheck__stand li { background: var(--magenta); }
 .kcheck__frage { min-width: 0; margin: 0; padding: 0; border: 0; }
 /* Beim Wechsel der Frage rollt die Seite nur so weit, dass Frage bzw. Ergebnis unter der festen Kopfleiste ganz zu sehen sind */
 .kcheck__frage, .kcheck__ergebnistitel { scroll-margin-top: calc(var(--kopf-schmal) + 1rem); scroll-margin-bottom: 1rem; }
 .kcheck__legende { padding: 0; }
-.kcheck__nr { display: block; margin-bottom: var(--a-2); font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--hell-leise); }
-.kcheck__text { display: block; font: 700 clamp(1.6rem, 2.6vw, 2.4rem)/1 var(--display); text-transform: uppercase; color: var(--weiss); text-wrap: balance; }
-.kcheck__hinweis { margin: var(--a-3) 0 0; font-size: 1rem; color: var(--hell-leise); }
-.kcheck__antworten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: var(--a-3); margin-top: clamp(1.25rem, 2.5vw, 1.75rem); }
-.kcheck__antwort { display: grid; align-content: center; gap: var(--a-1); min-height: 4.75rem; padding: var(--a-4) var(--a-5); border: 1px solid color-mix(in srgb, var(--weiss) 46%, transparent); border-radius: 0; background: transparent; color: var(--weiss); font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.kcheck__wort { font: 700 clamp(1.2rem, 1.6vw, 1.4rem)/1.05 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
-.kcheck__zusatz { font-size: 0.9375rem; line-height: 1.35; color: var(--hell-leise); }
-.kcheck__antwort:hover { border-color: var(--magenta); background: var(--nacht-2); }
+.kcheck__nr { display: block; margin-bottom: var(--a-2); font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--tinte-leise); }
+.kcheck__text { display: block; font: 700 clamp(max(1rem, calc(1.6 * var(--vs))), calc(2.6 * var(--vb)), 2.4rem)/1 var(--display); text-transform: uppercase; color: var(--tinte); text-wrap: balance; }
+.kcheck__hinweis { margin: var(--a-3) 0 0; font-size: 1rem; color: var(--tinte-leise); }
+.kcheck__antworten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: var(--a-3); margin-top: clamp(1.25rem, calc(2.5 * var(--vb)), 1.75rem); }
+.kcheck__antwort { display: grid; align-content: center; gap: var(--a-1); min-height: 4.75rem; padding: var(--a-4) var(--a-5); border: 1px solid color-mix(in srgb, var(--tinte) 60%, transparent); border-radius: 0; background: transparent; color: var(--tinte); font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.kcheck__wort { font: 700 clamp(max(1rem, calc(1.2 * var(--vs))), calc(1.6 * var(--vb)), 1.4rem)/1.05 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+.kcheck__zusatz { font-size: 0.9375rem; line-height: 1.35; color: var(--tinte-leise); }
+.kcheck__antwort:hover { border-color: var(--magenta); }
 .kcheck__antwort[aria-pressed="true"] { border-color: var(--magenta); background: var(--magenta); }
-.kcheck__antwort[aria-pressed="true"] .kcheck__zusatz { color: var(--weiss); }
-.kcheck__antwort:focus-visible, .kcheck__link:focus-visible { outline: 3px solid var(--weiss); outline-offset: 3px; }
+.kcheck__antwort[aria-pressed="true"], .kcheck__antwort[aria-pressed="true"] .kcheck__zusatz { color: var(--weiss); }
+.kcheck__antwort:focus-visible, .kcheck__link:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
 .kcheck__zurueck { margin: var(--a-4) 0 0; }
-.kcheck__link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--a-1); border: 0; background: none; color: var(--weiss); font: 600 1rem/1.2 var(--lauf); text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.25em; cursor: pointer; }
+.kcheck__link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--a-1); border: 0; background: none; color: var(--tinte); font: 600 1rem/1.2 var(--lauf); text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.25em; cursor: pointer; }
 .kcheck__link:hover { color: var(--magenta-schrift); }
-.kcheck__ergebnistitel { margin: 0; font: 700 clamp(1.6rem, 2.6vw, 2.4rem)/1 var(--display); text-transform: uppercase; color: var(--weiss); }
+.kcheck__ergebnistitel { margin: 0; font: 700 clamp(max(1rem, calc(1.6 * var(--vs))), calc(2.6 * var(--vb)), 2.4rem)/1 var(--display); text-transform: uppercase; color: var(--tinte); }
 .kcheck__ergebnistitel:focus { outline: none; }
-.kcheck__ergebnistitel:focus-visible { outline: 3px solid var(--weiss); outline-offset: 4px; }
-.kcheck__auswahl { margin: var(--a-3) 0 0; font-size: 1rem; color: var(--hell-leise); }
+.kcheck__ergebnistitel:focus-visible { outline: 3px solid var(--magenta); outline-offset: 4px; }
+.kcheck__auswahl { margin: var(--a-3) 0 0; font-size: 1rem; color: var(--tinte-leise); }
 .kcheck__knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a-3) var(--a-6); margin: var(--a-5) 0 0; }
 /* Ergebnis im Schnellcheck: Überschrift, Zahl, Antworten, Knöpfe (die Live-Region steht in der Leiste über den Kacheln) */
-.kcheck__ergebnissatz { margin: var(--a-4) 0 0; font: 600 clamp(1.125rem, 1.5vw, 1.35rem)/1.35 var(--lauf); color: var(--weiss); }
-.kcheck__auswahlkopf { color: var(--weiss); font-weight: 600; }
+.kcheck__ergebnissatz { margin: var(--a-4) 0 0; font: 600 clamp(max(1rem, calc(1.125 * var(--vs))), calc(1.5 * var(--vb)), 1.35rem)/1.35 var(--lauf); color: var(--tinte); }
+.kcheck__auswahlkopf { color: var(--tinte); font-weight: 600; }
 /* Neue Frage: kurz einblenden (nur unter html.film, das es bei „Bewegung reduzieren“ nicht gibt; Keyframes „ein“ aus hubert.css) */
 .film .kcheck__frage:not([hidden]), .film .kcheck__ergebnis:not([hidden]) > * { animation: ein 240ms var(--weich) both; }
 .film .kcheck__antwort { transition: background-color 160ms var(--weich), border-color 160ms var(--weich); }
 
 /* Vorteile aus dem Karrierefilm als Bildkacheln (Runde 7, Punkt 14): gleichlautend auf Karriere und jeder Stelle.
    Foto abgedunkelt, darüber der Wert groß in Weiß; Handy eine Spalte, Tablet zwei, Rechner zwei große und drei kleine. */
-.kvorteile__satz { margin-top: 0; font-size: 1.0625rem; color: var(--text-leise); max-width: 44ch; }
-.kvk-liste { display: grid; gap: clamp(0.75rem, 1.4vw, 1.25rem); margin: clamp(1.25rem, 2.5vw, 2rem) 0 0; padding: 0; list-style: none; }
+.kvorteile__satz { margin-top: 0; font-size: var(--t-text); color: var(--text-leise); max-width: 44ch; }
+.kvk-liste { display: grid; gap: clamp(0.75rem, calc(1.4 * var(--vb)), 1.25rem); margin: clamp(1.25rem, calc(2.5 * var(--vb)), 2rem) 0 0; padding: 0; list-style: none; }
 @media (min-width: 600px) { .kvk-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kvk:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (min-width: 1000px) {
   .kvk-liste { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -182,44 +182,47 @@
   /* vier Vorteile (ohne Quereinstieg): zwei Reihen mit je zwei */
   .kvk-liste:has(> .kvk:nth-child(4):last-child) > .kvk { grid-column: span 3; }
 }
-.kvk { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(13rem, 46vw, 16rem); padding: clamp(1.25rem, 2.2vw, 2rem); overflow: hidden; background: var(--nacht); color: var(--weiss); }
-@media (min-width: 1000px) { .kvk { min-height: clamp(17rem, 24vw, 22rem); } }
+.kvk { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(13rem, calc(46 * var(--vb)), 16rem); padding: clamp(1.25rem, calc(2.2 * var(--vb)), 2rem); overflow: hidden; background: var(--nacht); color: var(--weiss); }
+@media (min-width: 1000px) { .kvk { min-height: clamp(17rem, calc(24 * var(--vb)), 22rem); } }
 .kvk__bild { z-index: -2; }
 .kvk::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in srgb, var(--nacht) 88%, transparent) 0%, color-mix(in srgb, var(--nacht) 58%, transparent) 55%, color-mix(in srgb, var(--nacht) 36%, transparent) 100%); pointer-events: none; }
 .kvk__begriff { margin: 0 0 var(--a-2); font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.1em; text-transform: uppercase; }
 .kvk__begriff::before { content: ""; display: inline-block; width: 1.25rem; height: 3px; margin: 0 var(--a-2) 0.2em 0; vertical-align: middle; background: var(--magenta); }
-.kvk__wert { margin: 0; font: 700 clamp(2.6rem, 5.4vw, 5.25rem)/0.9 var(--display); text-transform: uppercase; letter-spacing: 0.005em; text-wrap: balance; hyphens: manual; }
-.kvk--lang .kvk__wert { font-size: clamp(2rem, 3.6vw, 3.4rem); }
+.kvk__wert { margin: 0; font: 700 clamp(max(1rem, calc(2.6 * var(--vs))), calc(5.4 * var(--vb)), 5.25rem)/0.9 var(--display); text-transform: uppercase; letter-spacing: 0.005em; text-wrap: balance; hyphens: manual; }
+.kvk--lang .kvk__wert { font-size: clamp(max(1rem, calc(2 * var(--vs))), calc(3.6 * var(--vb)), 3.4rem); }
 .film .kvk__bild img { transition: transform 900ms var(--weich); }
-.film .kvk:hover .kvk__bild img { transform: scale(1.04); }
+/* E38: Nur Kacheln, die irgendwohin führen, reagieren beim Darüberfahren; dort ist die ganze Kachel anklickbar */
+.film .kvk:has(a):hover .kvk__bild img { transform: scale(1.04); }
+.kvk__mehr a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.kvk:has(a:focus-visible) { outline: 3px solid var(--magenta); outline-offset: 3px; }
 /* E21: für wen die Vorteile gelten (/karriere/) und, wo die Anzeige es verlangt, Schein oder Ausbildung unter „Quereinsteiger willkommen“ */
 .kvorteile__zusatz { margin-top: var(--a-4); max-width: 60ch; font-size: 1rem; color: var(--text-leise); }
 .kstellen__arbeitgeber { margin-top: var(--a-6); padding-left: var(--a-4); border-left: 3px solid var(--magenta); font-size: 1rem; line-height: 1.55; color: var(--text); max-width: 52ch; }
-.kbietet__mehr { max-width: 60ch; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.kbietet__mehr { max-width: 60ch; margin-top: clamp(1.5rem, calc(3 * var(--vb)), 2.5rem); }
 
 /* ---------- Interview: Film mit Ton, Textfassung zum Aufklappen, Stimmen ---------- */
-.kinterview__kopf { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); } /* Punkt 35 (1.4.10): Spalte nie breiter als das Fenster (der Film brachte sonst 300 px Mindestbreite mit) */
+.kinterview__kopf { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, calc(3 * var(--vb)), 2.5rem); margin-top: clamp(1.5rem, calc(3 * var(--vb)), 2.5rem); } /* Punkt 35 (1.4.10): Spalte nie breiter als das Fenster (der Film brachte sonst 300 px Mindestbreite mit) */
 @media (min-width: 900px) { .kinterview__kopf { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: start; } }
-.kinterview .lies__kern { font-size: clamp(1.25rem, 2vw, 1.9rem); hyphens: auto; overflow-wrap: break-word; }
-.kinterview__zitat p { font-size: clamp(1.4rem, 2.4vw, 2.4rem); }
+.kinterview .lies__kern { font-size: clamp(max(1rem, calc(1.25 * var(--vs))), calc(2 * var(--vb)), 1.9rem); hyphens: auto; overflow-wrap: break-word; }
+.kinterview__zitat p { font-size: clamp(max(1rem, calc(1.4 * var(--vs))), calc(2.4 * var(--vb)), 2.4rem); }
 .kinterview__film video { object-fit: contain; background: var(--grund); }
 .kinterview__film video::cue { font: 500 1.125rem/1.4 var(--lauf); background: color-mix(in srgb, var(--nacht) 82%, transparent); }
-.kinterview > .innen:last-child { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+.kinterview > .innen:last-child { padding-top: clamp(1.5rem, calc(3 * var(--vb)), 2.5rem); }
 /* E22: Interview Dieter und Interview Nicolas nebeneinander, gleich gebaut (Film, Bildzeile, Textfassung); am Handy untereinander */
-.kinterview__filme { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
-@media (min-width: 1000px) { .kinterview__filme { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 3vw, 3.5rem); align-items: start; } }
-.kstimmen { display: grid; gap: clamp(2rem, 4vw, 3rem); margin-top: clamp(3rem, 6vw, 5rem); }
-.kstimme p { font-size: clamp(1.2rem, 1.9vw, 1.75rem); }
+.kinterview__filme { display: grid; gap: clamp(2.5rem, calc(5 * var(--vb)), 4rem); }
+@media (min-width: 1000px) { .kinterview__filme { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, calc(3 * var(--vb)), 3.5rem); align-items: start; } }
+.kstimmen { display: grid; gap: clamp(2rem, calc(4 * var(--vb)), 3rem); margin-top: clamp(3rem, calc(6 * var(--vb)), 5rem); }
+.kstimme p { font-size: clamp(max(1rem, calc(1.2 * var(--vs))), calc(1.9 * var(--vb)), 1.75rem); }
 @media (min-width: 900px) { .kstimmen { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* T-035: Stellenfilm auf der Stellenseite */
-.kstellenfilm { max-width: 72rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.kstellenfilm { max-width: 72rem; margin-top: clamp(1.5rem, calc(3 * var(--vb)), 2.5rem); }
 
 /* ---------- Personalpolitik, Ausbildung, Bewerbung ---------- */
-.kpersonal__satz { max-width: 62ch; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.kpersonal__satz { max-width: 62ch; margin-bottom: clamp(2.5rem, calc(5 * var(--vb)), 4.5rem); }
 .kpersonal .kachel__titel { margin-top: var(--a-4); }
 .kpersonal .kachel__text { margin-top: var(--a-2); }
 .kausbildung { max-width: 62rem; }
-.kablauf { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.kablauf { margin-top: clamp(1.5rem, calc(3 * var(--vb)), 2.5rem); }
 
 /* Schritte der Bewerbung (/karriere/ „So läuft die Bewerbung“, Stellen „So bewirbst du dich“), Runde 9: ohne große
    Nummern. Der Ablauf bleibt erkennbar: eine Linie verbindet die Schritte, ein pinker Strich markiert den Anfang jedes
@@ -229,7 +232,7 @@
 .kschritte .punkt:not(:last-child)::after { content: ""; position: absolute; width: 0; height: 0; border: 0.4rem solid transparent; }
 @media (max-width: 759px) {
   .kschritte.punkte { gap: 0; }
-  .kschritte .punkt { padding: 0 0 clamp(1.75rem, 6vw, 2.25rem) var(--a-6); border-left: 2px solid var(--linie); }
+  .kschritte .punkt { padding: 0 0 clamp(1.75rem, calc(6 * var(--vb)), 2.25rem) var(--a-6); border-left: 2px solid var(--linie); }
   .kschritte .punkt:last-child { padding-bottom: 0; }
   .kschritte .punkt h3::before { top: 0.15em; left: -3px; width: 4px; height: 1.6rem; }
   .kschritte .punkt:not(:last-child)::after { bottom: 0; left: calc(-0.4rem - 1px); border-top-color: var(--text-leise); border-bottom-width: 0; }
@@ -239,13 +242,13 @@
   .kschritte .punkt h3::before { top: -3px; left: 0; width: 2.5rem; height: 4px; }
   .kschritte .punkt:not(:last-child)::after { top: calc(-0.4rem - 1px); right: 0; border-left-color: var(--text-leise); border-right-width: 0; }
 }
-.kablauf__knopf { margin-top: clamp(2rem, 4vw, 3rem); }
+.kablauf__knopf { margin-top: clamp(2rem, calc(4 * var(--vb)), 3rem); }
 
 /* ---------- Stelle: Anzeige im Wortlaut, Text und Bild im Wechsel (Runde 7, Punkt 18) ---------- */
 /* Aufgaben: Text links, großes Foto rechts; Anforderungen: Foto links, Text rechts. Am Handy erst Text, dann Foto. */
-.kanz__raster { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.kanz__raster { display: grid; gap: clamp(2rem, calc(5 * var(--vb)), 4rem); align-items: start; }
 @media (min-width: 900px) {
-  .kanz__raster { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(3rem, 6vw, 7rem); }
+  .kanz__raster { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(3rem, calc(6 * var(--vb)), 7rem); }
   .kanz--links .kanz__raster { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .kanz--links .kanz__bild { grid-column: 1; grid-row: 1; }
   .kanz--links .kanz__text { grid-column: 2; }
@@ -254,15 +257,15 @@
 .kanz__bild .medium { box-shadow: none; }
 @media (max-width: 899px) { .kanz__bild { max-width: 36rem; } .kanz__bild .medium { aspect-ratio: 4 / 3; } }
 .kanz__marke { margin-bottom: var(--a-3); color: var(--magenta-schrift); }
-.kanz .kapitel__titel { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
-.kanz__absatz { max-width: 60ch; font-size: clamp(1.125rem, 1.5vw, 1.45rem); line-height: 1.5; text-wrap: pretty; }
+.kanz .kapitel__titel { margin-bottom: clamp(1.5rem, calc(3 * var(--vb)), 2.5rem); }
+.kanz__absatz { max-width: 60ch; font-size: clamp(max(1rem, calc(1.125 * var(--vs))), calc(1.5 * var(--vb)), 1.45rem); line-height: 1.5; text-wrap: pretty; }
 .kanz__absatz + .kanz__absatz, .kanz__absatz + .kanz__liste { margin-top: var(--a-5); }
 .kanz__liste { margin: 0; padding: 0; list-style: none; }
-.kanz__liste li { position: relative; padding: var(--a-4) 0 var(--a-4) 3.25rem; border-top: 1px solid var(--linie); font-size: clamp(1.0625rem, 1.3vw, 1.3rem); line-height: 1.45; text-wrap: pretty; }
+.kanz__liste li { position: relative; padding: var(--a-4) 0 var(--a-4) 3.25rem; border-top: 1px solid var(--linie); font-size: clamp(max(1rem, calc(1.0625 * var(--vs))), calc(1.3 * var(--vb)), 1.3rem); line-height: 1.45; text-wrap: pretty; }
 .kanz__liste li:last-child { border-bottom: 1px solid var(--linie); }
 /* Aufgaben und Anforderungen mit Strich (Runde 9: keine großen Nummern 01, 02 … mehr) */
 .kanz__liste--striche li::before { content: ""; position: absolute; left: 0.25rem; top: 1.65rem; width: 1.5rem; height: 3px; background: var(--magenta); }
-.kanz__block { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.kanz__block { margin-top: clamp(2.5rem, calc(5 * var(--vb)), 4rem); }
 .kanz__untertitel { margin-bottom: var(--a-4); font: 700 var(--t-gross)/1 var(--display); text-transform: uppercase; text-wrap: balance; }
 
 /* Berufsbild und drittes Kapitel: Text und ein Foto */
@@ -292,8 +295,8 @@
 
 /* Bewerbung und weitere Stellen */
 .kbewerbung__knopf { margin-top: 1.75rem; }
-.kueber__mehr { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
-.kweitere__alle { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.kueber__mehr { margin-top: clamp(1.5rem, calc(3 * var(--vb)), 2.5rem); }
+.kweitere__alle { margin-top: clamp(1.5rem, calc(3 * var(--vb)), 2.5rem); }
 
 /* Quellen als Text */
 .quellen summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; font-weight: 600; }
@@ -309,7 +312,7 @@ main .knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(-
 
 /* Kurzfakten im Auftakt: schlanke Zeile wie die Eckdaten der Stellen (kein Kasten, keine Titelzeile), Stand klein darunter */
 .kkurz__liste { gap: var(--a-4) 2.25rem; }
-.kkurz__liste dd { font: 700 clamp(1.15rem, 1.6vw, 1.45rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+.kkurz__liste dd { font: 700 clamp(max(1rem, calc(1.15 * var(--vs))), calc(1.6 * var(--vb)), 1.45rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
 .kkurz__stand { margin-top: var(--a-4); font-size: var(--t-klein); color: var(--text-leise); }
 
 /* Film „Dein Job bei Joseph Hubert“ mittig */
@@ -320,20 +323,20 @@ main .knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(-
 
 /* Das bieten wir: Kacheln über die ganze Breite, darunter Arbeitgeber-Satz und Aufstieg nebeneinander */
 .kbieten .kapitel__titel { margin-bottom: var(--a-4); }
-.kbieten__unten { display: grid; gap: var(--a-6); margin-top: clamp(2rem, 4vw, 3rem); }
+.kbieten__unten { display: grid; gap: var(--a-6); margin-top: clamp(2rem, calc(4 * var(--vb)), 3rem); }
 .kbieten__unten .kstellen__arbeitgeber { margin-top: 0; }
 .kbieten__aufstieg { max-width: 56ch; }
-@media (min-width: 900px) { .kbieten__unten { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 4rem); align-items: start; } }
+@media (min-width: 900px) { .kbieten__unten { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, calc(4 * var(--vb)), 4rem); align-items: start; } }
 
 /* Dein Einstieg */
 .keinstieg__satz { max-width: 30ch; }
-#einstieg .kacheln { margin-top: clamp(2rem, 4vw, 3.5rem); }
-#einstieg .kachel__text { margin-top: var(--a-2); font-size: 1.0625rem; line-height: 1.5; }
-.kausbildung { max-width: 62rem; margin-top: clamp(4rem, 8vw, 8rem); padding-top: clamp(1.5rem, 3vw, 2.5rem); border-top: 2px solid var(--text); }
+#einstieg .kacheln { margin-top: clamp(2rem, calc(4 * var(--vb)), 3.5rem); }
+#einstieg .kachel__text { margin-top: var(--a-2); font-size: var(--t-text); line-height: 1.5; }
+.kausbildung { max-width: 62rem; margin-top: clamp(4rem, calc(8 * var(--vb)), 8rem); padding-top: clamp(1.5rem, calc(3 * var(--vb)), 2.5rem); border-top: 2px solid var(--text); }
 .kausbildung__titel { margin-bottom: var(--a-5); font-size: var(--t-gross); line-height: 1; }
 /* Runde 9 (Punkt 14): drei feste Bilder statt Bildstreifen. Handy und iPad hochkant: das große über die ganze Breite,
    darunter zwei quadratische nebeneinander. Ab 900 px: groß links über zwei Zeilen, rechts zwei im Format 4:3. */
-.kausbildung__bilder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--a-fs); margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; list-style: none; }
+.kausbildung__bilder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--a-fs); margin: clamp(2.5rem, calc(5 * var(--vb)), 4rem) 0 0; padding: 0; list-style: none; }
 .kausbildung__bild { position: relative; overflow: hidden; aspect-ratio: 1; background: var(--grund-3); }
 .kausbildung__bild--gross { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
 @media (min-width: 900px) {
@@ -342,7 +345,6 @@ main .knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(-
   .kausbildung__bild--klein { aspect-ratio: 4 / 3; }
 }
 .film .kausbildung__bild img { transition: scale 700ms var(--weich); }
-@media (hover: hover) { .film .kausbildung__bild:hover img { scale: 1.04; } }
 
 /* Bewerbung in drei Schritten */
 .kablauf__daten { margin-top: var(--a-5); color: var(--text-leise); max-width: 62ch; }
@@ -351,11 +353,11 @@ main .knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(-
    Runde 7 (Punkt 7): Kopf wie .fragen__kopf in hubert.css (große Überschrift über abgedunkeltem Foto), darunter Einleitung
    und Bewerben-Knopf in Weiß; rechts die Gruppen, die Fragen als weiße Karten (.klapp--fragen in hubert.css). */
 .kfragen__kopftext { display: grid; gap: var(--a-4); }
-.kfragen__satz { max-width: 36ch; font-size: 1.0625rem; line-height: 1.5; color: var(--hell); }
+.kfragen__satz { max-width: 36ch; font-size: var(--t-text); line-height: 1.5; color: var(--hell); }
 /* 25.12.2026: ohne Foto steht der Satz auf dem Seitengrund, dort war er weiß auf weiß */
 .fragen__kopf:has(.fragen__foto:empty) .kfragen__satz { color: var(--text-leise); }
 .kfragen__knopf { margin-top: var(--a-2); }
-.kfragen__gruppe + .kfragen__gruppe { margin-top: clamp(2rem, 4vw, 3rem); }
+.kfragen__gruppe + .kfragen__gruppe { margin-top: clamp(2rem, calc(4 * var(--vb)), 3rem); }
 .kfragen__titel { display: flex; align-items: center; gap: var(--a-3); margin-bottom: var(--a-4); font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
 .kfragen__titel::before { content: ""; width: 1.5rem; height: 3px; background: var(--magenta); }
 
@@ -375,12 +377,12 @@ main .knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(-
   background: var(--grund);
   color: var(--text);
 }
-.kbewerben__raster { display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: center; }
-@media (min-width: 1000px) { .kbewerben__raster { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(3rem, 5vw, 6rem); } }
+.kbewerben__raster { display: grid; gap: clamp(2.5rem, calc(5 * var(--vb)), 4rem); align-items: center; }
+@media (min-width: 1000px) { .kbewerben__raster { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(3rem, calc(5 * var(--vb)), 6rem); } }
 .kbewerben .lies__kern { font-size: var(--t-satz); max-width: 24ch; }
-.kbewerben__schritte { margin-top: clamp(2rem, 4vw, 3rem); }
-.kbewerben__schritte .punkt p { font-size: 1.0625rem; line-height: 1.5; overflow-wrap: anywhere; }
-.kbewerben .kbewerbung__knopf { margin-top: clamp(2rem, 4vw, 3rem); }
+.kbewerben__schritte { margin-top: clamp(2rem, calc(4 * var(--vb)), 3rem); }
+.kbewerben__schritte .punkt p { font-size: var(--t-text); line-height: 1.5; overflow-wrap: anywhere; }
+.kbewerben .kbewerbung__knopf { margin-top: clamp(2rem, calc(4 * var(--vb)), 3rem); }
 .kbewerben__daten { margin-top: var(--a-5); color: var(--text-leise); max-width: 62ch; }
 .kbewerben__bild .medium { box-shadow: none; }
 @media (max-width: 999px) { .kbewerben__bild { max-width: 34rem; } .kbewerben__bild .medium { aspect-ratio: 3 / 2; } }
@@ -407,11 +409,11 @@ main .knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(-
   background: var(--grund);
   color: var(--text);
 }
-.kjetzt::before { content: ""; position: absolute; top: 0; left: var(--rand); width: clamp(4rem, 9vw, 7.5rem); height: 4px; background: var(--magenta); }
+.kjetzt::before { content: ""; position: absolute; top: 0; left: var(--rand); width: clamp(4rem, calc(9 * var(--vb)), 7.5rem); height: 4px; background: var(--magenta); }
 /* .innen bringt sonst die große Kapitel-Luft mit; das Band bleibt schlank */
-.kjetzt__raster.innen { display: grid; gap: var(--a-6) clamp(3rem, 6vw, 6rem); align-items: center; padding-block: clamp(2.5rem, 5vw, 4rem); }
+.kjetzt__raster.innen { display: grid; gap: var(--a-6) clamp(3rem, calc(6 * var(--vb)), 6rem); align-items: center; padding-block: clamp(2.5rem, calc(5 * var(--vb)), 4rem); }
 @media (min-width: 900px) { .kjetzt__raster.innen { grid-template-columns: auto auto; justify-content: start; } }
-.kjetzt__frage { margin: 0; font: 700 clamp(2rem, 4.4vw, 3.6rem)/0.95 var(--display); text-transform: uppercase; color: var(--weiss); text-wrap: balance; }
+.kjetzt__frage { margin: 0; font: 700 clamp(max(1rem, calc(2 * var(--vs))), calc(4.4 * var(--vb)), 3.6rem)/0.95 var(--display); text-transform: uppercase; color: var(--weiss); text-wrap: balance; }
 .kjetzt__stelle { margin: var(--a-3) 0 0; font: 600 var(--t-klein)/1.4 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--hell-leise); }
 .kjetzt__stelle::before { content: ""; display: inline-block; width: 1.25rem; height: 3px; margin: 0 var(--a-2) 0.2em 0; vertical-align: middle; background: var(--magenta); }
 .kjetzt__knopf { margin: 0; }
@@ -419,3 +421,71 @@ main .knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(-
 @media (max-width: 599px) { .kjetzt__knopf .knopf { display: flex; justify-content: center; width: 100%; } }
 /* wie bei .kbewerben: auf Dunkel hält ein weißer Rand die Kante des gedrückten Knopfs sichtbar */
 .kjetzt .knopf:is(:hover, :active):not(.knopf--linie) { border-color: var(--weiss); }
+
+/* Kostenfreie Unterkünfte (E37): Überschrift und Satz nebeneinander, großes Video, darunter drei Räume in einer Reihe */
+.kunterkunft__kopf { display: grid; gap: var(--a-5) clamp(2rem, calc(5 * var(--vb)), 5rem); margin-bottom: clamp(1.75rem, calc(3.5 * var(--vb)), 3rem); }
+.kunterkunft__kopf .kapitel__titel { margin: 0; line-height: 1.04; hyphens: manual; }
+.kunterkunft__kopf .lauf { margin-top: var(--a-4); max-width: 56ch; }
+.kunterkunft__raeume { display: grid; gap: 0 clamp(1.5rem, calc(3 * var(--vb)), 3rem); margin: clamp(1.25rem, calc(2.5 * var(--vb)), 2rem) 0 0; }
+.kunterkunft__raeume > div { padding: var(--a-4) 0; border-top: 3px solid var(--magenta); }
+.kunterkunft__raeume dt { font: 700 clamp(max(1rem, calc(1.4 * var(--vs))), calc(2 * var(--vb)), 1.9rem)/1.05 var(--display); text-transform: uppercase; }
+.kunterkunft__raeume dd { margin: var(--a-2) 0 0; font-size: var(--t-text); line-height: 1.5; color: var(--text-leise); }
+@media (min-width: 700px) { .kunterkunft__raeume { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .kunterkunft__kopf { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; } }
+.kvk__mehr { margin: var(--a-3) 0 0; font-size: 1rem; line-height: 1.4; }
+.kvk__mehr a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+
+/* ---------- E39: dichter am Rechner ---------- */
+@media (min-width: 900px) and (orientation: landscape) {
+  .kvk { min-height: clamp(13rem, calc(19 * var(--vb)), 17rem); }
+  .kausbildung { margin-top: var(--luft); }
+  .kausbildung__bilder { height: clamp(20rem, 52svh, 34rem); margin-top: var(--a-fm); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .kausbildung__bild--klein { aspect-ratio: auto; }
+  /* Unterkünfte: Text links, Film rechts daneben, die drei Räume darunter */
+  .kunterkunft > .innen { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--a-fl); align-items: start; }
+  .kunterkunft__kopf { grid-template-columns: minmax(0, 1fr); margin: 0; }
+  .kunterkunft__raeume { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) and (orientation: landscape) {
+  .jobkacheln:has(> :nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .jobkacheln:has(> :nth-child(5)) .jobkachel { aspect-ratio: 6 / 5; }
+  .jobkacheln:has(> :nth-child(5)) .jobkachel__titel { font-size: clamp(1.45rem, calc(2.8 * var(--vb)), 2.4rem); }
+}
+
+/* ---------- E42: Schnellcheck und Band „Jetzt bewerben“ hell statt schwarz ---------- */
+.kcheck { color-scheme: light; --text: var(--tinte); --text-leise: var(--tinte-leise); --linie: var(--strich-hell); --vorn: var(--tinte); --vorn-gegen: var(--weiss); background: var(--grund-2); color: var(--tinte); }
+.kcheck :is(.kcheck__marke, .kcheck__satz, .kcheck__nr, .kcheck__hinweis, .kcheck__zusatz) { color: var(--tinte-leise); }
+.kjetzt { color-scheme: light; --grund: var(--grund-2); --text: var(--tinte); --text-leise: var(--tinte-leise); --vorn: var(--tinte); --vorn-gegen: var(--weiss); border-block: 1px solid var(--strich-hell); }
+.kjetzt__frage { color: var(--tinte); }
+.kjetzt :is(.kjetzt__stelle, .kjetzt__satz) { color: var(--tinte-leise); }
+
+/* ---------- E43 (Wim, 27.12.2026): Überschrift mittig, Schnellcheck klar als Klickfläche ----------
+   Alles steht mittig untereinander: Titel, Frage, Antworten. Die Antworten sind weiße Knöpfe mit kräftigem Rand, Schatten
+   und pinkem Pfeil; beim Zeigen werden sie pink. Darüber sagt eine Zeile, dass man klicken soll. */
+.kplaetze .szene__vor { text-align: center; }
+.kplaetze .szene__vor .lauf { margin-inline: auto; }
+.kplaetze__check { margin: var(--a-6) 0 0; }
+.kplaetze__check[hidden] { display: none; }
+.kplaetze .szene__buehne > .szene__marke { display: none; }
+@media (min-width: 900px) { .film .kplaetze .szene__vor { padding-bottom: var(--a-fl); } }
+.kcheck { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--a-fm); text-align: center; border-top: 4px solid var(--magenta); }
+.kcheck::before { content: none; }
+.kcheck__kopf, .kcheck__schritte { width: 100%; }
+.kcheck__marke { display: inline-block; padding: var(--a-1) var(--a-3); background: var(--magenta); color: var(--weiss); }
+.kcheck .kcheck__marke { color: var(--weiss); }
+.kcheck__titel { font-size: var(--t-kapitel); }
+.kcheck__satz { max-width: 56ch; margin-inline: auto; }
+.kcheck__stand { margin-inline: auto; }
+.kcheck__legende { width: 100%; }
+.kcheck__los { margin: var(--a-3) 0 0; font: 600 var(--t-lauf)/1.4 var(--lauf); color: var(--tinte); }
+.kcheck__antworten { display: flex; flex-wrap: wrap; justify-content: center; }
+.kcheck__antwort { position: relative; flex: 1 1 18rem; max-width: 22rem; min-height: 6.5rem; padding: var(--a-4) 4rem var(--a-4) var(--a-5); border: 2px solid var(--tinte); background: var(--weiss); box-shadow: 0 0.75rem 1.5rem -1rem color-mix(in srgb, var(--nacht) 55%, transparent); }
+.kcheck__pfeil { position: absolute; right: var(--a-5); top: 50%; width: 1.9rem; height: 0.9rem; translate: 0 -50%; color: var(--magenta); }
+.kcheck__pfeil svg { display: block; width: 100%; height: 100%; }
+.kcheck__antwort[aria-pressed="true"], .kcheck__antwort[aria-pressed="true"] :is(.kcheck__zusatz, .kcheck__pfeil) { color: var(--weiss); }
+@media (hover: hover) {
+  .kcheck__antwort:hover { border-color: var(--magenta); background: var(--magenta); }
+  .kcheck__antwort:hover, .kcheck__antwort:hover :is(.kcheck__zusatz, .kcheck__pfeil) { color: var(--weiss); }
+}
+.kcheck__knoepfe { justify-content: center; }
+@media (max-width: 599px) { .kcheck__antwort { flex-basis: 100%; max-width: none; min-height: 5rem; } }

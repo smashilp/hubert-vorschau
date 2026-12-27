@@ -10325,5 +10325,752 @@
     "avifBytes": 78212
    }
   ]
+ },
+ "demo/assets/lieferung/drehgestelle-bauzug-schotterbett-daemmerung.jpg": {
+  "breite": 2560,
+  "hoehe": 1706,
+  "herkunft": "Lieferung J. Hubert 09.12.2026: Bilder Baustelle Wieren-Wrestedt/DSC08236.JPG",
+  "stufen": [
+   {
+    "breite": 480,
+    "hoehe": 320,
+    "datei": "drehgestelle-bauzug-schotterbett-daemmerung-480.webp",
+    "bytes": 24856,
+    "avifGuete": 50,
+    "avif": "drehgestelle-bauzug-schotterbett-daemmerung-480.avif",
+    "avifBytes": 15291
+   },
+   {
+    "breite": 768,
+    "hoehe": 512,
+    "datei": "drehgestelle-bauzug-schotterbett-daemmerung-768.webp",
+    "bytes": 50826,
+    "avifGuete": 50,
+    "avif": "drehgestelle-bauzug-schotterbett-daemmerung-768.avif",
+    "avifBytes": 31966
+   },
+   {
+    "breite": 1280,
+    "hoehe": 853,
+    "datei": "drehgestelle-bauzug-schotterbett-daemmerung-1280.webp",
+    "bytes": 107940,
+    "avifGuete": 50,
+    "avif": "drehgestelle-bauzug-schotterbett-daemmerung-1280.avif",
+    "avifBytes": 70708
+   },
+   {
+    "breite": 1600,
+    "hoehe": 1066,
+    "avifGuete": 50,
+    "avif": "drehgestelle-bauzug-schotterbett-daemmerung-1600.avif",
+    "avifBytes": 98290
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1599,
+    "avifGuete": 50,
+    "avif": "drehgestelle-bauzug-schotterbett-daemmerung-2400.avif",
+    "avifBytes": 184355
+   }
+  ]
+ },
+ "demo/assets/lieferung/materialwagen-foerderband-gleis-abendhimmel.jpg": {
+  "breite": 2560,
+  "hoehe": 1706,
+  "herkunft": "Lieferung J. Hubert 09.12.2026: Bilder Baustelle Wieren-Wrestedt/DSC08244.JPG",
+  "stufen": [
+   {
+    "breite": 480,
+    "hoehe": 320,
+    "datei": "materialwagen-foerderband-gleis-abendhimmel-480.webp",
+    "bytes": 17518,
+    "avifGuete": 50,
+    "avif": "materialwagen-foerderband-gleis-abendhimmel-480.avif",
+    "avifBytes": 12267
+   },
+   {
+    "breite": 768,
+    "hoehe": 512,
+    "datei": "materialwagen-foerderband-gleis-abendhimmel-768.webp",
+    "bytes": 40398,
+    "avifGuete": 50,
+    "avif": "materialwagen-foerderband-gleis-abendhimmel-768.avif",
+    "avifBytes": 28169
+   },
+   {
+    "breite": 1280,
+    "hoehe": 853,
+    "datei": "materialwagen-foerderband-gleis-abendhimmel-1280.webp",
+    "bytes": 102948,
+    "avifGuete": 50,
+    "avif": "materialwagen-foerderband-gleis-abendhimmel-1280.avif",
+    "avifBytes": 70341
+   },
+   {
+    "breite": 1600,
+    "hoehe": 1066,
+    "avifGuete": 50,
+    "avif": "materialwagen-foerderband-gleis-abendhimmel-1600.avif",
+    "avifBytes": 100768
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1599,
+    "avifGuete": 50,
+    "avif": "materialwagen-foerderband-gleis-abendhimmel-2400.avif",
+    "avifBytes": 190964
+   }
+  ]
+ },
+ "demo/assets/lieferung/bauzug-kabine-scheinwerfer-daemmerung.jpg": {
+  "breite": 2560,
+  "hoehe": 1706,
+  "herkunft": "Lieferung J. Hubert 09.12.2026: Bilder Baustelle Wieren-Wrestedt/DSC08251.JPG",
+  "stufen": [
+   {
+    "breite": 480,
+    "hoehe": 320,
+    "datei": "bauzug-kabine-scheinwerfer-daemmerung-480.webp",
+    "bytes": 19946,
+    "avifGuete": 50,
+    "avif": "bauzug-kabine-scheinwerfer-daemmerung-480.avif",
+    "avifBytes": 13597
+   },
+   {
+    "breite": 768,
+    "hoehe": 512,
+    "datei": "bauzug-kabine-scheinwerfer-daemmerung-768.webp",
+    "bytes": 41240,
+    "avifGuete": 50,
+    "avif": "bauzug-kabine-scheinwerfer-daemmerung-768.avif",
+    "avifBytes": 29285
+   },
+   {
+    "breite": 1280,
+    "hoehe": 853,
+    "datei": "bauzug-kabine-scheinwerfer-daemmerung-1280.webp",
+    "bytes": 93250,
+    "avifGuete": 50,
+    "avif": "bauzug-kabine-scheinwerfer-daemmerung-1280.avif",
+    "avifBytes": 68442
+   },
+   {
+    "breite": 1600,
+    "hoehe": 1066,
+    "avifGuete": 50,
+    "avif": "bauzug-kabine-scheinwerfer-daemmerung-1600.avif",
+    "avifBytes": 95730
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1599,
+    "avifGuete": 50,
+    "avif": "bauzug-kabine-scheinwerfer-daemmerung-2400.avif",
+    "avifBytes": 170972
+   }
+  ]
+ },
+ "demo/assets/lieferung/bauzug-jh-logo-lange-reihe-abendhimmel.jpg": {
+  "breite": 2560,
+  "hoehe": 1706,
+  "herkunft": "Lieferung J. Hubert 09.12.2026: Bilder Baustelle Wieren-Wrestedt/DSC08257.JPG",
+  "stufen": [
+   {
+    "breite": 480,
+    "hoehe": 320,
+    "datei": "bauzug-jh-logo-lange-reihe-abendhimmel-480.webp",
+    "bytes": 20342,
+    "avifGuete": 50,
+    "avif": "bauzug-jh-logo-lange-reihe-abendhimmel-480.avif",
+    "avifBytes": 13697
+   },
+   {
+    "breite": 768,
+    "hoehe": 512,
+    "datei": "bauzug-jh-logo-lange-reihe-abendhimmel-768.webp",
+    "bytes": 43146,
+    "avifGuete": 50,
+    "avif": "bauzug-jh-logo-lange-reihe-abendhimmel-768.avif",
+    "avifBytes": 30492
+   },
+   {
+    "breite": 1280,
+    "hoehe": 853,
+    "datei": "bauzug-jh-logo-lange-reihe-abendhimmel-1280.webp",
+    "bytes": 100418,
+    "avifGuete": 50,
+    "avif": "bauzug-jh-logo-lange-reihe-abendhimmel-1280.avif",
+    "avifBytes": 72496
+   },
+   {
+    "breite": 1600,
+    "hoehe": 1066,
+    "avifGuete": 50,
+    "avif": "bauzug-jh-logo-lange-reihe-abendhimmel-1600.avif",
+    "avifBytes": 102495
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1599,
+    "avifGuete": 50,
+    "avif": "bauzug-jh-logo-lange-reihe-abendhimmel-2400.avif",
+    "avifBytes": 185331
+   }
+  ]
+ },
+ "demo/assets/lieferung/mitarbeiter-begleitet-bauzug-arbeitslicht.jpg": {
+  "breite": 2560,
+  "hoehe": 1706,
+  "herkunft": "Lieferung J. Hubert 09.12.2026: Bilder Baustelle Wieren-Wrestedt/DSC08259.JPG",
+  "stufen": [
+   {
+    "breite": 480,
+    "hoehe": 320,
+    "datei": "mitarbeiter-begleitet-bauzug-arbeitslicht-480.webp",
+    "bytes": 26956,
+    "avifGuete": 50,
+    "avif": "mitarbeiter-begleitet-bauzug-arbeitslicht-480.avif",
+    "avifBytes": 17004
+   },
+   {
+    "breite": 768,
+    "hoehe": 512,
+    "datei": "mitarbeiter-begleitet-bauzug-arbeitslicht-768.webp",
+    "bytes": 58880,
+    "avifGuete": 50,
+    "avif": "mitarbeiter-begleitet-bauzug-arbeitslicht-768.avif",
+    "avifBytes": 37900
+   },
+   {
+    "breite": 1280,
+    "hoehe": 853,
+    "datei": "mitarbeiter-begleitet-bauzug-arbeitslicht-1280.webp",
+    "bytes": 137268,
+    "avifGuete": 50,
+    "avif": "mitarbeiter-begleitet-bauzug-arbeitslicht-1280.avif",
+    "avifBytes": 89444
+   },
+   {
+    "breite": 1600,
+    "hoehe": 1066,
+    "avifGuete": 44,
+    "avif": "mitarbeiter-begleitet-bauzug-arbeitslicht-1600.avif",
+    "avifBytes": 93780
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1599,
+    "avifGuete": 50,
+    "avif": "mitarbeiter-begleitet-bauzug-arbeitslicht-2400.avif",
+    "avifBytes": 231857
+   }
+  ]
+ },
+ "demo/assets/lieferung/bettungsreinigung-angehobenes-gleis-staub.jpg": {
+  "breite": 2560,
+  "hoehe": 1706,
+  "herkunft": "Lieferung J. Hubert 09.12.2026: Bilder Baustelle Wieren-Wrestedt/DSC08262.JPG",
+  "stufen": [
+   {
+    "breite": 480,
+    "hoehe": 320,
+    "datei": "bettungsreinigung-angehobenes-gleis-staub-480.webp",
+    "bytes": 33600,
+    "avifGuete": 50,
+    "avif": "bettungsreinigung-angehobenes-gleis-staub-480.avif",
+    "avifBytes": 19810
+   },
+   {
+    "breite": 768,
+    "hoehe": 512,
+    "datei": "bettungsreinigung-angehobenes-gleis-staub-768.webp",
+    "bytes": 70840,
+    "avifGuete": 50,
+    "avif": "bettungsreinigung-angehobenes-gleis-staub-768.avif",
+    "avifBytes": 44125
+   },
+   {
+    "breite": 1280,
+    "hoehe": 853,
+    "datei": "bettungsreinigung-angehobenes-gleis-staub-1280.webp",
+    "bytes": 158682,
+    "avifGuete": 44,
+    "avif": "bettungsreinigung-angehobenes-gleis-staub-1280.avif",
+    "avifBytes": 74677
+   },
+   {
+    "breite": 1600,
+    "hoehe": 1066,
+    "avifGuete": 44,
+    "avif": "bettungsreinigung-angehobenes-gleis-staub-1600.avif",
+    "avifBytes": 105954
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1599,
+    "avifGuete": 44,
+    "avif": "bettungsreinigung-angehobenes-gleis-staub-2400.avif",
+    "avifBytes": 195944
+   }
+  ]
+ },
+ "demo/assets/lieferung/raeumkette-betonschwellen-schotter-seitlich.jpg": {
+  "breite": 2560,
+  "hoehe": 1706,
+  "herkunft": "Lieferung J. Hubert 09.12.2026: Bilder Baustelle Wieren-Wrestedt/DSC08264.JPG",
+  "stufen": [
+   {
+    "breite": 480,
+    "hoehe": 320,
+    "datei": "raeumkette-betonschwellen-schotter-seitlich-480.webp",
+    "bytes": 29314,
+    "avifGuete": 50,
+    "avif": "raeumkette-betonschwellen-schotter-seitlich-480.avif",
+    "avifBytes": 17712
+   },
+   {
+    "breite": 768,
+    "hoehe": 512,
+    "datei": "raeumkette-betonschwellen-schotter-seitlich-768.webp",
+    "bytes": 59682,
+    "avifGuete": 50,
+    "avif": "raeumkette-betonschwellen-schotter-seitlich-768.avif",
+    "avifBytes": 38764
+   },
+   {
+    "breite": 1280,
+    "hoehe": 853,
+    "datei": "raeumkette-betonschwellen-schotter-seitlich-1280.webp",
+    "bytes": 132650,
+    "avifGuete": 50,
+    "avif": "raeumkette-betonschwellen-schotter-seitlich-1280.avif",
+    "avifBytes": 88680
+   },
+   {
+    "breite": 1600,
+    "hoehe": 1066,
+    "avifGuete": 44,
+    "avif": "raeumkette-betonschwellen-schotter-seitlich-1600.avif",
+    "avifBytes": 93408
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1599,
+    "avifGuete": 50,
+    "avif": "raeumkette-betonschwellen-schotter-seitlich-2400.avif",
+    "avifBytes": 233437
+   }
+  ]
+ },
+ "demo/assets/lieferung/angehobenes-gleis-schwellen-ueber-schotter.jpg": {
+  "breite": 2560,
+  "hoehe": 1706,
+  "herkunft": "Lieferung J. Hubert 09.12.2026: Bilder Baustelle Wieren-Wrestedt/DSC08269.JPG",
+  "stufen": [
+   {
+    "breite": 480,
+    "hoehe": 320,
+    "datei": "angehobenes-gleis-schwellen-ueber-schotter-480.webp",
+    "bytes": 30604,
+    "avifGuete": 50,
+    "avif": "angehobenes-gleis-schwellen-ueber-schotter-480.avif",
+    "avifBytes": 17954
+   },
+   {
+    "breite": 768,
+    "hoehe": 512,
+    "datei": "angehobenes-gleis-schwellen-ueber-schotter-768.webp",
+    "bytes": 60788,
+    "avifGuete": 50,
+    "avif": "angehobenes-gleis-schwellen-ueber-schotter-768.avif",
+    "avifBytes": 38876
+   },
+   {
+    "breite": 1280,
+    "hoehe": 853,
+    "datei": "angehobenes-gleis-schwellen-ueber-schotter-1280.webp",
+    "bytes": 131574,
+    "avifGuete": 50,
+    "avif": "angehobenes-gleis-schwellen-ueber-schotter-1280.avif",
+    "avifBytes": 86518
+   },
+   {
+    "breite": 1600,
+    "hoehe": 1066,
+    "avifGuete": 50,
+    "avif": "angehobenes-gleis-schwellen-ueber-schotter-1600.avif",
+    "avifBytes": 119901
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1599,
+    "avifGuete": 50,
+    "avif": "angehobenes-gleis-schwellen-ueber-schotter-2400.avif",
+    "avifBytes": 220843
+   }
+  ]
+ },
+ "demo/assets/lieferung/schotterkegel-arbeitsrichtung-maschine.jpg": {
+  "breite": 2560,
+  "hoehe": 1706,
+  "herkunft": "Lieferung J. Hubert 09.12.2026: Bilder Baustelle Wieren-Wrestedt/DSC08271.JPG",
+  "stufen": [
+   {
+    "breite": 480,
+    "hoehe": 320,
+    "datei": "schotterkegel-arbeitsrichtung-maschine-480.webp",
+    "bytes": 30638,
+    "avifGuete": 50,
+    "avif": "schotterkegel-arbeitsrichtung-maschine-480.avif",
+    "avifBytes": 18151
+   },
+   {
+    "breite": 768,
+    "hoehe": 512,
+    "datei": "schotterkegel-arbeitsrichtung-maschine-768.webp",
+    "bytes": 63166,
+    "avifGuete": 50,
+    "avif": "schotterkegel-arbeitsrichtung-maschine-768.avif",
+    "avifBytes": 39533
+   },
+   {
+    "breite": 1280,
+    "hoehe": 853,
+    "datei": "schotterkegel-arbeitsrichtung-maschine-1280.webp",
+    "bytes": 135418,
+    "avifGuete": 44,
+    "avif": "schotterkegel-arbeitsrichtung-maschine-1280.avif",
+    "avifBytes": 66884
+   },
+   {
+    "breite": 1600,
+    "hoehe": 1066,
+    "avifGuete": 44,
+    "avif": "schotterkegel-arbeitsrichtung-maschine-1600.avif",
+    "avifBytes": 94439
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1599,
+    "avifGuete": 50,
+    "avif": "schotterkegel-arbeitsrichtung-maschine-2400.avif",
+    "avifBytes": 229874
+   }
+  ]
+ },
+ "demo/assets/lieferung/drehgestell-rote-handraeder-arbeitslicht.jpg": {
+  "breite": 2560,
+  "hoehe": 1706,
+  "herkunft": "Lieferung J. Hubert 09.12.2026: Bilder Baustelle Wieren-Wrestedt/DSC08277.JPG",
+  "stufen": [
+   {
+    "breite": 480,
+    "hoehe": 320,
+    "datei": "drehgestell-rote-handraeder-arbeitslicht-480.webp",
+    "bytes": 28842,
+    "avifGuete": 50,
+    "avif": "drehgestell-rote-handraeder-arbeitslicht-480.avif",
+    "avifBytes": 16990
+   },
+   {
+    "breite": 768,
+    "hoehe": 512,
+    "datei": "drehgestell-rote-handraeder-arbeitslicht-768.webp",
+    "bytes": 58072,
+    "avifGuete": 50,
+    "avif": "drehgestell-rote-handraeder-arbeitslicht-768.avif",
+    "avifBytes": 36075
+   },
+   {
+    "breite": 1280,
+    "hoehe": 853,
+    "datei": "drehgestell-rote-handraeder-arbeitslicht-1280.webp",
+    "bytes": 121620,
+    "avifGuete": 50,
+    "avif": "drehgestell-rote-handraeder-arbeitslicht-1280.avif",
+    "avifBytes": 78439
+   },
+   {
+    "breite": 1600,
+    "hoehe": 1066,
+    "avifGuete": 50,
+    "avif": "drehgestell-rote-handraeder-arbeitslicht-1600.avif",
+    "avifBytes": 107876
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1599,
+    "avifGuete": 50,
+    "avif": "drehgestell-rote-handraeder-arbeitslicht-2400.avif",
+    "avifBytes": 191307
+   }
+  ]
+ },
+ "demo/assets/lieferung/mitarbeiter-neben-bauzug-blaue-stunde.jpg": {
+  "breite": 2560,
+  "hoehe": 1706,
+  "herkunft": "Lieferung J. Hubert 09.12.2026: Bilder Baustelle Wieren-Wrestedt/DSC08284.JPG",
+  "stufen": [
+   {
+    "breite": 480,
+    "hoehe": 320,
+    "datei": "mitarbeiter-neben-bauzug-blaue-stunde-480.webp",
+    "bytes": 25612,
+    "avifGuete": 50,
+    "avif": "mitarbeiter-neben-bauzug-blaue-stunde-480.avif",
+    "avifBytes": 16125
+   },
+   {
+    "breite": 768,
+    "hoehe": 512,
+    "datei": "mitarbeiter-neben-bauzug-blaue-stunde-768.webp",
+    "bytes": 57998,
+    "avifGuete": 50,
+    "avif": "mitarbeiter-neben-bauzug-blaue-stunde-768.avif",
+    "avifBytes": 36860
+   },
+   {
+    "breite": 1280,
+    "hoehe": 853,
+    "datei": "mitarbeiter-neben-bauzug-blaue-stunde-1280.webp",
+    "bytes": 146204,
+    "avifGuete": 44,
+    "avif": "mitarbeiter-neben-bauzug-blaue-stunde-1280.avif",
+    "avifBytes": 65627
+   },
+   {
+    "breite": 1600,
+    "hoehe": 1066,
+    "avifGuete": 44,
+    "avif": "mitarbeiter-neben-bauzug-blaue-stunde-1600.avif",
+    "avifBytes": 95959
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1599,
+    "avifGuete": 44,
+    "avif": "mitarbeiter-neben-bauzug-blaue-stunde-2400.avif",
+    "avifBytes": 184457
+   }
+  ]
+ },
+ "demo/assets/lieferung/bauzug-unterseite-radsatz-mitarbeiter-abend.jpg": {
+  "breite": 2560,
+  "hoehe": 1706,
+  "herkunft": "Lieferung J. Hubert 09.12.2026: Bilder Baustelle Wieren-Wrestedt/DSC08285.JPG",
+  "stufen": [
+   {
+    "breite": 480,
+    "hoehe": 320,
+    "datei": "bauzug-unterseite-radsatz-mitarbeiter-abend-480.webp",
+    "bytes": 27418,
+    "avifGuete": 50,
+    "avif": "bauzug-unterseite-radsatz-mitarbeiter-abend-480.avif",
+    "avifBytes": 16609
+   },
+   {
+    "breite": 768,
+    "hoehe": 512,
+    "datei": "bauzug-unterseite-radsatz-mitarbeiter-abend-768.webp",
+    "bytes": 57764,
+    "avifGuete": 50,
+    "avif": "bauzug-unterseite-radsatz-mitarbeiter-abend-768.avif",
+    "avifBytes": 36025
+   },
+   {
+    "breite": 1280,
+    "hoehe": 853,
+    "datei": "bauzug-unterseite-radsatz-mitarbeiter-abend-1280.webp",
+    "bytes": 127926,
+    "avifGuete": 50,
+    "avif": "bauzug-unterseite-radsatz-mitarbeiter-abend-1280.avif",
+    "avifBytes": 81355
+   },
+   {
+    "breite": 1600,
+    "hoehe": 1066,
+    "avifGuete": 50,
+    "avif": "bauzug-unterseite-radsatz-mitarbeiter-abend-1600.avif",
+    "avifBytes": 113436
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1599,
+    "avifGuete": 50,
+    "avif": "bauzug-unterseite-radsatz-mitarbeiter-abend-2400.avif",
+    "avifBytes": 203199
+   }
+  ]
+ },
+ "demo/assets/lieferung/radsatz-messarm-arbeitslicht-nah.jpg": {
+  "breite": 2560,
+  "hoehe": 1706,
+  "herkunft": "Lieferung J. Hubert 09.12.2026: Bilder Baustelle Wieren-Wrestedt/DSC08286.JPG",
+  "stufen": [
+   {
+    "breite": 480,
+    "hoehe": 320,
+    "datei": "radsatz-messarm-arbeitslicht-nah-480.webp",
+    "bytes": 27990,
+    "avifGuete": 50,
+    "avif": "radsatz-messarm-arbeitslicht-nah-480.avif",
+    "avifBytes": 16784
+   },
+   {
+    "breite": 768,
+    "hoehe": 512,
+    "datei": "radsatz-messarm-arbeitslicht-nah-768.webp",
+    "bytes": 55436,
+    "avifGuete": 50,
+    "avif": "radsatz-messarm-arbeitslicht-nah-768.avif",
+    "avifBytes": 34702
+   },
+   {
+    "breite": 1280,
+    "hoehe": 853,
+    "datei": "radsatz-messarm-arbeitslicht-nah-1280.webp",
+    "bytes": 116086,
+    "avifGuete": 50,
+    "avif": "radsatz-messarm-arbeitslicht-nah-1280.avif",
+    "avifBytes": 76205
+   },
+   {
+    "breite": 1600,
+    "hoehe": 1066,
+    "avifGuete": 50,
+    "avif": "radsatz-messarm-arbeitslicht-nah-1600.avif",
+    "avifBytes": 105374
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1599,
+    "avifGuete": 50,
+    "avif": "radsatz-messarm-arbeitslicht-nah-2400.avif",
+    "avifBytes": 192479
+   }
+  ]
+ },
+ "demo/assets/lieferung/unterkunft-schleife-standbild.jpg": {
+  "breite": 2560,
+  "hoehe": 1440,
+  "herkunft": "Lieferung J. Hubert 09.12.2026: Josephhubert 2k26  Allg Snippet Neu 1.mp4 (Standbild 17,2 s, erstes Bild der Schleife aus 17,08–17,75 s, 20,88–22,13 s und 22,17–23,00 s)",
+  "stufen": [
+   {
+    "breite": 480,
+    "hoehe": 270,
+    "datei": "unterkunft-schleife-standbild-480.webp",
+    "bytes": 5388,
+    "avifGuete": 50,
+    "avif": "unterkunft-schleife-standbild-480.avif",
+    "avifBytes": 4446
+   },
+   {
+    "breite": 768,
+    "hoehe": 432,
+    "datei": "unterkunft-schleife-standbild-768.webp",
+    "bytes": 10386,
+    "avifGuete": 50,
+    "avif": "unterkunft-schleife-standbild-768.avif",
+    "avifBytes": 9011
+   },
+   {
+    "breite": 1280,
+    "hoehe": 720,
+    "datei": "unterkunft-schleife-standbild-1280.webp",
+    "bytes": 23446,
+    "avifGuete": 50,
+    "avif": "unterkunft-schleife-standbild-1280.avif",
+    "avifBytes": 20464
+   },
+   {
+    "breite": 1600,
+    "hoehe": 900,
+    "avifGuete": 50,
+    "avif": "unterkunft-schleife-standbild-1600.avif",
+    "avifBytes": 30735
+   },
+   {
+    "breite": 2400,
+    "hoehe": 1350,
+    "avifGuete": 50,
+    "avif": "unterkunft-schleife-standbild-2400.avif",
+    "avifBytes": 73734
+   }
+  ]
+ },
+ "demo/assets/lieferung/unterkunft-zimmer-schreibtisch.jpg": {
+  "breite": 1776,
+  "hoehe": 1184,
+  "herkunft": "Lieferung J. Hubert 09.12.2026: Josephhubert 2k26  Allg Snippet Neu 1.mp4 (Standbild 17,75 s, Ausschnitt: Fenster und Schreibtisch)",
+  "stufen": [
+   {
+    "breite": 480,
+    "hoehe": 320,
+    "datei": "unterkunft-zimmer-schreibtisch-480.webp",
+    "bytes": 10066,
+    "avifGuete": 50,
+    "avif": "unterkunft-zimmer-schreibtisch-480.avif",
+    "avifBytes": 6951
+   },
+   {
+    "breite": 768,
+    "hoehe": 512,
+    "datei": "unterkunft-zimmer-schreibtisch-768.webp",
+    "bytes": 19060,
+    "avifGuete": 50,
+    "avif": "unterkunft-zimmer-schreibtisch-768.avif",
+    "avifBytes": 13796
+   },
+   {
+    "breite": 1280,
+    "hoehe": 853,
+    "datei": "unterkunft-zimmer-schreibtisch-1280.webp",
+    "bytes": 37538,
+    "avifGuete": 50,
+    "avif": "unterkunft-zimmer-schreibtisch-1280.avif",
+    "avifBytes": 32055
+   },
+   {
+    "breite": 1600,
+    "hoehe": 1067,
+    "avifGuete": 50,
+    "avif": "unterkunft-zimmer-schreibtisch-1600.avif",
+    "avifBytes": 47063
+   }
+  ]
+ },
+ "demo/assets/lieferung/unterkunft-bad-dusche.jpg": {
+  "breite": 1400,
+  "hoehe": 1680,
+  "herkunft": "Lieferung J. Hubert 09.12.2026: Josephhubert 2k26  Allg Snippet Neu 1.mp4 (Standbild 23,0 s, Ausschnitt: Dusche)",
+  "stufen": [
+   {
+    "breite": 480,
+    "hoehe": 576,
+    "datei": "unterkunft-bad-dusche-480.webp",
+    "bytes": 7888,
+    "avifGuete": 50,
+    "avif": "unterkunft-bad-dusche-480.avif",
+    "avifBytes": 9195
+   },
+   {
+    "breite": 768,
+    "hoehe": 922,
+    "datei": "unterkunft-bad-dusche-768.webp",
+    "bytes": 18980,
+    "avifGuete": 50,
+    "avif": "unterkunft-bad-dusche-768.avif",
+    "avifBytes": 24518
+   },
+   {
+    "breite": 1280,
+    "hoehe": 1536,
+    "datei": "unterkunft-bad-dusche-1280.webp",
+    "bytes": 55288,
+    "avifGuete": 50,
+    "avif": "unterkunft-bad-dusche-1280.avif",
+    "avifBytes": 80098
+   }
+  ]
  }
 }

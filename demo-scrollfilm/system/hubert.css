@@ -50,25 +50,28 @@
   --lauf: "Barlow", "Barlow Rueckfall", Arial, sans-serif;
   --akzent: "Fraunces", "Fraunces Rueckfall", Georgia, serif;
 
-  --t-riesig: clamp(4.2rem, 18vw, 13.5rem);
-  --t-kapitel: clamp(2.4rem, 6.2vw, 6.25rem);
-  --t-gross: clamp(1.6rem, 3vw, 2.9rem);
-  --t-satz: clamp(1.45rem, 2.5vw, 2.5rem);
-  --t-lauf: clamp(1.125rem, 1.32vw, 1.4rem);
+  --vb: 1vw; /* E39: Einheit der fließenden Maße, am Rechner kleiner (siehe unten) */
+  --vs: 1rem; /* E39: Einheit der Schrift-Untergrenzen, am Rechner kleiner */
+  --t-text: 1.0625rem; /* kurzer Lesetext in Karten und Listen */
+  --t-riesig: clamp(max(1rem, calc(4.2 * var(--vs))), calc(18 * var(--vb)), 13.5rem);
+  --t-kapitel: clamp(max(1rem, calc(2.4 * var(--vs))), calc(6.2 * var(--vb)), 6.25rem);
+  --t-gross: clamp(max(1rem, calc(1.6 * var(--vs))), calc(3 * var(--vb)), 2.9rem);
+  --t-satz: clamp(max(1rem, calc(1.45 * var(--vs))), calc(2.5 * var(--vb)), 2.5rem);
+  --t-lauf: clamp(max(1rem, calc(1.125 * var(--vs))), calc(1.32 * var(--vb)), 1.4rem);
   --t-klein: 0.875rem;
 
   --rand: clamp(1.25rem, 4.5vw, 4.5rem);
-  --luft: clamp(4.5rem, 10vw, 10rem);
+  --luft: clamp(4.5rem, calc(10 * var(--vb)), 10rem);
   /* Runde 7 (Punkt 35): Abstandsskala auf einem 4-px-Raster. Feste Stufen --a-N = N × 4 px; fließende Stufen wachsen
      mit der Fensterbreite (--a-f…) bzw. -höhe in angehefteten Bühnen (--a-h…) und werden unten mit round() aufs Raster
      gerundet, ebenso --rand und --luft. Margin, Padding und Gap im Rahmen nutzen nur diese Werte. */
   --a-1: 0.25rem; --a-2: 0.5rem; --a-3: 0.75rem; --a-4: 1rem; --a-5: 1.25rem; --a-6: 1.5rem;
   --a-8: 2rem; --a-10: 2.5rem; --a-12: 3rem; --a-16: 4rem; --a-20: 5rem;
-  --a-fs: clamp(1rem, 2vw, 2rem);
-  --a-fm: clamp(1.5rem, 3vw, 3rem);
-  --a-fl: clamp(2rem, 4vw, 4rem);
-  --a-fxl: clamp(2.5rem, 5vw, 5rem);
-  --a-f2xl: clamp(3rem, 6vw, 6rem);
+  --a-fs: clamp(1rem, calc(2 * var(--vb)), 2rem);
+  --a-fm: clamp(1.5rem, calc(3 * var(--vb)), 3rem);
+  --a-fl: clamp(2rem, calc(4 * var(--vb)), 4rem);
+  --a-fxl: clamp(2.5rem, calc(5 * var(--vb)), 5rem);
+  --a-f2xl: clamp(3rem, calc(6 * var(--vb)), 6rem);
   --a-hs: clamp(0.75rem, 2.5svh, 2rem);
   --a-hm: clamp(1.5rem, 5svh, 4rem);
   --a-hl: clamp(2rem, 7svh, 5rem);
@@ -117,6 +120,17 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* E38 (Wim, 26.12.2026): Auf großen Bildschirmen (iMac 24 Zoll: 2240 px, PC 1920, 2560) sieht die Seite aus wie auf dem
+   MacBook. Fast alle Maße stehen in rem oder vw mit rem-Obergrenze; ab 1470 px Fensterbreite wächst deshalb die Grundgröße
+   im selben Verhältnis mit. Die Höhe bremst in sehr breiten, flachen Fenstern; unter 1470 px ändert sich nichts. Höhenschwellen in Pixeln gelten
+   deshalb über 1470 px als Seitenverhältnis (1470/Schwelle), sonst entschiede der iMac anders als das MacBook. */
+/* E39 (Wim, 26.12.2026: „Textgröße wie auf dem Mac im Video, Breite wie auf dem MacBook“): Im Video war das Fenster 2560 px
+   breit, die Kapitelüberschrift (100 px) nahm 3,9 % davon ein. Ab 900 px zählt die Breiten-Einheit --vb aller clamp()-Maße
+   deshalb 0,63 (6,2 × 0,63 = 3,9 vw), die Untergrenzen der Schrift (--vs) 0,74. Lesetext endet bei 16 px, Klickflächen
+   bei 44 px; kleiner wäre am MacBook nicht lesbar. Handy und Tablet hochkant bleiben bei 1vw und 1rem. */
+@media (min-width: 900px) { :root { --vb: 0.63vw; --vs: 0.74rem; --t-text: 1rem; } }
+@media (min-width: 1471px) { html { font-size: max(100%, min(1.0884vw, 2.2svh)); } }
+@media print { html { font-size: 100%; } }
 html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: rgba(220, 0, 98, 0.25); scroll-padding-top: calc(var(--kopf) + 1rem); scroll-padding-bottom: 5.5rem; }
 body { margin: 0; background: var(--grund); color: var(--text); color-scheme: inherit; font: 400 var(--t-lauf)/1.55 var(--lauf); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 img:where(:not(.alt-rumpf *)) { display: block; max-width: 100%; height: auto; }
@@ -175,7 +189,7 @@ a:where(:not(.alt-rumpf *)), button:where(:not(.alt-rumpf *)), summary:where(:no
 .menue { overscroll-behavior: contain; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: calc(var(--kopf) + 0.5rem) var(--rand) var(--a-8); border: 0; background: var(--grund); color: var(--text); }
 .menue::backdrop { background: var(--grund); }
 .menue__zu { position: absolute; top: 0.75rem; right: var(--rand); }
-.menue__liste > li > a, .menue__haupt { display: flex; align-items: center; min-height: 3.5rem; font: 700 clamp(2.2rem, 11vw, 4rem)/1 var(--display); text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--linie); }
+.menue__liste > li > a, .menue__haupt { display: flex; align-items: center; min-height: 3.5rem; font: 700 clamp(max(1rem, calc(2.2 * var(--vs))), calc(11 * var(--vb)), 4rem)/1 var(--display); text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--linie); }
 .menue__liste > li > a:hover, .menue__haupt:hover { color: var(--magenta-tief); }
 
 /* Lesefortschritt: dünne Linie unter der Kopfleiste (nur mit Bewegung) */
@@ -231,7 +245,7 @@ main { position: relative; }
 .klickfilm__unter { display: flex; flex-wrap: wrap; gap: var(--a-1) var(--a-3); margin-top: var(--a-4); font-size: 1rem; line-height: 1.45; color: var(--text-leise); }
 .klickfilm__herkunft { flex-basis: 100%; font-size: var(--t-klein); }
 .klickfilm__text { margin-top: var(--a-5); }
-.klickfilm__text summary { font-size: clamp(1.1rem, 1.6vw, 1.5rem); }
+.klickfilm__text summary { font-size: clamp(max(1rem, calc(1.1 * var(--vs))), calc(1.6 * var(--vb)), 1.5rem); }
 .klickfilm__text .lauf { max-width: 70ch; }
 .klickfilm__liste { margin: var(--a-3) 0 var(--a-5); gap: var(--a-2); }
 /* T-038: großer Abspielknopf auf dem Standbild (filmStart() in bausteine.mjs, Startseite .sfilm und Unterseiten).
@@ -242,7 +256,7 @@ main { position: relative; }
 .medium--ton, .sfilm__rahmen { container: filmrahmen / inline-size; }
 .filmstart { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: var(--a-4); margin: 0; padding: var(--a-4); border: 0; border-radius: 0; background: color-mix(in srgb, var(--nacht) 22%, transparent); color: var(--weiss); font: 600 1rem/1.2 var(--lauf); letter-spacing: 0.02em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .filmstart[hidden] { display: none; }
-.filmstart__kreis { display: grid; place-items: center; width: clamp(4.5rem, 8vw, 6.5rem); aspect-ratio: 1; border-radius: 50%; background: var(--magenta); color: var(--weiss); box-shadow: 0 0.5rem 1.75rem color-mix(in srgb, var(--nacht) 45%, transparent); }
+.filmstart__kreis { display: grid; place-items: center; width: clamp(4.5rem, calc(8 * var(--vb)), 6.5rem); aspect-ratio: 1; border-radius: 50%; background: var(--magenta); color: var(--weiss); box-shadow: 0 0.5rem 1.75rem color-mix(in srgb, var(--nacht) 45%, transparent); }
 .filmstart__kreis svg { width: 44%; height: auto; fill: currentColor; translate: 7% 0; }
 .filmstart__marke { display: inline-flex; align-items: center; gap: var(--a-2); min-height: 2.75rem; padding: var(--a-2) var(--a-5); border-radius: 999px; background: color-mix(in srgb, var(--nacht) 80%, transparent); white-space: nowrap; }
 .filmstart__zeit { font-variant-numeric: tabular-nums; }
@@ -264,7 +278,7 @@ main { position: relative; }
 .ph { container-type: inline-size; background-color: #121418; background-image: linear-gradient(to top right, transparent calc(50% - 0.5px), rgba(255, 255, 255, 0.1) 50%, transparent calc(50% + 0.5px)), linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgba(255, 255, 255, 0.1) 50%, transparent calc(50% + 0.5px)), linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 2rem 2rem, 2rem 2rem; outline: 2px dashed rgba(255, 255, 255, 0.42); outline-offset: -0.6rem; }
 .ph__flaeche { position: absolute; inset: 0; display: grid; align-content: center; justify-items: start; gap: var(--a-2); padding: clamp(1.25rem, 7cqw, 3.5rem); color: var(--text); }
 .ph__art { display: inline-flex; align-items: center; gap: var(--a-2); padding: var(--a-1) var(--a-2) var(--a-1) var(--a-2); border-left: 4px solid var(--magenta); background: var(--grund); font: 600 0.75rem/1.2 var(--lauf); letter-spacing: 0.12em; text-transform: uppercase; }
-.ph__kennung { font: 700 clamp(1.5rem, 9cqw, 5.5rem)/0.9 var(--display); letter-spacing: 0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ph__kennung { font: 700 clamp(max(1rem, calc(1.5 * var(--vs))), 9cqw, 5.5rem)/0.9 var(--display); letter-spacing: 0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ph__format { font: 600 0.8125rem/1.3 var(--lauf); letter-spacing: 0.04em; color: var(--text-leise); font-variant-numeric: tabular-nums; }
 .ph__motiv { max-width: 36ch; padding: var(--a-1) var(--a-2); margin-left: calc(-1 * var(--a-2)); background: #121418; font: 400 clamp(0.9375rem, 2.4cqw, 1.3125rem)/1.35 var(--lauf); text-wrap: pretty; }
 @container (max-width: 15rem) { .ph__format, .ph__motiv { display: none; } .ph__flaeche { padding: var(--a-4); } .ph__kennung { font-size: 1rem; } .ph__art { font-size: 0.625rem; letter-spacing: 0.06em; } }
@@ -308,20 +322,20 @@ main { position: relative; }
 .krumen li + li::before { content: "/"; margin-right: var(--a-2); opacity: 0.6; }
 .krumen li { display: flex; align-items: center; min-height: 2.75rem; }
 .auftakt__titel { font: 700 var(--t-riesig)/0.84 var(--display); text-transform: uppercase; letter-spacing: -0.005em; }
-.auftakt__titel--lang { font-size: clamp(2.5rem, 9.2vw, 9.5rem); }
-.auftakt__titel--zeilen { font-size: clamp(2.6rem, 7.4vw, 7.5rem); line-height: 0.9; }
+.auftakt__titel--lang { font-size: clamp(max(1rem, calc(2.5 * var(--vs))), calc(9.2 * var(--vb)), 9.5rem); }
+.auftakt__titel--zeilen { font-size: clamp(max(1rem, calc(2.6 * var(--vs))), calc(7.4 * var(--vb)), 7.5rem); line-height: 0.9; }
 .auftakt__titel span { display: block; }
 .auftakt__titel { overflow-wrap: anywhere; hyphens: auto; }
 /* Runde 9, Helfer F (Prüfer 2, 4): große Zwischenüberschriften trennen nur lange Wörter (ab 14 Buchstaben, je Teil
    mindestens 6), also kein „BET-TUNG“ oder „UNTER-GRUND“; „pretty“ statt „balance“, damit Zeilen nicht künstlich schmal
    werden und dadurch trennen. Ganz ohne Trennung liefen lange Wörter bei 1024 px über den Rand (Planumsschutzschicht). */
 .unterseite :is(.stufe__titel, .kapitel__titel, .sz__titel, .kanz h2) { hyphens: auto; hyphenate-limit-chars: 14 6 6; -webkit-hyphenate-limit-before: 6; -webkit-hyphenate-limit-after: 6; overflow-wrap: break-word; text-wrap: pretty; }
-.auftakt__unter { display: block; margin-top: 0.35em; font: 700 clamp(1.3rem, 2.9vw, 2.9rem)/1 var(--display); letter-spacing: 0.01em; color: var(--weiss); }
+.auftakt__unter { display: block; margin-top: 0.35em; font: 700 clamp(max(1rem, calc(1.3 * var(--vs))), calc(2.9 * var(--vb)), 2.9rem)/1 var(--display); letter-spacing: 0.01em; color: var(--weiss); }
 .auftakt__fuss { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--a-6) var(--a-12); margin-top: var(--a-fm); padding-top: var(--a-6); border-top: 2px solid var(--magenta); }
-.auftakt__lede { max-width: 34ch; font: italic 400 clamp(1.2rem, 1.9vw, 1.75rem)/1.3 var(--akzent); }
+.auftakt__lede { max-width: 34ch; font: italic 400 clamp(max(1rem, calc(1.2 * var(--vs))), calc(1.9 * var(--vb)), 1.75rem)/1.3 var(--akzent); }
 .fakten:where(:not(.alt-rumpf *)) { display: flex; flex-wrap: wrap; gap: var(--a-5) var(--a-10); }
 .fakten dt:where(:not(.alt-rumpf *)) { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
-.fakten dd:where(:not(.alt-rumpf *)) { margin-top: var(--a-1); font: 600 1.0625rem/1.35 var(--lauf); overflow-wrap: anywhere; hyphens: auto; }
+.fakten dd:where(:not(.alt-rumpf *)) { margin-top: var(--a-1); font: 600 var(--t-text)/1.35 var(--lauf); overflow-wrap: anywhere; hyphens: auto; }
 .fakten > div:where(:not(.alt-rumpf *)) { min-width: 0; }
 .fakten a:where(:not(.alt-rumpf *)) { display: inline-block; padding-block: var(--a-1); }
 .auftakt__knoepfe { display: flex; flex-wrap: wrap; gap: var(--a-3); }
@@ -329,9 +343,9 @@ main { position: relative; }
 /* Auftakt mit Platzhalter (Projekt): Angaben des Platzhalters stehen oben rechts, der Titel bleibt frei */
 .auftakt--platz .ph__flaeche { align-content: start; justify-items: end; text-align: right; padding: calc(var(--kopf) + 16svh) calc(var(--rand) + 6%) 0; }
 .auftakt--platz .auftakt__bild::after { background: linear-gradient(to top, rgba(13, 14, 17, 0.96) 0%, rgba(13, 14, 17, 0.7) 45%, rgba(13, 14, 17, 0) 75%); }
-.auftakt__gleis { position: absolute; inset: calc(var(--kopf) + 7svh) var(--rand) auto var(--rand); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--a-5); font: 700 clamp(1rem, 1.6vw, 1.5rem)/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
+.auftakt__gleis { position: absolute; inset: calc(var(--kopf) + 7svh) var(--rand) auto var(--rand); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--a-5); font: 700 clamp(1rem, calc(1.6 * var(--vb)), 1.5rem)/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
 .auftakt__gleis i { height: 1.4rem; background: linear-gradient(var(--magenta), var(--magenta)) 0 50% / 100% 4px no-repeat, repeating-linear-gradient(to right, var(--grund-3) 0 0.35rem, transparent 0.35rem 1.6rem); transform-origin: 0 50%; }
-@media (max-height: 700px) { .auftakt__gleis { display: none; } }
+@media (max-height: 700px), (min-width: 1471px) and (min-aspect-ratio: 1470/700) { .auftakt__gleis { display: none; } }
 
 /* ---------- Lesepassage ---------- */
 .lese__satz { grid-column: 1 / -1; }
@@ -346,7 +360,7 @@ main { position: relative; }
 
 /* ---------- Listen in großer Schrift ---------- */
 .grossliste { display: grid; gap: 0 var(--a-fl); }
-.grossliste li { position: relative; padding: var(--a-4) 0 var(--a-4) var(--a-8); font: 700 clamp(1.25rem, 2vw, 1.9rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+.grossliste li { position: relative; padding: var(--a-4) 0 var(--a-4) var(--a-8); font: 700 clamp(max(1rem, calc(1.25 * var(--vs))), calc(2 * var(--vb)), 1.9rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
 .grossliste li::before { content: ""; position: absolute; left: 0; top: 1.55rem; width: 1.1rem; height: 4px; background: var(--magenta); }
 @media (min-width: 900px) { .grossliste { grid-template-columns: 1fr 1fr; } }
 
@@ -354,15 +368,18 @@ main { position: relative; }
 .zeilen { border-top: 2px solid currentColor; }
 .zeile { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--a-1) var(--a-8); padding: var(--a-6) 0; border-bottom: 1px solid var(--linie); }
 .dunkel .zeile { border-bottom-color: var(--linie); }
-.zeile__name { display: inline-block; padding-block: var(--a-1); font: 700 clamp(1.5rem, 3.4vw, 3.4rem)/0.98 var(--display); text-transform: uppercase; text-decoration: none; transition: translate 260ms var(--weich), color 180ms var(--weich); }
+.zeile__name { display: inline-block; padding-block: var(--a-1); font: 700 clamp(max(1rem, calc(1.5 * var(--vs))), calc(3.4 * var(--vb)), 3.4rem)/0.98 var(--display); text-transform: uppercase; text-decoration: none; transition: color 180ms var(--weich); }
 .zeile__name::after { content: ""; position: absolute; inset: 0; }
+/* E37: Schmuckpfeile liegen beim Darüberfahren (translate) über der Klickfläche; Klicks gehen durch sie hindurch */
+.zeile__pfeil, .rzeile__pfeil, .meinsatz__pfeil { pointer-events: none; }
 .zeile__zusatz { grid-column: 1; font-size: 1rem; color: var(--text-leise); }
 .dunkel .zeile__zusatz { color: var(--text-leise); }
-.zeile__pfeil { grid-row: 1 / span 2; grid-column: 2; width: clamp(2rem, 3.4vw, 3.25rem); height: clamp(2rem, 3.4vw, 3.25rem); color: var(--magenta); transition: translate 260ms var(--weich); }
+.zeile__pfeil { grid-row: 1 / span 2; grid-column: 2; width: clamp(2rem, calc(3.4 * var(--vb)), 3.25rem); height: clamp(2rem, calc(3.4 * var(--vb)), 3.25rem); color: var(--magenta); transition: translate 260ms var(--weich); }
 .zeile::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--magenta); transform: scaleX(0); transform-origin: 0 50%; transition: transform 420ms var(--zieh); }
 @media (hover: hover) {
   .zeile:hover::before { transform: scaleX(1); }
-  .zeile:hover .zeile__name { translate: 0.75rem 0; }
+  /* E37: Der Name wandert nicht mehr. Mit translate wurde er Bezugsfläche für ::after, und nur noch der Text war anklickbar */
+  .zeile:hover .zeile__name { color: var(--magenta-schrift, var(--magenta)); }
   .zeile:hover .zeile__pfeil { translate: 0.4rem 0; }
 }
 .zeile:focus-within::before { transform: scaleX(1); }
@@ -371,13 +388,13 @@ main { position: relative; }
 .klapp { border-top: 2px solid currentColor; }
 .klapp details { border-bottom: 1px solid var(--linie); }
 .dunkel .klapp details { border-bottom-color: var(--linie); }
-.klapp summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--a-6); min-height: 4rem; padding: var(--a-4) 0; cursor: pointer; list-style: none; font: 700 clamp(1.3rem, 2.3vw, 2.2rem)/1.05 var(--display); text-transform: uppercase; }
+.klapp summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--a-6); min-height: 4rem; padding: var(--a-4) 0; cursor: pointer; list-style: none; font: 700 clamp(max(1rem, calc(1.3 * var(--vs))), calc(2.3 * var(--vb)), 2.2rem)/1.05 var(--display); text-transform: uppercase; }
 .klapp summary::-webkit-details-marker { display: none; }
 .klapp summary::after { content: ""; width: 1.25rem; height: 1.25rem; background: linear-gradient(var(--magenta), var(--magenta)) center / 100% 3px no-repeat, linear-gradient(var(--magenta), var(--magenta)) center / 3px 100% no-repeat; transition: rotate 260ms var(--weich); }
 .klapp details[open] summary::after { rotate: 135deg; }
 .klapp summary:hover { color: var(--magenta-schrift); }
 .klapp .lauf { padding: 0 0 1.75rem; }
-.klapp--fragen summary { font: 600 clamp(1.1rem, 1.5vw, 1.4rem)/1.3 var(--lauf); text-transform: none; }
+.klapp--fragen summary { font: 600 clamp(max(1rem, calc(1.1 * var(--vs))), calc(1.5 * var(--vb)), 1.4rem)/1.3 var(--lauf); text-transform: none; }
 
 /* ---------- Szene: angeheftetes Filmkapitel ---------- */
 .szene { position: relative; z-index: 1; }
@@ -392,8 +409,8 @@ main { position: relative; }
 .film .szene__buehne { position: sticky; top: 0; height: 100svh; max-width: none; overflow: hidden; padding: calc(var(--kopf) + var(--a-hs)) max(var(--rand), calc(50% - 50rem + var(--rand))) var(--a-hs); display: flex; flex-direction: column; }
 .film .szene__marke { display: block; margin-bottom: var(--a-hs); color: var(--text-leise); }
 .szene__stand { display: none; }
-.film .szene__stand { display: flex; align-items: baseline; gap: var(--a-3); font: 700 clamp(1rem, 1.4vw, 1.25rem)/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
-.film .szene__stand b { font: 700 clamp(3rem, 7vw, 7rem)/0.8 var(--display); color: var(--magenta); min-width: 1.15em; }
+.film .szene__stand { display: flex; align-items: baseline; gap: var(--a-3); font: 700 clamp(1rem, calc(1.4 * var(--vb)), 1.25rem)/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
+.film .szene__stand b { font: 700 clamp(max(1rem, calc(3 * var(--vs))), calc(7 * var(--vb)), 7rem)/0.8 var(--display); color: var(--magenta); min-width: 1.15em; }
 
 /* ---------- Runde 9 (Wim 17.12., Punkt 1): Grundsätze am echten Schriftzug (Baustein schriftzugBuehne) ----------
    Ruhig (Handy, ohne Skript, „Bewegung reduzieren“): Überschrift, Foto mit freigestellten Worten, darunter die Worte mit
@@ -414,8 +431,8 @@ main { position: relative; }
 .sz__worte { display: grid; gap: var(--a-fs) var(--a-fm); }
 .sz__wort { position: relative; display: grid; gap: var(--a-2); align-content: start; padding-top: var(--a-4); border-top: 2px solid var(--linie); }
 .sz__wort::before { content: ""; position: absolute; left: 0; top: -2px; width: 100%; height: 4px; background: var(--magenta); transform-origin: 0 50%; transition: transform 620ms var(--zieh); }
-.sz__name { font: 700 clamp(2.4rem, 5vw, 4.75rem)/0.9 var(--display); text-transform: uppercase; color: var(--weiss); transition: color 360ms var(--weich); }
-.sz__satz { max-width: 38ch; font-size: 1.0625rem; line-height: 1.5; color: var(--hell); transition: color 360ms var(--weich); }
+.sz__name { font: 700 clamp(max(1rem, calc(2.4 * var(--vs))), calc(5 * var(--vb)), 4.75rem)/0.9 var(--display); text-transform: uppercase; color: var(--weiss); transition: color 360ms var(--weich); }
+.sz__satz { max-width: 38ch; font-size: var(--t-text); line-height: 1.5; color: var(--hell); transition: color 360ms var(--weich); }
 @media (min-width: 600px) { .sz__worte { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* Unter 900 px steht das Foto in voller Breite und damit klein: Ausschnitt näher am Schriftzug (Foto und Lage gemeinsam) */
 @media (max-width: 899px) { .sz--schrift .sz__bild > * { transform: scale(1.45); transform-origin: 59% 56%; } }
@@ -446,10 +463,10 @@ main { position: relative; }
 @media (min-width: 900px) {
   .sz .szene__buehne, .film .sz .szene__buehne { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: var(--a-fm) var(--a-fl); align-items: start; max-width: 100rem; margin-inline: auto; }
   .sz__kopf { grid-column: 1; grid-row: 1; }
-  .sz__titel { font-size: clamp(2.6rem, 4.6vw, 5rem); }
+  .sz__titel { font-size: clamp(max(1rem, calc(2.6 * var(--vs))), calc(4.6 * var(--vb)), 5rem); }
   .sz__bild { grid-column: 2; grid-row: 1 / span 2; align-self: center; max-height: 80svh; }
   .sz__worte, .film .sz__worte { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr); gap: var(--a-5); }
-  .sz__name { font-size: clamp(2rem, 3vw, 3.25rem); }
+  .sz__name { font-size: clamp(max(1rem, calc(2 * var(--vs))), calc(3 * var(--vb)), 3.25rem); }
   .sz__satz { font-size: 1rem; }
 }
 
@@ -457,8 +474,8 @@ main { position: relative; }
    Film oder Foto füllt die Kachel, Name groß unten, ein Satz darunter, dunkler Verlauf nur unten. Am Rechner stehen die
    Kacheln über die ganze Breite nebeneinander; die Kachel unter Zeiger oder Fokus wird breiter. Beim Scrollen rückt das
    Bild leicht zurück (nur Bild, kein Text bewegt). Pause-Knopf je Film oben rechts, rund. */
-.filmkacheln { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--a-2); margin-top: var(--a-fl); padding-inline: clamp(var(--a-2), 1.5vw, var(--a-6)); }
-.filmkachel { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; min-height: clamp(20rem, 92vw, 28rem); background: var(--nacht-3); color: var(--weiss); }
+.filmkacheln { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--a-2); margin-top: var(--a-fl); padding-inline: clamp(var(--a-2), calc(1.5 * var(--vb)), var(--a-6)); }
+.filmkachel { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; min-height: clamp(20rem, calc(92 * var(--vb)), 28rem); background: var(--nacht-3); color: var(--weiss); }
 .filmkachel > .medium img, .filmkachel > .medium video { object-position: var(--fokus, 50% 50%); }
 .filmkachel > .medium::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to top, rgba(13, 14, 17, 0.9) 0%, rgba(13, 14, 17, 0.55) 32%, rgba(13, 14, 17, 0) 62%); }
 .filmkachel::before { content: ""; position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: 4px; background: var(--magenta); transform: scaleX(0.16); transform-origin: 0 50%; transition: transform 520ms var(--zieh); }
@@ -470,7 +487,7 @@ main { position: relative; }
 .filmkachel__verweis > * { position: relative; }
 .filmkachel__verweis:focus-visible { outline: none; box-shadow: none; }
 .filmkachel:has(.filmkachel__verweis:focus-visible) { outline: 3px solid var(--weiss); outline-offset: -3px; box-shadow: inset 0 0 0 7px var(--magenta); }
-.filmkachel__titel { font: 700 clamp(2rem, 2.6vw, 3.25rem)/0.9 var(--display); text-transform: uppercase; hyphens: manual; text-wrap: balance; }
+.filmkachel__titel { font: 700 clamp(max(1rem, calc(2 * var(--vs))), calc(2.6 * var(--vb)), 3.25rem)/0.9 var(--display); text-transform: uppercase; hyphens: manual; text-wrap: balance; }
 .filmkachel__text { max-width: 30ch; font-size: 1rem; line-height: 1.45; color: var(--hell); }
 .filmkachel__pfeil { width: 2.75rem; height: 1.25rem; color: var(--magenta); transition: translate 260ms var(--weich); }
 .filmkachel .pause { top: var(--a-4); right: var(--a-4); bottom: auto; width: 2.75rem; padding: 0; justify-content: center; }
@@ -481,7 +498,7 @@ main { position: relative; }
 }
 @media (min-width: 600px) {
   .filmkacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .filmkachel { min-height: clamp(22rem, 56vw, 30rem); }
+  .filmkachel { min-height: clamp(22rem, calc(56 * var(--vb)), 30rem); }
 }
 /* Runde 9, Helfer F: vier Kacheln nebeneinander erst ab 1200 px; bei 1000 px waren sie 240 px schmal und der Text
    (min-width 16rem) rechts abgeschnitten (Prüfer 1). Darunter zwei Spalten, der Text bricht in der Kachel um. */
@@ -500,11 +517,11 @@ main { position: relative; }
 .zug__halt { display: grid; gap: var(--a-5); align-content: start; counter-increment: halt; }
 .zug__kopf { display: grid; gap: var(--a-2); }
 .zug__nr { font: 700 1.5rem/1 var(--display); color: var(--magenta-schrift); letter-spacing: 0.04em; }
-.zug__titel { font: 700 clamp(1.7rem, 3.4vw, 3.3rem)/0.95 var(--display); text-transform: uppercase; }
+.zug__titel { font: 700 clamp(max(1rem, calc(1.7 * var(--vs))), calc(3.4 * var(--vb)), 3.3rem)/0.95 var(--display); text-transform: uppercase; }
 .zug__text { max-width: 46ch; color: var(--text); }
 @media (min-width: 900px) { .zug__spur { grid-template-columns: 1fr 1fr; } }
 .film .zug:where(:not(.alt-rumpf *)) { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; margin-inline: calc(var(--rand) * -1); }
-.film .zug:where(:not(.alt-rumpf *)) { --halt: clamp(20rem, 58vw, 60rem); }
+.film .zug:where(:not(.alt-rumpf *)) { --halt: clamp(20rem, calc(58 * var(--vb)), 60rem); }
 .film .zug__spur { position: relative; display: flex; gap: 0; width: max-content; padding: 0 calc(100vw - var(--halt) - var(--rand)) 0 var(--rand); transform: translate3d(calc(var(--p, 0) * (100vw - 100%)), 0, 0); will-change: transform; }
 .film .zug__halt { width: var(--halt); padding: 0 var(--a-fs) var(--a-hm) 0; grid-template-rows: auto auto 1fr; }
 /* Runde 3 (hell): inaktive Schritte entsättigt statt durchscheinend; Deckkraft auf Weiß wirkt milchig */
@@ -514,7 +531,7 @@ main { position: relative; }
 .film .zug__halt.ist-aktiv .medium { filter: none; }
 .film .zug__halt .medium { order: -1; height: clamp(9rem, 44svh, 32rem); aspect-ratio: auto; }
 .film .zug__halt.ist-aktiv .medium { outline: 3px solid var(--magenta); outline-offset: -3px; }
-.film .zug__text { font-size: clamp(0.9375rem, 1.05vw, 1.125rem); line-height: 1.5; }
+.film .zug__text { font-size: clamp(0.9375rem, calc(1.05 * var(--vb)), 1.125rem); line-height: 1.5; }
 /* Gleis unter der Spur: zwei Schienen, Schwellen im Takt */
 .film .zug__spur::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5rem; background: linear-gradient(var(--text-leise), var(--text-leise)) 0 0.25rem / 100% 2px no-repeat, linear-gradient(var(--text-leise), var(--text-leise)) 0 1.1rem / 100% 2px no-repeat, repeating-linear-gradient(to right, var(--grund-3) 0 0.5rem, transparent 0.5rem 2.25rem); }
 .zug__stelle { display: none; }
@@ -523,8 +540,8 @@ main { position: relative; }
 /* Schrittbühne (Maschine, Stelle, Projekt): ein Schritt nach dem anderen an fester Stelle */
 .stufen:where(:not(.alt-rumpf *)) { display: grid; gap: 2.25rem; }
 .stufe__nr { font: 700 1.5rem/1 var(--display); color: var(--magenta-schrift); }
-.stufe__titel { margin-top: var(--a-2); font: 700 clamp(1.9rem, 5vw, 5.25rem)/0.92 var(--display); text-transform: uppercase; }
-.stufe__text { margin-top: var(--a-4); max-width: 46ch; font-size: clamp(1.0625rem, 1.5vw, 1.5rem); line-height: 1.45; }
+.stufe__titel { margin-top: var(--a-2); font: 700 clamp(max(1rem, calc(1.9 * var(--vs))), calc(5 * var(--vb)), 5.25rem)/0.92 var(--display); text-transform: uppercase; }
+.stufe__text { margin-top: var(--a-4); max-width: 46ch; font-size: clamp(max(1rem, calc(1.0625 * var(--vs))), calc(1.5 * var(--vb)), 1.5rem); line-height: 1.45; }
 .film .stufen:where(:not(.alt-rumpf *)) { position: relative; flex: 1; min-height: 0; display: block; }
 /* Zurückgetretene Schritte bleiben vorlesbar und per Tab erreichbar; der Fokus holt sie ins Bild (konzept.js) */
 /* E20/B10: Schritte wechseln über Maske und Verschiebung, nie über Deckkraft. Der kommende Schritt ist von unten maskiert,
@@ -541,7 +558,7 @@ main { position: relative; }
 .film .szene__strecke[data-szene="stufen"]:not(:has(.stufe__bild, .medium, figure, svg, canvas, .buehne__flaeche)) :is(.szene__stand, .szene__marke) { display: none; }
 .film .szene__strecke[data-szene="stufen"]:not(:has(.stufe__bild, .medium, figure, svg, canvas, .buehne__flaeche)) .stufen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--a-fm) var(--a-fm); }
 .film .szene__strecke[data-szene="stufen"]:not(:has(.stufe__bild, .medium, figure, svg, canvas, .buehne__flaeche)) .stufe { position: relative; inset: auto; clip-path: none; transform: none; pointer-events: auto; padding-top: var(--a-4); border-top: 2px solid var(--magenta); }
-.film .szene__strecke[data-szene="stufen"]:not(:has(.stufe__bild, .medium, figure, svg, canvas, .buehne__flaeche)) .stufe__titel { font-size: clamp(1.6rem, 2.4vw, 2.5rem); }
+.film .szene__strecke[data-szene="stufen"]:not(:has(.stufe__bild, .medium, figure, svg, canvas, .buehne__flaeche)) .stufe__titel { font-size: clamp(max(1rem, calc(1.6 * var(--vs))), calc(2.4 * var(--vb)), 2.5rem); }
 /* Runde 9, Helfer F (Prüfer 1, 2, Wim: „01/02/03 wirkt wie KI-Slop“): im Raster ohne Bild Schrittnummern nur bei echten
    Abläufen; die Familie markiert sie mit .stufen--ablauf (ol), sonst keine Nummern */
 .film .szene__strecke[data-szene="stufen"]:not(:has(.stufe__bild, .medium, figure, svg, canvas, .buehne__flaeche)) .stufen--ablauf .nur-ruhig { display: block; }
@@ -558,7 +575,7 @@ main { position: relative; }
 /* Wagenkette (Maschine): Schema der Bauteile, das arbeitende Teil leuchtet */
 .kette:where(:not(.alt-rumpf *)) { margin-bottom: var(--a-hs); }
 .kette__reihe { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--a-2); padding-bottom: var(--a-4); background: linear-gradient(var(--text-leise), var(--text-leise)) 0 calc(100% - 0.6rem) / 100% 2px no-repeat, repeating-linear-gradient(to right, var(--grund-3) 0 0.4rem, transparent 0.4rem 1.6rem) 0 100% / 100% 1rem no-repeat; }
-.kette__wagen { position: relative; display: flex; align-items: flex-end; min-height: clamp(3rem, 10svh, 6rem); padding: var(--a-2) var(--a-2); border: 2px solid var(--text-leise); font: 700 clamp(0.75rem, 1.5vw, 1.35rem)/1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; hyphens: auto; overflow-wrap: anywhere; transition: background-color 320ms var(--weich), border-color 320ms var(--weich), color 320ms var(--weich); }
+.kette__wagen { position: relative; display: flex; align-items: flex-end; min-height: clamp(3rem, 10svh, 6rem); padding: var(--a-2) var(--a-2); border: 2px solid var(--text-leise); font: 700 clamp(0.75rem, calc(1.5 * var(--vb)), 1.35rem)/1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; hyphens: auto; overflow-wrap: anywhere; transition: background-color 320ms var(--weich), border-color 320ms var(--weich), color 320ms var(--weich); }
 .kette__wagen.ist-dran { background: var(--magenta); border-color: var(--magenta); color: var(--weiss); }
 .kette__wagen.ist-ganz { border-color: var(--magenta); box-shadow: inset 0 -0.5rem 0 var(--magenta); }
 .kette__richtung { display: flex; align-items: center; gap: var(--a-3); margin-top: var(--a-3); font: 600 var(--t-klein)/1.2 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-leise); }
@@ -569,21 +586,21 @@ main { position: relative; }
 /* Maßband (Maschine): Länge der Maschine als Strecke über die ganze Bildbreite */
 .mass__werte { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--a-8) var(--a-fl); }
 .mass__wert dt { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
-.mass__wert dd { margin-top: var(--a-1); font: 700 clamp(2.4rem, 7.6vw, 8.5rem)/0.86 var(--display); white-space: nowrap; }
+.mass__wert dd { margin-top: var(--a-1); font: 700 clamp(max(1rem, calc(2.4 * var(--vs))), calc(7.6 * var(--vb)), 8.5rem)/0.86 var(--display); white-space: nowrap; }
 .mass__wert dd small { font-size: 0.36em; margin-left: 0.15em; letter-spacing: 0.04em; }
 @media (min-width: 900px) { .mass__werte { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .film .mass__wert { opacity: 0.46; transition: opacity 420ms var(--weich); }
 .film .mass__wert.ist-aktiv, .film .mass__wert.war { opacity: 1; }
 .mass__band { margin-top: var(--a-hm); }
 /* Das Maßband haftet nur, wo es sicher ganz ins Bild passt; sonst steht es im Fluss und wächst beim Hereinscrollen */
-@media not ((min-width: 900px) and (min-height: 840px)) {
+@media not ((min-width: 900px) and (min-height: 840px) and ((max-width: 1470px) or (max-aspect-ratio: 1470/840))) {
   .film .szene__strecke[data-szene="mass"] { height: auto; }
   .film .szene__strecke[data-szene="mass"] .szene__buehne { position: relative; height: auto; overflow: visible; padding-bottom: var(--luft); }
   .film .szene__strecke[data-szene="mass"] .mass__band { margin-top: var(--a-10); }
 }
 .film .mass__band { margin-top: auto; padding-top: var(--a-6); }
 .film .szene__buehne > .mass__werte { margin-top: auto; }
-.mass__zeile { display: grid; grid-template-columns: minmax(6.5rem, 14rem) minmax(0, 1fr); align-items: center; gap: var(--a-3) var(--a-4); padding: clamp(0.25rem, 0.8svh, 0.5rem) 0; font: 600 clamp(0.875rem, 1.15vw, 1.2rem)/1.2 var(--lauf); }
+.mass__zeile { display: grid; grid-template-columns: minmax(6.5rem, 14rem) minmax(0, 1fr); align-items: center; gap: var(--a-3) var(--a-4); padding: clamp(0.25rem, 0.8svh, 0.5rem) 0; font: 600 clamp(0.875rem, calc(1.15 * var(--vb)), 1.2rem)/1.2 var(--lauf); }
 .mass__zeile a { color: inherit; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; display: inline-flex; align-items: center; min-height: 1.75rem; }
 .mass__balken { position: relative; height: clamp(0.6rem, 2.6svh, 1.6rem); }
 .mass__balken i { position: absolute; inset: 0 auto 0 0; width: calc(var(--anteil) * 100%); background: var(--text-leise); transform-origin: 0 50%; }
@@ -595,27 +612,27 @@ main { position: relative; }
 .film .mass__balken b { clip-path: inset(-0.2em calc((1 - var(--p, 0)) * 100%) -0.2em 0); }
 
 /* Kilometerfahrt (Projekt): die Strecke zieht durchs Bild, der Kilometerstand läuft mit */
-.km__stand { font: 700 clamp(4rem, 16vw, 17rem)/0.8 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
+.km__stand { font: 700 clamp(max(1rem, calc(4 * var(--vs))), calc(16 * var(--vb)), 17rem)/0.8 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
 .km__stand small { font-size: max(0.2em, 1.2rem); letter-spacing: 0.08em; color: var(--text-leise); margin-right: 0.3em; }
-.km__ort { margin-top: var(--a-4); min-height: 1.2em; font: 700 clamp(1.4rem, 3vw, 3rem)/1 var(--display); text-transform: uppercase; color: var(--magenta); }
+.km__ort { margin-top: var(--a-4); min-height: 1.2em; font: 700 clamp(max(1rem, calc(1.4 * var(--vs))), calc(3 * var(--vb)), 3rem)/1 var(--display); text-transform: uppercase; color: var(--magenta); }
 .km__linie { position: relative; margin-top: var(--a-hm); }
 .km__halte { position: relative; display: grid; gap: 0; border-left: 4px solid var(--magenta); margin-left: var(--a-2); }
 .km__halt { position: relative; padding: var(--a-4) 0 var(--a-4) var(--a-6); }
 .km__halt::before { content: ""; position: absolute; left: -0.7rem; top: 1.35rem; width: 1rem; height: 1rem; background: var(--grund); border: 4px solid var(--vorn); }
-.km__halt b { display: block; font: 700 clamp(1.3rem, 2.2vw, 2rem)/1 var(--display); text-transform: uppercase; }
+.km__halt b { display: block; font: 700 clamp(max(1rem, calc(1.3 * var(--vs))), calc(2.2 * var(--vb)), 2rem)/1 var(--display); text-transform: uppercase; }
 .km__halt span { font: 600 var(--t-klein)/1.4 var(--lauf); letter-spacing: 0.06em; color: var(--text-leise); }
 .km__texte { margin-top: var(--a-8); display: grid; gap: var(--a-4); max-width: 62ch; }
 @media (min-width: 900px) { .km__kopf { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--a-12); align-items: end; } }
 .film .km { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
 .film .km__linie { margin-inline: calc(var(--rand) * -1); height: 7.5rem; }
-.film .km__halte { display: block; position: absolute; left: 50vw; top: 2.5rem; width: clamp(60rem, 300vw, 260rem); height: 4px; margin: 0; border: 0; background: var(--magenta); transform: translate3d(calc(var(--p, 0) * -100%), 0, 0); will-change: transform; }
+.film .km__halte { display: block; position: absolute; left: 50vw; top: 2.5rem; width: clamp(60rem, calc(300 * var(--vb)), 260rem); height: 4px; margin: 0; border: 0; background: var(--magenta); transform: translate3d(calc(var(--p, 0) * -100%), 0, 0); will-change: transform; }
 .film .km__halte::after { content: ""; position: absolute; inset: -0.9rem 0 auto 0; height: 2.1rem; background: repeating-linear-gradient(to right, var(--grund-3) 0 0.35rem, transparent 0.35rem 1.75rem); z-index: -1; }
 .film .km__halt { position: absolute; left: calc(var(--lage) * 100%); top: 0; padding: var(--a-6) 0 0; translate: -0.5rem 0; white-space: nowrap; }
 .film .km__halt::before { left: 0; top: -0.45rem; }
 .film .km__zeiger { position: absolute; left: 50vw; top: 0.25rem; width: 4px; height: 4.75rem; margin-left: -2px; background: var(--vorn); }
 .km__zeiger { display: none; }
 .film .km__zeiger { display: block; }
-.film .km__texte { position: relative; margin-top: var(--a-hs); min-height: calc(clamp(5rem, 22svh, 15rem) + 9.5em); display: block; font-size: clamp(1rem, 1.3vw, 1.35rem); line-height: 1.45; }
+.film .km__texte { position: relative; margin-top: var(--a-hs); min-height: calc(clamp(5rem, 22svh, 15rem) + 9.5em); display: block; font-size: clamp(1rem, calc(1.3 * var(--vb)), 1.35rem); line-height: 1.45; }
 /* E20/A17: Ohne Bild in den Blättern nur Platz für den Text (Grafrath am Handy: vorher rund 280 px Leerraum bis zum Band) */
 .film .km__texte:not(:has(.km__bild)) { min-height: 7.5em; }
 .km__blatt { display: grid; gap: var(--a-4); }
@@ -631,29 +648,29 @@ main { position: relative; }
 /* Große Mengen (Projekt) */
 .mengen { display: grid; gap: var(--a-fl); }
 .menge dt { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
-.menge dd { font: 700 clamp(4rem, 13vw, 13rem)/0.82 var(--display); white-space: nowrap; }
+.menge dd { font: 700 clamp(max(1rem, calc(4 * var(--vs))), calc(13 * var(--vb)), 13rem)/0.82 var(--display); white-space: nowrap; }
 .menge dd small { font-size: 0.3em; margin-left: 0.12em; color: var(--text); }
 .menge { border-top: 4px solid var(--magenta); padding-top: var(--a-4); }
-@media (min-width: 900px) { .mengen { grid-template-columns: repeat(3, auto); justify-content: space-between; } .menge dd { font-size: clamp(4rem, 9.4vw, 10.5rem); } }
+@media (min-width: 900px) { .mengen { grid-template-columns: repeat(3, auto); justify-content: space-between; } .menge dd { font-size: clamp(max(1rem, calc(4 * var(--vs))), calc(9.4 * var(--vb)), 10.5rem); } }
 
 /* Stapel (Projekt): Arbeitsschritte legen sich wie Tafeln übereinander */
 .stapel { display: grid; gap: var(--a-6); }
 .tafel:where(:not(.alt-rumpf *)) { display: grid; gap: var(--a-6); padding: var(--a-fl); background: var(--grund-2); border-top: 4px solid var(--magenta); }
-.tafel__nr { font: 700 clamp(3.5rem, 8vw, 8rem)/0.8 var(--display); color: var(--magenta); }
-.tafel__titel { font: 700 clamp(1.7rem, 3.6vw, 3.6rem)/0.95 var(--display); text-transform: uppercase; }
+.tafel__nr { font: 700 clamp(max(1rem, calc(3.5 * var(--vs))), calc(8 * var(--vb)), 8rem)/0.8 var(--display); color: var(--magenta); }
+.tafel__titel { font: 700 clamp(max(1rem, calc(1.7 * var(--vs))), calc(3.6 * var(--vb)), 3.6rem)/0.95 var(--display); text-transform: uppercase; }
 .tafel__text { margin-top: var(--a-4); max-width: 52ch; }
 @media (min-width: 900px) { .tafel:where(:not(.alt-rumpf *)) { grid-template-columns: minmax(0, 1fr) minmax(0, 5fr) minmax(0, 4fr); align-items: start; } }
 .film .stapel { gap: 0; }
 /* Stapeln nur, wo eine Tafel sicher ganz ins Bild passt */
-@media (min-width: 900px) and (min-height: 700px) { .film .tafel:where(:not(.alt-rumpf *)) { position: sticky; top: calc(var(--kopf) + 1rem + var(--i) * 0.9rem); margin-bottom: var(--a-10); min-height: min(62svh, 34rem); box-shadow: 0 -1.5rem 3rem rgba(13, 14, 17, 0.55); } }
-@media not ((min-width: 900px) and (min-height: 700px)) { .film .stapel { gap: var(--a-6); } }
+@media (min-width: 900px) and (min-height: 700px) and ((max-width: 1470px) or (max-aspect-ratio: 1470/700)) { .film .tafel:where(:not(.alt-rumpf *)) { position: sticky; top: calc(var(--kopf) + 1rem + var(--i) * 0.9rem); margin-bottom: var(--a-10); min-height: min(62svh, 34rem); box-shadow: 0 -1.5rem 3rem rgba(13, 14, 17, 0.55); } }
+@media not ((min-width: 900px) and (min-height: 700px) and ((max-width: 1470px) or (max-aspect-ratio: 1470/700))) { .film .stapel { gap: var(--a-6); } }
 
 /* Drei Plätze (Karriere): drei Arbeitsplätze schieben sich wie Tore ins Bild */
 .plaetze { display: grid; gap: var(--a-fxl); }
 .platz { position: relative; display: grid; gap: var(--a-6); }
 .platz__bild.medium--fuell { position: relative; inset: auto; aspect-ratio: 3 / 2; }
-.platz__titel { font: 700 clamp(2.6rem, 9vw, 9.5rem)/0.84 var(--display); text-transform: uppercase; }
-.platz__text { margin-top: var(--a-4); max-width: 44ch; font-size: clamp(1.0625rem, 1.3vw, 1.35rem); }
+.platz__titel { font: 700 clamp(max(1rem, calc(2.6 * var(--vs))), calc(9 * var(--vb)), 9.5rem)/0.84 var(--display); text-transform: uppercase; }
+.platz__text { margin-top: var(--a-4); max-width: 44ch; font-size: clamp(max(1rem, calc(1.0625 * var(--vs))), calc(1.3 * var(--vb)), 1.35rem); }
 .platz__text a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
 .platz__text a:hover { background: var(--magenta); color: var(--weiss); }
 .film .szene--plaetze .szene__buehne { padding: 0; }
@@ -689,12 +706,12 @@ main { position: relative; }
   .film .uhr { left: 0; top: 50%; translate: 0 -50%; }
   .film .stufen--ring .stufe { grid-template-columns: var(--ring) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: var(--a-fxl); align-items: center; }
   .film .stufen--ring .stufe__inhalt { padding-top: 0; }
-  .film .szene--uhr .szene__stand { left: calc(var(--ring) + clamp(2rem, 5vw, 5rem)); top: 4%; }
+  .film .szene--uhr .szene__stand { left: calc(var(--ring) + clamp(2rem, calc(5 * var(--vb)), 5rem)); top: 4%; }
 }
 
 /* Schichtband (Karriere): gesetzlicher Rahmen eines Arbeitstags auf 24 Stunden */
 .band { margin-top: var(--a-10); }
-.band__leiste { display: grid; grid-template-columns: 8fr 2fr 11fr 3fr; height: clamp(3rem, 6vw, 4.5rem); border: 2px solid var(--text); }
+.band__leiste { display: grid; grid-template-columns: 8fr 2fr 11fr 3fr; height: clamp(3rem, calc(6 * var(--vb)), 4.5rem); border: 2px solid var(--text); }
 .band__teil { transform-origin: 0 50%; }
 .band__teil--arbeit { background: var(--magenta); }
 .band__teil--mehr { background: repeating-linear-gradient(135deg, var(--magenta) 0 6px, var(--grund) 6px 12px); }
@@ -721,8 +738,8 @@ main { position: relative; }
 @media (min-width: 760px) { .streifen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .streifen__bild { position: relative; }
 .streifen__bild .medium img { transition: scale 700ms var(--weich); }
-@media (hover: hover) { .streifen__bild:hover .medium img { scale: 1.04; } }
-.streifen__name { display: block; margin-top: var(--a-3); padding-block: var(--a-1); font: 700 clamp(1.3rem, 2.2vw, 2rem)/1 var(--display); text-transform: uppercase; text-decoration: none; }
+@media (hover: hover) { .streifen__bild:has(a):hover .medium img { scale: 1.04; } }
+.streifen__name { display: block; margin-top: var(--a-3); padding-block: var(--a-1); font: 700 clamp(max(1rem, calc(1.3 * var(--vs))), calc(2.2 * var(--vb)), 2rem)/1 var(--display); text-transform: uppercase; text-decoration: none; }
 .streifen__name::after { content: ""; position: absolute; inset: 0; }
 .streifen__bild:hover .streifen__name, .streifen__name:focus-visible { color: var(--magenta-schrift); }
 .streifen__text { margin-top: var(--a-2); font-size: 1rem; line-height: 1.45; color: var(--text-leise); }
@@ -730,7 +747,7 @@ main { position: relative; }
 .film .szene__strecke--streifen .szene__buehne { padding-inline: 0; justify-content: center; }
 .film .szene__strecke--streifen .szene__marke, .film .szene__strecke--streifen .streifen__hinweis { padding-inline: var(--rand); max-width: none; }
 .film .szene__strecke--streifen .streifen { display: flex; gap: var(--a-fs); width: max-content; padding: 0 var(--rand); transform: translate3d(calc(var(--p, 0) * (100vw - 100%)), 0, 0); will-change: transform; }
-.film .szene__strecke--streifen .streifen__bild { flex: none; width: clamp(16rem, 32vw, 32rem); }
+.film .szene__strecke--streifen .streifen__bild { flex: none; width: clamp(16rem, calc(32 * var(--vb)), 32rem); }
 /* E20/A17: Am Rechner richtet sich das Bild im angehefteten Streifen nach der Fensterhöhe statt nach der Breite. Mit
    32vw Breite blieb über und unter einer Reihe aus 3:2-Fotos je rund 300 px Weiß (Referenzen, „Projekte im Bild“). */
 @media (min-width: 900px) {
@@ -740,14 +757,14 @@ main { position: relative; }
 /* Freie Galerie: gleiche Höhe, Breite aus dem Format; Lochreihen oben und unten wie bei einem Filmstreifen */
 .streifen--frei { display: flex; grid-template-columns: none; gap: var(--a-fs); margin: var(--a-10) calc(var(--rand) * -1) 0; padding: var(--a-6) var(--rand); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--rand); scrollbar-width: thin; scrollbar-color: var(--magenta) transparent; overscroll-behavior-x: contain; background: repeating-linear-gradient(90deg, var(--grund-3) 0 0.9rem, transparent 0.9rem 1.9rem) 0 0.4rem / 100% 0.5rem no-repeat local, repeating-linear-gradient(90deg, var(--grund-3) 0 0.9rem, transparent 0.9rem 1.9rem) 0 calc(100% - 0.4rem) / 100% 0.5rem no-repeat local; }
 .streifen--frei .streifen__bild { flex: none; scroll-snap-align: start; }
-.streifen--frei .medium { height: clamp(15rem, 42vw, 30rem); width: auto; }
+.streifen--frei .medium { height: clamp(15rem, calc(42 * var(--vb)), 30rem); width: auto; }
 
 /* Angeheftete Bildstrecke: die Bilder bleiben stehen und wechseln, die Liste läuft daran vorbei */
 .strecke:where(:not(.alt-rumpf *)) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--a-8); margin-top: var(--a-10); }
 .strecke__bilder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--a-2); }
-.strecke__liste li:where(:not(.alt-rumpf *)) { position: relative; padding: var(--a-fs) 0 var(--a-fs) 2.25rem; border-top: 1px solid var(--linie); font: 700 clamp(1.35rem, 2.7vw, 2.7rem)/1.04 var(--display); text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance; overflow-wrap: anywhere; hyphens: auto; }
-.strecke__liste li:where(:not(.alt-rumpf *))::before { content: ""; position: absolute; left: 0; top: calc(clamp(1.1rem, 2.4vw, 2.2rem) + 0.42em); width: 1.25rem; height: 4px; background: var(--magenta); }
-.strecke--lang .strecke__liste li:where(:not(.alt-rumpf *)) { font: 600 clamp(1.125rem, 1.7vw, 1.7rem)/1.3 var(--lauf); text-transform: none; letter-spacing: 0; text-wrap: pretty; }
+.strecke__liste li:where(:not(.alt-rumpf *)) { position: relative; padding: var(--a-fs) 0 var(--a-fs) 2.25rem; border-top: 1px solid var(--linie); font: 700 clamp(max(1rem, calc(1.35 * var(--vs))), calc(2.7 * var(--vb)), 2.7rem)/1.04 var(--display); text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance; overflow-wrap: anywhere; hyphens: auto; }
+.strecke__liste li:where(:not(.alt-rumpf *))::before { content: ""; position: absolute; left: 0; top: calc(clamp(1.1rem, calc(2.4 * var(--vb)), 2.2rem) + 0.42em); width: 1.25rem; height: 4px; background: var(--magenta); }
+.strecke--lang .strecke__liste li:where(:not(.alt-rumpf *)) { font: 600 clamp(max(1rem, calc(1.125 * var(--vs))), calc(1.7 * var(--vb)), 1.7rem)/1.3 var(--lauf); text-transform: none; letter-spacing: 0; text-wrap: pretty; }
 @media (min-width: 900px) {
   .strecke:where(:not(.alt-rumpf *)) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--a-f2xl); align-items: start; }
   .film .strecke__bilder { position: sticky; top: calc(var(--kopf) + 2rem); display: block; aspect-ratio: 4 / 5; max-height: calc(100svh - var(--kopf) - 4rem); }
@@ -766,7 +783,7 @@ main { position: relative; }
 @media (min-width: 900px) {
   .duo { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
   .duo { align-items: center; }
-  .duo__text .lies__kern { font-size: clamp(1.75rem, 3.4vw, 3.5rem); line-height: 1.1; }
+  .duo__text .lies__kern { font-size: clamp(max(1rem, calc(1.75 * var(--vs))), calc(3.4 * var(--vb)), 3.5rem); line-height: 1.1; }
   .duo__klein { width: 66%; margin: -22% 0 0 -18%; }
   .duo__quer { margin-left: auto; }
   .film .duo__klein { transform: translate3d(0, calc((0.5 - var(--p, 0.5)) * 9rem), 0); will-change: transform; }
@@ -774,7 +791,7 @@ main { position: relative; }
 
 /* Lesetext kurz und groß: der erste Satz steht groß, der Rest klappt auf */
 .lies { max-width: 62rem; }
-.lies__kern { font: 600 clamp(1.5rem, 2.7vw, 2.75rem)/1.16 var(--lauf); letter-spacing: -0.012em; text-wrap: pretty; hyphens: auto; overflow-wrap: anywhere; } /* Punkt 35 (1.4.10): lange Wörter wie „Gleisbaumaschinen“ brechen bei 320 px statt seitlich überzustehen */
+.lies__kern { font: 600 clamp(max(1rem, calc(1.5 * var(--vs))), calc(2.7 * var(--vb)), 2.75rem)/1.16 var(--lauf); letter-spacing: -0.012em; text-wrap: pretty; hyphens: auto; overflow-wrap: anywhere; } /* Punkt 35 (1.4.10): lange Wörter wie „Gleisbaumaschinen“ brechen bei 320 px statt seitlich überzustehen */
 .lies__kern a, .kachel__text a, .zeile__zusatz a { color: inherit; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 .lies__kern--schluss { margin-top: var(--luft); max-width: 56rem; }
 .lies__kern--dazu { margin-bottom: var(--a-8); color: var(--text-leise); }
@@ -789,7 +806,7 @@ main { position: relative; }
 /* Bildkacheln: Bild groß, Titel und Text darunter, versetzt gesetzt */
 .kacheln { display: grid; gap: var(--a-fm); margin-top: var(--a-fxl); }
 .kachel { position: relative; }
-.kachel__titel { margin-top: var(--a-4); font: 700 clamp(1.5rem, 2.6vw, 2.6rem)/1 var(--display); text-transform: uppercase; }
+.kachel__titel { margin-top: var(--a-4); font: 700 clamp(max(1rem, calc(1.5 * var(--vs))), calc(2.6 * var(--vb)), 2.6rem)/1 var(--display); text-transform: uppercase; }
 .kachel__text { margin-top: var(--a-2); max-width: 46ch; }
 .kachel--auf .kachel__titel { position: absolute; inset: auto 0 0 0; margin: 0; padding: var(--a-16) var(--a-5) var(--a-5); background: linear-gradient(to top, rgba(13, 14, 17, 0.94) 35%, rgba(13, 14, 17, 0)); }
 @media (min-width: 900px) {
@@ -835,7 +852,7 @@ main { position: relative; }
 .vn__regler { container-type: size; }
 
 /* Bild- und Videobühne über die volle Breite, optional mit Inhalt darauf */
-.kino { position: relative; z-index: 1; display: grid; align-items: end; min-height: clamp(20rem, 56.25vw, 100svh); overflow: hidden; background: var(--grund); color: var(--text); }
+.kino { position: relative; z-index: 1; display: grid; align-items: end; min-height: clamp(20rem, calc(56.25 * var(--vb)), 100svh); overflow: hidden; background: var(--grund); color: var(--text); }
 .kino__bild { position: absolute; inset: -6% 0; }
 .kino__bild .pause { right: var(--rand); bottom: calc(6% + 1.5rem); }
 .kino__bild .ph__flaeche:not(.ph__flaeche--marke) { padding: 12% var(--rand); }
@@ -901,6 +918,8 @@ html:not(.mit-platzhalter) .medium--wartet::after { display: none; }
 /* color: die dunkle Farbliste gilt hier, die Schriftfarbe erbte aber noch die helle Fassung der Einfahrt (#14161a auf
    abgedunkeltem Foto, ai-slop U4); deshalb hier ausdrücklich gesetzt. */
 .film .einfahrt__inhalt { --zeig: clamp(0, (var(--p, 0) - 0.6) * 3.4, 1); color: var(--text); position: absolute; inset: auto 0 0 0; z-index: 3; max-width: none; padding-bottom: var(--a-hl); clip-path: inset(calc((1 - var(--zeig)) * 100%) 0 0 0); transform: translate3d(0, calc((1 - var(--zeig)) * 6svh), 0); }
+/* E38: Auf Seiten mit Bewerben-Leiste endet der Text über der Leiste; „Weiterlesen“ lag halb darunter */
+@media (orientation: landscape) { body:has(.bewerbeleiste) .einfahrt:not(.einfahrt--ruhig):not(:has(.einfahrt__bild--flach)) .einfahrt__inhalt { padding-bottom: calc(var(--a-hl) + 4.5rem); } }
 .film .einfahrt__inhalt > * { max-width: 62rem; }
 /* E20/A18 (ai-slop U4, U9): Jede Einfahrt mit Text bekommt die Abdunklung, nicht nur .einfahrt--text. Ohne sie stand
    der helle Kicker (#b9bec6) auf hellen Fotostellen (gemessen 1,87:1 bei 14 px, Unternehmen „Unsere Grundsätze“).
@@ -917,7 +936,7 @@ html:not(.mit-platzhalter) .medium--wartet::after { display: none; }
 .pano__kopf { max-width: 100rem; margin-inline: auto; padding: var(--luft) var(--rand) var(--a-6); }
 .pano__titel { display: grid; gap: var(--a-3); }
 .pano__titel .marke { color: var(--text-leise); }
-.pano__zahl { font: 700 clamp(5rem, 21vw, 19rem)/0.78 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
+.pano__zahl { font: 700 clamp(max(1rem, calc(5 * var(--vs))), calc(21 * var(--vb)), 19rem)/0.78 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
 .pano__zahl small { font-size: 0.26em; letter-spacing: 0.04em; color: var(--magenta); }
 .pano { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--magenta) transparent; padding-bottom: var(--luft); }
 .pano__spur { width: max-content; }
@@ -931,7 +950,7 @@ html:not(.mit-platzhalter) .medium--wartet::after { display: none; }
 
 /* Datenblatt: drei Gruppen statt einer langen Tabelle */
 .daten:where(:not(.alt-rumpf *)) { display: grid; gap: var(--a-fl); }
-.daten__gruppe h3 { padding-bottom: var(--a-3); margin-bottom: var(--a-2); border-bottom: 4px solid var(--magenta); font: 700 clamp(1.3rem, 2vw, 1.8rem)/1 var(--display); text-transform: uppercase; }
+.daten__gruppe h3 { padding-bottom: var(--a-3); margin-bottom: var(--a-2); border-bottom: 4px solid var(--magenta); font: 700 clamp(max(1rem, calc(1.3 * var(--vs))), calc(2 * var(--vb)), 1.8rem)/1 var(--display); text-transform: uppercase; }
 .daten__gruppe div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--a-4); padding: var(--a-2) 0; }
 .daten__gruppe dt { color: var(--text-leise); }
 .daten__gruppe div + div { border-top: 0; }
@@ -940,7 +959,7 @@ html:not(.mit-platzhalter) .medium--wartet::after { display: none; }
 
 /* Begriffsraster (Einsatzgebiete, Schritte der Bewerbung) */
 .punkte:where(:not(.alt-rumpf *)) { display: grid; gap: 2.25rem var(--a-fl); }
-.punkt h3 { font: 700 clamp(1.3rem, 2vw, 1.8rem)/1.05 var(--display); text-transform: uppercase; }
+.punkt h3 { font: 700 clamp(max(1rem, calc(1.3 * var(--vs))), calc(2 * var(--vb)), 1.8rem)/1.05 var(--display); text-transform: uppercase; }
 .punkt h3::before { content: ""; display: block; width: 2rem; height: 4px; margin-bottom: var(--a-3); background: var(--magenta); }
 .punkt p { margin-top: var(--a-2); }
 @media (min-width: 760px) { .punkte:where(:not(.alt-rumpf *)) { grid-template-columns: 1fr 1fr; } .punkte--3 { grid-template-columns: repeat(3, 1fr); } }
@@ -948,7 +967,7 @@ html:not(.mit-platzhalter) .medium--wartet::after { display: none; }
 .folge .punkt h3::before { content: counter(folge, decimal-leading-zero); counter-increment: folge; width: auto; height: auto; background: none; color: var(--magenta-schrift); font-size: 1.5em; }
 
 .zitat { border-left: 6px solid var(--magenta); padding: var(--a-1) 0 var(--a-1) var(--a-fm); }
-.zitat p { font: italic 400 clamp(1.5rem, 3.2vw, 3.2rem)/1.18 var(--akzent); padding-bottom: 0.12em; text-wrap: balance; }
+.zitat p { font: italic 400 clamp(max(1rem, calc(1.5 * var(--vs))), calc(3.2 * var(--vb)), 3.2rem)/1.18 var(--akzent); padding-bottom: 0.12em; text-wrap: balance; }
 .zitat footer { margin-top: var(--a-4); font-size: 1rem; color: var(--text); }
 
 /* ---------- Abspann ---------- */
@@ -959,8 +978,8 @@ html:not(.mit-platzhalter) .medium--wartet::after { display: none; }
 .weiter__inhalt > * { display: block; }
 .weiter__inhalt .marke span { display: inline; }
 .weiter__inhalt { position: relative; padding: var(--luft) var(--rand) var(--a-fxl); }
-.weiter__titel { margin-top: var(--a-3); font: 700 clamp(2.4rem, 8.4vw, 9rem)/0.86 var(--display); text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
-.weiter__pfeil { display: block; width: clamp(3rem, 7vw, 7rem); height: auto; margin-top: var(--a-6); color: var(--magenta); transition: translate 420ms var(--weich); }
+.weiter__titel { margin-top: var(--a-3); font: 700 clamp(max(1rem, calc(2.4 * var(--vs))), calc(8.4 * var(--vb)), 9rem)/0.86 var(--display); text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
+.weiter__pfeil { display: block; width: clamp(3rem, calc(7 * var(--vb)), 7rem); height: auto; margin-top: var(--a-6); color: var(--magenta); transition: translate 420ms var(--weich); }
 @media (hover: hover) { .weiter:hover .medium img:where(:not(.alt-rumpf *)) { scale: 1.05; } .weiter:hover .weiter__pfeil:where(:not(.alt-rumpf *)) { translate: 1.5rem 0; } }
 .weiter:focus-visible:where(:not(.alt-rumpf *)) { outline-offset: -8px; }
 /* Runde 9, Helfer F (Prüfer 3): ohne Bild keine leere schwarze Fläche von 64svh, nur der Verweis */
@@ -971,7 +990,7 @@ html:not(.mit-platzhalter) .medium--wartet::after { display: none; }
 .fuss__logo { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .fuss__logo img { width: 3rem; height: 3rem; background: var(--weiss); padding: 2px; }
 .fuss__text { margin-right: auto; display: grid; gap: var(--a-1); flex: 1 1 22rem; }
-.fuss__firma { font: 700 clamp(1.25rem, 2vw, 1.625rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
+.fuss__firma { font: 700 clamp(max(1rem, calc(1.25 * var(--vs))), calc(2 * var(--vb)), 1.625rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
 .fuss__kurz { color: var(--text-leise); max-width: 75ch; font-size: var(--t-klein); }
 .fuss__orte { display: grid; gap: var(--a-4) var(--a-8); padding-top: var(--a-5); border-top: 1px solid var(--linie); }
 .fuss__orte h3 { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); margin-bottom: var(--a-1); }
@@ -985,7 +1004,7 @@ html:not(.mit-platzhalter) .medium--wartet::after { display: none; }
 @media (min-width: 900px) { .fuss__orte { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Bewerbeleiste (Stelle) */
-.bewerbeleiste:where(:not(.alt-rumpf *)) { position: fixed; inset: auto 0 0 0; z-index: var(--e-leiste); display: flex; align-items: center; justify-content: space-between; gap: var(--a-4); padding: var(--a-2) var(--rand) max(0.5rem, env(safe-area-inset-bottom)); background: var(--grund); color: var(--weiss); border-top: 3px solid var(--magenta); font: 700 clamp(1rem, 1.6vw, 1.4rem)/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
+.bewerbeleiste:where(:not(.alt-rumpf *)) { position: fixed; inset: auto 0 0 0; z-index: var(--e-leiste); display: flex; align-items: center; justify-content: space-between; gap: var(--a-4); padding: var(--a-2) var(--rand) max(0.5rem, env(safe-area-inset-bottom)); background: var(--grund); color: var(--weiss); border-top: 3px solid var(--magenta); font: 700 clamp(1rem, calc(1.6 * var(--vb)), 1.4rem)/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
 .film .bewerbeleiste:where(:not(.alt-rumpf *)) { transform: translate3d(0, 110%, 0); visibility: hidden; transition: transform 320ms var(--weich), visibility 0s 320ms; }
 .film .bewerbeleiste.ist-da:where(:not(.alt-rumpf *)) { transform: none; visibility: visible; transition: transform 320ms var(--weich), visibility 0s; }
 .bewerbeleiste > span:where(:not(.alt-rumpf *)) { min-width: 0; overflow-wrap: anywhere; }
@@ -1084,7 +1103,7 @@ html:not(.film) .mit-leiste .auftakt__inhalt { padding-bottom: 6rem; }
   .film .szene__strecke--streifen .streifen__hinweis { margin-top: var(--a-6); }
   .kino__bild .pause, .kino--text .kino__bild .pause, .kino--zahlen .kino__bild .pause { top: calc(6% + 1rem); bottom: auto; left: auto; right: var(--rand); }
   .kino--text .ph__flaeche:not(.ph__flaeche--marke), .kino--zahlen .ph__flaeche:not(.ph__flaeche--marke) { padding-top: calc(6% + 5rem); }
-  .kino { min-height: clamp(20rem, 110vw, 100svh); }
+  .kino { min-height: clamp(20rem, calc(110 * var(--vb)), 100svh); }
   .kino--text .kino__bild::after, .kino--zahlen .kino__bild::after { background: linear-gradient(to top, rgba(13, 14, 17, 0.96) 0%, rgba(13, 14, 17, 0.86) 60%, rgba(13, 14, 17, 0.55) 100%); }
   .auftakt__bild .ph__flaeche--marke { inset: calc(var(--kopf) + 0.75rem) auto auto calc(var(--rand) + 5%); max-width: 78%; }
   .vn { aspect-ratio: 1; }
@@ -1121,7 +1140,7 @@ main > .alt-rumpf, main > .alt-rumpf > .alt-koerper { padding-top: 0; background
 /* Punkt 35: ohne eigene graue Fläche (die hob sich mit 1,09:1 kaum vom dunklen Abspann ab, WCAG 1.4.11); der dunkle
    Abspann trägt die Bühne, ein pinker Strich oben und eine feine Linie zum Fuß gliedern sie (wie Zahlen über Foto). */
 .weiter:not(:has(.medium)):where(:not(.alt-rumpf *)) { min-height: clamp(18rem, 48svh, 30rem); background: transparent; border-bottom: 1px solid var(--linie); }
-.weiter:not(:has(.medium)):where(:not(.alt-rumpf *))::before { content: ""; position: absolute; top: 0; left: var(--rand); width: clamp(4rem, 9vw, 7.5rem); height: 4px; background: var(--magenta); }
+.weiter:not(:has(.medium)):where(:not(.alt-rumpf *))::before { content: ""; position: absolute; top: 0; left: var(--rand); width: clamp(4rem, calc(9 * var(--vb)), 7.5rem); height: 4px; background: var(--magenta); }
 
 /* Vermerk umformulierter Seiten (E19): seit E20 nur in der Prüfansicht (?pruefen), sonst kein sichtbarer Text */
 .vermerk { display: none; }
@@ -1144,13 +1163,13 @@ template.pruefnotiz { display: none; }
 .ort__text > span[id] { position: absolute; top: 0; }
 .ort__name { display: grid; gap: var(--a-2); }
 .ort__art { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
-.ort__stadt { font: 700 clamp(2.4rem, 4.6vw, 4.6rem)/0.9 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
+.ort__stadt { font: 700 clamp(max(1rem, calc(2.4 * var(--vs))), calc(4.6 * var(--vb)), 4.6rem)/0.9 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
 .ort--haupt .ort__stadt { font-size: var(--t-kapitel); }
-.ort__adresse { font: normal 600 clamp(1.125rem, 1.5vw, 1.4rem)/1.4 var(--lauf); }
+.ort__adresse { font: normal 600 clamp(max(1rem, calc(1.125 * var(--vs))), calc(1.5 * var(--vb)), 1.4rem)/1.4 var(--lauf); }
 .ort__wege { margin-top: var(--a-1); border-top: 2px solid currentColor; }
 .ort__wege > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; gap: var(--a-4); border-bottom: 1px solid var(--linie); }
 .ort__wege dt { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
-.ort__wege a { display: inline-flex; align-items: center; min-height: 3.25rem; font: 600 clamp(1.0625rem, 1.4vw, 1.3rem)/1.3 var(--lauf); overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.25em; transition: color 180ms var(--weich); }
+.ort__wege a { display: inline-flex; align-items: center; min-height: 3.25rem; font: 600 clamp(max(1rem, calc(1.0625 * var(--vs))), calc(1.4 * var(--vb)), 1.3rem)/1.3 var(--lauf); overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.25em; transition: color 180ms var(--weich); }
 .ort__wege a:hover { color: var(--magenta-tief); }
 @media (min-width: 900px) {
   .orte { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1169,7 +1188,7 @@ template.pruefnotiz { display: none; }
 .formular__feld { display: grid; gap: var(--a-2); min-width: 0; }
 .formular label { font: 600 1rem/1.3 var(--lauf); }
 .formular__optional { font-weight: 400; color: var(--text-leise); }
-.formular input, .formular textarea { width: 100%; min-height: 3.25rem; padding: var(--a-3) var(--a-4); border: 2px solid var(--text); border-radius: 0; background: var(--grund); color: var(--text); font: 400 1.0625rem/1.4 var(--lauf); }
+.formular input, .formular textarea { width: 100%; min-height: 3.25rem; padding: var(--a-3) var(--a-4); border: 2px solid var(--text); border-radius: 0; background: var(--grund); color: var(--text); font: 400 var(--t-text)/1.4 var(--lauf); }
 .formular textarea { min-height: 10rem; resize: vertical; }
 .formular input:hover, .formular textarea:hover { border-color: var(--magenta); }
 .formular__hinweis { max-width: 60ch; font-size: var(--t-klein); line-height: 1.5; color: var(--text-leise); }
@@ -1182,8 +1201,8 @@ template.pruefnotiz { display: none; }
 /* Anfahrt: Anschrift je Standort, Text und Sprung zur Karte */
 .anfahrt { margin-top: var(--a-fxl); border-top: 2px solid currentColor; }
 .anfahrt__ort { display: grid; gap: var(--a-3) var(--a-8); padding: var(--a-fm) 0; border-bottom: 1px solid var(--linie); }
-.anfahrt__stadt { font: 700 clamp(2rem, 4vw, 3.75rem)/0.9 var(--display); text-transform: uppercase; }
-.anfahrt__adresse { font: normal 600 1.0625rem/1.45 var(--lauf); }
+.anfahrt__stadt { font: 700 clamp(max(1rem, calc(2 * var(--vs))), calc(4 * var(--vb)), 3.75rem)/0.9 var(--display); text-transform: uppercase; }
+.anfahrt__adresse { font: normal 600 var(--t-text)/1.45 var(--lauf); }
 .anfahrt__text { max-width: 60ch; color: var(--text-leise); }
 .anfahrt__text > * + * { margin-top: var(--a-3); }
 .anfahrt__sprung { display: inline-flex; align-items: center; justify-self: start; min-height: 2.75rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
@@ -1225,7 +1244,7 @@ template.pruefnotiz { display: none; }
 .mega { position: fixed; inset: var(--kopf-ist) 0 auto 0; max-height: calc(100dvh - var(--kopf-ist)); overflow-y: auto; overscroll-behavior: contain; background: var(--grund); color: var(--text); border-top: 3px solid var(--magenta); box-shadow: 0 1.5rem 3rem rgba(13, 14, 17, 0.3); }
 .mega__innen { max-width: 100rem; margin-inline: auto; padding: var(--a-8) max(var(--rand), env(safe-area-inset-right)) var(--a-10) max(var(--rand), env(safe-area-inset-left)); display: grid; grid-template-columns: minmax(13.5rem, 2fr) minmax(0, 10fr); gap: var(--a-8) var(--a-fl); align-items: start; }
 .mega__kopf { display: grid; gap: var(--a-5); align-content: start; justify-items: start; }
-.mega__titel { font: 700 clamp(2rem, 2.6vw, 3rem)/0.9 var(--display); text-transform: uppercase; letter-spacing: 0.005em; }
+.mega__titel { font: 700 clamp(max(1rem, calc(2 * var(--vs))), calc(2.6 * var(--vb)), 3rem)/0.9 var(--display); text-transform: uppercase; letter-spacing: 0.005em; }
 .mega__alle { display: inline-flex; align-items: center; gap: var(--a-3); min-height: 2.75rem; font: 600 1rem/1.2 var(--lauf); text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .mega__alle svg { flex: none; width: 1.75rem; height: auto; color: var(--magenta); transition: translate 180ms var(--weich); }
 .mega__alle:hover svg { translate: 0.3rem 0; }
@@ -1236,14 +1255,14 @@ template.pruefnotiz { display: none; }
 .mega__bild { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--grund-3); }
 .mega__bild picture, .mega__bild img { display: block; width: 100%; height: 100%; }
 .mega__bild img { object-fit: cover; transition: scale 400ms var(--weich); }
-.mega__karte .mega__name { font: 700 clamp(1.25rem, 1.45vw, 1.5rem)/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; transition: color 160ms var(--weich); }
+.mega__karte .mega__name { font: 700 clamp(max(1rem, calc(1.25 * var(--vs))), calc(1.45 * var(--vb)), 1.5rem)/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; transition: color 160ms var(--weich); }
 .mega__satz { font: 400 0.9375rem/1.45 var(--lauf); color: var(--text-leise); text-wrap: pretty; }
 .mega__karte:hover .mega__name { color: var(--magenta-tief); }
 @media (hover: hover) { .mega__karte:hover .mega__bild img { scale: 1.05; } }
 /* Zeilen: Projekte (12) und Stellen (11) in zwei, ab 1360 px drei Spalten; Unternehmen als kurze Liste */
 .mega__zeilen { columns: 2; column-gap: var(--a-fm); }
 .mega__zeilen li { break-inside: avoid; border-bottom: 1px solid var(--linie); }
-.mega__zeile { display: flex; align-items: baseline; justify-content: space-between; gap: var(--a-4); min-height: 3rem; padding: var(--a-3) 0; font: 600 1.0625rem/1.25 var(--lauf); text-decoration: none; }
+.mega__zeile { display: flex; align-items: baseline; justify-content: space-between; gap: var(--a-4); min-height: 3rem; padding: var(--a-3) 0; font: 600 var(--t-text)/1.25 var(--lauf); text-decoration: none; }
 .mega__zeile .mega__name { min-width: 0; overflow-wrap: break-word; text-decoration: underline 2px transparent; text-underline-offset: 0.25em; transition: text-decoration-color 160ms var(--weich); }
 .mega__zeile:hover .mega__name { text-decoration-color: var(--magenta); }
 .mega__zeile[aria-current] .mega__name, .mega__karte[aria-current] .mega__name { color: var(--magenta-tief); }
@@ -1266,7 +1285,7 @@ template.pruefnotiz { display: none; }
   .kopf--mega .kopf__link:not(.knopf):is(:hover, [aria-current], [aria-expanded="true"]) { background-size: calc(100% - 1.2rem) 2px; }
 }
 /* Fläche passt in niedrige Fenster (1280 × 800 und flacher): weniger Luft, Bild 16:9 */
-@media (max-height: 860px) {
+@media (max-height: 860px), (min-width: 1471px) and (min-aspect-ratio: 1470/860) {
   .mega__innen { padding-block: var(--a-6) 1.75rem; }
   .mega__bild { aspect-ratio: 16 / 9; }
   .mega__zeile { min-height: 2.75rem; padding-block: var(--a-2); }
@@ -1282,7 +1301,7 @@ template.pruefnotiz { display: none; }
 .menue__gruppe:has(> .menue__haupt) > .menue__haupt { border-bottom: 1px solid var(--linie); }
 .menue__unter { display: grid; padding: var(--a-2) 0 var(--a-5); border-bottom: 1px solid var(--linie); }
 .menue__unter:not([hidden]) { animation: mega-ein 200ms linear both; }
-.menue__unter a { display: flex; align-items: center; min-height: 2.75rem; padding-block: var(--a-2); overflow-wrap: anywhere; font: 600 1.0625rem/1.3 var(--lauf); text-decoration: none; color: var(--text); }
+.menue__unter a { display: flex; align-items: center; min-height: 2.75rem; padding-block: var(--a-2); overflow-wrap: anywhere; font: 600 var(--t-text)/1.3 var(--lauf); text-decoration: none; color: var(--text); }
 .menue__unter a:hover, .menue__unter a[aria-current] { text-decoration: underline 2px var(--magenta); text-underline-offset: 0.25em; }
 .menue__unter .menue__bewerben { justify-self: start; margin-top: var(--a-3); padding: var(--a-2) var(--a-6); border-radius: 999px; background: var(--magenta); color: var(--weiss); }
 .menue__unter .menue__bewerben:hover { background: var(--magenta-tief); text-decoration: none; }
@@ -1296,7 +1315,7 @@ template.pruefnotiz { display: none; }
 .zeile:has(> .zeile__bild) { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--a-fs); }
 .zeile:has(> .zeile__bild) > .zeile__name, .zeile:has(> .zeile__bild) > .zeile__zusatz { grid-column: 2; }
 .zeile:has(> .zeile__bild) > .zeile__pfeil { grid-column: 3; }
-.zeile__bild { grid-column: 1; grid-row: 1 / span 2; align-self: center; width: clamp(4.5rem, 10vw, 8.5rem); }
+.zeile__bild { grid-column: 1; grid-row: 1 / span 2; align-self: center; width: clamp(4.5rem, calc(10 * var(--vb)), 8.5rem); }
 @media (hover: hover) { .zeile:hover .zeile__bild img { scale: 1.06; } }
 .mega__zeile--bild { align-items: center; justify-content: flex-start; }
 .mega__zeile--bild .mega__name { flex: 1; }
@@ -1309,7 +1328,7 @@ template.pruefnotiz { display: none; }
    ganze Kachel. Am Handy untereinander, am Tablet zwei, am Rechner bis vier nebeneinander; eine Kachel allein wird
    nicht bildschirmbreit. Das Bild trägt die Klasse der kleinen Vorschau (zeile__bild), hier groß gesetzt. */
 .mehrkacheln { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--a-fs); }
-.mehrkachel { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; min-height: clamp(14rem, 52vw, 22rem); background: var(--nacht-3); color: var(--weiss); }
+.mehrkachel { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; min-height: clamp(14rem, calc(52 * var(--vb)), 22rem); background: var(--nacht-3); color: var(--weiss); }
 .mehrkachel .zeile__bild { position: absolute; inset: 0; z-index: -1; grid-area: auto; place-self: stretch; width: auto; aspect-ratio: auto; background: var(--nacht-3); }
 .mehrkachel .zeile__bild::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 14, 17, 0.88) 0%, rgba(13, 14, 17, 0.5) 38%, rgba(13, 14, 17, 0) 70%); }
 .mehrkachel__verweis { display: grid; gap: var(--a-2); padding: var(--a-fs) calc(var(--a-fs) + 3.5rem) var(--a-fs) var(--a-fs); text-decoration: none; }
@@ -1317,7 +1336,7 @@ template.pruefnotiz { display: none; }
 .mehrkachel__verweis:focus-visible { outline: none; box-shadow: none; }
 .mehrkachel:has(.mehrkachel__verweis:focus-visible) { outline: 3px solid var(--weiss); outline-offset: -3px; box-shadow: inset 0 0 0 7px var(--magenta); }
 .mehrkachel__art { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--hell); }
-.mehrkachel__name { font: 700 clamp(1.75rem, 3vw, 2.75rem)/0.95 var(--display); text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
+.mehrkachel__name { font: 700 clamp(max(1rem, calc(1.75 * var(--vs))), calc(3 * var(--vb)), 2.75rem)/0.95 var(--display); text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
 .mehrkachel__pfeil { position: absolute; right: var(--a-fs); bottom: var(--a-fs); width: 2.75rem; height: 2.75rem; color: var(--magenta); pointer-events: none; transition: translate 260ms var(--weich); }
 .mehrkachel::before { content: ""; position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: 4px; background: var(--magenta); transform: scaleX(0.12); transform-origin: 0 50%; transition: transform 420ms var(--zieh); }
 @media (hover: hover) {
@@ -1327,15 +1346,15 @@ template.pruefnotiz { display: none; }
 }
 @media (min-width: 600px) {
   .mehrkacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mehrkachel { min-height: clamp(16rem, 34vw, 24rem); }
+  .mehrkachel { min-height: clamp(16rem, calc(34 * var(--vb)), 24rem); }
   /* Runde 9, Helfer F (Prüfer 1): eine einzelne Kachel stand einsam links; jetzt mittig und breiter */
   .mehrkacheln--1 { grid-template-columns: minmax(0, 1fr); max-width: 56rem; margin-inline: auto; }
 }
 @media (min-width: 900px) {
   .mehrkacheln--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mehrkacheln--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .mehrkachel { min-height: clamp(20rem, 30vw, 30rem); }
-  .mehrkacheln--4 .mehrkachel { min-height: clamp(18rem, 24vw, 26rem); }
+  .mehrkachel { min-height: clamp(20rem, calc(30 * var(--vb)), 30rem); }
+  .mehrkacheln--4 .mehrkachel { min-height: clamp(18rem, calc(24 * var(--vb)), 26rem); }
 }
 .menue__mini { width: 3.5rem; }
 
@@ -1380,19 +1399,20 @@ template.pruefnotiz { display: none; }
 
 /* Punkt 3: Zahlen über großem Foto statt grauem Kasten (wie das Zahlenband der Startseite). Das Foto ist abgedunkelt
    und deckend, die Werte stehen groß und weiß darüber, pinke Striche führen das Auge. */
-.zfoto { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: clamp(20rem, 34vw, 32rem); margin-top: var(--a-fxl); background: var(--nacht); color: var(--hell); color-scheme: dark; --text: var(--hell); --text-leise: var(--hell-leise); --linie: var(--strich-dunkel); }
+.zfoto { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: clamp(20rem, calc(34 * var(--vb)), 32rem); margin-top: var(--a-fxl); background: var(--nacht); color: var(--hell); color-scheme: dark; --text: var(--hell); --text-leise: var(--hell-leise); --linie: var(--strich-dunkel); }
 .zfoto__bild { position: absolute; inset: 0; z-index: -1; }
 /* Runde 9 (Helfer F): ohne eigenes Foto Zahlen auf dunkler Fläche, ohne leere Höhe darüber */
 .zfoto:has(.zfoto__bild:empty) { min-height: 0; }
 .zfoto__bild:not(:empty)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 14, 17, 0.94) 0%, rgba(13, 14, 17, 0.8) 50%, rgba(13, 14, 17, 0.62) 100%); }
-.zfoto::before { content: ""; position: absolute; top: 0; left: 0; z-index: 1; width: clamp(4rem, 9vw, 7.5rem); height: 4px; background: var(--magenta); }
+.zfoto::before { content: ""; position: absolute; top: 0; left: 0; z-index: 1; width: clamp(4rem, calc(9 * var(--vb)), 7.5rem); height: 4px; background: var(--magenta); }
 .zfoto__innen { padding: var(--a-fl) var(--a-fl); }
 .zfoto__titel { margin-bottom: var(--a-fm); font: 700 var(--t-gross)/1 var(--display); text-transform: uppercase; color: var(--weiss); text-wrap: balance; }
 .zfoto__liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); gap: var(--a-fm) var(--a-fm); }
 .zfoto__eintrag { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--a-2); padding-top: var(--a-4); border-top: 3px solid var(--magenta); }
 .zfoto__eintrag dt { font: 600 var(--t-klein)/1.35 var(--lauf); letter-spacing: 0.08em; text-transform: uppercase; color: var(--hell-leise); overflow-wrap: anywhere; hyphens: auto; }
-.zfoto__eintrag dd { font: 600 clamp(1.125rem, 1.5vw, 1.375rem)/1.3 var(--lauf); color: var(--weiss); overflow-wrap: anywhere; hyphens: auto; }
-.zfoto__eintrag--gross dd { font: 700 clamp(2.6rem, 5vw, 4.5rem)/0.92 var(--display); font-variant-numeric: tabular-nums; }
+.zfoto__eintrag dd { font: 600 clamp(max(1rem, calc(1.125 * var(--vs))), calc(1.5 * var(--vb)), 1.375rem)/1.3 var(--lauf); color: var(--weiss); overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 16 6 6; -webkit-hyphenate-limit-before: 6; -webkit-hyphenate-limit-after: 6; }
+/* E38: kurze Angaben („Nürnberg“, „HRA 4847“) bleiben ganz, nie „Nürn-berg“ */
+.zfoto__eintrag--gross dd { hyphens: none; overflow-wrap: break-word; font: 700 clamp(max(1rem, calc(2.2 * var(--vs))), calc(3.2 * var(--vb)), 3rem)/0.98 var(--display); font-variant-numeric: tabular-nums; }
 .zfoto a { color: var(--weiss); text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 /* Punkt 35: beim Zeigen weiß auf Magenta (4,98:1) statt Magenta auf dunklem Foto (3,88:1, zu wenig für Text) */
 .zfoto a:hover, .zfoto .zfoto__eintrag dd a:hover { background: var(--magenta); color: var(--weiss); } /* zweiter Teil schlägt .faktenblock__liste dd a:hover der Familien */
@@ -1401,10 +1421,10 @@ template.pruefnotiz { display: none; }
    leichtem Schatten; die Antwort klappt weich auf (wo der Browser es kann), die offene Karte ist pink markiert.
    .klapp--fragen gilt auch im eigenen Fragenkapitel der Karriere-Familie (kfragen). */
 .fragen__raster { display: grid; gap: var(--a-fm); }
-.fragen__kopf { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: clamp(13rem, 44vw, 20rem); padding: var(--a-fm); background: var(--nacht); color: var(--weiss); }
+.fragen__kopf { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: clamp(13rem, calc(44 * var(--vb)), 20rem); padding: var(--a-fm); background: var(--nacht); color: var(--weiss); }
 .fragen__foto { position: absolute; inset: 0; z-index: -1; }
 .fragen__foto:not(:empty)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 14, 17, 0.9) 0%, rgba(13, 14, 17, 0.55) 60%, rgba(13, 14, 17, 0.35) 100%); }
-.fragen__kopf::before { content: ""; position: absolute; top: 0; left: 0; z-index: 1; width: clamp(4rem, 9vw, 7.5rem); height: 4px; background: var(--magenta); }
+.fragen__kopf::before { content: ""; position: absolute; top: 0; left: 0; z-index: 1; width: clamp(4rem, calc(9 * var(--vb)), 7.5rem); height: 4px; background: var(--magenta); }
 .fragen__titel { font-size: var(--t-kapitel); line-height: 0.95; color: var(--weiss); text-wrap: balance; }
 /* Runde 9 (Helfer F): ohne eigenes Foto (früher das Kopfbild ein zweites Mal) steht nur die Überschrift, kein leerer dunkler Kasten */
 /* 25.12.2026: Abstand oben, sonst sitzt die Magenta-Linie auf den Punkten des Ä von „Häufige Fragen“ */
@@ -1417,7 +1437,7 @@ template.pruefnotiz { display: none; }
 @media (min-width: 900px) {
   .fragen__raster { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: var(--a-fl); }
   .fragen__liste { align-self: center; }
-  .fragen__kopf { min-height: clamp(15rem, 22vw, 21rem); }
+  .fragen__kopf { min-height: clamp(15rem, calc(22 * var(--vb)), 21rem); }
   .film .fragen__kopf { position: sticky; top: calc(var(--kopf-schmal) + clamp(2.5rem, 9svh, 6rem)); }
   /* Viele Fragen: das Foto wächst mit, damit die Spalte links nicht leer wirkt */
   .fragen__raster:has(.klapp--fragen details:nth-child(4)) .fragen__kopf { min-height: min(68svh, 38rem); }
@@ -1474,7 +1494,7 @@ template.pruefnotiz { display: none; }
 /* Punkt 5: keine großen weißen Leerflächen. Auf den Unterseiten (die Startseite behält ihren Takt) ist der Abstand der
    Kapitel kleiner, und zwei Kapitel mit derselben Fläche hintereinander teilen sich einen Abstand statt zwei.
    Gemessen 1440 px: vorher 275 bis 300 px leer zwischen zwei Kapiteln, jetzt rund 190 px; gleiche Fläche rund 130 px. */
-.unterseite { --luft: clamp(3.5rem, 6.5vw, 6.5rem); }
+.unterseite { --luft: clamp(3.5rem, calc(6.5 * var(--vb)), 6.5rem); }
 .unterseite .kapitel.blatt:not(.blatt--2) + .kapitel.blatt:not(.blatt--2) > .innen,
 .unterseite .kapitel.blatt--2 + .kapitel.blatt--2 > .innen { padding-top: calc(var(--luft) * 0.35); }
 
@@ -1488,17 +1508,17 @@ template.pruefnotiz { display: none; }
 @supports (width: round(nearest, 1px, 4px)) {
   :root {
     --rand: round(nearest, clamp(1.25rem, 4.5vw, 4.5rem), 4px);
-    --luft: round(nearest, clamp(4.5rem, 10vw, 10rem), 4px);
-    --a-fs: round(nearest, clamp(1rem, 2vw, 2rem), 4px);
-    --a-fm: round(nearest, clamp(1.5rem, 3vw, 3rem), 4px);
-    --a-fl: round(nearest, clamp(2rem, 4vw, 4rem), 4px);
-    --a-fxl: round(nearest, clamp(2.5rem, 5vw, 5rem), 4px);
-    --a-f2xl: round(nearest, clamp(3rem, 6vw, 6rem), 4px);
+    --luft: round(nearest, clamp(4.5rem, calc(10 * var(--vb)), 10rem), 4px);
+    --a-fs: round(nearest, clamp(1rem, calc(2 * var(--vb)), 2rem), 4px);
+    --a-fm: round(nearest, clamp(1.5rem, calc(3 * var(--vb)), 3rem), 4px);
+    --a-fl: round(nearest, clamp(2rem, calc(4 * var(--vb)), 4rem), 4px);
+    --a-fxl: round(nearest, clamp(2.5rem, calc(5 * var(--vb)), 5rem), 4px);
+    --a-f2xl: round(nearest, clamp(3rem, calc(6 * var(--vb)), 6rem), 4px);
     --a-hs: round(nearest, clamp(0.75rem, 2.5svh, 2rem), 4px);
     --a-hm: round(nearest, clamp(1.5rem, 5svh, 4rem), 4px);
     --a-hl: round(nearest, clamp(2rem, 7svh, 5rem), 4px);
   }
-  .unterseite { --luft: round(nearest, clamp(3.5rem, 6.5vw, 6.5rem), 4px); }
+  .unterseite { --luft: round(nearest, clamp(3.5rem, calc(6.5 * var(--vb)), 6.5rem), 4px); }
   .lauf > * + * { margin-top: round(nearest, 1.1em, 4px); }
   .unterseite .kapitel.blatt:not(.blatt--2) + .kapitel.blatt:not(.blatt--2) > .innen,
   .unterseite .kapitel.blatt--2 + .kapitel.blatt--2 > .innen { padding-top: round(nearest, calc(var(--luft) * 0.35), 4px); }
@@ -1507,6 +1527,14 @@ template.pruefnotiz { display: none; }
 /* Punkt 35 (WCAG 2.4.11): Springt der Tastaturfokus in eine angeheftete Bühne, steht der Schritt sofort da (hubert.js setzt
    die Klasse für zwei Bilder); sonst läge das fokussierte Element während der Überblendung kurz verdeckt. */
 html.fokus-sofort .szene *, html.fokus-sofort .szene *::before, html.fokus-sofort .szene *::after { transition: none !important; }
+
+/* E38: Lange Titel richten sich am Rechner auch nach der Höhe, sonst schob ein Titel in drei Zeilen (Unimat 08-475 4S)
+   Text und Datenblatt unter die Fensterkante, vor allem auf dem iMac und in Full HD. */
+@media (min-width: 900px) and (orientation: landscape) and (min-height: 600px) {
+  .auftakt__titel--lang { font-size: min(clamp(max(1rem, calc(2.5 * var(--vs))), calc(9.2 * var(--vb)), 9.5rem), 15.5svh); }
+  .auftakt__titel--zeilen { font-size: min(clamp(max(1rem, calc(2.6 * var(--vs))), calc(7.4 * var(--vb)), 7.5rem), 9.2svh); }
+  .auftakt:not(.auftakt--ohne-bild) > .auftakt__inhalt > .krumen { padding-bottom: var(--a-2); }
+}
 
 /* ---------- Punkt 28 (Wim 16.12., Helfer M 17.12.2026): Handy und iPad ----------
    Gemessen mit Playwright bei 320 bis 1920 px (Handy hoch und quer, iPad hoch und quer, Rechner), mit Touch-Emulation. */
@@ -1602,14 +1630,14 @@ html.fokus-sofort .szene *, html.fokus-sofort .szene *::before, html.fokus-sofor
   .auftakt__titel:not(.auftakt__titel--lang, .auftakt__titel--zeilen) { font-size: min(var(--t-riesig), 26svh); }
   /* Menü: sechs Einträge passen ohne Scrollen auf den flachen Bildschirm (vorher 64 px Schrift, 490 von 390 px) */
   .menue__liste > li > a, .menue__haupt, .menue__pfeil { min-height: 2.75rem; }
-  .menue__liste > li > a, .menue__haupt { font-size: clamp(1.5rem, 8svh, 4rem); }
+  .menue__liste > li > a, .menue__haupt { font-size: clamp(max(1rem, calc(1.5 * var(--vs))), 8svh, 4rem); }
 }
 
 /* Kilometerfahrt der Projekte am iPad hoch (768, 1024 × 1366): Die angeheftete Bühne ist viel höher als ihr Inhalt, oben
    und unten standen 150 bis 200 px Weiß. Größere Kilometerzahl und gleichmäßig verteilte Abstände statt zwei Leerflächen. */
 @media (orientation: portrait) and (min-width: 700px) {
   .film .km { justify-content: space-evenly; }
-  .film .km__stand { font-size: clamp(4rem, 24vw, 17rem); }
+  .film .km__stand { font-size: clamp(max(1rem, calc(4 * var(--vs))), calc(24 * var(--vb)), 17rem); }
 }
 /* Kennwerte-Bühne (Maßband) am iPad Pro hoch (1024 × 1366): angeheftet verteilten zwei automatische Abstände den Rest der
    Höhe, über und unter den Kennwerten standen je rund 250 px Weiß. Hochkant steht sie im Fluss wie auf schmaleren
@@ -1660,20 +1688,7 @@ html.fokus-sofort .szene *, html.fokus-sofort .szene *::before, html.fokus-sofor
    Malen. Hell bleibt der Normalfall. Ohne Skript gibt es keinen Schalter. Fotos, Filme und Magenta bleiben gleich;
    kleine Magenta-Schrift wird heller (--magenta-schrift), weil #dc0062 auf Schwarz nur 3,9 : 1 erreicht. */
 [data-thema="dunkel"] { --magenta-schrift: #ff5c9d; }
-.thema { display: none; }
-.js .thema { display: inline-flex; align-items: center; justify-content: center; gap: var(--a-3); min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 0; background: transparent; color: inherit; font: 600 1rem/1.2 var(--lauf); cursor: pointer; }
-.thema svg { flex: none; width: 1.375rem; height: 1.375rem; transition: rotate 320ms var(--weich); }
-.thema:hover svg { rotate: 20deg; }
-.thema__sonne, [data-thema="dunkel"] .thema__mond { display: none; }
-[data-thema="dunkel"] .thema__sonne { display: block; }
-.js .menue .thema { justify-content: flex-start; width: 100%; min-height: 3.5rem; margin-top: var(--a-4); }
 /* Zustand im Handy-Menü auch als Wort; Vorleser bekommen ihn schon über aria-pressed (leerer Ersatztext) */
-.menue .thema span::after { content: ": aus"; content: ": aus" / ""; }
-[data-thema="dunkel"] .menue .thema span::after { content: ": an"; content: ": an" / ""; }
-[lang="en"] .menue .thema span::after { content: ": off"; content: ": off" / ""; }
-[lang="en"][data-thema="dunkel"] .menue .thema span::after { content: ": on"; content: ": on" / ""; }
-@media (max-width: 899px) { .js .kopf .thema { display: none; } }
-@media (prefers-reduced-motion: reduce) { .thema svg { transition: none; } .thema:hover svg { rotate: none; } }
 [data-thema="dunkel"] .kopf__logo { padding: 2px; background: var(--weiss); }
 [data-thema="dunkel"] :is(.menue__liste > li > a, .menue__haupt):hover,
 [data-thema="dunkel"] .mega__karte:hover .mega__name,
@@ -1727,3 +1742,100 @@ html.fokus-sofort .szene *, html.fokus-sofort .szene *::before, html.fokus-sofor
   .einwilligung .einwilligung__wahl { grid-template-columns: minmax(9rem, 1fr); }
 }
 @media print { .einwilligung { display: none; } .fragt body { padding-bottom: 0; } }
+
+/* ---------- E39 (Wim, 26.12.2026): dichter am Rechner ----------
+   Große Bilder füllen höchstens drei Viertel des Fensters, damit immer der nächste Abschnitt zu sehen ist; Filme stehen
+   neben ihrer Überschrift statt darunter; Abschnitte rücken zusammen. Handy und Hochformat bleiben unverändert. */
+@media (min-width: 900px) and (orientation: landscape) {
+  :root { --luft: clamp(3.5rem, calc(6.5 * var(--vb)), 6.5rem); }
+  /* E40 (Wim: „zu breit gezogen, links und rechts 5 % schmaler“): am MacBook 9,6 statt 4,5 % Rand je Seite. Zum iPad quer
+     hin (1024 px) läuft der Rand auf das alte Maß zurück, dort braucht das Menü den Platz. */
+  :root { --rand: clamp(2.75rem, calc(21vw - 10.5rem), 8.8rem); }
+  .unterseite { --luft: clamp(3rem, calc(5.5 * var(--vb)), 5.5rem); }
+  /* Das Kopfbild ist mit Bewegung um 1,08 vergrößert; der Knopf darin steht so genau in der Flucht des Inhalts */
+  .film .auftakt__bild .pause { right: calc(3.7% + var(--rand) * 0.926); }
+  .kino--text, .kino--zahlen { min-height: min(72svh, 46rem); }
+  .kino:not(.kino--text, .kino--zahlen, .kino--ton) { min-height: 68svh; }
+  .einfahrt__bild:where(:not(.alt-rumpf *)) { max-height: 74svh; }
+  /* Die Einfahrt haftet nicht mehr: ein Bild in drei Vierteln der Fensterhöhe, das sich beim Hereinscrollen öffnet */
+  .film .einfahrt:not(.einfahrt--ruhig, :has(.einfahrt__bild--flach)) { height: 74svh; }
+  .film .einfahrt:not(.einfahrt--ruhig, :has(.einfahrt__bild--flach)) .einfahrt__buehne { position: relative; height: 74svh; }
+  .filmkacheln { height: clamp(24rem, 58svh, 38rem); }
+  .duo__bilder .duo__gross { width: 100%; aspect-ratio: auto; height: min(62svh, 34rem); }
+  /* Der Text nimmt im niedrigeren Bild mehr Anteil ein; die Abdunklung reicht deshalb höher */
+  .film .einfahrt:not(.einfahrt--ruhig):has(.einfahrt__inhalt) .einfahrt__bild:where(:not(.alt-rumpf *))::after { background: linear-gradient(to top, rgba(13, 14, 17, 0.92) 0%, rgba(13, 14, 17, 0.72) 55%, rgba(13, 14, 17, 0) 96%); }
+  /* E42 (Wim): Film mittig, Überschrift mittig in einer Zeile darüber */
+  .innen:has(> .sfilm, > .klickfilm) { display: grid; justify-items: center; text-align: center; }
+  .innen:has(> .sfilm, > .klickfilm) > .kapitel__titel { margin-bottom: var(--a-fm); text-wrap: nowrap; }
+  .innen:has(> .sfilm, > .klickfilm) > :is(.sfilm, .klickfilm) { width: min(100%, 64rem); max-width: none; margin: 0; }
+  .innen:has(> .sfilm, > .klickfilm) > :is(.sfilm, .klickfilm) details { text-align: left; }
+}
+@supports (width: round(nearest, 1px, 4px)) {
+  @media (min-width: 900px) and (orientation: landscape) {
+    :root { --luft: round(nearest, clamp(3.5rem, calc(6.5 * var(--vb)), 6.5rem), 4px); }
+    :root { --rand: round(nearest, clamp(2.75rem, calc(21vw - 10.5rem), 8.8rem), 4px); }
+    .unterseite { --luft: round(nearest, clamp(3rem, calc(5.5 * var(--vb)), 5.5rem), 4px); }
+  }
+}
+
+/* ---------- E42 (Wim, 26.12.2026) ----------
+   Helle Kästen statt schwarzer: „… auf einen Blick“ steht dunkel auf heller Fläche, ein eigenes Foto oben im Kasten oder
+   (zfoto--quer) daneben. Auf hellgrauen Abschnitten ist der Kasten weiß. */
+.zfoto { display: block; min-height: 0; background: var(--grund-2); color: var(--tinte); color-scheme: light; --text: var(--tinte); --text-leise: var(--tinte-leise); --linie: var(--strich-hell); }
+.blatt--2 .zfoto { background: var(--weiss); }
+.zfoto__bild { position: relative; inset: auto; z-index: 0; }
+.zfoto__bild:empty { display: none; }
+.zfoto__bild:not(:empty) { aspect-ratio: 16 / 9; }
+.zfoto__bild:not(:empty)::after { content: none; }
+.zfoto__titel, .zfoto__eintrag dd { color: var(--tinte); }
+.zfoto__eintrag dt { color: var(--tinte-leise); }
+.zfoto__eintrag { border-top-width: 2px; }
+.zfoto a { color: var(--tinte); }
+@media (min-width: 900px) {
+  .zfoto--quer:has(.zfoto__bild:not(:empty)) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .zfoto--quer .zfoto__bild:not(:empty) { aspect-ratio: auto; min-height: 100%; }
+}
+/* Aufklappen: überall derselbe weiche Verlauf wie bei den häufigen Fragen; der Text blendet mit ein */
+@supports selector(::details-content) {
+  .film :is(.klapp--gross, .bereich) details { interpolate-size: allow-keywords; }
+  .film :is(.klapp--gross, .bereich) details::details-content { block-size: 0; overflow: clip; transition: block-size 420ms var(--weich), content-visibility 420ms allow-discrete; }
+  .film :is(.klapp--gross, .bereich) details[open]::details-content { block-size: auto; }
+}
+/* Bildstrecke mit Gruppen: einfache Überschrift, ein Satz, darunter die Fachbegriffe; nichts wird grau */
+.strecke__gruppen { margin: 0; padding: 0; list-style: none; }
+.strecke__gruppe { padding: var(--a-fm) 0; border-top: 2px solid var(--linie); }
+.strecke__gruppe:first-child { padding-top: 0; border-top: 0; }
+.strecke__titel { font: 700 clamp(max(1rem, calc(1.7 * var(--vs))), calc(3.2 * var(--vb)), 3rem)/1 var(--display); text-transform: uppercase; text-wrap: balance; }
+.strecke__satz { max-width: 52ch; margin-top: var(--a-3); font-size: var(--t-lauf); line-height: 1.55; text-wrap: pretty; }
+.strecke__fach { display: grid; gap: var(--a-2); margin: var(--a-5) 0 0; padding: 0; list-style: none; }
+.strecke__fach li { position: relative; max-width: 60ch; padding-left: 1.75rem; font-size: 1rem; line-height: 1.45; color: var(--text-leise); }
+.strecke__fach li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 1rem; height: 3px; background: var(--magenta); }
+@media (min-width: 900px) {
+  .strecke:has(.strecke__gruppen) { align-items: start; }
+  .film .strecke:has(.strecke__gruppen) .strecke__gruppe { min-height: 46svh; display: grid; align-content: center; }
+}
+/* Bildreihen: die Reihe steht direkt unter ihrer Überschrift und haftet dort, statt in der Mitte eines leeren Fensters */
+@media (min-width: 900px) {
+  .film .szene:has(.szene__strecke--streifen) .szene__vor { padding-bottom: var(--a-fm); }
+  .film .szene__strecke--streifen .szene__buehne { top: 16svh; height: auto; min-height: 0; padding-block: 0 var(--a-fm); }
+}
+/* Sprache: DE | EN, die eigene markiert */
+.kopf__sprachen { display: inline-flex; align-items: center; margin-left: calc(-1 * var(--a-2)); }
+.kopf__sprachen .kopf__sprache { min-width: 2.75rem; margin: 0; }
+.kopf__sprachen .kopf__sprache + .kopf__sprache { position: relative; }
+.kopf__sprachen .kopf__sprache + .kopf__sprache::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 1rem; translate: 0 -50%; background: currentColor; opacity: 0.4; }
+.kopf__sprache--an { text-decoration-line: underline; text-decoration-color: var(--magenta); }
+/* Keine getrennten Wörter am Rechner und iPad; am Handy nur sehr lange Fachwörter, die sonst über den Rand liefen */
+@media (min-width: 700px) { :is(main, .fuss, .kopf, .bewerbeleiste) * { hyphens: manual !important; } }
+@media (min-width: 700px) { main :is(.pmkarte__bauart, .fakten dd, .mfakten dd, .mkachel__art, .meinsatz__text, .mdaten th, .mdaten td, .mliste li, .rtafel__bauart, .kette__wagen) { hyphens: auto !important; hyphenate-limit-chars: 20 7 7 !important; } }
+@media (max-width: 699px) { :is(main, .fuss, .bewerbeleiste) * { hyphenate-limit-chars: 16 6 6 !important; } }
+/* Angeheftete Szenen rücken unter ihre Überschrift: ihr oberer Innenabstand hält nur beim Haften die Kopfleiste frei und
+   stand vorher als leerer Streifen zwischen Überschrift und Inhalt */
+@media (min-width: 900px) and (orientation: landscape) {
+  .film .szene:not(.szene--plaetze, .sz, .firma-chronik) > .szene__vor { position: relative; z-index: 1; padding-bottom: 0; }
+  .film .szene:not(.szene--plaetze, .sz, .firma-chronik) > .szene__vor + .szene__strecke:not(.szene__strecke--streifen) { margin-top: calc(-1 * var(--kopf-schmal) + var(--a-6)); }
+  .film .szene > .szene__vor + .szene__strecke--streifen { margin-top: var(--a-fm); }
+}
+.zusammen { white-space: nowrap; }
+/* Am Handy nur die andere Sprache zeigen, sonst wird der Menü-Knopf gequetscht */
+@media (max-width: 599px) { .kopf__sprache--an, .kopf__sprachen .kopf__sprache + .kopf__sprache::before { display: none; } .kopf__sprachen { margin-inline: calc(-1 * var(--a-2)); } }

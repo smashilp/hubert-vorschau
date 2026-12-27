@@ -10,15 +10,15 @@
  */
 
 /* ---------- Gemeinsames ---------- */
-.mehr-verweis { margin-top: clamp(var(--a-8), 4vw, var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); }
+.mehr-verweis { margin-top: clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)), 4px); }
 .zeilen--projekte { margin-top: var(--a-10); }
 .lies__kern--dazu { max-width: 56rem; }
 .grossliste--eins { grid-template-columns: minmax(0, 1fr); margin-top: var(--a-8); }
-.grossliste--eins li { font: 600 clamp(1.0625rem, 1.5vw, 1.4rem)/1.3 var(--lauf); text-transform: none; letter-spacing: 0; border-top: 1px solid var(--linie); }
+.grossliste--eins li { font: 600 clamp(max(1rem, calc(1.0625 * var(--vs))), calc(1.5 * var(--vb)), 1.4rem)/1.3 var(--lauf); text-transform: none; letter-spacing: 0; border-top: 1px solid var(--linie); }
 .grossliste--eins li::before { top: 1.75rem; }
 .umfang__unter { margin-top: var(--a-2); color: var(--text-leise); }
-.einsatz__punkte { margin-top: clamp(var(--a-8), 4vw, var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); }
-.ablauf__einleitung { margin-bottom: clamp(var(--a-8), 4vw, var(--a-12)); margin-bottom: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); color: var(--text-leise); }
+.einsatz__punkte { margin-top: clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)), 4px); }
+.ablauf__einleitung { margin-bottom: clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)); margin-bottom: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)), 4px); color: var(--text-leise); }
 .ablauf__hinweis { margin-top: var(--a-6); }
 .platz__verweise { display: flex; flex-wrap: wrap; gap: var(--a-1) var(--a-5); margin-top: var(--a-5); font-weight: 600; }
 .platz__verweise a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 3px; text-underline-offset: 0.25em; }
@@ -40,7 +40,7 @@
 }
 
 /* Einsatzgebiete (Gleisbau): Liste links, Foto rechts */
-.einsatz { display: grid; gap: clamp(var(--a-8), 5vw, var(--a-20)); gap: round(nearest, clamp(var(--a-8), 5vw, var(--a-20)), 4px); }
+.einsatz { display: grid; gap: clamp(var(--a-8), calc(5 * var(--vb)), var(--a-20)); gap: round(nearest, clamp(var(--a-8), calc(5 * var(--vb)), var(--a-20)), 4px); }
 @media (min-width: 900px) {
   .einsatz { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
   .einsatz__bild { position: sticky; top: calc(var(--kopf) + 2rem); }
@@ -59,11 +59,11 @@
    daneben. Die große Ziffer weicht einer kleinen Zeile „Schritt 3 von 7“. Eigene Klasse .ablauf-tafeln, damit der
    gemeinsame Baustein .tafel in hubert.css (auch auf Projektseiten) unverändert bleibt. */
 .ablauf-tafeln .tafel { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; overflow: hidden; background: var(--grund); border: 1px solid var(--linie); border-top: 4px solid var(--magenta); }
-.ablauf-tafeln .tafel__inhalt { padding: clamp(var(--a-5), 3.5vw, var(--a-12)); padding: round(nearest, clamp(var(--a-5), 3.5vw, var(--a-12)), 4px); align-self: center; }
+.ablauf-tafeln .tafel__inhalt { padding: clamp(var(--a-5), calc(3.5 * var(--vb)), var(--a-12)); padding: round(nearest, clamp(var(--a-5), calc(3.5 * var(--vb)), var(--a-12)), 4px); align-self: center; }
 .ablauf-tafeln .tafel__schritt { margin-bottom: var(--a-3); font: 700 0.875rem/1.2 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--magenta-tief); }
 .ablauf-tafeln .tafel__bild { order: -1; min-width: 0; }
 .ablauf-tafeln .tafel__bild .medium img { object-position: var(--fokus, 50% 50%); }
-.tafel__bild--schnitt { display: grid; place-items: center; aspect-ratio: 3 / 2; padding: clamp(var(--a-4), 3vw, var(--a-10)); padding: round(nearest, clamp(var(--a-4), 3vw, var(--a-10)), 4px); background-color: var(--grund); background-image: linear-gradient(var(--linie) 1px, transparent 1px), linear-gradient(90deg, var(--linie) 1px, transparent 1px); background-size: 1.5rem 1.5rem; background-position: center; }
+.tafel__bild--schnitt { display: grid; place-items: center; aspect-ratio: 3 / 2; padding: clamp(var(--a-4), calc(3 * var(--vb)), var(--a-10)); padding: round(nearest, clamp(var(--a-4), calc(3 * var(--vb)), var(--a-10)), 4px); background-color: var(--grund); background-image: linear-gradient(var(--linie) 1px, transparent 1px), linear-gradient(90deg, var(--linie) 1px, transparent 1px); background-size: 1.5rem 1.5rem; background-position: center; }
 .schnitt--tafel { width: 100%; }
 .schnitt--tafel .tlage:not(.tlage--hervor) { opacity: 0.28; }
 .schnitt--tafel .tlage--hervor .lage__flaeche { stroke: var(--magenta); stroke-width: 3; }
@@ -74,11 +74,11 @@
   .ablauf-tafeln .tafel__bild .medium { flex: 1; min-height: 20rem; aspect-ratio: auto; }
   .ablauf-tafeln .tafel__bild--schnitt { aspect-ratio: auto; min-height: 20rem; }
 }
-@media (min-width: 900px) and (min-height: 700px) { .film .ablauf-tafeln .tafel { min-height: min(56svh, 30rem); box-shadow: 0 -0.5rem 1.5rem -0.75rem color-mix(in srgb, var(--nacht) 35%, transparent); } }
+@media (min-width: 900px) and (min-height: 700px) and ((max-width: 1470px) or (max-aspect-ratio: 1470/700)) { .film .ablauf-tafeln .tafel { min-height: min(56svh, 30rem); box-shadow: 0 -0.5rem 1.5rem -0.75rem color-mix(in srgb, var(--nacht) 35%, transparent); } }
 
 /* ---------- Pflichthinweis (Schweißtechnik, Richtlinie 826): immer sichtbar ---------- */
 /* Runde 7 (Wim: keine grauen Kästen): pinker Strich links, keine Fläche */
-.pflichthinweis { margin-top: clamp(var(--a-8), 4vw, var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); max-width: 62rem; padding: var(--a-1) 0 var(--a-1) clamp(var(--a-4), 2.5vw, 1.75rem); padding: var(--a-1) 0 var(--a-1) round(nearest, clamp(var(--a-4), 2.5vw, 1.75rem), 4px); border-left: 6px solid var(--magenta); font-style: italic; }
+.pflichthinweis { margin-top: clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)), 4px); max-width: 62rem; padding: var(--a-1) 0 var(--a-1) clamp(var(--a-4), calc(2.5 * var(--vb)), 1.75rem); padding: var(--a-1) 0 var(--a-1) round(nearest, clamp(var(--a-4), calc(2.5 * var(--vb)), 1.75rem), 4px); border-left: 6px solid var(--magenta); font-style: italic; }
 
 /* Leistungsumfang der Schweißtechnik: Gruppen wie in der Referenz */
 .umfang-gruppen { margin-top: var(--a-10); }
@@ -100,15 +100,15 @@
 .film .buehne__schritte { display: flex; flex-direction: column; min-height: 0; }
 .film .buehne__schritte .szene__stand { margin-bottom: clamp(var(--a-2), 2svh, var(--a-6)); margin-bottom: round(nearest, clamp(var(--a-2), 2svh, var(--a-6)), 4px); }
 /* Querschnitt: Überschrift steht in der angehefteten Bühne über Zeichnung und Schritten (Punkt 37) */
-.buehne--schnitt .szene__buehne > .szene__vor { max-width: none; margin: 0; padding: 0 0 clamp(var(--a-6), 3vw, var(--a-10)); padding: 0 0 round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); }
+.buehne--schnitt .szene__buehne > .szene__vor { max-width: none; margin: 0; padding: 0 0 clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)); padding: 0 0 round(nearest, clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)), 4px); }
 .film .buehne--schnitt .szene__buehne > .szene__vor { padding-bottom: clamp(var(--a-3), 3svh, var(--a-10)); padding-bottom: round(nearest, clamp(var(--a-3), 3svh, var(--a-10)), 4px); }
 .film .buehne--schnitt .szene__buehne > .szene__vor .lauf { margin-top: clamp(var(--a-2), 1.5svh, var(--a-6)); margin-top: round(nearest, clamp(var(--a-2), 1.5svh, var(--a-6)), 4px); }
 .film .buehne--schnitt .szene__buehne { max-width: 100rem; margin-inline: auto; }
 @media (min-width: 900px) { .buehne--schnitt .buehne__flaeche { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); } }
 @media (min-width: 900px) {
-  .buehne__flaeche { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: clamp(var(--a-8), 5vw, var(--a-20)); gap: round(nearest, clamp(var(--a-8), 5vw, var(--a-20)), 4px); }
+  .buehne__flaeche { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: clamp(var(--a-8), calc(5 * var(--vb)), var(--a-20)); gap: round(nearest, clamp(var(--a-8), calc(5 * var(--vb)), var(--a-20)), 4px); }
   .film .buehne__flaeche { grid-template-rows: minmax(0, 1fr); }
-  .film .buehne__flaeche .stufe__titel { font-size: clamp(2rem, 4vw, 4.25rem); }
+  .film .buehne__flaeche .stufe__titel { font-size: clamp(max(1rem, calc(2 * var(--vs))), calc(4 * var(--vb)), 4.25rem); }
 }
 
 /* Querschnitt (Gleistiefbau): Flächen in Grautönen, Schiene in Magenta */
@@ -137,23 +137,23 @@
    dunkler Tafel. Ohne Bewegung zeigt jede Naht ihren Zustand fertig; mit Bewegung glüht sie auf und kühlt ab, sobald
    ihr Schritt ins Bild kommt (data-zeig → .ist-da, hubert.js). */
 .naht-ablauf__einleitung { max-width: 46rem; }
-.nahtfolge { --spur-x: 0.5rem; --knoten: 1.1rem; position: relative; margin-top: clamp(var(--a-10), 6vw, var(--a-20)); margin-top: round(nearest, clamp(var(--a-10), 6vw, var(--a-20)), 4px); }
+.nahtfolge { --spur-x: 0.5rem; --knoten: 1.1rem; position: relative; margin-top: clamp(var(--a-10), calc(6 * var(--vb)), var(--a-20)); margin-top: round(nearest, clamp(var(--a-10), calc(6 * var(--vb)), var(--a-20)), 4px); }
 .nahtfolge__spur { position: absolute; top: 0; bottom: 0; left: var(--spur-x); width: 4px; translate: -50% 0; background: var(--grund-3); }
 .nahtfolge__spur i { position: absolute; inset: 0; background: var(--magenta); transform-origin: 50% 0; }
-.nahtfolge__liste { display: grid; gap: clamp(var(--a-12), 7vw, 6rem); gap: round(nearest, clamp(var(--a-12), 7vw, 6rem), 4px); }
+.nahtfolge__liste { display: grid; gap: clamp(var(--a-12), calc(7 * var(--vb)), 6rem); gap: round(nearest, clamp(var(--a-12), calc(7 * var(--vb)), 6rem), 4px); }
 .nahtschritt { position: relative; display: grid; gap: var(--a-5); padding-left: calc(var(--spur-x) + var(--knoten) + var(--a-4)); }
 /* Knoten auf der Spur: der Schweißpunkt des Schritts */
 .nahtschritt::before { content: ""; position: absolute; z-index: 1; left: var(--spur-x); top: 0; width: var(--knoten); height: var(--knoten); translate: -50% 0; background: var(--magenta); border: 4px solid var(--grund); outline: 2px solid var(--magenta); }
 .nahtschritt__bild { position: relative; }
-.nahtschritt__nr { font: 700 clamp(2.75rem, 6vw, 5.5rem)/0.82 var(--display); color: var(--magenta); letter-spacing: -0.01em; }
-.nahtschritt__titel { margin-top: var(--a-2); font: 700 clamp(1.6rem, 3vw, 3rem)/0.95 var(--display); text-transform: uppercase; text-wrap: balance; }
-.nahtschritt__lauf { margin-top: var(--a-3); max-width: 40ch; font-size: clamp(1.0625rem, 1.3vw, 1.3rem); line-height: 1.5; text-wrap: pretty; }
-.nahtfolge__hinweis { margin-top: clamp(var(--a-8), 4vw, var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); }
+.nahtschritt__nr { font: 700 clamp(max(1rem, calc(2.75 * var(--vs))), calc(6 * var(--vb)), 5.5rem)/0.82 var(--display); color: var(--magenta); letter-spacing: -0.01em; }
+.nahtschritt__titel { margin-top: var(--a-2); font: 700 clamp(max(1rem, calc(1.6 * var(--vs))), calc(3 * var(--vb)), 3rem)/0.95 var(--display); text-transform: uppercase; text-wrap: balance; }
+.nahtschritt__lauf { margin-top: var(--a-3); max-width: 40ch; font-size: clamp(max(1rem, calc(1.0625 * var(--vs))), calc(1.3 * var(--vb)), 1.3rem); line-height: 1.5; text-wrap: pretty; }
+.nahtfolge__hinweis { margin-top: clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)), 4px); }
 
 /* Kennwert: eine Zahl des Schritts groß (steht wörtlich im Text daneben) */
 .kennwert { display: grid; justify-items: start; margin-top: var(--a-6); padding-left: var(--a-4); border-left: 4px solid var(--magenta); }
 .kennwert__vor { font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
-.kennwert__zahl { font: 700 clamp(3.25rem, 7vw, 6.5rem)/0.9 var(--display); text-transform: uppercase; }
+.kennwert__zahl { font: 700 clamp(max(1rem, calc(3.25 * var(--vs))), calc(7 * var(--vb)), 6.5rem)/0.9 var(--display); text-transform: uppercase; }
 .kennwert__zahl { word-spacing: -0.14em; }
 .kennwert__zahl small { font-size: 0.42em; word-spacing: normal; letter-spacing: 0.02em; text-transform: uppercase; }
 .kennwert__text { margin-top: var(--a-1); font-size: 1rem; line-height: 1.4; color: var(--text-leise); }
@@ -161,8 +161,8 @@
 /* Fotos: Ausschnitt über --fokus, ein schon gezeigtes Foto nah herangeholt über --zoom */
 .nahtschritt__bild--foto img { object-position: var(--fokus, 50% 50%); transform-origin: var(--fokus, 50% 50%); scale: var(--zoom, 1); }
 /* Tafel: die Naht groß auf dunklem Grund mit feinem Raster wie auf Millimeterpapier */
-.nahtschritt__bild--tafel { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: clamp(var(--a-4), 4vw, var(--a-12)); padding: round(nearest, clamp(var(--a-4), 4vw, var(--a-12)), 4px); background: var(--nacht); }
-.naht--tafel { width: 100%; padding: clamp(var(--a-3), 2vw, var(--a-6)); padding: round(nearest, clamp(var(--a-3), 2vw, var(--a-6)), 4px); background-color: var(--grund); background-image: linear-gradient(var(--linie) 1px, transparent 1px), linear-gradient(90deg, var(--linie) 1px, transparent 1px); background-size: 1.5rem 1.5rem; background-position: center; }
+.nahtschritt__bild--tafel { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: clamp(var(--a-4), calc(4 * var(--vb)), var(--a-12)); padding: round(nearest, clamp(var(--a-4), calc(4 * var(--vb)), var(--a-12)), 4px); background: var(--nacht); }
+.naht--tafel { width: 100%; padding: clamp(var(--a-3), calc(2 * var(--vb)), var(--a-6)); padding: round(nearest, clamp(var(--a-3), calc(2 * var(--vb)), var(--a-6)), 4px); background-color: var(--grund); background-image: linear-gradient(var(--linie) 1px, transparent 1px), linear-gradient(90deg, var(--linie) 1px, transparent 1px); background-size: 1.5rem 1.5rem; background-position: center; }
 /* Marke: dieselbe Naht klein in der äußeren Ecke des Fotos */
 .naht--marke { position: absolute; z-index: 2; bottom: 0.75rem; left: 0.75rem; width: clamp(7rem, 32%, 11rem); padding: var(--a-2) var(--a-3); background: var(--grund); }
 .nahtschritt--rechts .naht--marke { left: auto; right: 0.75rem; }
@@ -194,7 +194,7 @@
 @media (min-width: 900px) {
   /* Spur in der Mitte, Bild und Text wechseln die Seite */
   .nahtfolge { --spur-x: 50%; }
-  .nahtschritt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(var(--a-20), 9vw, 9rem); column-gap: round(nearest, clamp(var(--a-20), 9vw, 9rem), 4px); align-items: center; padding-left: 0; }
+  .nahtschritt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(var(--a-20), calc(9 * var(--vb)), 9rem); column-gap: round(nearest, clamp(var(--a-20), calc(9 * var(--vb)), 9rem), 4px); align-items: center; padding-left: 0; }
   .nahtschritt::before { top: 50%; translate: -50% -50%; }
   .nahtschritt__bild { grid-column: 1; grid-row: 1; }
   .nahtschritt__text { grid-column: 2; grid-row: 1; }
@@ -255,12 +255,12 @@
    Zeile (Name links, haftet beim Lesen; Text, Leistungsumfang und Verweis rechts). Keine Nummern. */
 .bereiche__kopf { padding-bottom: 0; }
 .bereiche__marke { margin-bottom: var(--a-4); color: var(--text-leise); }
-.bereiche__satz { max-width: 40ch; margin-top: var(--a-6); font: 500 clamp(1.25rem, 2vw, 1.75rem)/1.35 var(--lauf); text-wrap: pretty; }
+.bereiche__satz { max-width: 40ch; margin-top: var(--a-6); font: 500 clamp(max(1rem, calc(1.25 * var(--vs))), calc(2 * var(--vb)), 1.75rem)/1.35 var(--lauf); text-wrap: pretty; }
 
 .einzeln__kopf { display: grid; gap: var(--a-fxl); }
 .einzeln__absaetze { display: grid; gap: var(--a-fm); margin-top: var(--a-fm); }
 .einzeln__teil p, .auftraggeber__teil p { max-width: 50ch; margin-top: var(--a-3); font-size: var(--t-lauf); line-height: 1.55; text-wrap: pretty; }
-.einzeln__zwischen, .auftraggeber__zwischen { font: 700 clamp(1.25rem, 1.8vw, 1.6rem)/1.05 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+.einzeln__zwischen, .auftraggeber__zwischen { font: 700 clamp(max(1rem, calc(1.25 * var(--vs))), calc(1.8 * var(--vb)), 1.6rem)/1.05 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
 .einzeln__zwischen::before, .auftraggeber__zwischen::before { content: ""; display: block; width: 2rem; height: 4px; margin-bottom: var(--a-3); background: var(--magenta); }
 @media (min-width: 700px) { .einzeln__absaetze { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) {
@@ -271,14 +271,14 @@
 .bereiche__liste { display: grid; margin: var(--a-f2xl) 0 0; padding: 0; list-style: none; }
 .bereich { display: grid; gap: var(--a-fs); padding-block: var(--a-fl); border-top: 2px solid var(--vorn); scroll-margin-top: calc(var(--kopf) + 1rem); }
 .bereich:last-child { padding-bottom: 0; }
-.bereich__titel { margin: 0; font: 700 clamp(2.2rem, 4.2vw, 4.5rem)/0.92 var(--display); text-transform: uppercase; }
+.bereich__titel { margin: 0; font: 700 clamp(max(1rem, calc(2.2 * var(--vs))), calc(4.2 * var(--vb)), 4.5rem)/0.92 var(--display); text-transform: uppercase; }
 .bereich__titel a { text-decoration: none; }
 .bereich__titel a:hover, .bereich__titel a:focus-visible { color: var(--magenta-schrift); }
-.bereich__kern { max-width: 40ch; font: 600 clamp(1.25rem, 1.8vw, 1.65rem)/1.3 var(--lauf); text-wrap: pretty; }
+.bereich__kern { max-width: 40ch; font: 600 clamp(max(1rem, calc(1.25 * var(--vs))), calc(1.8 * var(--vb)), 1.65rem)/1.3 var(--lauf); text-wrap: pretty; }
 .bereich__text .lauf { max-width: 60ch; margin-top: var(--a-4); }
 .bereich__weiter { margin-top: var(--a-8); }
 .bereich__umfang { margin-top: var(--a-8); border-top: 2px solid currentColor; border-bottom: 1px solid var(--linie); }
-.bereich__umfang summary { display: flex; align-items: center; justify-content: space-between; gap: var(--a-4); min-height: 3.5rem; padding: var(--a-3) 0; cursor: pointer; list-style: none; font: 700 clamp(1.1rem, 1.6vw, 1.5rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+.bereich__umfang summary { display: flex; align-items: center; justify-content: space-between; gap: var(--a-4); min-height: 3.5rem; padding: var(--a-3) 0; cursor: pointer; list-style: none; font: 700 clamp(max(1rem, calc(1.1 * var(--vs))), calc(1.6 * var(--vb)), 1.5rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
 .bereich__umfang summary::-webkit-details-marker { display: none; }
 .bereich__umfang summary::after { content: ""; width: 1.1rem; height: 1.1rem; flex: none; background: linear-gradient(var(--magenta), var(--magenta)) center / 100% 3px no-repeat, linear-gradient(var(--magenta), var(--magenta)) center / 3px 100% no-repeat; transition: rotate 200ms var(--weich); }
 .bereich__umfang[open] summary::after { rotate: 135deg; }
@@ -288,7 +288,7 @@
 .umfang__gruppe { margin-top: var(--a-5); font: 700 1.125rem/1.2 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
 .bereich .pflichthinweis { margin-top: var(--a-6); }
 @media (min-width: 900px) {
-  .bereich { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(var(--a-4), 2vw, var(--a-8)); column-gap: round(nearest, clamp(var(--a-4), 2vw, var(--a-8)), 4px); align-items: start; }
+  .bereich { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(var(--a-4), calc(2 * var(--vb)), var(--a-8)); column-gap: round(nearest, clamp(var(--a-4), calc(2 * var(--vb)), var(--a-8)), 4px); align-items: start; }
   .bereich__titel { grid-column: 1 / span 5; position: sticky; top: calc(var(--kopf) + 2rem); }
   .bereich__text { grid-column: 6 / span 7; }
 }
@@ -296,14 +296,12 @@
 /* Sprungziele zu den vier Bereichen */
 .sprungziele ul { display: flex; flex-wrap: wrap; gap: var(--a-3); margin-top: var(--a-8); }
 
-/* Arbeitszug aus den vier Bereichen: vier Wagen statt fünf */
-.kette--vier .kette__reihe { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 /* Auftraggeber und Einsatzgebiete: zwei kurze Teile links, rechts die Länder auf dunkler Fläche mit Verweis zur Europakarte */
 .auftraggeber__raster { display: grid; gap: var(--a-fxl); }
 .auftraggeber__teil { margin-top: var(--a-fm); }
 .ausland { align-self: start; padding: var(--a-fm); border-top: 4px solid var(--magenta); background: var(--grund); color: var(--text); }
-.ausland__titel { font: 700 clamp(1.8rem, 3vw, 2.8rem)/0.95 var(--display); text-transform: uppercase; }
+.ausland__titel { font: 700 clamp(max(1rem, calc(1.8 * var(--vs))), calc(3 * var(--vb)), 2.8rem)/0.95 var(--display); text-transform: uppercase; }
 .ausland__satz { max-width: 36ch; margin-top: var(--a-3); color: var(--text-leise); }
 .ausland__laender { display: flex; flex-wrap: wrap; gap: var(--a-2) var(--a-5); margin: var(--a-6) 0 0; padding: 0; list-style: none; }
 .ausland__laender li { display: inline-flex; align-items: center; gap: var(--a-2); font: 700 1.125rem/1.3 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
@@ -314,7 +312,7 @@
 /* Maschinenpark: Gliederung unter dem großen Satz, offen */
 .maschinenpark__lauf { max-width: 60ch; margin-top: var(--a-5); }
 @media (min-width: 900px) { .auftraggeber__raster { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; } }
-.anfrage { margin-top: clamp(var(--a-10), 5vw, var(--a-16)); margin-top: round(nearest, clamp(var(--a-10), 5vw, var(--a-16)), 4px); margin-bottom: var(--a-6); }
+.anfrage { margin-top: clamp(var(--a-10), calc(5 * var(--vb)), var(--a-16)); margin-top: round(nearest, clamp(var(--a-10), calc(5 * var(--vb)), var(--a-16)), 4px); margin-bottom: var(--a-6); }
 
 /* Lange Fachwörter (Abbrennstumpfschweißmaschinen …) brechen auf schmalen Bildschirmen um, statt überzustehen.
    Runde 9 (Prüfer 2: „BET-TUNG“, „UNTER-GRUND“): große Schrift trennt nicht selbst, sondern nur an den Wortfugen, die
@@ -345,14 +343,14 @@ main .knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(-
 /* ---------- Runde 7 (Wim, 16.12.2026): Textwände gliedern ----------
    Lange Kernsätze (mehr als 16 Wörter, langeKerne() in familien/leistungen.mjs) in Lesegröße statt in der großen
    Kernschrift; der Karriere-Abschnitt mit Text in Lesegröße und einer Karte je Stelle. */
-.lies__kern.lies__kern--lang, .duo__text .lies__kern.lies__kern--lang { max-width: 46ch; font-size: clamp(1.25rem, 1.6vw, 1.6rem); line-height: 1.32; letter-spacing: -0.005em; }
-.ruf__text { max-width: 54ch; font-size: clamp(1.125rem, 1.35vw, 1.3rem); line-height: 1.55; text-wrap: pretty; }
+.lies__kern.lies__kern--lang, .duo__text .lies__kern.lies__kern--lang { max-width: 46ch; font-size: clamp(max(1rem, calc(1.25 * var(--vs))), calc(1.6 * var(--vb)), 1.6rem); line-height: 1.32; letter-spacing: -0.005em; }
+.ruf__text { max-width: 54ch; font-size: clamp(max(1rem, calc(1.125 * var(--vs))), calc(1.35 * var(--vb)), 1.3rem); line-height: 1.55; text-wrap: pretty; }
 .ruf__text a { color: inherit; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-.ruf-stellen { display: grid; gap: var(--a-3); margin-top: clamp(var(--a-6), 3vw, 2.25rem); margin-top: round(nearest, clamp(var(--a-6), 3vw, 2.25rem), 4px); }
+.ruf-stellen { display: grid; gap: var(--a-3); margin-top: clamp(var(--a-6), calc(3 * var(--vb)), 2.25rem); margin-top: round(nearest, clamp(var(--a-6), calc(3 * var(--vb)), 2.25rem), 4px); }
 .ruf-stelle { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--a-1) var(--a-5); min-height: 4.5rem; padding: var(--a-4) var(--a-5) var(--a-4) var(--a-6); border: 2px solid var(--vorn); color: inherit; text-decoration: none; }
 .ruf-stelle::before { content: ""; position: absolute; left: -2px; top: -2px; bottom: -2px; width: 6px; background: var(--magenta); }
 .ruf-stelle__marke { grid-column: 1; font: 600 var(--t-klein)/1.2 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
-.ruf-stelle__name { grid-column: 1; font: 700 clamp(1.3rem, 1.9vw, 1.75rem)/1.02 var(--display); text-transform: uppercase; text-wrap: balance; }
+.ruf-stelle__name { grid-column: 1; font: 700 clamp(max(1rem, calc(1.3 * var(--vs))), calc(1.9 * var(--vb)), 1.75rem)/1.02 var(--display); text-transform: uppercase; text-wrap: balance; }
 .ruf-stelle__pfeil { grid-column: 2; grid-row: 1 / span 2; width: 2.4rem; height: 1.1rem; color: var(--magenta); transition: translate 260ms var(--weich); }
 .ruf-stelle__pfeil svg { display: block; width: 100%; height: 100%; }
 /* Fläche und Schrift wechseln gemeinsam und sofort (beim Überblenden stünde die Schrift kurz auf der alten Fläche) */
@@ -364,11 +362,11 @@ main .knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(-
 /* ---------- Maschinen im Einsatz (Runde 7, Punkt 29) ----------
    Karten mit Foto (Vorschaubild der Maschinenseite, 480 px) und Verweis; die ganze Karte ist der Verweis.
    Schmal genug, dass das Foto auch auf hochauflösenden Bildschirmen scharf bleibt. */
-.einsatzkarten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: clamp(var(--a-5), 2.5vw, var(--a-8)) clamp(var(--a-4), 2vw, 1.75rem); gap: round(nearest, clamp(var(--a-5), 2.5vw, var(--a-8)), 4px) round(nearest, clamp(var(--a-4), 2vw, 1.75rem), 4px); margin: clamp(var(--a-6), 3vw, var(--a-10)) 0 0; margin: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px) 0 0; padding: 0; list-style: none; }
+.einsatzkarten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: clamp(var(--a-5), calc(2.5 * var(--vb)), var(--a-8)) clamp(var(--a-4), calc(2 * var(--vb)), 1.75rem); gap: round(nearest, clamp(var(--a-5), calc(2.5 * var(--vb)), var(--a-8)), 4px) round(nearest, clamp(var(--a-4), calc(2 * var(--vb)), 1.75rem), 4px); margin: clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)) 0 0; margin: round(nearest, clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)), 4px) 0 0; padding: 0; list-style: none; }
 @media (min-width: 600px) { .einsatzkarten { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); } }
 .einsatzkarte { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "bild bild" "name pfeil" "text text"; grid-template-rows: auto auto 1fr; gap: var(--a-2) var(--a-3); align-items: center; align-content: start; height: 100%; padding-bottom: var(--a-3); border-bottom: 2px solid var(--linie); color: inherit; text-decoration: none; }
 .einsatzkarte .zeile__bild { grid-area: bild; width: 100%; margin-bottom: var(--a-1); }
-.einsatzkarte__name { grid-area: name; font: 700 clamp(1.1rem, 1.6vw, 1.55rem)/1 var(--display); text-transform: uppercase; hyphens: manual; overflow-wrap: break-word; }
+.einsatzkarte__name { grid-area: name; font: 700 clamp(max(1rem, calc(1.1 * var(--vs))), calc(1.6 * var(--vb)), 1.55rem)/1 var(--display); text-transform: uppercase; hyphens: manual; overflow-wrap: break-word; }
 .einsatzkarte__text { grid-area: text; align-self: start; font-size: 0.9375rem; line-height: 1.45; color: var(--text-leise); }
 .einsatzkarte__pfeil { grid-area: pfeil; width: 2.25rem; height: 1rem; color: var(--magenta); }
 .einsatzkarte__pfeil svg { display: block; width: 100%; height: 100%; }
@@ -403,13 +401,7 @@ main .knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(-
   :is(.unterseite--service-index, .unterseite--service-detail) .duo__klein { margin-left: auto; }
 }
 
-/* Runde 9 (Wim: die RM 800 im Schnee stand über mehrere Bildschirme): Grundsätze am Schriftzug auf /leistungen/ kürzer
-   und nicht bildschirmfüllend, als gerahmtes Bild mit Rand wie die übrigen Bilder; die Worte leuchten auf kürzerem Weg auf */
-@media (min-width: 900px) and (min-height: 600px) {
-  .film .leistung-werte .szene__strecke { --laenge: 190 !important; }
-  .film .leistung-werte .szene__buehne { top: calc(var(--kopf) + var(--a-6)); height: min(72svh, 46rem); margin-inline: var(--rand); }
-}
-.film .leistung-werte, .film .leistung-werte .szene__strecke { background: var(--grund); }
+/* E42: Die Grundsätze haften auch hier nicht mehr in fester Höhe (oben blieb Leerraum, unten war der Text abgeschnitten) */
 
 /* Runde 9: am Handy dürfen nur sehr lange Fachwörter in großer Schrift trennen (sonst stünden sie über den Rand) */
 @media (max-width: 599px) {
@@ -418,3 +410,81 @@ main .knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(-
 /* Schmale Spalten (Lagen im Querschnitt, Fahrzeugkarten am Handy): sehr lange Wörter („Planumsschutzschicht“) trennen
    an einer Silbe statt die Seite seitlich zu verbreitern */
 :is(.unterseite--service-index, .unterseite--service-detail) main :is(.buehne--schnitt .stufe__titel, .einsatzkarte__name) { hyphens: auto; hyphenate-limit-chars: 14 6 6; overflow-wrap: anywhere; }
+
+/* ---------- E42 (Wim, 26.12.2026): Bereiche mit großem Foto, abwechselnd links und rechts bis an den Fensterrand ---------- */
+.einzeln { overflow-x: clip; }
+.bereich, .bereich:last-child { padding-block: var(--a-fm); border-top: 0; }
+.bereich__titel { margin-bottom: var(--a-4); }
+.bereich__bild .medium { aspect-ratio: 3 / 2; }
+@media (min-width: 900px) {
+  .bereiche__liste { gap: var(--a-fl); }
+  .bereich, .bereich:last-child { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--a-f2xl); align-items: center; padding-block: 0; }
+  .bereich__titel { position: static; grid-column: auto; }
+  .bereich__bild { grid-column: 1; grid-row: 1; margin-left: calc(-1 * max(var(--rand), (100vw - 100rem) / 2 + var(--rand))); }
+  .bereich__bild .medium { aspect-ratio: auto; height: clamp(24rem, 66svh, 42rem); }
+  .bereich__text { grid-column: 2; grid-row: 1; }
+  .bereich--rechts .bereich__bild { grid-column: 2; margin-left: 0; margin-right: calc(-1 * max(var(--rand), (100vw - 100rem) / 2 + var(--rand))); }
+  .bereich--rechts .bereich__text { grid-column: 1; }
+}
+.ausland { background: var(--grund-2); }
+
+/* ---------- E42: Zeichnungen beim Schweißen (Farben der Teile stehen in der Zeichnung, nahtSzene()) ---------- */
+.nahtschritt__bild--tafel { aspect-ratio: 4 / 3; padding: 0; background: var(--grund-2); overflow: hidden; }
+.szene-naht { width: 100%; height: 100%; margin: 0; }
+.szene-naht svg { display: block; width: 100%; height: 100%; }
+.szene-naht__haube { fill: var(--magenta); }
+.szene-naht__pfeil { fill: none; stroke: var(--magenta); stroke-width: 6; }
+.szene-naht__funken path { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 14 12; }
+.film .nahtschritt.ist-da .szene-naht__funken path { animation: naht-spruehen 700ms linear 6; }
+.film .nahtschritt.ist-da .szene-naht__scheibe { transform-box: fill-box; transform-origin: center; animation: naht-dreh 1200ms linear 3; }
+@keyframes naht-spruehen { to { stroke-dashoffset: -52; } }
+@keyframes naht-dreh { to { transform: rotate(360deg); } }
+@media (min-width: 900px) { .nahtschritt__bild--tafel { width: 100%; } .nahtfolge__liste { gap: var(--a-fxl); } }
+
+/* ---------- E47 (Wim, 27.12.2026): „Alles aus einer Hand“ mit großen echten Fotos ----------
+   Links die vier Schritte, rechts das Foto über die volle Höhe bis zum Fensterrand. --p (0 bis 1, hubert.js) läuft über
+   die ganze Strecke; je Schritt ein Viertel: sein Strich füllt sich und sein Foto kommt dabei langsam näher. */
+.hand { overflow-x: clip; }
+.hand__oben { display: grid; gap: var(--a-fm); }
+.hand__bilder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--a-2); align-content: center; }
+.hand__bild { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--nacht); }
+.hand__liste { display: grid; align-content: center; margin: 0; padding: 0; list-style: none; }
+.hand__schritt { position: relative; padding: var(--a-5) 0 var(--a-5) var(--a-6); }
+.hand__schritt::before, .hand__schritt::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--grund-3); }
+.hand__schritt::after { background: var(--magenta); transform-origin: 50% 0; }
+.hand__titel { font: 700 clamp(1.35rem, calc(3 * var(--vb)), 2.7rem)/1.04 var(--display); text-transform: uppercase; text-wrap: balance; }
+.hand__text { max-width: 46ch; padding-top: var(--a-3); font-size: var(--t-lauf); line-height: 1.5; text-wrap: pretty; }
+.hand__text a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+
+.film .hand__oben { flex: 1; min-height: 0; }
+.film .hand__bilder { position: relative; display: block; min-height: 0; overflow: hidden; }
+.film .hand__bild { --q: clamp(0, var(--p, 0) * 4 - var(--i), 1); position: absolute; inset: 0; aspect-ratio: auto; clip-path: inset(100% 0 0 0); transition: clip-path 900ms var(--zieh); }
+.film .hand__bild:first-child, .film .hand__bild.ist-dran, .film .hand__bild:has(~ .hand__bild.ist-dran) { clip-path: inset(0); }
+.film .hand__bild img { transform: scale(calc(1.1 - var(--q) * 0.1)); will-change: transform; }
+.film .hand__schritt { cursor: pointer; }
+.film .hand__schritt::after { transform: scaleY(clamp(0, var(--p, 0) * 4 - var(--i), 1)); }
+.film .hand__titel { color: var(--text-leise); transition: color 260ms var(--weich); }
+.film .hand__schritt.ist-aktiv .hand__titel, .film .hand__schritt:hover .hand__titel { color: var(--text); }
+.film .hand__mehr { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 500ms var(--weich); }
+.film .hand__text { min-height: 0; overflow: hidden; padding-top: 0; }
+.film .hand__schritt.ist-aktiv .hand__mehr { grid-template-rows: 1fr; }
+.film .hand__schritt.ist-aktiv .hand__text { padding-top: var(--a-3); }
+@media (min-width: 900px) {
+  .hand__oben { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--a-f2xl); }
+  .hand__bilder { order: 2; }
+  .film .hand .hand__buehne { padding: var(--kopf-schmal) 0 0; }
+  .film .hand__oben { gap: 0; }
+  .film .hand__liste { padding: 0 var(--a-f2xl) 0 max(var(--rand), calc(50vw - 50rem + var(--rand))); }
+}
+/* Handy und iPad hochkant: Foto oben über die ganze Breite, feste Höhe, damit es beim Wechsel nicht springt */
+@media (max-width: 899px) {
+  .film .hand__oben { grid-template-rows: 48svh auto; align-content: start; }
+  .film .hand .hand__buehne { padding-top: var(--kopf-schmal); padding-inline: 0; }
+  .film .hand__liste { align-content: start; padding-inline: var(--rand); }
+  .hand__schritt { padding-block: var(--a-2); }
+  .hand__titel { font-size: clamp(1.12rem, 4.9vw, 1.75rem); text-wrap: wrap; }
+  .hand__text { font-size: clamp(1rem, 2.4vw, 1.2rem); line-height: 1.45; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .film .hand__oben { grid-template-rows: 52svh auto; } }
+/* Kleine Handys: nur der aktive Schritt, sonst liefe die Liste aus dem Bild */
+@media (max-width: 899px) and (max-height: 799px) { .film .hand__schritt:not(.ist-aktiv) { display: none; } }

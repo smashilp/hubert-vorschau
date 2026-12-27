@@ -19,7 +19,7 @@
 .mgruppen a:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
 
 /* ---------- Kennwerte groß ---------- */
-.mwerte .mass__wert dd { font-size: clamp(2.2rem, 4.8vw, 6.25rem); white-space: normal; }
+.mwerte .mass__wert dd { font-size: clamp(max(1rem, calc(2.2 * var(--vs))), calc(4.8 * var(--vb)), 6.25rem); white-space: normal; }
 .mwerte .mass__wert dd small { display: inline-block; white-space: nowrap; }
 .mwert__text { display: block; font-size: 0.42em; line-height: 1.1; }
 .mwert__spalte { display: block; }
@@ -29,21 +29,21 @@
 
 /* ---------- Lesetext, Zwischentitel, Aktionen ---------- */
 .mlauf { max-width: 46rem; }
-.mzwischen { margin-top: clamp(var(--a-12), 6vw, var(--a-20)); margin-top: round(nearest, clamp(var(--a-12), 6vw, var(--a-20)), 4px); margin-bottom: var(--a-6); font: 700 var(--t-gross)/1 var(--display); text-transform: uppercase; }
-.maktionen { margin-top: clamp(var(--a-8), 4vw, var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); }
+.mzwischen { margin-top: clamp(var(--a-12), calc(6 * var(--vb)), var(--a-20)); margin-top: round(nearest, clamp(var(--a-12), calc(6 * var(--vb)), var(--a-20)), 4px); margin-bottom: var(--a-6); font: 700 var(--t-gross)/1 var(--display); text-transform: uppercase; }
+.maktionen { margin-top: clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)), 4px); }
 
 /* ---------- Besonderheiten der Bestandsseite ---------- */
 /* Runde 9 (Prüfer 2, Wim: keine 01/02/03-Blöcke): Merkmale ohne Nummern, je Punkt ein kurzer magenta Strich */
-.mliste { display: grid; gap: 0 clamp(var(--a-8), 4vw, var(--a-16)); gap: 0 round(nearest, clamp(var(--a-8), 4vw, var(--a-16)), 4px); margin-top: clamp(var(--a-8), 4vw, 3.5rem); margin-top: round(nearest, clamp(var(--a-8), 4vw, 3.5rem), 4px); padding: 0; list-style: none; border-top: 2px solid var(--text); }
+.mliste { display: grid; gap: 0 clamp(var(--a-8), calc(4 * var(--vb)), var(--a-16)); gap: 0 round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-16)), 4px); margin-top: clamp(var(--a-8), calc(4 * var(--vb)), 3.5rem); margin-top: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), 3.5rem), 4px); padding: 0; list-style: none; border-top: 2px solid var(--text); }
 .mliste li { position: relative; padding: var(--a-4) 0 var(--a-4) 2.25rem; border-bottom: 1px solid var(--linie); font-size: var(--t-lauf); line-height: 1.4; }
 .mliste li::before { content: ""; position: absolute; left: 0; top: 1.6rem; width: 1.25rem; height: 3px; background: var(--magenta); }
 @media (min-width: 900px) { .mliste { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- Technische Daten: je Gruppe des Datenblatts eine Tabelle, wörtliche Werte ---------- */
-.mdaten { display: grid; gap: clamp(var(--a-8), 4vw, 3.5rem); gap: round(nearest, clamp(var(--a-8), 4vw, 3.5rem), 4px); margin-top: clamp(var(--a-8), 4vw, var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); align-items: start; }
+.mdaten { display: grid; gap: clamp(var(--a-8), calc(4 * var(--vb)), 3.5rem); gap: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), 3.5rem), 4px); margin-top: clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)), 4px); align-items: start; }
 @media (min-width: 900px) { .mdaten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .mdaten table.daten { display: table; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.mdaten caption { padding-bottom: var(--a-3); border-bottom: 4px solid var(--magenta); text-align: left; font: 700 clamp(1.3rem, 2vw, 1.8rem)/1 var(--display); text-transform: uppercase; }
+.mdaten caption { padding-bottom: var(--a-3); border-bottom: 4px solid var(--magenta); text-align: left; font: 700 clamp(max(1rem, calc(1.3 * var(--vs))), calc(2 * var(--vb)), 1.8rem)/1 var(--display); text-transform: uppercase; }
 .mdaten th, .mdaten td { padding: var(--a-2) var(--a-4) var(--a-2) 0; border-bottom: 1px solid var(--linie); text-align: left; vertical-align: top; overflow-wrap: anywhere; hyphens: auto; }
 .mdaten tbody th[scope="row"] { width: 50%; font-weight: 400; color: var(--text-leise); }
 .mdaten td { font-weight: 600; }
@@ -72,20 +72,20 @@
 .datei:hover .datei__angabe { color: inherit; }
 .mblaetter { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--text); }
 .mblaetter li { border-bottom: 1px solid var(--linie); }
-.mblaetter__raster { display: grid; gap: 0 clamp(var(--a-8), 4vw, var(--a-16)); gap: 0 round(nearest, clamp(var(--a-8), 4vw, var(--a-16)), 4px); }
-.mblaetter__raster .mzwischen { margin-top: clamp(var(--a-8), 4vw, var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); font-size: clamp(1.3rem, 2vw, 1.8rem); }
+.mblaetter__raster { display: grid; gap: 0 clamp(var(--a-8), calc(4 * var(--vb)), var(--a-16)); gap: 0 round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-16)), 4px); }
+.mblaetter__raster .mzwischen { margin-top: clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)), 4px); font-size: clamp(max(1rem, calc(1.3 * var(--vs))), calc(2 * var(--vb)), 1.8rem); }
 @media (min-width: 900px) { .mblaetter__raster { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- Kacheln der Maschinen ---------- */
-.mkatalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(var(--a-6), 3vw, var(--a-10)) clamp(var(--a-4), 2vw, var(--a-8)); gap: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px) round(nearest, clamp(var(--a-4), 2vw, var(--a-8)), 4px); margin: 0; padding: 0; list-style: none; }
+.mkatalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)) clamp(var(--a-4), calc(2 * var(--vb)), var(--a-8)); gap: round(nearest, clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)), 4px) round(nearest, clamp(var(--a-4), calc(2 * var(--vb)), var(--a-8)), 4px); margin: 0; padding: 0; list-style: none; }
 @media (min-width: 700px) { .mkatalog { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.mkatalog--gross { margin-top: clamp(var(--a-8), 4vw, var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); }
+.mkatalog--gross { margin-top: clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)), 4px); }
 @media (min-width: 700px) { .mkatalog--gross { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .mkachel { position: relative; min-width: 0; }
 .mkachel__bild { overflow: hidden; background: var(--grund-3); }
 .mkachel__bild img { transition: scale 700ms var(--weich); }
 @media (hover: hover) { .mkachel:hover .mkachel__bild img { scale: 1.05; } }
-.mkachel__name { margin-top: var(--a-3); font: 700 clamp(1.2rem, 2vw, 1.9rem)/1 var(--display); text-transform: uppercase; }
+.mkachel__name { margin-top: var(--a-3); font: 700 clamp(max(1rem, calc(1.2 * var(--vs))), calc(2 * var(--vb)), 1.9rem)/1 var(--display); text-transform: uppercase; }
 .mkatalog--gross .mkachel__name { font-size: var(--t-gross); }
 .mkachel__name a { display: inline-block; padding-block: var(--a-1); color: inherit; text-decoration: none; }
 .mkachel__name a::after { content: ""; position: absolute; inset: 0; }
@@ -102,18 +102,18 @@
 
 /* Bildzug der Gruppenseite: Kacheln im Filmstreifen (fährt quer, Handy: senkrechte Liste) */
 .mzug { margin: 0; padding: 0; list-style: none; }
-.mkachel--zug .mkachel__name { font-size: clamp(1.4rem, 2.4vw, 2.3rem); }
-.film .szene__strecke--streifen .mzug .mkachel--zug { width: clamp(17rem, 30vw, 30rem); }
+.mkachel--zug .mkachel__name { font-size: clamp(max(1rem, calc(1.4 * var(--vs))), calc(2.4 * var(--vb)), 2.3rem); }
+.film .szene__strecke--streifen .mzug .mkachel--zug { width: clamp(17rem, calc(30 * var(--vb)), 30rem); }
 .film .szene__strecke--streifen .mzug { align-items: start; }
 
 /* ---------- Maschinenpark: Gruppen mit haftendem Kopf und Katalog ---------- */
-.mpark .mgruppe { display: grid; gap: clamp(var(--a-6), 3vw, var(--a-10)); gap: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); padding-block: clamp(var(--a-10), 5vw, 4.5rem); padding-block: round(nearest, clamp(var(--a-10), 5vw, 4.5rem), 4px); border-top: 2px solid var(--text); scroll-margin-top: var(--kopf); }
-.mpark .mgruppe:first-of-type { margin-top: clamp(var(--a-6), 3vw, var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); }
+.mpark .mgruppe { display: grid; gap: clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)); gap: round(nearest, clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)), 4px); padding-block: clamp(var(--a-10), calc(5 * var(--vb)), 4.5rem); padding-block: round(nearest, clamp(var(--a-10), calc(5 * var(--vb)), 4.5rem), 4px); border-top: 2px solid var(--text); scroll-margin-top: var(--kopf); }
+.mpark .mgruppe:first-of-type { margin-top: clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)), 4px); }
 .mgruppe__name { font: 700 var(--t-gross)/0.95 var(--display); text-transform: uppercase; }
 .mgruppe__name a { color: inherit; text-decoration: none; }
 .mgruppe__name a:hover { color: var(--magenta-schrift); }
 .mgruppe__kopf .lies { margin-top: var(--a-4); }
-.mgruppe__kopf .lies__kern { font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.35; }
+.mgruppe__kopf .lies__kern { font-size: clamp(max(1rem, calc(1.1 * var(--vs))), calc(1.5 * var(--vb)), 1.4rem); line-height: 1.35; }
 .mgruppe__mehr { display: inline-flex; align-items: center; gap: var(--a-3); min-height: 2.75rem; margin-top: var(--a-4); color: inherit; font: 700 1rem/1 var(--display); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
 .mgruppe__mehr svg { width: 2.5rem; height: 1rem; color: var(--magenta); transition: transform 300ms var(--weich); }
 .film .mgruppe__mehr:hover svg { transform: translateX(0.4rem); }
@@ -125,15 +125,15 @@
 :where(.mpark) .mgruppe [id] { scroll-margin-top: var(--kopf); }
 
 /* ---------- Bühnenfoto im dunklen Kapitel (RM 800 Super 3S) ---------- */
-.mbuehne { margin-bottom: clamp(var(--a-10), 5vw, var(--a-16)); margin-bottom: round(nearest, clamp(var(--a-10), 5vw, var(--a-16)), 4px); }
+.mbuehne { margin-bottom: clamp(var(--a-10), calc(5 * var(--vb)), var(--a-16)); margin-bottom: round(nearest, clamp(var(--a-10), calc(5 * var(--vb)), var(--a-16)), 4px); }
 
 @media (prefers-reduced-motion: reduce) {
   .mkachel__bild img, .mgruppe__mehr svg { transition: none; }
 }
 
 /* Überschrift neben Bildern (Einsatz, Fachgebiet, Überblick): kleiner als ein freistehendes Kapitel, damit lange Wörter in der Spalte bleiben */
-.kapitel .duo__text .kapitel__titel { font-size: clamp(2.2rem, 4.4vw, 4.5rem); overflow-wrap: break-word; hyphens: manual; }
-.duo__text .kapitel__titel + .lies { margin-top: clamp(var(--a-5), 2.5vw, var(--a-8)); margin-top: round(nearest, clamp(var(--a-5), 2.5vw, var(--a-8)), 4px); }
+.kapitel .duo__text .kapitel__titel { font-size: clamp(max(1rem, calc(2.2 * var(--vs))), calc(4.4 * var(--vb)), 4.5rem); overflow-wrap: break-word; hyphens: manual; }
+.duo__text .kapitel__titel + .lies { margin-top: clamp(var(--a-5), calc(2.5 * var(--vb)), var(--a-8)); margin-top: round(nearest, clamp(var(--a-5), calc(2.5 * var(--vb)), var(--a-8)), 4px); }
 
 /* Lange Fachwörter („Hochleistungsbettungsreinigungsmaschine“) nicht seitlich überstehen lassen. Runde 9 (Prüfer 2):
    große Schrift trennt nicht mehr selbst („Bettungsrei-nigung“, „MASCHI-NENPARK“), sondern nur an den Wortfugen, die
@@ -148,7 +148,7 @@
 .film :is(.unterseite--machine-detail, .unterseite--machine-category, .unterseite--machine-index) .auftakt:focus-within { z-index: 2; }
 .film :is(.unterseite--machine-detail, .unterseite--machine-category, .unterseite--machine-index) .auftakt:focus-within .auftakt__inhalt { transform: none; opacity: 1; }
 @media (max-width: 699px) {
-  :is(.unterseite--machine-detail, .unterseite--machine-category, .unterseite--machine-index) .auftakt__lede { font-size: 1.0625rem; line-height: 1.4; }
+  :is(.unterseite--machine-detail, .unterseite--machine-category, .unterseite--machine-index) .auftakt__lede { font-size: var(--t-text); line-height: 1.4; }
   .mfakten:where(:not(.alt-rumpf *)) { gap: var(--a-2) var(--a-4); }
   .mfakten dd:where(:not(.alt-rumpf *)) { font-size: 0.9375rem; }
   .mgruppen a { min-height: 2.5rem; padding: var(--a-2) var(--a-3); font-size: 0.875rem; }
@@ -159,7 +159,7 @@
 .mkachel__name, .mgruppe__name, .mzwischen, .mvergleich caption { text-wrap: balance; }
 
 /* Sprung zu den Gruppen steht über dem Katalog */
-.mpark > .mgruppen { margin-top: clamp(var(--a-4), 2vw, var(--a-6)); margin-top: round(nearest, clamp(var(--a-4), 2vw, var(--a-6)), 4px); }
+.mpark > .mgruppen { margin-top: clamp(var(--a-4), calc(2 * var(--vb)), var(--a-6)); margin-top: round(nearest, clamp(var(--a-4), calc(2 * var(--vb)), var(--a-6)), 4px); }
 
 /* Kachelnamen im Katalog sind h4: ohne Abstand des Browsers unter dem Namen */
 .mkachel__name { margin-bottom: 0; }
@@ -182,18 +182,18 @@
    sie in voller Länge. Die Zeilenhöhe richtet sich nach der Zahl der Zeilen (--n), damit der Vergleich in ein Fenster passt. */
 .mlaenge { --voll: 0.82; --zeile: clamp(1.3rem, calc((100svh - var(--kopf) - 9rem) / var(--n)), 3.25rem); }
 .mlaenge__flaeche { max-width: 100rem; margin-inline: auto; padding: 0 var(--rand) calc(var(--luft) * 0.5); padding: 0 var(--rand) round(nearest, calc(var(--luft) * 0.5), 4px); }
-.film .mszene--laenge .szene__vor { padding-bottom: clamp(var(--a-4), 2.5vw, var(--a-8)); padding-bottom: round(nearest, clamp(var(--a-4), 2.5vw, var(--a-8)), 4px); }
+.film .mszene--laenge .szene__vor { padding-bottom: clamp(var(--a-4), calc(2.5 * var(--vb)), var(--a-8)); padding-bottom: round(nearest, clamp(var(--a-4), calc(2.5 * var(--vb)), var(--a-8)), 4px); }
 /* Danach keine große Leerfläche: der nächste Abschnitt rückt näher (Runde 7, Punkt 5) */
 .mszene--laenge + .kapitel > .innen { padding-top: calc(var(--luft) * 0.5); padding-top: round(nearest, calc(var(--luft) * 0.5), 4px); }
 .mlaenge__titel { margin-bottom: var(--a-4); color: var(--text-leise); }
 .mlaenge__liste { margin: 0; padding: 0; list-style: none; }
-.mlaenge__zeile { display: grid; grid-template-columns: minmax(7rem, 15rem) minmax(0, 1fr); grid-template-areas: "name gleis"; align-items: center; column-gap: clamp(var(--a-3), 2vw, var(--a-6)); column-gap: round(nearest, clamp(var(--a-3), 2vw, var(--a-6)), 4px); }
-.mlaenge__name { grid-area: name; min-width: 0; font: 600 clamp(0.875rem, 1.05vw, 1.0625rem)/1.2 var(--lauf); overflow-wrap: anywhere; }
+.mlaenge__zeile { display: grid; grid-template-columns: minmax(7rem, 15rem) minmax(0, 1fr); grid-template-areas: "name gleis"; align-items: center; column-gap: clamp(var(--a-3), calc(2 * var(--vb)), var(--a-6)); column-gap: round(nearest, clamp(var(--a-3), calc(2 * var(--vb)), var(--a-6)), 4px); }
+.mlaenge__name { grid-area: name; min-width: 0; font: 600 clamp(0.875rem, calc(1.05 * var(--vb)), 1.0625rem)/1.2 var(--lauf); overflow-wrap: anywhere; }
 .mlaenge__name a { display: inline-flex; align-items: center; min-height: 1.5rem; color: inherit; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .mlaenge__name a:is(:hover, :active) { background: var(--magenta); color: var(--weiss); }
 .mlaenge__name a:active { transition: none; }
 .mlaenge__gleis { grid-area: gleis; position: relative; display: block; height: var(--zeile); overflow: clip; border-bottom: 2px solid var(--text-leise); background: repeating-linear-gradient(90deg, var(--linie) 0 2px, transparent 2px 0.85rem) 0 100% / 100% 0.3rem no-repeat; }
-.mlaenge__wert { grid-area: gleis; z-index: 1; justify-self: start; margin-left: calc(var(--anteil) * var(--voll) * 100% + var(--a-2)); font: 600 clamp(0.8125rem, 0.95vw, 1rem)/1.2 var(--lauf); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mlaenge__wert { grid-area: gleis; z-index: 1; justify-self: start; margin-left: calc(var(--anteil) * var(--voll) * 100% + var(--a-2)); font: 600 clamp(0.8125rem, calc(0.95 * var(--vb)), 1rem)/1.2 var(--lauf); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mlaenge__wert small { font-size: 0.85em; font-weight: 400; color: var(--text-leise); }
 .mlaenge__hinweis { margin-top: var(--a-4); }
 .mlaenge__zeile--selbst .mlaenge__name { color: var(--magenta-schrift); }
@@ -230,16 +230,16 @@
    Ruhig (ohne Bewegung oder ohne Skript): Foto mit Titel, darunter die Erklärung auf dunklem Grund. Mit Bewegung und
    Skript (.mdreh--bereit, maschinen.js): Vorderseite Foto mit Titel, beim Drüberfahren, Tippen, über den Knopf oder per
    Fokus auf einem Verweis dreht sich die Kachel; Rückseite die Erklärung. */
-.mdreh { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: clamp(var(--a-4), 2vw, 1.75rem); gap: round(nearest, clamp(var(--a-4), 2vw, 1.75rem), 4px); margin: clamp(var(--a-8), 4vw, var(--a-12)) 0 0; margin: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px) 0 0; padding: 0; list-style: none; }
+.mdreh { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: clamp(var(--a-4), calc(2 * var(--vb)), 1.75rem); gap: round(nearest, clamp(var(--a-4), calc(2 * var(--vb)), 1.75rem), 4px); margin: clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)) 0 0; margin: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)), 4px) 0 0; padding: 0; list-style: none; }
 @media (min-width: 1100px) { .mdreh { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .mdreh__platz { position: relative; min-width: 0; }
 .mdreh__karte { display: grid; grid-template-rows: auto 1fr; height: 100%; }
 .mdreh__vorn { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--nacht-3); }
 .mdreh__vorn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--nacht) 86%, transparent), color-mix(in srgb, var(--nacht) 40%, transparent) 34%, transparent 58%); pointer-events: none; }
-.mdreh__titel { position: absolute; z-index: 1; left: clamp(1rem, 2vw, 1.6rem); right: 4.25rem; bottom: clamp(0.9rem, 2vw, 1.4rem); margin: 0; color: var(--weiss); font: 700 clamp(1.9rem, 3vw, 3rem)/0.92 var(--display); text-transform: uppercase; text-wrap: balance; }
-.mdreh__hinten { display: flex; flex-direction: column; justify-content: center; gap: var(--a-3); padding: clamp(var(--a-5), 2.4vw, 2.25rem); padding: round(nearest, clamp(var(--a-5), 2.4vw, 2.25rem), 4px); background: var(--nacht); color: var(--hell); }
-.mdreh__titel--hinten { display: none; position: static; color: var(--magenta-schrift); font-size: clamp(1.75rem, 2.6vw, 2.6rem); }
-.mdreh__text { margin: 0; font-size: clamp(1.0625rem, 1.4vw, 1.4rem); line-height: 1.45; text-wrap: pretty; }
+.mdreh__titel { position: absolute; z-index: 1; left: clamp(1rem, calc(2 * var(--vb)), 1.6rem); right: 4.25rem; bottom: clamp(0.9rem, calc(2 * var(--vb)), 1.4rem); margin: 0; color: var(--weiss); font: 700 clamp(max(1rem, calc(1.9 * var(--vs))), calc(3 * var(--vb)), 3rem)/0.92 var(--display); text-transform: uppercase; text-wrap: balance; }
+.mdreh__hinten { display: flex; flex-direction: column; justify-content: center; gap: var(--a-3); padding: clamp(var(--a-5), calc(2.4 * var(--vb)), 2.25rem); padding: round(nearest, clamp(var(--a-5), calc(2.4 * var(--vb)), 2.25rem), 4px); background: var(--nacht); color: var(--hell); }
+.mdreh__titel--hinten { display: none; position: static; color: var(--magenta-schrift); font-size: clamp(max(1rem, calc(1.75 * var(--vs))), calc(2.6 * var(--vb)), 2.6rem); }
+.mdreh__text { margin: 0; font-size: clamp(max(1rem, calc(1.0625 * var(--vs))), calc(1.4 * var(--vb)), 1.4rem); line-height: 1.45; text-wrap: pretty; }
 .mdreh__text a { white-space: nowrap; color: var(--weiss); text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .mdreh__text a:is(:hover, :active) { background: var(--magenta); color: var(--weiss); }
 .mdreh__knopf { display: none; }
@@ -287,10 +287,10 @@
    Ohne Skript verborgen (alle Kacheln stehen da); maschinen.js zeigt die Knöpfe. Ein Knopf je Einsatzart mit Anzahl,
    der gewählte Knopf magenta gefüllt (aria-pressed). Ausgeblendete Kacheln und leere Gruppen tragen hidden. */
 .mfilter[hidden], .mpark [hidden] { display: none !important; }
-.mfilter { margin-top: clamp(var(--a-5), 2.5vw, var(--a-8)); margin-top: round(nearest, clamp(var(--a-5), 2.5vw, var(--a-8)), 4px); }
+.mfilter { margin-top: clamp(var(--a-5), calc(2.5 * var(--vb)), var(--a-8)); margin-top: round(nearest, clamp(var(--a-5), calc(2.5 * var(--vb)), var(--a-8)), 4px); }
 .mfilter__titel { margin: 0 0 var(--a-3); color: var(--text-leise); }
 .mfilter__knoepfe { display: flex; flex-wrap: wrap; gap: var(--a-2); }
-.mfilter__knopf { display: inline-flex; align-items: baseline; gap: var(--a-2); min-height: 2.75rem; padding: var(--a-2) var(--a-4) var(--a-2); border: 2px solid var(--text); border-radius: 0; background: transparent; color: var(--text); font: 700 clamp(1rem, 1.25vw, 1.1875rem)/1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; cursor: pointer; touch-action: manipulation; transition: color 160ms var(--weich), border-color 160ms var(--weich); }
+.mfilter__knopf { display: inline-flex; align-items: baseline; gap: var(--a-2); min-height: 2.75rem; padding: var(--a-2) var(--a-4) var(--a-2); border: 2px solid var(--text); border-radius: 0; background: transparent; color: var(--text); font: 700 clamp(1rem, calc(1.25 * var(--vb)), 1.1875rem)/1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; cursor: pointer; touch-action: manipulation; transition: color 160ms var(--weich), border-color 160ms var(--weich); }
 .mfilter__zahl { font: 600 0.8125rem/1 var(--lauf); letter-spacing: 0; color: var(--text-leise); }
 .mfilter__knopf:hover { border-color: var(--magenta); color: var(--magenta-schrift); }
 .mfilter__knopf:hover .mfilter__zahl { color: inherit; }
@@ -311,13 +311,13 @@
 /* ---------- Maschinenpark: zwei Maschinen vergleichen (Runde 7, Punkt 34) ----------
    Zwei große Auswahlfelder (erste Maschine magenta, zweite in Schriftfarbe), darunter beide Zug-Umrisse in echter Länge
    zueinander und die Werte beider Datenblätter nebeneinander. Ohne Skript das Startpaar mit gesperrten Feldern. */
-.mwahl { --voll: 1; margin-top: clamp(var(--a-8), 4vw, var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px); }
-.mwahl__felder { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: var(--a-4) clamp(var(--a-4), 3vw, var(--a-10)); gap: var(--a-4) round(nearest, clamp(var(--a-4), 3vw, var(--a-10)), 4px); }
+.mwahl { --voll: 1; margin-top: clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)); margin-top: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)), 4px); }
+.mwahl__felder { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: var(--a-4) clamp(var(--a-4), calc(3 * var(--vb)), var(--a-10)); gap: var(--a-4) round(nearest, clamp(var(--a-4), calc(3 * var(--vb)), var(--a-10)), 4px); }
 .mwahl__marke { display: flex; align-items: center; gap: var(--a-2); color: var(--text-leise); font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; }
 .mwahl__marke::before { content: ""; flex: none; width: 1.75rem; height: 4px; background: var(--text); }
 .mwahl__feld--a .mwahl__marke::before { background: var(--magenta); }
 .mwahl__auswahl { position: relative; display: block; margin-top: var(--a-1); }
-.mwahl__auswahl select { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-height: 3.5rem; margin: 0; padding: var(--a-1) var(--a-10) var(--a-2) 0; border: 0; border-bottom: 3px solid var(--text); border-radius: 0; background-color: var(--grund); color: var(--text); font: 700 clamp(1.6rem, 3.1vw, 3rem)/1.05 var(--display); touch-action: manipulation; text-transform: uppercase; text-overflow: ellipsis; cursor: pointer; }
+.mwahl__auswahl select { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-height: 3.5rem; margin: 0; padding: var(--a-1) var(--a-10) var(--a-2) 0; border: 0; border-bottom: 3px solid var(--text); border-radius: 0; background-color: var(--grund); color: var(--text); font: 700 clamp(max(1rem, calc(1.6 * var(--vs))), calc(3.1 * var(--vb)), 3rem)/1.05 var(--display); touch-action: manipulation; text-transform: uppercase; text-overflow: ellipsis; cursor: pointer; }
 .mwahl__feld--a select { border-bottom-color: var(--magenta); }
 .mwahl__auswahl select:hover { color: var(--magenta-schrift); }
 .mwahl__auswahl select:focus-visible { outline: 3px solid var(--magenta); outline-offset: 4px; }
@@ -333,13 +333,13 @@
   .mwahl__gegen { width: 2.5rem; height: 2.5rem; margin: 0; rotate: 90deg; }
 }
 
-.mwahl__umrisse { display: grid; gap: clamp(var(--a-4), 2vw, var(--a-6)); gap: round(nearest, clamp(var(--a-4), 2vw, var(--a-6)), 4px); margin: clamp(var(--a-8), 4vw, var(--a-12)) 0 0; margin: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px) 0 0; }
-.mwahl__bahn { display: grid; grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr); grid-template-areas: "name gleis" "wert gleis"; align-items: end; column-gap: clamp(var(--a-3), 2vw, var(--a-6)); column-gap: round(nearest, clamp(var(--a-3), 2vw, var(--a-6)), 4px); }
-.mwahl__bahnname { grid-area: name; font: 700 clamp(1.15rem, 1.6vw, 1.5rem)/1.05 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
+.mwahl__umrisse { display: grid; gap: clamp(var(--a-4), calc(2 * var(--vb)), var(--a-6)); gap: round(nearest, clamp(var(--a-4), calc(2 * var(--vb)), var(--a-6)), 4px); margin: clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)) 0 0; margin: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)), 4px) 0 0; }
+.mwahl__bahn { display: grid; grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr); grid-template-areas: "name gleis" "wert gleis"; align-items: end; column-gap: clamp(var(--a-3), calc(2 * var(--vb)), var(--a-6)); column-gap: round(nearest, clamp(var(--a-3), calc(2 * var(--vb)), var(--a-6)), 4px); }
+.mwahl__bahnname { grid-area: name; font: 700 clamp(max(1rem, calc(1.15 * var(--vs))), calc(1.6 * var(--vb)), 1.5rem)/1.05 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
 .mwahl__bahn--a .mwahl__bahnname { color: var(--magenta-schrift); }
 .mwahl__bahnwert { grid-area: wert; margin-top: var(--a-1); font: 600 0.9375rem/1.25 var(--lauf); font-variant-numeric: tabular-nums; }
 .mwahl__bahn--ohne .mwahl__bahnwert { font-weight: 400; color: var(--text-leise); }
-.mwahl__gleis { grid-area: gleis; position: relative; display: block; height: clamp(3rem, 5.5vw, 4.5rem); overflow: clip; border-bottom: 2px solid var(--text-leise); background: repeating-linear-gradient(90deg, var(--linie) 0 2px, transparent 2px 0.85rem) 0 100% / 100% 0.3rem no-repeat; }
+.mwahl__gleis { grid-area: gleis; position: relative; display: block; height: clamp(3rem, calc(5.5 * var(--vb)), 4.5rem); overflow: clip; border-bottom: 2px solid var(--text-leise); background: repeating-linear-gradient(90deg, var(--linie) 0 2px, transparent 2px 0.85rem) 0 100% / 100% 0.3rem no-repeat; }
 .mwahl__bahn--a .mumriss { color: var(--magenta-tief); }
 .mwahl__bahn--a .mumriss svg { fill: var(--magenta); }
 @keyframes mwahl-ein { from { translate: calc(-100% - 6px) 0; } }
@@ -350,12 +350,12 @@
   .mwahl__bahnwert { margin-top: 0; text-align: right; }
 }
 
-.mwahl__tafel { margin: clamp(var(--a-8), 4vw, var(--a-12)) calc(var(--rand) * -1) 0; margin: round(nearest, clamp(var(--a-8), 4vw, var(--a-12)), 4px) calc(var(--rand) * -1) 0; padding-inline: var(--rand); overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--magenta) transparent; }
+.mwahl__tafel { margin: clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)) calc(var(--rand) * -1) 0; margin: round(nearest, clamp(var(--a-8), calc(4 * var(--vb)), var(--a-12)), 4px) calc(var(--rand) * -1) 0; padding-inline: var(--rand); overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--magenta) transparent; }
 .mwahl__tafel:focus-visible { outline: 3px solid var(--magenta); outline-offset: -3px; }
 .mwahl__tafel table { width: 100%; min-width: 34rem; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
 .mwahl__tafel caption { padding-bottom: var(--a-4); text-align: left; font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
 .mwahl__tafel :is(th, td) { padding: var(--a-3) var(--a-4) var(--a-3) 0; border-bottom: 1px solid var(--linie); text-align: left; vertical-align: top; overflow-wrap: anywhere; hyphens: auto; }
-.mwahl__tafel thead th { width: 33.3%; border-bottom: 4px solid var(--text); font: 700 clamp(1.1rem, 1.5vw, 1.4rem)/1.05 var(--display); text-transform: uppercase; }
+.mwahl__tafel thead th { width: 33.3%; border-bottom: 4px solid var(--text); font: 700 clamp(max(1rem, calc(1.1 * var(--vs))), calc(1.5 * var(--vb)), 1.4rem)/1.05 var(--display); text-transform: uppercase; }
 .mwahl__tafel thead th:first-child { width: 33.4%; border-bottom-color: var(--linie); color: var(--text-leise); font-size: 1rem; letter-spacing: 0.04em; }
 .mwahl__tafel thead .mwahl__kopf--a { border-bottom-color: var(--magenta); color: var(--magenta-schrift); }
 .mwahl__tafel .mwahl__gruppe th { padding-top: var(--a-6); border-bottom: 2px solid var(--text); font: 700 1rem/1.2 var(--display); letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-leise); }
@@ -393,13 +393,13 @@
    Karten je Leistung und Projekt, in denen die Maschine belegt vorkommt. Die ganze Karte ist der Verweis (Name),
    oben ein pinker Strich, rechts das kleine Vorschaubild der Zielseite (Marke der Vorlage, zählt nicht, E27). */
 .meinsatz > .mzwischen:first-child { margin-top: 0; }
-.meinsatz__karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: clamp(var(--a-4), 1.8vw, var(--a-6)); gap: round(nearest, clamp(var(--a-4), 1.8vw, var(--a-6)), 4px); margin: 0; padding: 0; list-style: none; }
+.meinsatz__karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: clamp(var(--a-4), calc(1.8 * var(--vb)), var(--a-6)); gap: round(nearest, clamp(var(--a-4), calc(1.8 * var(--vb)), var(--a-6)), 4px); margin: 0; padding: 0; list-style: none; }
 .meinsatz__karte { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "art bild" "name name" "text text" "pfeil pfeil"; gap: var(--a-3) var(--a-4); min-width: 0; padding: var(--a-5) var(--a-5) var(--a-4); border: 1px solid var(--linie); border-top: 3px solid var(--magenta); background: var(--grund); transition: border-color 200ms var(--weich); }
-.meinsatz__karte > .zeile__bild { grid-area: bild; align-self: start; width: clamp(4.5rem, 7vw, 6rem); }
+.meinsatz__karte > .zeile__bild { grid-area: bild; align-self: start; width: clamp(4.5rem, calc(7 * var(--vb)), 6rem); }
 .meinsatz__art, .meinsatz__jahr { grid-area: art; align-self: start; }
 .meinsatz__art { margin: 0; font: 600 var(--t-klein)/1.3 var(--lauf); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-leise); }
-.meinsatz__jahr { margin: 0; font: 700 clamp(1.5rem, 2.2vw, 2.1rem)/1 var(--display); font-variant-numeric: tabular-nums; color: var(--magenta-schrift); }
-.meinsatz__name { grid-area: name; margin: 0; font: 700 clamp(1.3rem, 1.9vw, 1.8rem)/1 var(--display); text-transform: uppercase; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+.meinsatz__jahr { margin: 0; font: 700 clamp(max(1rem, calc(1.5 * var(--vs))), calc(2.2 * var(--vb)), 2.1rem)/1 var(--display); font-variant-numeric: tabular-nums; color: var(--magenta-schrift); }
+.meinsatz__name { grid-area: name; margin: 0; font: 700 clamp(max(1rem, calc(1.3 * var(--vs))), calc(1.9 * var(--vb)), 1.8rem)/1 var(--display); text-transform: uppercase; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
 .meinsatz__name a { color: inherit; text-decoration: none; }
 .meinsatz__name a::after { content: ""; position: absolute; inset: 0; }
 .meinsatz__name a:focus-visible { outline: none; }
@@ -470,4 +470,20 @@
 /* Runde 9: am Handy dürfen nur sehr lange Fachwörter in großer Schrift trennen (sonst stünden sie über den Rand) */
 @media (max-width: 599px) {
   main :is(.lies__kern, .auftakt__lede, .display, .kapitel__titel, h2, h3) { hyphens: auto; hyphenate-limit-chars: 14 6 6; }
+}
+
+/* ---------- E39: dichter am Rechner ----------
+   „So läuft die Bettungsreinigung“: alle Schritte stehen als Raster unter der Wagenkette, der aktive ist hervorgehoben.
+   Vorher stand je Bildschirm ein einziger Satz auf leerem Weiß. */
+@media (min-width: 1000px) and (orientation: landscape) {
+  .film .szene__strecke:has(.kette) { --tempo: 0.42; }
+  .film .szene__buehne:has(> .kette) { justify-content: center; gap: var(--a-hm); }
+  .film .szene__buehne:has(> .kette) > .stufen { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--a-hm) var(--a-fm); }
+  .film .szene__buehne:has(> .kette) > .stufen > .stufe { position: relative; inset: auto; grid-area: auto; clip-path: none; transform: none; pointer-events: auto; padding-top: var(--a-3); border-top: 4px solid var(--linie); transition: border-color 260ms var(--weich); }
+  .film .szene__buehne:has(> .kette) > .stufen > .stufe.ist-aktiv { border-top-color: var(--magenta); }
+  .film .szene__buehne:has(> .kette) .stufe__titel { font-size: clamp(max(1rem, calc(1.5 * var(--vs))), calc(2.4 * var(--vb)), 2.25rem); color: var(--text-leise); transition: color 260ms var(--weich); }
+  .film .szene__buehne:has(> .kette) .stufe.ist-aktiv .stufe__titel { color: var(--text); }
+}
+@media (min-width: 900px) and (orientation: landscape) {
+  .mbuehne > .medium { aspect-ratio: auto; height: min(58svh, 36rem); }
 }

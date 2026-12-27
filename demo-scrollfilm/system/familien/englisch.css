@@ -7,14 +7,14 @@
 }
 .kacheln:not(:has(.medium)) .kachel { border-top: 2px solid currentColor; padding-top: var(--a-1); }
 .en-deutsch { display: block; margin-top: var(--a-1); font: 600 var(--t-klein)/1.2 var(--lauf); letter-spacing: 0.09em; color: var(--text-leise); }
-.en-satz { font-size: clamp(1.125rem, 1.4vw, 1.3rem); }
-.en-satz + .zeilen, .en-satz + .kacheln, .en-satz + .lauf { margin-top: clamp(var(--a-6), 3vw, var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), 3vw, var(--a-10)), 4px); }
-.en-knopf { margin-top: clamp(1.75rem, 3vw, var(--a-10)); margin-top: round(nearest, clamp(1.75rem, 3vw, var(--a-10)), 4px); }
+.en-satz { font-size: clamp(max(1rem, calc(1.125 * var(--vs))), calc(1.4 * var(--vb)), 1.3rem); }
+.en-satz + .zeilen, .en-satz + .kacheln, .en-satz + .lauf { margin-top: clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)); margin-top: round(nearest, clamp(var(--a-6), calc(3 * var(--vb)), var(--a-10)), 4px); }
+.en-knopf { margin-top: clamp(1.75rem, calc(3 * var(--vb)), var(--a-10)); margin-top: round(nearest, clamp(1.75rem, calc(3 * var(--vb)), var(--a-10)), 4px); }
 .en-fakten { margin-top: var(--a-8); }
 .en-laender { margin-top: var(--a-5); }
 .en-fuss { margin-top: var(--a-4); }
 .en-stellen .zeile__zusatz { display: flex; flex-wrap: wrap; gap: var(--a-1) var(--a-5); }
-.en-stellen .zeile__name { font-size: clamp(1.375rem, 2.6vw, 2.6rem); }
+.en-stellen .zeile__name { font-size: clamp(max(1rem, calc(1.375 * var(--vs))), calc(2.6 * var(--vb)), 2.6rem); }
 /* Textkacheln (Standorte, Werte, Einstieg) ohne Versatz: Anschriften und kurze Texte stehen auf einer Linie */
 @media (min-width: 900px) { .kacheln:not(:has(.medium)) .kachel:nth-child(n) { margin-top: 0; } }
 .unterseite--englisch a[href^="tel:"] { white-space: nowrap; }

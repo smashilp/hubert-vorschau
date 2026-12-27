@@ -13,11 +13,11 @@
 .recht__auftakt .auftakt__fuss { grid-template-columns: minmax(0, 1fr); }
 .recht__raster { display: grid; gap: var(--a-fl); padding-top: var(--a-f2xl); }
 /* Runde 7 (Punkt 8): Inhaltsverzeichnis ist die gemeinsame Kapitelleiste (.seitenleiste in hubert.css), ohne grauen Kasten */
-.rechtstext:where(:not(.alt-rumpf *)) { max-width: 68ch; font-size: clamp(1.0625rem, 1.15vw, 1.1875rem); line-height: 1.65; hyphens: auto; overflow-wrap: break-word; }
+.rechtstext:where(:not(.alt-rumpf *)) { max-width: 68ch; font-size: clamp(max(1rem, calc(1.0625 * var(--vs))), calc(1.15 * var(--vb)), 1.1875rem); line-height: 1.65; hyphens: auto; overflow-wrap: break-word; }
 .rechtstext > * + * { margin-top: var(--a-4); }
 .rechtstext__kopf { scroll-margin-top: calc(var(--kopf) + 4.5rem); text-wrap: balance; hyphens: manual; } /* Runde 9 F: kein „Zwangs-/arbeit“ */
-h2.rechtstext__kopf { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: var(--a-5); border-top: 2px solid var(--vorn); font: 700 clamp(1.5rem, 2.4vw, 2.3rem)/1.05 var(--display); text-transform: uppercase; }
-h3.rechtstext__kopf { margin-top: var(--a-8); font: 600 clamp(1.125rem, 1.4vw, 1.3rem)/1.3 var(--lauf); }
+h2.rechtstext__kopf { margin-top: clamp(2.5rem, calc(5 * var(--vb)), 4rem); padding-top: var(--a-5); border-top: 2px solid var(--vorn); font: 700 clamp(max(1rem, calc(1.5 * var(--vs))), calc(2.4 * var(--vb)), 2.3rem)/1.05 var(--display); text-transform: uppercase; }
+h3.rechtstext__kopf { margin-top: var(--a-8); font: 600 clamp(max(1rem, calc(1.125 * var(--vs))), calc(1.4 * var(--vb)), 1.3rem)/1.3 var(--lauf); }
 .rechtstext > .rechtstext__kopf:first-child { margin-top: 0; }
 .rechtstext__titel { font-weight: 600; font-size: 1.15em; }
 .rechtstext a { text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; overflow-wrap: anywhere; padding-block: var(--a-1); }
