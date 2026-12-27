@@ -411,10 +411,14 @@ body.startseite { --kopf: var(--kopf-schmal); }
 .smaschinen__zweit { position: absolute; right: 0; bottom: clamp(-3rem, calc(-4 * var(--vb)), -1.5rem); width: clamp(7rem, 32%, 15rem); border: solid var(--grund-2, var(--grund)); border-width: clamp(6px, calc(0.8 * var(--vb)), 12px) 0 0 clamp(6px, calc(0.8 * var(--vb)), 12px); }
 .smaschinen__zweit img { transform: none; }
 .smaschinen__fakten { display: grid; gap: var(--a-6); margin-top: clamp(1.5rem, calc(3 * var(--vb)), 3rem); }
-.smaschinen__fakten li { display: grid; gap: var(--a-2); align-content: start; }
+.smaschinen__fakten a { display: grid; gap: var(--a-2); align-content: start; justify-items: start; color: inherit; text-decoration: none; }
+.smaschinen__fakten svg { width: 1.75rem; height: auto; margin-top: var(--a-2); color: var(--magenta); transition: translate 180ms var(--weich); }
+.smaschinen__fakten a:hover b { color: var(--magenta-schrift); }
+.smaschinen__fakten a:hover span { color: var(--text); }
+.smaschinen__fakten a:hover svg { translate: 0.3rem 0; }
 .smaschinen__fakten b { font: 700 clamp(max(1rem, calc(3.5 * var(--vs))), calc(7 * var(--vb)), 6.5rem)/0.85 var(--display); }
 .smaschinen__fakten span { max-width: 26ch; color: var(--text-leise); }
-@media (min-width: 700px) { .smaschinen__fakten { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 700px) { .smaschinen__fakten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .smaschinen__fakten { grid-column: 1 / -1; } }
 
 /* Projekte: unter dem Stimmungsbild der längste Abschnitt und ein zweites Foto */
