@@ -398,6 +398,8 @@ main { position: relative; }
 
 /* ---------- Szene: angeheftetes Filmkapitel ---------- */
 .szene { position: relative; z-index: 1; }
+/* E49: eigener Grund, sonst scheint der dahinter haftende Auftakt durch, bevor die Bühne kommt */
+:where(.szene) { background: var(--grund); }
 .szene__vor { max-width: 100rem; margin-inline: auto; padding: var(--luft) var(--rand) 0; }
 .szene__vor .lauf { margin-top: var(--a-6); color: var(--text-leise); }
 .szene__buehne { position: relative; max-width: 100rem; margin-inline: auto; padding: var(--a-fl) var(--rand) var(--luft); }
@@ -1839,3 +1841,32 @@ html.fokus-sofort .szene *, html.fokus-sofort .szene *::before, html.fokus-sofor
 .zusammen { white-space: nowrap; }
 /* Am Handy nur die andere Sprache zeigen, sonst wird der Menü-Knopf gequetscht */
 @media (max-width: 599px) { .kopf__sprache--an, .kopf__sprachen .kopf__sprache + .kopf__sprache::before { display: none; } .kopf__sprachen { margin-inline: calc(-1 * var(--a-2)); } }
+
+/* ---------- Länderkarte mit Namen (E48 Leistungen, E49 Unternehmen): laenderkarte() in familien/projekte.mjs ----------
+   --kartengrund: Farbe hinter der Karte, falls sie nicht auf Weiß steht */
+.lkarte { margin: 0; min-width: 0; }
+.lkarte .ekarte__svg { display: block; width: 100%; height: auto; margin-inline: auto; }
+.lkarte .ekarte__land { fill: color-mix(in srgb, var(--hell-leise) 35%, var(--kartengrund, var(--weiss))); stroke: var(--kartengrund, var(--weiss)); stroke-width: 1.6; stroke-linejoin: round; }
+.lkarte .ekarte__land--heimat { fill: color-mix(in srgb, var(--hell-leise) 80%, var(--weiss)); }
+.lkarte .ekarte__raster { display: none; }
+.lkarte .ekarte__land--ziel { fill: var(--magenta); opacity: var(--an, 1); }
+.lkarte .ekarte__punkt { fill: var(--tinte); stroke: var(--weiss); stroke-width: 3; }
+.lkarte .ekarte__name { opacity: var(--an, 1); }
+.lkarte .ekarte__name path { fill: none; stroke: var(--tinte); stroke-width: 1.6; }
+.lkarte .ekarte__name circle { fill: var(--tinte); }
+.lkarte :is(.ekarte__name text, .ekarte__pfeilname) { font: 600 30px/1 var(--lauf); fill: var(--tinte); paint-order: stroke; stroke: var(--kartengrund, var(--grund)); stroke-width: 7px; stroke-linejoin: round; }
+.lkarte .ekarte__pfeilname { transform: translate(80px, -74px); }
+.lkarte .ekarte__pfeil { opacity: var(--an, 1); }
+.lkarte .ekarte__pfeil path { fill: none; stroke: var(--magenta); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.film .lkarte .ekarte__land--ziel, .film .lkarte .ekarte__name, .film .lkarte .ekarte__pfeil { --an: clamp(0, calc((var(--p, 1) - var(--ab, 0)) * 14), 1); }
+.lkarte__liste { display: grid; grid-template-columns: 1fr 1fr; margin: var(--a-5) 0 0; padding: 0; list-style: none; text-align: left; column-gap: var(--a-6); }
+.lkarte__liste li { padding-block: var(--a-3); border-bottom: 1px solid var(--linie); font-weight: 600; }
+.lkarte__legende { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--a-2) var(--a-6); max-width: none; margin: var(--a-4) 0 0; }
+.lkarte__legende > span { display: inline-flex; align-items: center; gap: var(--a-2); }
+.lkarte__zeichen { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--magenta); }
+.lkarte__zeichen--ort { background: var(--tinte); }
+@media (max-width: 599px) { .lkarte :is(.ekarte__name, .ekarte__pfeil) { display: none; } }
+/* Ab 600 px stehen die Namen an der Karte; die Liste bleibt für Vorleser */
+@media (min-width: 600px) { .lkarte__liste { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .lkarte { position: relative; } .lkarte .ekarte__svg { max-height: 44rem; } }
+@media (min-width: 900px) { .lkarte .ekarte__svg { max-height: max(24rem, calc(100svh - var(--kopf-schmal) - 11rem)); } }
+@media (min-width: 900px) and (max-height: 720px) { .lkarte :is(.ekarte__name text, .ekarte__pfeilname) { font-size: 36px; } }

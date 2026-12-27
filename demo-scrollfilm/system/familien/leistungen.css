@@ -297,21 +297,19 @@
 .sprungziele ul { display: flex; flex-wrap: wrap; gap: var(--a-3); margin-top: var(--a-8); }
 
 
-/* Auftraggeber und Einsatzgebiete: zwei kurze Teile links, rechts die Länder auf dunkler Fläche mit Verweis zur Europakarte */
+/* Auftraggeber und Einsatzgebiete (E48): links zwei kurze Teile, rechts mittig dazu die Europakarte. Die Länder färben sich
+   beim Scrollen nacheinander pink, ihr Name steht mit feiner Linie daneben (.lkarte in hubert.css). */
 .auftraggeber__raster { display: grid; gap: var(--a-fxl); }
 .auftraggeber__teil { margin-top: var(--a-fm); }
-.ausland { align-self: start; padding: var(--a-fm); border-top: 4px solid var(--magenta); background: var(--grund); color: var(--text); }
+.ausland { min-width: 0; text-align: center; }
 .ausland__titel { font: 700 clamp(max(1rem, calc(1.8 * var(--vs))), calc(3 * var(--vb)), 2.8rem)/0.95 var(--display); text-transform: uppercase; }
-.ausland__satz { max-width: 36ch; margin-top: var(--a-3); color: var(--text-leise); }
-.ausland__laender { display: flex; flex-wrap: wrap; gap: var(--a-2) var(--a-5); margin: var(--a-6) 0 0; padding: 0; list-style: none; }
-.ausland__laender li { display: inline-flex; align-items: center; gap: var(--a-2); font: 700 1.125rem/1.3 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
-.ausland__laender li::before { content: ""; width: 0.55rem; height: 0.55rem; flex: none; background: var(--magenta); }
-.ausland__weiter { margin-top: var(--a-8); }
+.ausland__satz { max-width: 40ch; margin: var(--a-3) auto 0; color: var(--text-leise); text-wrap: balance; }
+.ausland .lkarte { margin-top: var(--a-5); }
 /* Neue Überschriften der Übersicht: Zeilen ausgewogen, lange Wörter brechen um */
 :is(.bereich__titel, .einzeln__zwischen, .auftraggeber__zwischen, .ausland__titel) { text-wrap: balance; overflow-wrap: break-word; hyphens: manual; }
 /* Maschinenpark: Gliederung unter dem großen Satz, offen */
 .maschinenpark__lauf { max-width: 60ch; margin-top: var(--a-5); }
-@media (min-width: 900px) { .auftraggeber__raster { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; } }
+@media (min-width: 900px) { .auftraggeber__raster { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; } }
 .anfrage { margin-top: clamp(var(--a-10), calc(5 * var(--vb)), var(--a-16)); margin-top: round(nearest, clamp(var(--a-10), calc(5 * var(--vb)), var(--a-16)), 4px); margin-bottom: var(--a-6); }
 
 /* Lange Fachwörter (Abbrennstumpfschweißmaschinen …) brechen auf schmalen Bildschirmen um, statt überzustehen.
@@ -413,6 +411,8 @@ main .knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(-
 
 /* ---------- E42 (Wim, 26.12.2026): Bereiche mit großem Foto, abwechselnd links und rechts bis an den Fensterrand ---------- */
 .einzeln { overflow-x: clip; }
+/* E50: folgt direkt auf die Kacheln, die bis zum Rand laufen; deshalb voller Abstand */
+.bereiche { padding-bottom: var(--a-fxl); }
 .bereich, .bereich:last-child { padding-block: var(--a-fm); border-top: 0; }
 .bereich__titel { margin-bottom: var(--a-4); }
 .bereich__bild .medium { aspect-ratio: 3 / 2; }
@@ -426,7 +426,6 @@ main .knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(-
   .bereich--rechts .bereich__bild { grid-column: 2; margin-left: 0; margin-right: calc(-1 * max(var(--rand), (100vw - 100rem) / 2 + var(--rand))); }
   .bereich--rechts .bereich__text { grid-column: 1; }
 }
-.ausland { background: var(--grund-2); }
 
 /* ---------- E42: Zeichnungen beim Schweißen (Farben der Teile stehen in der Zeichnung, nahtSzene()) ---------- */
 .nahtschritt__bild--tafel { aspect-ratio: 4 / 3; padding: 0; background: var(--grund-2); overflow: hidden; }
@@ -441,50 +440,3 @@ main .knopf--linie:where(:not(.alt-rumpf *)) { transition: transform 120ms var(-
 @keyframes naht-dreh { to { transform: rotate(360deg); } }
 @media (min-width: 900px) { .nahtschritt__bild--tafel { width: 100%; } .nahtfolge__liste { gap: var(--a-fxl); } }
 
-/* ---------- E47 (Wim, 27.12.2026): „Alles aus einer Hand“ mit großen echten Fotos ----------
-   Links die vier Schritte, rechts das Foto über die volle Höhe bis zum Fensterrand. --p (0 bis 1, hubert.js) läuft über
-   die ganze Strecke; je Schritt ein Viertel: sein Strich füllt sich und sein Foto kommt dabei langsam näher. */
-.hand { overflow-x: clip; }
-.hand__oben { display: grid; gap: var(--a-fm); }
-.hand__bilder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--a-2); align-content: center; }
-.hand__bild { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--nacht); }
-.hand__liste { display: grid; align-content: center; margin: 0; padding: 0; list-style: none; }
-.hand__schritt { position: relative; padding: var(--a-5) 0 var(--a-5) var(--a-6); }
-.hand__schritt::before, .hand__schritt::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--grund-3); }
-.hand__schritt::after { background: var(--magenta); transform-origin: 50% 0; }
-.hand__titel { font: 700 clamp(1.35rem, calc(3 * var(--vb)), 2.7rem)/1.04 var(--display); text-transform: uppercase; text-wrap: balance; }
-.hand__text { max-width: 46ch; padding-top: var(--a-3); font-size: var(--t-lauf); line-height: 1.5; text-wrap: pretty; }
-.hand__text a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-
-.film .hand__oben { flex: 1; min-height: 0; }
-.film .hand__bilder { position: relative; display: block; min-height: 0; overflow: hidden; }
-.film .hand__bild { --q: clamp(0, var(--p, 0) * 4 - var(--i), 1); position: absolute; inset: 0; aspect-ratio: auto; clip-path: inset(100% 0 0 0); transition: clip-path 900ms var(--zieh); }
-.film .hand__bild:first-child, .film .hand__bild.ist-dran, .film .hand__bild:has(~ .hand__bild.ist-dran) { clip-path: inset(0); }
-.film .hand__bild img { transform: scale(calc(1.1 - var(--q) * 0.1)); will-change: transform; }
-.film .hand__schritt { cursor: pointer; }
-.film .hand__schritt::after { transform: scaleY(clamp(0, var(--p, 0) * 4 - var(--i), 1)); }
-.film .hand__titel { color: var(--text-leise); transition: color 260ms var(--weich); }
-.film .hand__schritt.ist-aktiv .hand__titel, .film .hand__schritt:hover .hand__titel { color: var(--text); }
-.film .hand__mehr { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 500ms var(--weich); }
-.film .hand__text { min-height: 0; overflow: hidden; padding-top: 0; }
-.film .hand__schritt.ist-aktiv .hand__mehr { grid-template-rows: 1fr; }
-.film .hand__schritt.ist-aktiv .hand__text { padding-top: var(--a-3); }
-@media (min-width: 900px) {
-  .hand__oben { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--a-f2xl); }
-  .hand__bilder { order: 2; }
-  .film .hand .hand__buehne { padding: var(--kopf-schmal) 0 0; }
-  .film .hand__oben { gap: 0; }
-  .film .hand__liste { padding: 0 var(--a-f2xl) 0 max(var(--rand), calc(50vw - 50rem + var(--rand))); }
-}
-/* Handy und iPad hochkant: Foto oben über die ganze Breite, feste Höhe, damit es beim Wechsel nicht springt */
-@media (max-width: 899px) {
-  .film .hand__oben { grid-template-rows: 48svh auto; align-content: start; }
-  .film .hand .hand__buehne { padding-top: var(--kopf-schmal); padding-inline: 0; }
-  .film .hand__liste { align-content: start; padding-inline: var(--rand); }
-  .hand__schritt { padding-block: var(--a-2); }
-  .hand__titel { font-size: clamp(1.12rem, 4.9vw, 1.75rem); text-wrap: wrap; }
-  .hand__text { font-size: clamp(1rem, 2.4vw, 1.2rem); line-height: 1.45; }
-}
-@media (min-width: 600px) and (max-width: 899px) { .film .hand__oben { grid-template-rows: 52svh auto; } }
-/* Kleine Handys: nur der aktive Schritt, sonst liefe die Liste aus dem Bild */
-@media (max-width: 899px) and (max-height: 799px) { .film .hand__schritt:not(.ist-aktiv) { display: none; } }

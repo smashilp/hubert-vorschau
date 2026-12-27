@@ -816,15 +816,6 @@ function starteFilm() {
     requestAnimationFrame(schritt);
   }
 
-  // E46: Klick auf einen Schritt der Liste „Alles aus einer Hand“ fährt weich dorthin (Verweise im Text bleiben Verweise)
-  document.addEventListener('click', (e) => {
-    const schritt = e.target.closest?.('.hand__schritt');
-    const s = schritt && !e.target.closest('a') && szenen.find((x) => x.el.contains(schritt));
-    if (!s?.haftet) return;
-    const r = s.el.getBoundingClientRect();
-    window.scrollTo({ top: window.scrollY + r.top + ((s.schritte.indexOf(schritt) + 0.6) / s.schritte.length) * Math.max(0, r.height - window.innerHeight), behavior: 'smooth' });
-  });
-
   // Tastatur: Liegt der Fokus in einem Schritt, der gerade nicht im Bild ist, fährt die Seite dorthin.
   function zeigeSchritt(ziel) {
     // Punkt 35: auch Verweise im Text einer Einfahrt (der Text öffnet sich erst am Ende der Strecke)
