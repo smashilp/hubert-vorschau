@@ -1270,6 +1270,13 @@ template.pruefnotiz { display: none; }
 .mega__zeile[aria-current] .mega__name, .mega__karte[aria-current] .mega__name { color: var(--magenta-tief); }
 .mega__jahr { flex: none; font: 600 var(--t-klein)/1 var(--lauf); letter-spacing: 0.04em; color: var(--text-leise); font-variant-numeric: tabular-nums; }
 @media (min-width: 1360px) { .mega__zeilen--liste { columns: 3; } }
+/* E53: schmale Fenster und iPad quer: Überschrift über den Karten, sonst sind die Spalten schmaler als die längsten Wörter */
+.mega__karte { min-width: 0; }
+@media (max-width: 1199px) {
+  .mega__innen:has(.mega__karten) { grid-template-columns: minmax(0, 1fr); gap: var(--a-5); }
+  .mega__innen:has(.mega__karten) .mega__kopf { display: flex; align-items: center; gap: var(--a-6); }
+  .mega__satz { font-size: 0.875rem; overflow-wrap: break-word; }
+}
 .mega--klein { position: absolute; inset: calc(100% + (var(--kopf-ist) - 2.75rem) / 2) auto auto 0.25rem; width: max-content; min-width: 15rem; max-height: none; overflow: visible; }
 .mega--klein .mega__innen { display: block; padding: var(--a-1) var(--a-5) var(--a-2); }
 .mega--klein .mega__zeilen { columns: 1; }
@@ -1500,9 +1507,6 @@ template.pruefnotiz { display: none; }
 .unterseite .kapitel.blatt:not(.blatt--2) + .kapitel.blatt:not(.blatt--2) > .innen,
 .unterseite .kapitel.blatt--2 + .kapitel.blatt--2 > .innen { padding-top: calc(var(--luft) * 0.35); }
 
-/* Runde 7 I: Sprachlink „EN“/„DE“ am Ende der Kopfleiste (Startseite, Leistungen, Karriere und ihre englischen Gegenstücke, scripts/seiten/sprachen.mjs) */
-.kopf__sprache { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; margin-left: -0.75rem; padding: 0 var(--a-1); font: 700 0.875rem/1 var(--lauf); letter-spacing: 0.08em; color: inherit; text-decoration: underline 2px transparent; text-underline-offset: 0.3em; transition: text-decoration-color 160ms var(--weich); }
-.kopf__sprache:hover { text-decoration-color: var(--magenta); }
 
 /* ---------- Runde 7, Punkt 35: Abstände auf dem 4-px-Raster ----------
    Wo der Browser round() kennt, landen die fließenden Abstände (Rand, Kapitelluft, --a-f…, --a-h…) auf vollen 4 px;
@@ -1821,12 +1825,19 @@ html.fokus-sofort .szene *, html.fokus-sofort .szene *::before, html.fokus-sofor
   .film .szene:has(.szene__strecke--streifen) .szene__vor { padding-bottom: var(--a-fm); }
   .film .szene__strecke--streifen .szene__buehne { top: 16svh; height: auto; min-height: 0; padding-block: 0 var(--a-fm); }
 }
-/* Sprache: DE | EN, die eigene markiert */
-.kopf__sprachen { display: inline-flex; align-items: center; margin-left: calc(-1 * var(--a-2)); }
-.kopf__sprachen .kopf__sprache { min-width: 2.75rem; margin: 0; }
-.kopf__sprachen .kopf__sprache + .kopf__sprache { position: relative; }
-.kopf__sprachen .kopf__sprache + .kopf__sprache::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 1rem; translate: 0 -50%; background: currentColor; opacity: 0.4; }
-.kopf__sprache--an { text-decoration-line: underline; text-decoration-color: var(--magenta); }
+/* E53 (Wim, 27.12.2026): kleiner runder Knopf ganz rechts am Fensterrand, er zeigt die Sprache, zu der er wechselt. Der
+   Kreis misst 36 px, die Klickfläche 44 px. Das Menü endet weiter in der Flucht des Inhalts, solange rechts Platz ist. */
+.kopf__sprachen { flex: none; display: inline-flex; margin-inline: calc(-1 * var(--a-2)) calc(-1 * var(--a-1)); }
+.kopf__sprache { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; font: 700 0.8125rem/1 var(--lauf); letter-spacing: 0.04em; color: inherit; text-decoration: none; transition: color 160ms var(--weich); }
+.kopf__sprache::before { content: ""; position: absolute; z-index: -1; inset: 0.25rem; border: 2px solid var(--vorn); border-radius: 50%; transition: background-color 160ms var(--weich); }
+.kopf__sprache:hover { color: var(--vorn-gegen); }
+.kopf__sprache:hover::before { background: var(--vorn); }
+.kopf__sprache:focus-visible { border-radius: 50%; }
+@media (min-width: 900px) {
+  .kopf--mega { padding-right: max(var(--a-4), env(safe-area-inset-right)); }
+  .kopf--mega .kopf__nav { margin-right: max(0px, calc(var(--rand) - var(--a-4) - 2.75rem - var(--a-6) + var(--a-1))); }
+  .kopf--mega .kopf__sprachen { margin-left: 0; }
+}
 /* Keine getrennten Wörter am Rechner und iPad; am Handy nur sehr lange Fachwörter, die sonst über den Rand liefen */
 @media (min-width: 700px) { :is(main, .fuss, .kopf, .bewerbeleiste) * { hyphens: manual !important; } }
 @media (min-width: 700px) { main :is(.pmkarte__bauart, .fakten dd, .mfakten dd, .mkachel__art, .meinsatz__text, .mdaten th, .mdaten td, .mliste li, .rtafel__bauart, .kette__wagen) { hyphens: auto !important; hyphenate-limit-chars: 20 7 7 !important; } }
@@ -1840,7 +1851,6 @@ html.fokus-sofort .szene *, html.fokus-sofort .szene *::before, html.fokus-sofor
 }
 .zusammen { white-space: nowrap; }
 /* Am Handy nur die andere Sprache zeigen, sonst wird der Menü-Knopf gequetscht */
-@media (max-width: 599px) { .kopf__sprache--an, .kopf__sprachen .kopf__sprache + .kopf__sprache::before { display: none; } .kopf__sprachen { margin-inline: calc(-1 * var(--a-2)); } }
 
 /* ---------- Länderkarte mit Namen (E48 Leistungen, E49 Unternehmen): laenderkarte() in familien/projekte.mjs ----------
    --kartengrund: Farbe hinter der Karte, falls sie nicht auf Weiß steht */
